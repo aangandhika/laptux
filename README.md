@@ -21,7 +21,9 @@ A community-made, open-source alternative to the Windows-only Lenovo Vantage.
 [Contributing](CONTRIBUTING.md) ·
 [Architecture](docs/ARCHITECTURE.md)
 
-<img src="docs/screenshots/dashboard.png" width="820" alt="Lenovo Control dashboard on an IdeaPad Gaming 3">
+<img src="docs/screenshots/tour.gif" width="860" alt="A tour of Lenovo Control: the dashboard, battery, performance, devices, system and settings pages, then several color themes and a Legion laptop">
+
+<sub>Every page, three themes and dark mode. Recorded in demo mode on a simulated IdeaPad Gaming 3, see <a href="#screenshots">more screenshots</a>.</sub>
 
 </div>
 
@@ -109,13 +111,101 @@ Run `lenovoctl doctor` to see exactly what your machine supports.
 
 ## Screenshots
 
-| Dashboard | Battery | Settings and themes |
-|---|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Battery page](docs/screenshots/battery.png) | ![Settings](docs/screenshots/settings.png) |
+All screenshots come from the real app running in [demo mode](#try-it-without-the-hardware), which simulates the hardware. Click any image to see it at full size.
 
-| Midnight theme | Indonesian, dark | Arabic (right-to-left) |
-|---|---|---|
-| ![Themes](docs/screenshots/themes.png) | ![Indonesian](docs/screenshots/dashboard-id.png) | ![Arabic](docs/screenshots/rtl-arabic.png) |
+### Light and dark
+
+Follows the GNOME light/dark setting, or pick one yourself.
+
+<p align="center">
+  <img src="docs/screenshots/light-dark.png" width="900" alt="The dashboard side by side in light and dark mode">
+</p>
+
+### Every page
+
+<table>
+  <tr>
+    <th width="50%">My device</th>
+    <th width="50%">Battery</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/dashboard.png" alt="My device: battery level, power mode, GPU state and quick settings"></td>
+    <td><img src="docs/screenshots/battery.png" alt="Battery: charging mode and battery health"></td>
+  </tr>
+  <tr>
+    <td>Battery state, power mode, GPU state and quick toggles at a glance.</td>
+    <td>Standard, Conservation and Rapid Charge, plus health, capacity and cycle count.</td>
+  </tr>
+  <tr>
+    <th>Performance</th>
+    <th>Devices</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/performance.png" alt="Performance: power modes, graphics cards and GPU mode"></td>
+    <td><img src="docs/screenshots/devices.png" alt="Devices: Fn Lock, keyboard backlight, touchpad, Always-on USB and microphone"></td>
+  </tr>
+  <tr>
+    <td>Power modes (the same as <kbd>Fn</kbd>+<kbd>Q</kbd>), GPU sleep state and hybrid/NVIDIA mode.</td>
+    <td>Fn Lock, keyboard backlight, touchpad, Always-on USB and microphone mute.</td>
+  </tr>
+  <tr>
+    <th>System</th>
+    <th>Settings</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/system.png" alt="System: model, machine type, BIOS and EC firmware, operating system and kernel"></td>
+    <td><img src="docs/screenshots/settings.png" alt="Settings: theme, light/dark, language and background options"></td>
+  </tr>
+  <tr>
+    <td>Model, BIOS and EC versions, drivers, firmware updates and a copyable diagnostics report.</td>
+    <td>Theme, light/dark, language, close to tray and start at login.</td>
+  </tr>
+</table>
+
+### One app for every Lenovo series
+
+Lenovo Control looks at what your kernel exposes and shows only the controls your laptop really has.
+
+<table>
+  <tr>
+    <th width="50%">Legion 5: extra power modes</th>
+    <th width="50%">ThinkPad T14: start/stop charge thresholds</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/legion-5.png" alt="Legion 5 in dark mode with five power modes, including Balanced performance and Custom"></td>
+    <td><img src="docs/screenshots/thinkpad-t14.png" alt="ThinkPad T14 battery page with start and stop charge thresholds and presets"></td>
+  </tr>
+  <tr>
+    <th>Older IdeaPad on an older kernel</th>
+    <th>Your laptop?</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/ideapad-legacy.png" alt="IdeaPad 5 14ALC05 on Ubuntu 22.04 using the legacy conservation mode interface"></td>
+    <td align="center">Run <code>lenovoctl doctor</code> and share the result in a<br><a href="https://github.com/aangandhika/lenovo-control/issues/new?template=hardware_report.yml"><b>hardware report</b></a>.<br>Every report helps other owners of the same model.</td>
+  </tr>
+</table>
+
+### 9 color themes
+
+<p align="center">
+  <img src="docs/screenshots/themes-grid.png" width="900" alt="The dashboard in all nine themes: System, Crimson, Ocean, Forest, Sunset, Latte, Midnight, Nord and Dracula">
+</p>
+
+### 17 languages
+
+English by default, switchable instantly. Arabic and Urdu use a right-to-left layout.
+
+<p align="center">
+  <img src="docs/screenshots/languages-grid.png" width="900" alt="The dashboard in English, Indonesian, Chinese, Hindi, Spanish, Arabic, Japanese, Russian and Thai">
+</p>
+
+### Command line
+
+Everything in the app is also available from `lenovoctl`, with JSON output for scripts.
+
+<p align="center">
+  <img src="docs/screenshots/cli.png" width="760" alt="Terminal showing lenovoctl status, then turning Conservation mode off and switching to Performance mode">
+</p>
 
 ## Installation
 
