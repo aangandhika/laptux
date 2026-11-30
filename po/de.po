@@ -229,10 +229,6 @@ msgstr "Treiber und Konflikte prüfen"
 msgid "print a full report for bug reports"
 msgstr "vollständigen Bericht für Fehlermeldungen ausgeben"
 
-#: lenovo_control/cli.py:318
-msgid "shortcut for {id}"
-msgstr "Kurzbefehl für {id}"
-
 #: lenovo_control/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "unbekanntes Demo-Profil: {name}"
@@ -1268,3 +1264,48 @@ msgstr "Diese Einstellung ist nicht mehr verfügbar (Treiber entladen?)."
 #: lenovo_control/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "Die Firmware hat diesen Wert abgelehnt. Möglicherweise unterstützt dieses Modell ihn nicht."
+
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
+msgstr "Es stehen nur die Einstellungen zur Verfügung, die Ihre Hardware und Ihr Kernel unterstützen, und manche Modelle akzeptieren zusätzliche Werte (zum Beispiel die Energiemodi der Legion-Geräte). Führen Sie „lenovoctl list“ aus, um genau zu sehen, was Ihr Gerät akzeptiert."
+
+msgid "holds the battery at about 60–80% while plugged in"
+msgstr "hält den Akku im Netzbetrieb bei etwa 60–80 %"
+
+msgid "faster charging; turns Conservation mode off"
+msgstr "schnelleres Laden; schaltet den Schonmodus aus"
+
+msgid "for example 80 or 75-80"
+msgstr "zum Beispiel 80 oder 75-80"
+
+msgid "same as Fn+Q (alias: mode)"
+msgstr "wie Fn+Q (Alias: mode)"
+
+msgid "auto = off while a mouse is connected"
+msgstr "auto = aus, solange eine Maus angeschlossen ist"
+
+msgid "on = muted"
+msgstr "on = stumm"
+
+msgid "older IdeaPad models"
+msgstr "ältere IdeaPad-Modelle"
+
+msgid "applies after a restart"
+msgstr "gilt nach einem Neustart"
+
+msgid "commands"
+msgstr "Befehle"
+
+msgid "settings"
+msgstr "Einstellungen"
+
+msgid "Without a value, prints the current setting."
+msgstr "Ohne Wert wird die aktuelle Einstellung angezeigt."
+
+msgid "other settings"
+msgstr "weitere Einstellungen"
+
+msgid "examples"
+msgstr "Beispiele"
+
+msgid "{name} is already off."
+msgstr "{name} ist bereits aus."

@@ -229,10 +229,6 @@ msgstr "افحص التعريفات والتعارضات"
 msgid "print a full report for bug reports"
 msgstr "اطبع تقريرًا كاملًا للإبلاغ عن الأخطاء"
 
-#: lenovo_control/cli.py:318
-msgid "shortcut for {id}"
-msgstr "اختصار لـ {id}"
-
 #: lenovo_control/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "ملف تعريف تجريبي غير معروف: {name}"
@@ -1268,3 +1264,48 @@ msgstr "هذا الإعداد لم يعد متاحًا (هل أُزيل التع
 #: lenovo_control/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "رفض البرنامج الثابت هذه القيمة. ربما لا يدعمها هذا الطراز."
+
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
+msgstr "لا تتوفر إلا الإعدادات التي يدعمها العتاد والنواة لديك، وبعض الطرازات تقبل قيمًا إضافية (مثل أوضاع الطاقة في Legion). شغّل “lenovoctl list” لمعرفة ما يقبله جهازك بالضبط."
+
+msgid "holds the battery at about 60–80% while plugged in"
+msgstr "يُبقي البطارية عند نحو 60–80% أثناء توصيل الشاحن"
+
+msgid "faster charging; turns Conservation mode off"
+msgstr "شحن أسرع؛ يُوقف وضع الحفاظ على البطارية"
+
+msgid "for example 80 or 75-80"
+msgstr "مثلًا 80 أو 75-80"
+
+msgid "same as Fn+Q (alias: mode)"
+msgstr "مثل Fn+Q (اسم بديل: mode)"
+
+msgid "auto = off while a mouse is connected"
+msgstr "auto = متوقف أثناء توصيل فأرة"
+
+msgid "on = muted"
+msgstr "on = مكتوم"
+
+msgid "older IdeaPad models"
+msgstr "طرازات IdeaPad القديمة"
+
+msgid "applies after a restart"
+msgstr "يُطبَّق بعد إعادة التشغيل"
+
+msgid "commands"
+msgstr "الأوامر"
+
+msgid "settings"
+msgstr "الإعدادات"
+
+msgid "Without a value, prints the current setting."
+msgstr "بدون قيمة، يعرض الإعداد الحالي."
+
+msgid "other settings"
+msgstr "إعدادات أخرى"
+
+msgid "examples"
+msgstr "أمثلة"
+
+msgid "{name} is already off."
+msgstr "{name} متوقف بالفعل."

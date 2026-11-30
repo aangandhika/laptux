@@ -229,10 +229,6 @@ msgstr "ドライバーと競合を確認"
 msgid "print a full report for bug reports"
 msgstr "不具合報告用の詳しいレポートを出力"
 
-#: lenovo_control/cli.py:318
-msgid "shortcut for {id}"
-msgstr "{id} のショートカット"
-
 #: lenovo_control/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "不明なデモプロファイル：{name}"
@@ -1268,3 +1264,48 @@ msgstr "この設定はもう利用できません（ドライバーが外され
 #: lenovo_control/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "ファームウェアがこの値を拒否しました。このモデルでは対応していない可能性があります。"
+
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
+msgstr "使えるのは、お使いのハードウェアとカーネルが対応している設定だけです。一部の機種では追加の値も指定できます（例：Legion の電源モード）。お使いの PC で指定できる値は「lenovoctl list」で確認できます。"
+
+msgid "holds the battery at about 60–80% while plugged in"
+msgstr "電源接続中はバッテリーを約 60–80% に保ちます"
+
+msgid "faster charging; turns Conservation mode off"
+msgstr "より速く充電します。保護モードはオフになります"
+
+msgid "for example 80 or 75-80"
+msgstr "80 や 75-80 など"
+
+msgid "same as Fn+Q (alias: mode)"
+msgstr "Fn+Q と同じ（別名：mode）"
+
+msgid "auto = off while a mouse is connected"
+msgstr "auto = マウス接続中はオフ"
+
+msgid "on = muted"
+msgstr "on = ミュート"
+
+msgid "older IdeaPad models"
+msgstr "古い IdeaPad の機種"
+
+msgid "applies after a restart"
+msgstr "再起動後に反映されます"
+
+msgid "commands"
+msgstr "コマンド"
+
+msgid "settings"
+msgstr "設定"
+
+msgid "Without a value, prints the current setting."
+msgstr "値を省略すると、現在の設定を表示します。"
+
+msgid "other settings"
+msgstr "その他の設定"
+
+msgid "examples"
+msgstr "例"
+
+msgid "{name} is already off."
+msgstr "{name}は既にオフです。"

@@ -229,10 +229,6 @@ msgstr "sürücüleri ve çakışmaları denetle"
 msgid "print a full report for bug reports"
 msgstr "hata bildirimi için tam rapor yazdır"
 
-#: lenovo_control/cli.py:318
-msgid "shortcut for {id}"
-msgstr "{id} için kısayol"
-
 #: lenovo_control/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "bilinmeyen demo profili: {name}"
@@ -1268,3 +1264,48 @@ msgstr "Bu ayar artık kullanılamıyor (sürücü kaldırıldı mı?)."
 #: lenovo_control/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "Donanım yazılımı bu değeri reddetti. Bu model desteklemiyor olabilir."
+
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
+msgstr "Yalnızca donanımınızın ve çekirdeğinizin desteklediği ayarlar kullanılabilir; bazı modeller ek değerler de kabul eder (örneğin Legion güç modları). Sizinkinin tam olarak neyi kabul ettiğini görmek için “lenovoctl list” komutunu çalıştırın."
+
+msgid "holds the battery at about 60–80% while plugged in"
+msgstr "prize takılıyken pili yaklaşık %60–80'de tutar"
+
+msgid "faster charging; turns Conservation mode off"
+msgstr "daha hızlı şarj; Koruma modunu kapatır"
+
+msgid "for example 80 or 75-80"
+msgstr "örneğin 80 veya 75-80"
+
+msgid "same as Fn+Q (alias: mode)"
+msgstr "Fn+Q ile aynı (diğer adı: mode)"
+
+msgid "auto = off while a mouse is connected"
+msgstr "auto = fare bağlıyken kapalı"
+
+msgid "on = muted"
+msgstr "on = sessiz"
+
+msgid "older IdeaPad models"
+msgstr "eski IdeaPad modelleri"
+
+msgid "applies after a restart"
+msgstr "yeniden başlatınca uygulanır"
+
+msgid "commands"
+msgstr "komutlar"
+
+msgid "settings"
+msgstr "ayarlar"
+
+msgid "Without a value, prints the current setting."
+msgstr "Değer verilmezse geçerli ayarı gösterir."
+
+msgid "other settings"
+msgstr "diğer ayarlar"
+
+msgid "examples"
+msgstr "örnekler"
+
+msgid "{name} is already off."
+msgstr "{name} zaten kapalı."

@@ -229,10 +229,6 @@ msgstr "检查驱动程序和冲突"
 msgid "print a full report for bug reports"
 msgstr "输出完整报告以便提交错误"
 
-#: lenovo_control/cli.py:318
-msgid "shortcut for {id}"
-msgstr "{id} 的快捷命令"
-
 #: lenovo_control/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "未知的演示配置：{name}"
@@ -1268,3 +1264,48 @@ msgstr "此设置已不可用（驱动被卸载？）。"
 #: lenovo_control/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "固件拒绝了此值。此型号可能不支持。"
+
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
+msgstr "只有您的硬件和内核支持的设置才可用，部分机型还接受额外的值（例如 Legion 的电源模式）。运行“lenovoctl list”可查看您的电脑具体接受哪些值。"
+
+msgid "holds the battery at about 60–80% while plugged in"
+msgstr "插电时将电池保持在约 60–80%"
+
+msgid "faster charging; turns Conservation mode off"
+msgstr "更快充电；会关闭养护模式"
+
+msgid "for example 80 or 75-80"
+msgstr "例如 80 或 75-80"
+
+msgid "same as Fn+Q (alias: mode)"
+msgstr "与 Fn+Q 相同（别名：mode）"
+
+msgid "auto = off while a mouse is connected"
+msgstr "auto = 连接鼠标时关闭"
+
+msgid "on = muted"
+msgstr "on = 静音"
+
+msgid "older IdeaPad models"
+msgstr "较旧的 IdeaPad 机型"
+
+msgid "applies after a restart"
+msgstr "重启后生效"
+
+msgid "commands"
+msgstr "命令"
+
+msgid "settings"
+msgstr "设置"
+
+msgid "Without a value, prints the current setting."
+msgstr "不带值时，显示当前设置。"
+
+msgid "other settings"
+msgstr "其他设置"
+
+msgid "examples"
+msgstr "示例"
+
+msgid "{name} is already off."
+msgstr "{name}已经关闭。"

@@ -229,10 +229,6 @@ msgstr "comprobar controladores y conflictos"
 msgid "print a full report for bug reports"
 msgstr "mostrar un informe completo para reportar errores"
 
-#: lenovo_control/cli.py:318
-msgid "shortcut for {id}"
-msgstr "atajo para {id}"
-
 #: lenovo_control/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "perfil de demostración desconocido: {name}"
@@ -1268,3 +1264,48 @@ msgstr "Este ajuste ya no está disponible (¿se descargó el controlador?)."
 #: lenovo_control/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "El firmware rechazó este valor. Puede que este modelo no lo admita."
+
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
+msgstr "Solo están disponibles los ajustes que admiten tu hardware y tu kernel, y algunos modelos aceptan valores adicionales (por ejemplo, los modos de energía de Legion). Ejecuta «lenovoctl list» para ver exactamente qué acepta el tuyo."
+
+msgid "holds the battery at about 60–80% while plugged in"
+msgstr "mantiene la batería en torno al 60–80% mientras está enchufado"
+
+msgid "faster charging; turns Conservation mode off"
+msgstr "carga más rápida; desactiva el modo de conservación"
+
+msgid "for example 80 or 75-80"
+msgstr "por ejemplo 80 o 75-80"
+
+msgid "same as Fn+Q (alias: mode)"
+msgstr "igual que Fn+Q (alias: mode)"
+
+msgid "auto = off while a mouse is connected"
+msgstr "auto = desactivado mientras haya un ratón conectado"
+
+msgid "on = muted"
+msgstr "on = silenciado"
+
+msgid "older IdeaPad models"
+msgstr "modelos IdeaPad antiguos"
+
+msgid "applies after a restart"
+msgstr "se aplica tras reiniciar"
+
+msgid "commands"
+msgstr "comandos"
+
+msgid "settings"
+msgstr "ajustes"
+
+msgid "Without a value, prints the current setting."
+msgstr "Sin valor, muestra el ajuste actual."
+
+msgid "other settings"
+msgstr "otros ajustes"
+
+msgid "examples"
+msgstr "ejemplos"
+
+msgid "{name} is already off."
+msgstr "{name} no está en uso; no hay nada que desactivar."

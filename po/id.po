@@ -229,10 +229,6 @@ msgstr "periksa driver dan konflik"
 msgid "print a full report for bug reports"
 msgstr "cetak laporan lengkap untuk laporan bug"
 
-#: lenovo_control/cli.py:318
-msgid "shortcut for {id}"
-msgstr "pintasan untuk {id}"
-
 #: lenovo_control/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "profil demo tidak dikenal: {name}"
@@ -1268,3 +1264,48 @@ msgstr "Pengaturan ini sudah tidak tersedia (driver dilepas?)."
 #: lenovo_control/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "Firmware menolak nilai ini. Mungkin tidak didukung di model ini."
+
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
+msgstr "Hanya pengaturan yang didukung perangkat keras dan kernel laptopmu yang tersedia, dan beberapa model menerima nilai tambahan (misalnya mode daya Legion). Jalankan “lenovoctl list” untuk melihat persis nilai apa saja yang diterima laptopmu."
+
+msgid "holds the battery at about 60–80% while plugged in"
+msgstr "menahan baterai di sekitar 60–80% selama dicolok"
+
+msgid "faster charging; turns Conservation mode off"
+msgstr "pengisian lebih cepat; mematikan Mode Konservasi"
+
+msgid "for example 80 or 75-80"
+msgstr "misalnya 80 atau 75-80"
+
+msgid "same as Fn+Q (alias: mode)"
+msgstr "sama dengan Fn+Q (alias: mode)"
+
+msgid "auto = off while a mouse is connected"
+msgstr "auto = mati selama mouse tersambung"
+
+msgid "on = muted"
+msgstr "on = dibisukan"
+
+msgid "older IdeaPad models"
+msgstr "model IdeaPad lama"
+
+msgid "applies after a restart"
+msgstr "berlaku setelah restart"
+
+msgid "commands"
+msgstr "perintah"
+
+msgid "settings"
+msgstr "pengaturan"
+
+msgid "Without a value, prints the current setting."
+msgstr "Tanpa nilai, menampilkan pengaturan saat ini."
+
+msgid "other settings"
+msgstr "pengaturan lain"
+
+msgid "examples"
+msgstr "contoh"
+
+msgid "{name} is already off."
+msgstr "{name} sudah mati."

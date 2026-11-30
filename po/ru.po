@@ -229,10 +229,6 @@ msgstr "проверить драйверы и конфликты"
 msgid "print a full report for bug reports"
 msgstr "вывести полный отчёт для сообщения об ошибке"
 
-#: lenovo_control/cli.py:318
-msgid "shortcut for {id}"
-msgstr "сокращение для {id}"
-
 #: lenovo_control/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "неизвестный демо-профиль: {name}"
@@ -1268,3 +1264,48 @@ msgstr "Этот параметр больше недоступен (драйв�
 #: lenovo_control/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "Прошивка отклонила это значение. Возможно, эта модель его не поддерживает."
+
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
+msgstr "Доступны только те параметры, которые поддерживают ваше оборудование и ядро, а некоторые модели принимают дополнительные значения (например, режимы питания Legion). Запустите «lenovoctl list», чтобы увидеть, что именно принимает ваш ноутбук."
+
+msgid "holds the battery at about 60–80% while plugged in"
+msgstr "держит заряд около 60–80%, пока ноутбук подключён к сети"
+
+msgid "faster charging; turns Conservation mode off"
+msgstr "более быстрая зарядка; выключает режим сбережения"
+
+msgid "for example 80 or 75-80"
+msgstr "например 80 или 75-80"
+
+msgid "same as Fn+Q (alias: mode)"
+msgstr "то же, что Fn+Q (синоним: mode)"
+
+msgid "auto = off while a mouse is connected"
+msgstr "auto = выключен, пока подключена мышь"
+
+msgid "on = muted"
+msgstr "on = микрофон выключен"
+
+msgid "older IdeaPad models"
+msgstr "старые модели IdeaPad"
+
+msgid "applies after a restart"
+msgstr "применяется после перезагрузки"
+
+msgid "commands"
+msgstr "команды"
+
+msgid "settings"
+msgstr "параметры"
+
+msgid "Without a value, prints the current setting."
+msgstr "Без значения выводит текущее значение."
+
+msgid "other settings"
+msgstr "другие параметры"
+
+msgid "examples"
+msgstr "примеры"
+
+msgid "{name} is already off."
+msgstr "{name} не используется — выключать нечего."

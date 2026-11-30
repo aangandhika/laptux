@@ -229,10 +229,6 @@ msgstr "ตรวจสอบไดรเวอร์และความขั
 msgid "print a full report for bug reports"
 msgstr "พิมพ์รายงานฉบับเต็มสำหรับแจ้งปัญหา"
 
-#: lenovo_control/cli.py:318
-msgid "shortcut for {id}"
-msgstr "ทางลัดสำหรับ {id}"
-
 #: lenovo_control/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "ไม่รู้จักโปรไฟล์เดโม: {name}"
@@ -1268,3 +1264,48 @@ msgstr "การตั้งค่านี้ไม่มีให้ใช้
 #: lenovo_control/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "เฟิร์มแวร์ปฏิเสธค่านี้ รุ่นนี้อาจไม่รองรับ"
+
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
+msgstr "ใช้ได้เฉพาะการตั้งค่าที่ฮาร์ดแวร์และเคอร์เนลของคุณรองรับ และบางรุ่นยังรับค่าเพิ่มเติมได้ (เช่น โหมดพลังงานของ Legion) เรียกใช้ “lenovoctl list” เพื่อดูว่าเครื่องของคุณรับค่าใดได้บ้าง"
+
+msgid "holds the battery at about 60–80% while plugged in"
+msgstr "คงแบตเตอรี่ไว้ที่ประมาณ 60–80% ขณะเสียบปลั๊ก"
+
+msgid "faster charging; turns Conservation mode off"
+msgstr "ชาร์จเร็วขึ้น และจะปิดโหมดถนอมแบตเตอรี่"
+
+msgid "for example 80 or 75-80"
+msgstr "เช่น 80 หรือ 75-80"
+
+msgid "same as Fn+Q (alias: mode)"
+msgstr "เหมือน Fn+Q (ชื่อเรียกอื่น: mode)"
+
+msgid "auto = off while a mouse is connected"
+msgstr "auto = ปิดขณะต่อเมาส์"
+
+msgid "on = muted"
+msgstr "on = ปิดเสียง"
+
+msgid "older IdeaPad models"
+msgstr "IdeaPad รุ่นเก่า"
+
+msgid "applies after a restart"
+msgstr "มีผลหลังรีสตาร์ต"
+
+msgid "commands"
+msgstr "คำสั่ง"
+
+msgid "settings"
+msgstr "การตั้งค่า"
+
+msgid "Without a value, prints the current setting."
+msgstr "หากไม่ระบุค่า จะแสดงการตั้งค่าปัจจุบัน"
+
+msgid "other settings"
+msgstr "การตั้งค่าอื่น ๆ"
+
+msgid "examples"
+msgstr "ตัวอย่าง"
+
+msgid "{name} is already off."
+msgstr "{name} ปิดอยู่แล้ว"

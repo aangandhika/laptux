@@ -6,8 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `lenovoctl --help` is now a full command reference: every command, every setting with its values, other settings, examples and a note on model-specific values. `lenovoctl COMMAND --help` explains one command. Both are translated.
+- README and README.id.md: tables of every CLI command and setting, with values, setting IDs, notes and exit codes.
+
 ### Changed
 
+- `lenovoctl conservation off` and `lenovoctl rapid off` only leave their own mode. Before, `rapid off` while Conservation mode was on switched the laptop to Standard charging.
+- `lenovoctl rapid on` on a laptop without Rapid Charge says it is not supported (exit code 4) instead of listing the accepted values.
+- `conservation` and `rapid` also accept `1`/`0`, `true`/`false`, `yes`/`no` and `enable`/`disable`.
 - README: animated tour, light/dark comparison, a screenshot of every page, Legion/ThinkPad/older IdeaPad examples, theme and language galleries and a command-line example.
 - AppStream metadata lists the Performance and Devices pages as extra screenshots.
 

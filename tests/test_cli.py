@@ -38,6 +38,30 @@ class CliTest(FakeMachineTest):
         self.assertEqual(run("get", "battery.charge_mode")[1].strip(), "standard")
         self.assertEqual(run("rapid", "maybe")[0], 3)
 
+    def test_off_only_leaves_its_own_mode(self):
+        # Conservation mode is on: `rapid off` must not turn it off.
+        code, out, _err = run("rapid", "off")
+        self.assertEqual(code, 0)
+        self.assertIn("already off", out)
+        self.assertEqual(run("get", "battery.charge_mode")[1].strip(), "conservation")
+        self.assertEqual(run("conservation", "off")[0], 0)
+        self.assertEqual(run("get", "battery.charge_mode")[1].strip(), "standard")
+        self.assertEqual(run("conservation", "yes")[0], 0)
+        self.assertEqual(run("get", "battery.charge_mode")[1].strip(), "conservation")
+
+    def test_help_lists_every_command(self):
+        from lenovo_control import cli
+
+        text = cli.build_parser().format_help()
+        for name in ("status", "battery", "info", "list", "get", "set", "doctor", *cli.SHORTCUTS):
+            if name == "mode":  # listed as an alias of `profile`
+                self.assertIn("(alias: mode)", text)
+            else:
+                self.assertIn(f"\n  {name} ", text)
+        self.assertIn("rapid on|off", text)
+        self.assertIn("battery.charge_behaviour", text)
+        self.assertIn("lenovoctl rapid off", text)
+
     def test_errors(self):
         self.assertEqual(run("set", "battery.charge_mode", "turbo")[0], 3)
         self.assertEqual(run("get", "battery.thresholds")[0], 4)

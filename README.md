@@ -301,22 +301,64 @@ Keyboard shortcuts: <kbd>F5</kbd> or <kbd>Ctrl</kbd>+<kbd>R</kbd> refreshes and 
 
 ### Command line
 
+`lenovoctl --help` prints the full command reference, and `lenovoctl COMMAND --help` explains one command.
+
+**Commands**
+
+| Command | What it does |
+|---|---|
+| `lenovoctl` or `lenovoctl status [--json]` | Overview: battery, health and every setting |
+| `lenovoctl battery [--json]` | Battery health, capacity, cycle count and power draw |
+| `lenovoctl info` | Model, BIOS and EC versions, OS, kernel, CPU, memory and GPUs |
+| `lenovoctl list [--json]` | Every setting your laptop supports, with its ID, current value and accepted values |
+| `lenovoctl get ID` | Print one setting, for example `lenovoctl get battery.charge_mode` |
+| `lenovoctl set ID VALUE` | Change one setting, for example `lenovoctl set device.usb_charging on` |
+| `lenovoctl doctor [--report]` | Check drivers, kernel support and conflicts. `--report` prints a full report for bug reports |
+
+**Settings**
+
+Each setting has a short command. Run it without a value to print the current value, for example `lenovoctl conservation` prints `on` or `off`.
+
+| Short command | Values | Setting ID | Notes |
+|---|---|---|---|
+| `conservation` | `on`, `off` | `battery.charge_mode` | Holds the battery at about 60–80% while plugged in. `off` returns to Standard. |
+| `rapid` | `on`, `off` | `battery.charge_mode` | Rapid Charge. Turning it on turns Conservation mode off, because only one charging mode can be active. `off` returns to Standard. |
+| `threshold` | `STOP` or `START-STOP`, for example `80` or `75-80` | `battery.thresholds` | ThinkPad and other laptops with charge thresholds. |
+| `profile` (or `mode`) | `quiet`, `balanced`, `performance` | `power.profile` | Same as <kbd>Fn</kbd>+<kbd>Q</kbd>. Some models add more, for example `balanced-performance` and `custom` on Legion. |
+| `fnlock` | `on`, `off` | `input.fn_lock` | Same as <kbd>Fn</kbd>+<kbd>Esc</kbd>. |
+| `usb` | `on`, `off` | `device.usb_charging` | Always-on USB: charge gadgets while the laptop sleeps or is off. |
+| `kbd` | `off`, `low`, `high`, `max` or a level number | `input.kbd_backlight` | The number of levels depends on the keyboard. |
+| `touchpad` | `on`, `off`, `auto` | `input.touchpad` | `auto` turns the touchpad off while a mouse is connected (GNOME). |
+| `camera` | `on`, `off` | `device.camera` | Hardware camera switch, on models that have one. |
+| `mic` | `on`, `off` | `audio.mic_mute` | `on` means muted. |
+| `fan` | `silent`, `standard`, `dust`, `cooling` | `device.fan_mode` | Older IdeaPad models. Newer ones use the power mode instead. |
+| `gpu` | `hybrid`, `nvidia`, `integrated` | `gpu.mode` | Needs `prime-select` or `envycontrol`. Applies after a restart. |
+| *(no short command)* | `auto`, `inhibit-charge`, `force-discharge` | `battery.charge_behaviour` | Use `lenovoctl set battery.charge_behaviour VALUE`. Temporary; resets to `auto` after a reboot. |
+
+The on/off switches (`conservation`, `rapid`, `fnlock`, `usb`, `camera`, `mic`) also accept `1`/`0`, `true`/`false`, `yes`/`no` and `enable`/`disable`.
+
+> [!NOTE]
+> `conservation off` and `rapid off` only leave their own mode. For example, `lenovoctl rapid off` while Conservation mode is on changes nothing and tells you Rapid Charge is already off.
+
+Only the settings that your hardware and kernel support are available. `lenovoctl list` shows exactly what your laptop accepts.
+
+**Examples**
+
 ```bash
-lenovoctl                          # overview: battery, health and every setting
+lenovoctl                          # overview
 lenovoctl conservation on          # keep the battery at ~60–80% while plugged in
 lenovoctl rapid on                 # Rapid Charge (turns Conservation mode off)
-lenovoctl profile quiet            # quiet | balanced | performance
+lenovoctl rapid off                # back to Standard charging
+lenovoctl profile performance      # quiet | balanced | performance
 lenovoctl threshold 75-80          # ThinkPad and others: start/stop thresholds
-lenovoctl fnlock on
-lenovoctl battery                  # health, capacity, cycles, power draw
-lenovoctl list                     # every setting with its id and accepted values
-lenovoctl set device.usb_charging on
-lenovoctl doctor                   # drivers, kernel support and conflicts
-lenovoctl doctor --report          # full report to attach to bug reports
+lenovoctl kbd high
+lenovoctl set battery.charge_behaviour inhibit-charge
 lenovoctl status --json            # machine-readable output
 ```
 
 The CLI uses the language chosen in the app (English by default). Override it per command with `--lang`, for example `--lang id` or `--lang ja`.
+
+Exit codes: `0` success, `1`/`2` warnings or errors from `doctor`, `3` invalid value, `4` setting not supported on this laptop, `5` the change failed (for example, authentication was cancelled).
 
 ### Try it without the hardware
 

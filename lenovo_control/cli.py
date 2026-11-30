@@ -6,12 +6,14 @@ import argparse
 import json
 import os
 import sys
+import textwrap
 
 from . import __version__, demo, doctor, features, i18n, prefs, privileged, sysfs
 from .battery import ac_online, batteries
 from .commands import CommandError
 from .device import device_info, system_info
 from .features import THRESHOLDS
+from .features.battery import CHARGE_MODE_TEXT
 from .gpu import list_gpus
 from .i18n import N_, _
 from .summary import battery_state, format_duration, health_label
@@ -32,6 +34,37 @@ SHORTCUTS = {
     "fan": ("device.fan_mode", None),
     "gpu": ("gpu.mode", None),
 }
+
+# What `lenovoctl --help` shows for each shortcut: (command, values, title, note).
+# Values are the common ones; some models accept more (`lenovoctl list` shows them).
+SHORTCUT_HELP = [
+    ("conservation", "on|off", N_("Conservation mode"), N_("holds the battery at about 60–80% while plugged in")),
+    ("rapid", "on|off", N_("Rapid Charge"), N_("faster charging; turns Conservation mode off")),
+    ("threshold", "STOP|START-STOP", N_("Charge thresholds"), N_("for example 80 or 75-80")),
+    ("profile", "quiet|balanced|performance", N_("Power mode"), N_("same as Fn+Q (alias: mode)")),
+    ("fnlock", "on|off", N_("Fn Lock"), None),
+    ("usb", "on|off", N_("Always-on USB"), None),
+    ("kbd", "off|low|high|0-N", N_("Keyboard backlight"), None),
+    ("touchpad", "on|off|auto", N_("Touchpad"), N_("auto = off while a mouse is connected")),
+    ("camera", "on|off", N_("Camera"), None),
+    ("mic", "on|off", N_("Mute microphone"), N_("on = muted")),
+    ("fan", "silent|standard|dust|cooling", N_("Fan mode"), N_("older IdeaPad models")),
+    ("gpu", "hybrid|nvidia|integrated", N_("GPU mode"), N_("applies after a restart")),
+]
+# Settings without a shortcut, changed with `lenovoctl set ID VALUE`.
+OTHER_SETTINGS_HELP = [
+    ("battery.charge_behaviour", "auto|inhibit-charge|force-discharge", N_("Charge behaviour")),
+]
+EXAMPLES = [
+    "lenovoctl conservation on",
+    "lenovoctl rapid off",
+    "lenovoctl profile performance",
+    "lenovoctl threshold 75-80",
+    "lenovoctl kbd high",
+    "lenovoctl set battery.charge_behaviour inhibit-charge",
+    "lenovoctl status --json",
+    "lenovoctl --demo status",
+]
 
 CATEGORY_TITLES = {
     "battery": N_("Battery"),
@@ -248,11 +281,27 @@ def cmd_shortcut(args, style: Style) -> int:
             print(feature.describe_value(value))
         return 0
     raw = args.value
-    if mapping:
-        if raw.lower() not in mapping:
+    if mapping:  # conservation / rapid
+        word = raw.strip().lower()
+        if word in ("1", "true", "yes", "enable", "enabled"):
+            word = "on"
+        elif word in ("0", "false", "no", "disable", "disabled"):
+            word = "off"
+        if word not in mapping:
             print(style.red(_("Expected on or off, got “{value}”.").format(value=raw)), file=sys.stderr)
             return 3
-        raw = mapping[raw.lower()]
+        mode = mapping["on"]
+        name = _(CHARGE_MODE_TEXT[mode][0])
+        if word == "off" and _value(feature) != mode:
+            # Only leave this mode; never switch off the *other* one
+            # (`rapid off` must not turn Conservation mode off).
+            print(style.dim(_("{name} is already off.").format(name=name)))
+            print(f"{_(feature.title)}: {style.green(feature.describe_value(_value(feature)))}")
+            return 0
+        if word == "on" and mode not in [c.value for c in feature.choices()]:
+            print(style.yellow(_("{id} is not supported on this machine.").format(id=name)), file=sys.stderr)
+            return 4
+        raw = mapping[word]
     return apply_value(feature, raw, style)
 
 
@@ -287,8 +336,60 @@ def cmd_info(args, style: Style) -> int:
     return 0
 
 
+def _rows(rows, width: int = 34) -> list[str]:
+    """Two-column help lines; a long left column gets its own line."""
+    lines = []
+    for left, right in rows:
+        if not right:
+            lines.append("  " + left)
+        elif len(left) + 2 > width:
+            lines.append("  " + left)
+            lines.append(" " * (width + 2) + right)
+        else:
+            lines.append("  " + left.ljust(width) + right)
+    return lines
+
+
+def _shortcut_line(title, note) -> str:
+    return f"{_(title)}: {_(note)}" if note else _(title)
+
+
+def help_text() -> str:
+    """The command reference shown by `lenovoctl --help` (before the options)."""
+    commands = [
+        ("status [--json]", _("overview of the battery and all settings")),
+        ("battery [--json]", _("detailed battery health")),
+        ("info", _("device and system information")),
+        ("list [--json]", _("list settings with their ids and accepted values")),
+        ("get ID", _("print one setting")),
+        ("set ID VALUE", _("change one setting")),
+        ("doctor [--report]", _("check drivers and conflicts")),
+    ]
+    settings = [(f"{name} {values}", _shortcut_line(title, note)) for name, values, title, note in SHORTCUT_HELP]
+    others = [(f"set {fid} VALUE", f"{_(title)}: {values}") for fid, values, title in OTHER_SETTINGS_HELP]
+    parts = [_("Control Lenovo laptop hardware features on Linux."), "",
+             _("commands") + ":", *_rows(commands), "",
+             _("settings") + ":", *_rows(settings),
+             "  " + _("Without a value, prints the current setting."), "",
+             _("other settings") + ":", *_rows(others)]
+    return "\n".join(parts)
+
+
+def epilog_text() -> str:
+    lines = [_("examples") + ":"] + ["  " + example for example in EXAMPLES] + [""]
+    note = _("Only the settings that your hardware and kernel support are available, and some models accept "
+             "extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what "
+             "yours accepts.")
+    # Keep the command in one piece when wrapping (textwrap does not split at a no-break space).
+    lines.append(textwrap.fill(note.replace("lenovoctl list", "lenovoctl\u00a0list"), width=88)
+                 .replace("lenovoctl\u00a0list", "lenovoctl list"))
+    return "\n".join(lines)
+
+
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="lenovoctl", description=_("Control Lenovo laptop hardware features on Linux."))
+    parser = argparse.ArgumentParser(
+        prog="lenovoctl", usage="%(prog)s [OPTIONS] [COMMAND [VALUE]]", description=help_text(),
+        epilog=epilog_text(), formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--version", action="version", version=f"lenovoctl {__version__}")
     parser.add_argument("--demo", action="store_true", help=_("use a simulated laptop instead of the real hardware"))
     parser.add_argument("--demo-profile", metavar="NAME",
@@ -298,25 +399,34 @@ def build_parser() -> argparse.ArgumentParser:
                         help=_("interface language: {codes} (default: the one chosen in the app, otherwise English)")
                         .format(codes=", ".join(i18n.LANGUAGES)))
     parser.add_argument("--no-color", action="store_true", help=_("disable colors"))
-    sub = parser.add_subparsers(dest="command")
+    # The command list is written by hand in help_text(), so argparse's own listing is hidden.
+    sub = parser.add_subparsers(dest="command", metavar="COMMAND", help=argparse.SUPPRESS)
 
-    p = sub.add_parser("status", help=_("overview of the battery and all settings"))
+    def add(name, summary, usage_args=""):
+        return sub.add_parser(name, description=summary, formatter_class=argparse.RawDescriptionHelpFormatter,
+                              usage=f"lenovoctl {name} {usage_args}".rstrip())
+
+    p = add("status", _("overview of the battery and all settings"), "[--json]")
     p.add_argument("--json", action="store_true")
-    p = sub.add_parser("list", help=_("list settings with their ids and accepted values"))
+    p = add("list", _("list settings with their ids and accepted values"), "[--json]")
     p.add_argument("--json", action="store_true")
-    p = sub.add_parser("battery", help=_("detailed battery health"))
+    p = add("battery", _("detailed battery health"), "[--json]")
     p.add_argument("--json", action="store_true")
-    sub.add_parser("info", help=_("device and system information"))
-    p = sub.add_parser("get", help=_("print one setting"))
-    p.add_argument("id")
-    p = sub.add_parser("set", help=_("change one setting"))
-    p.add_argument("id")
-    p.add_argument("value")
-    p = sub.add_parser("doctor", help=_("check drivers and conflicts"))
+    add("info", _("device and system information"))
+    p = add("get", _("print one setting"), "ID")
+    p.add_argument("id", metavar="ID")
+    p = add("set", _("change one setting"), "ID VALUE")
+    p.add_argument("id", metavar="ID")
+    p.add_argument("value", metavar="VALUE")
+    p = add("doctor", _("check drivers and conflicts"), "[--report]")
     p.add_argument("--report", action="store_true", help=_("print a full report for bug reports"))
-    for name, (fid, mapping) in SHORTCUTS.items():
-        p = sub.add_parser(name, help=_("shortcut for {id}").format(id=fid))
-        p.add_argument("value", nargs="?", help="on/off" if mapping else None)
+    shortcut_help = {name: (values, title, note) for name, values, title, note in SHORTCUT_HELP}
+    shortcut_help["mode"] = shortcut_help["profile"]
+    for name, (fid, _mapping) in SHORTCUTS.items():
+        values, title, note = shortcut_help[name]
+        summary = f"{_shortcut_line(title, note)}\n{_('Without a value, prints the current setting.')}\n({fid})"
+        p = add(name, summary, f"[{values}]")
+        p.add_argument("value", nargs="?", metavar=values)
     return parser
 
 

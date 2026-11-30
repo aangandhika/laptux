@@ -229,10 +229,6 @@ msgstr "ড্রাইভার ও দ্বন্দ্ব পরীক্ষ
 msgid "print a full report for bug reports"
 msgstr "বাগ রিপোর্টের জন্য পূর্ণ রিপোর্ট দেখান"
 
-#: lenovo_control/cli.py:318
-msgid "shortcut for {id}"
-msgstr "{id}-এর শর্টকাট"
-
 #: lenovo_control/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "অজানা ডেমো প্রোফাইল: {name}"
@@ -1268,3 +1264,48 @@ msgstr "এই সেটিং আর উপলব্ধ নেই (ড্রা
 #: lenovo_control/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "ফার্মওয়্যার এই মান প্রত্যাখ্যান করেছে। এই মডেল হয়তো এটি সমর্থন করে না।"
+
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
+msgstr "শুধু সেই সেটিংগুলোই পাওয়া যায় যেগুলো আপনার হার্ডওয়্যার ও কার্নেল সমর্থন করে, আর কিছু মডেল বাড়তি মানও গ্রহণ করে (যেমন Legion-এর পাওয়ার মোড)। আপনার ল্যাপটপ ঠিক কী গ্রহণ করে তা দেখতে “lenovoctl list” চালান।"
+
+msgid "holds the battery at about 60–80% while plugged in"
+msgstr "প্লাগ লাগানো থাকলে ব্যাটারি প্রায় 60–80%-এ ধরে রাখে"
+
+msgid "faster charging; turns Conservation mode off"
+msgstr "দ্রুত চার্জিং; সংরক্ষণ মোড বন্ধ করে দেয়"
+
+msgid "for example 80 or 75-80"
+msgstr "যেমন 80 বা 75-80"
+
+msgid "same as Fn+Q (alias: mode)"
+msgstr "Fn+Q-এর মতোই (বিকল্প নাম: mode)"
+
+msgid "auto = off while a mouse is connected"
+msgstr "auto = মাউস যুক্ত থাকলে বন্ধ"
+
+msgid "on = muted"
+msgstr "on = মিউট"
+
+msgid "older IdeaPad models"
+msgstr "পুরোনো IdeaPad মডেল"
+
+msgid "applies after a restart"
+msgstr "রিস্টার্টের পরে কার্যকর হয়"
+
+msgid "commands"
+msgstr "কমান্ড"
+
+msgid "settings"
+msgstr "সেটিংস"
+
+msgid "Without a value, prints the current setting."
+msgstr "মান না দিলে বর্তমান সেটিং দেখায়।"
+
+msgid "other settings"
+msgstr "অন্যান্য সেটিংস"
+
+msgid "examples"
+msgstr "উদাহরণ"
+
+msgid "{name} is already off."
+msgstr "{name} আগে থেকেই বন্ধ আছে।"
