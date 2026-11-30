@@ -11,7 +11,7 @@ jobs:
   release:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check that the tag matches the version
         run: |
           version=$(python3 -c 'import lenovo_control; print(lenovo_control.__version__)')
