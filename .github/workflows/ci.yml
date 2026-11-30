@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (no hardware needed)
+        run: python -m unittest discover -s tests -t . -v
+      - name: Translations are complete
+        run: python tools/extract_strings.py --check
+
+  gui-and-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GTK 4 and libadwaita
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 librsvg2-common xvfb dbus-x11 gettext
+      - name: GUI smoke test
+        env:
+          GDK_BACKEND: x11
+          GSK_RENDERER: cairo
+          GTK_A11Y: none
+        run: xvfb-run -a dbus-run-session -- /usr/bin/python3 tests/gui_smoke.py
+      - name: Build .deb
+        run: make deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lenovo-control-deb
+          path: dist/*.deb

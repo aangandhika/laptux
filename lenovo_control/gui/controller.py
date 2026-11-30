@@ -1,0 +1,183 @@
+"""Talks to the hardware layer without blocking the UI.
+
+Reads happen on a worker thread; results are delivered on the GTK main loop.
+Privileged writes run the helper through pkexec asynchronously.
+"""
+
+from __future__ import annotations
+
+import threading
+
+from gi.repository import Gio, GLib, GObject
+
+from .. import features, privileged, state, sysfs
+from ..battery import ac_online, batteries
+from ..commands import CommandError
+from ..device import device_info, system_info
+from ..gpu import list_gpus, nvidia_telemetry
+from ..i18n import _
+
+
+def run_in_thread(work, done=None):
+    def target():
+        try:
+            result, error = work(), None
+        except Exception as exc:  # noqa: BLE001
+            result, error = None, exc
+        if done:
+            GLib.idle_add(lambda: (done(result, error), False)[1])
+
+    threading.Thread(target=target, daemon=True).start()
+
+
+class Controller(GObject.Object):
+    __gsignals__ = {
+        "detected": (GObject.SignalFlags.RUN_FIRST, None, ()),
+        "refreshed": (GObject.SignalFlags.RUN_FIRST, None, ()),
+    }
+
+    def __init__(self):
+        super().__init__()
+        self.features: dict[str, features.Feature] = {}
+        self.values: dict[str, object] = {}
+        self.choices: dict[str, list] = {}
+        self.batteries = []
+        self.ac = None
+        self.gpus = []
+        self.telemetry = {}
+        self.device = None
+        self.system = None
+        self.restore_enabled = True
+        self.busy: set[str] = set()
+        self.want_telemetry = False  # nvidia-smi keeps the GPU awake: only while its page is shown
+        self._refreshing = False
+
+    # -- detection & refresh ----------------------------------------------
+    def detect(self) -> None:
+        def work():
+            found = {f.id: f for f in features.detect()}
+            return found, device_info(), system_info()
+
+        def done(result, error):
+            if result:
+                self.features, self.device, self.system = result
+            self._read_into_self(self._read_all(full=True))
+            self.emit("detected")
+
+        run_in_thread(work, done)
+
+    def _read_all(self, full: bool = False) -> dict:
+        values, choices = {}, {}
+        for fid, feature in list(self.features.items()):
+            if not full and not feature.volatile:
+                continue
+            try:
+                values[fid] = feature.get()
+                if full:
+                    choices[fid] = feature.choices()
+            except Exception:  # noqa: BLE001
+                values[fid] = None
+                if full:
+                    choices[fid] = []
+        gpus = list_gpus()
+        telemetry = {}
+        if self.want_telemetry:
+            telemetry = {g.address: nvidia_telemetry(g) for g in gpus if not g.sleeping and g.vendor == "NVIDIA"}
+        return {
+            "values": values, "choices": choices, "batteries": batteries(), "ac": ac_online(),
+            "gpus": gpus, "telemetry": telemetry, "restore": state.load().get("restore", True),
+        }
+
+    def _read_into_self(self, data: dict) -> None:
+        for fid, value in data["values"].items():
+            if fid not in self.busy:
+                self.values[fid] = value
+        self.choices.update(data["choices"])
+        self.batteries = data["batteries"]
+        self.ac = data["ac"]
+        self.gpus = data["gpus"]
+        self.telemetry = data["telemetry"]
+        self.restore_enabled = data["restore"]
+
+    def refresh(self, full: bool = False) -> None:
+        if self._refreshing or not self.features and self.device is None:
+            return
+        self._refreshing = True
+
+        def done(result, error):
+            self._refreshing = False
+            if result:
+                self._read_into_self(result)
+                self.emit("refreshed")
+
+        run_in_thread(lambda: self._read_all(full), done)
+
+    # -- writes -------------------------------------------------------------
+    def apply(self, feature_id: str, value, callback=None) -> None:
+        """Apply a value. `callback(ok: bool, message: str)` runs on the main loop."""
+        feature = self.features.get(feature_id)
+        if feature is None:
+            return
+        self.busy.add(feature_id)
+
+        def finish(ok: bool, message: str = ""):
+            self.busy.discard(feature_id)
+            if ok:
+                self.values[feature_id] = value
+            if callback:
+                callback(ok, message)
+            self.refresh()
+
+        if privileged.needs_helper(feature):
+            self._run_helper(privileged.set_command(feature, value), finish)
+            return
+
+        def work():
+            privileged.apply_local(feature, value)
+
+        def done(_result, error):
+            if error is None:
+                finish(True)
+            elif isinstance(error, (sysfs.SysfsError, CommandError, OSError, ValueError)):
+                finish(False, str(error))
+            else:
+                finish(False, _("Unexpected error: {error}").format(error=error))
+
+        run_in_thread(work, done)
+
+    def set_restore(self, enabled: bool, callback=None) -> None:
+        def finish(ok, message=""):
+            if ok:
+                self.restore_enabled = enabled
+            if callback:
+                callback(ok, message)
+
+        if privileged.is_root() or sysfs.is_fake():
+            try:
+                state.set_restore(enabled)
+                finish(True)
+            except OSError as exc:
+                finish(False, str(exc))
+            return
+        self._run_helper(privileged.helper_command("set-restore", "on" if enabled else "off"), finish)
+
+    def _run_helper(self, argv: list[str], finish) -> None:
+        try:
+            proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE)
+        except GLib.Error as exc:
+            finish(False, _("Could not start pkexec: {error}").format(error=exc.message))
+            return
+
+        def on_done(process, result):
+            try:
+                _ok, _out, err = process.communicate_utf8_finish(result)
+            except GLib.Error as exc:
+                finish(False, exc.message)
+                return
+            code = process.get_exit_status()
+            if code == 0:
+                finish(True)
+            else:
+                finish(False, privileged.explain_exit(code, err or ""))
+
+        proc.communicate_utf8_async(None, None, on_done)

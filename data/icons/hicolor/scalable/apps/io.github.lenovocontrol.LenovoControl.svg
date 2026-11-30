@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3140"/>
+      <stop offset="1" stop-color="#151922"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a52"/>
+      <stop offset="1" stop-color="#c01c28"/>
+    </linearGradient>
+    <linearGradient id="charge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#57e389"/>
+      <stop offset="1" stop-color="#26a269"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+  <!-- laptop lid -->
+  <rect x="26" y="30" width="76" height="50" rx="7" fill="#e9edf3"/>
+  <rect x="31" y="35" width="66" height="40" rx="4" fill="url(#screen)"/>
+  <!-- laptop base -->
+  <path d="M18 84 h92 a2 2 0 0 1 2 2 v2 a8 8 0 0 1 -8 8 h-80 a8 8 0 0 1 -8 -8 v-2 a2 2 0 0 1 2 -2 z" fill="#c8ced8"/>
+  <rect x="54" y="84" width="20" height="4" rx="2" fill="#9aa3b2"/>
+  <!-- battery on the screen -->
+  <rect x="42" y="46" width="40" height="19" rx="4" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+  <rect x="83" y="51.5" width="4" height="8" rx="1.5" fill="#ffffff"/>
+  <rect x="46" y="50" width="22" height="11" rx="2" fill="url(#charge)"/>
+  <!-- charge limit marker -->
+  <rect x="70.5" y="48" width="2.5" height="15" rx="1.2" fill="#ffffff" fill-opacity="0.85"/>
+</svg>

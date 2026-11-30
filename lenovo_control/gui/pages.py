@@ -1,0 +1,667 @@
+"""The pages shown in the sidebar."""
+
+from __future__ import annotations
+
+import json
+
+from gi.repository import Adw, Gdk, Gtk
+
+from .. import doctor, sysfs
+from ..commands import CommandError, run, which
+from ..i18n import LANGUAGES, N_, _
+from ..summary import battery_state, format_duration, health_label
+from . import prefs as ui_prefs
+from .controller import run_in_thread
+from .themes import THEMES, THEME_BY_ID
+from .widgets import (ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding, binding_for, info_row, pill,
+                      set_pill)
+
+
+class Page(Adw.PreferencesPage):
+    page_id = ""
+    title = ""
+    icon = ""
+
+    def __init__(self, window):
+        super().__init__()
+        self.window = window
+        self.controller = window.controller
+        self.bindings = []
+        self.build()
+        self.update()
+
+    def has(self, feature_id: str) -> bool:
+        return feature_id in self.controller.features
+
+    def keep(self, binding):
+        if binding is not None:
+            self.bindings.append(binding)
+        return binding
+
+    def build(self) -> None:
+        raise NotImplementedError
+
+    def update(self) -> None:
+        for binding in self.bindings:
+            binding.sync()
+        self.update_extra()
+
+    def update_extra(self) -> None:
+        pass
+
+    def empty_group(self, title: str, text: str) -> Adw.PreferencesGroup:
+        group = Adw.PreferencesGroup(title=title)
+        row = Adw.ActionRow(title=text)
+        row.add_prefix(Gtk.Image.new_from_icon_name("dialog-information-symbolic"))
+        group.add(row)
+        return group
+
+
+def _card() -> Gtk.Box:
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    box.add_css_class("card")
+    box.add_css_class("card-pad")
+    return box
+
+
+def _stat(label: str) -> tuple[Gtk.Box, Gtk.Label]:
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+    value = Gtk.Label(xalign=0)
+    value.add_css_class("stat-value")
+    caption = Gtk.Label(label=label, xalign=0)
+    caption.add_css_class("stat-label")
+    box.append(value)
+    box.append(caption)
+    return box, value
+
+
+# ---------------------------------------------------------------------------
+class DashboardPage(Page):
+    page_id, title, icon = "dashboard", N_("My device"), "computer-symbolic"
+
+    def build(self) -> None:
+        c = self.controller
+        dev, sysinfo = c.device, c.system
+
+        hero_group = Adw.PreferencesGroup()
+        hero = Gtk.Box(spacing=16)
+        hero.add_css_class("card")
+        hero.add_css_class("card-pad")
+        image = Gtk.Image.new_from_icon_name("computer-symbolic")
+        image.set_pixel_size(56)
+        hero.append(image)
+        text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER)
+        name = Gtk.Label(label=dev.display_name, xalign=0, wrap=True)
+        name.add_css_class("hero-name")
+        details = [x for x in (
+            _("Machine type {mt}").format(mt=dev.machine_type) if dev.machine_type else "",
+            f"BIOS {dev.bios_version}" if dev.bios_version else "",
+            sysinfo.os_name,
+        ) if x]
+        sub = Gtk.Label(label="  ·  ".join(details), xalign=0, wrap=True)
+        sub.add_css_class("hero-sub")
+        text.append(name)
+        text.append(sub)
+        hero.append(text)
+        hero_group.add(hero)
+        self.add(hero_group)
+
+        flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=False, max_children_per_line=2,
+                           min_children_per_line=1, column_spacing=12, row_spacing=12)
+
+        # Battery card
+        battery = _card()
+        header = Gtk.Box(spacing=8)
+        title = Gtk.Label(label=_("Battery"), xalign=0, hexpand=True)
+        title.add_css_class("card-title")
+        self.mode_pill = pill("", "accent")
+        header.append(title)
+        header.append(self.mode_pill)
+        battery.append(header)
+        self.percent = Gtk.Label(xalign=0)
+        self.percent.add_css_class("big-percent")
+        battery.append(self.percent)
+        self.level = Gtk.LevelBar(min_value=0, max_value=100)
+        self.level.add_css_class("battery-level")
+        for offset in ("low", "high", "full"):
+            self.level.remove_offset_value(offset)
+        battery.append(self.level)
+        self.headline = Gtk.Label(xalign=0, wrap=True)
+        self.headline.add_css_class("heading")
+        battery.append(self.headline)
+        self.detail = Gtk.Label(xalign=0, wrap=True)
+        self.detail.add_css_class("dim-label")
+        battery.append(self.detail)
+        stats = Gtk.Box(spacing=12, margin_top=6)
+        box, self.stat_health = _stat(_("Health"))
+        stats.append(box)
+        box, self.stat_cycles = _stat(_("Cycles"))
+        stats.append(box)
+        box, self.stat_power = _stat(_("Power"))
+        stats.append(box)
+        battery.append(stats)
+        flow.append(battery)
+
+        # Power card
+        power = _card()
+        title = Gtk.Label(label=_("Power mode"), xalign=0)
+        title.add_css_class("card-title")
+        power.append(title)
+        if self.has("power.profile"):
+            binding = self.keep(ModeButtonsBinding(self, "power.profile"))
+            binding.box.set_margin_top(6)
+            power.append(binding.box)
+            power.append(binding.description)
+        else:
+            label = Gtk.Label(label=_("Not available on this device."), xalign=0, wrap=True)
+            label.add_css_class("dim-label")
+            power.append(label)
+        self.gpu_line = Gtk.Box(spacing=8, margin_top=10)
+        self.gpu_label = Gtk.Label(xalign=0, hexpand=True, wrap=True)
+        self.gpu_pill = pill("", "muted")
+        self.gpu_line.append(self.gpu_label)
+        self.gpu_line.append(self.gpu_pill)
+        power.append(self.gpu_line)
+        flow.append(power)
+
+        cards = Adw.PreferencesGroup()
+        cards.add(flow)
+        self.add(cards)
+
+        quick = Adw.PreferencesGroup(title=_("Quick settings"))
+        rows = 0
+        if self.has("battery.charge_mode"):
+            values = [ch.value for ch in c.choices.get("battery.charge_mode", [])]
+            if "conservation" in values:
+                b = self.keep(SwitchBinding(self, "battery.charge_mode", _("Conservation mode"),
+                                            _("Keep the battery at about 60–80% while plugged in. Recommended "
+                                              "if the charger is connected all day."),
+                                            on_value="conservation", off_value="standard"))
+                quick.add(b.row)
+                rows += 1
+            if "rapid" in values:
+                b = self.keep(SwitchBinding(self, "battery.charge_mode", _("Rapid Charge"),
+                                            _("Charge faster when you are in a hurry."),
+                                            on_value="rapid", off_value="standard"))
+                quick.add(b.row)
+                rows += 1
+        for fid in ("device.usb_charging", "input.fn_lock", "input.kbd_backlight", "audio.mic_mute"):
+            if self.has(fid):
+                self.keep(binding_for(self, fid, quick))
+                rows += 1
+        if rows:
+            self.add(quick)
+
+    def update_extra(self) -> None:
+        c = self.controller
+        bat = c.batteries[0] if c.batteries else None
+        mode = c.values.get("battery.charge_mode")
+        headline, detail = battery_state(bat, c.ac, mode)
+        self.headline.set_label(headline)
+        self.detail.set_label(detail)
+        self.detail.set_visible(bool(detail))
+        if bat and bat.capacity is not None:
+            self.percent.set_label(f"{bat.capacity}%")
+            self.level.set_value(bat.capacity)
+        else:
+            self.percent.set_label("—")
+            self.level.set_value(0)
+        self.stat_health.set_label(f"{bat.health_percent:.0f}% · {health_label(bat)}"
+                                   if bat and bat.health_percent else "—")
+        self.stat_cycles.set_label(str(bat.cycle_count) if bat and bat.cycle_count is not None else "—")
+        self.stat_power.set_label(f"{bat.power_w:.1f} W" if bat and bat.power_w else "0 W")
+
+        feature = c.features.get("battery.charge_mode")
+        if feature is not None and mode is not None:
+            set_pill(self.mode_pill, feature.describe_value(mode), "muted" if mode == "standard" else "accent")
+            self.mode_pill.set_visible(True)
+        elif "battery.thresholds" in c.values and c.values["battery.thresholds"]:
+            set_pill(self.mode_pill, _("Limit {end}%").format(end=c.values["battery.thresholds"][1]), "accent")
+            self.mode_pill.set_visible(True)
+        else:
+            self.mode_pill.set_visible(False)
+
+        discrete = next((g for g in c.gpus if not g.integrated), None)
+        self.gpu_line.set_visible(discrete is not None)
+        if discrete is not None:
+            self.gpu_label.set_label(discrete.name)
+            if discrete.sleeping:
+                set_pill(self.gpu_pill, _("Sleeping"), "good")
+            else:
+                set_pill(self.gpu_pill, _("Active"), "warn")
+
+
+# ---------------------------------------------------------------------------
+class BatteryPage(Page):
+    page_id, title, icon = "battery", N_("Battery"), "battery-level-80-charging-symbolic"
+
+    HEALTH_ROWS = [
+        ("health", N_("Health")), ("capacity", N_("Charge")), ("status", N_("Status")),
+        ("full", N_("Full charge capacity")), ("design", N_("Design capacity")), ("cycles", N_("Cycle count")),
+        ("power", N_("Power")), ("voltage", N_("Voltage")), ("time", N_("Time estimate")),
+        ("model", N_("Manufacturer and model")), ("technology", N_("Technology")),
+    ]
+
+    def build(self) -> None:
+        c = self.controller
+        any_control = False
+        if self.has("battery.charge_mode"):
+            binding = self.keep(ChoiceGroupBinding(self, "battery.charge_mode"))
+            self.add(binding.group)
+            any_control = True
+        if self.has("battery.thresholds"):
+            feature = c.features["battery.thresholds"]
+            group = Adw.PreferencesGroup(title=_(feature.title), description=_(feature.subtitle))
+            self.keep(binding_for(self, "battery.thresholds", group))
+            self.add(group)
+            any_control = True
+        if self.has("battery.charge_behaviour"):
+            group = Adw.PreferencesGroup()
+            self.keep(binding_for(self, "battery.charge_behaviour", group))
+            self.add(group)
+            any_control = True
+        if not any_control:
+            self.add(self.empty_group(_("Charging"), _("No charge control was found. See System → Diagnostics.")))
+
+        self.health_rows = []
+        for bat in c.batteries:
+            title = _("Battery health") + (f" ({bat.name})" if len(c.batteries) > 1 else "")
+            group = Adw.PreferencesGroup(title=title)
+            rows = {}
+            for key, label in self.HEALTH_ROWS:
+                row, value = info_row(_(label))
+                if key == "health":
+                    rows["health_pill"] = pill("", "good")
+                    row.add_suffix(rows["health_pill"])
+                group.add(row)
+                rows[key] = (row, value)
+            self.add(group)
+            self.health_rows.append(rows)
+
+        adapter = Adw.PreferencesGroup(title=_("Adapter"))
+        row, self.adapter_label = info_row(_("Power adapter"))
+        row.add_prefix(Gtk.Image.new_from_icon_name("ac-adapter-symbolic"))
+        adapter.add(row)
+        self.add(adapter)
+
+        persistent = [f for f in c.features.values() if f.persist and f.privileged]
+        if persistent:
+            group = Adw.PreferencesGroup(title=_("Startup"))
+            self.restore_row = Adw.ActionRow(
+                title=_("Re-apply battery settings after restart"),
+                subtitle=_("Most Lenovo firmware remembers them anyway; this is a safety net."))
+            self.restore_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
+            self.restore_row.add_suffix(self.restore_switch)
+            self.restore_row.set_activatable_widget(self.restore_switch)
+            self._restore_syncing = False
+            self.restore_switch.connect("notify::active", self._on_restore)
+            group.add(self.restore_row)
+            self.add(group)
+        else:
+            self.restore_switch = None
+
+    def _on_restore(self, switch, _pspec) -> None:
+        if self._restore_syncing:
+            return
+        self.restore_row.set_sensitive(False)
+
+        def done(ok, message):
+            self.restore_row.set_sensitive(True)
+            if not ok:
+                self.window.toast(message)
+            self.update_extra()
+
+        self.controller.set_restore(switch.get_active(), done)
+
+    def update_extra(self) -> None:
+        c = self.controller
+        for bat, rows in zip(c.batteries, self.health_rows):
+            def put(key, text, rows=rows):
+                rows[key][1].set_label(text)
+
+            if bat.health_percent is not None:
+                put("health", f"{bat.health_percent:.1f}%")
+                kind = {"good": "good", "fair": "warn", "poor": "bad"}.get(bat.health_rating, "muted")
+                set_pill(rows["health_pill"], health_label(bat), kind)
+            else:
+                put("health", _("Not reported"))
+                rows["health_pill"].set_visible(False)
+            put("capacity", f"{bat.capacity}%" if bat.capacity is not None else "—")
+            put("status", _(bat.status))
+            put("full", f"{bat.energy_full_wh:.1f} Wh" if bat.energy_full_wh else "—")
+            put("design", f"{bat.energy_design_wh:.1f} Wh" if bat.energy_design_wh else "—")
+            put("cycles", str(bat.cycle_count) if bat.cycle_count is not None else _("Not reported"))
+            put("power", f"{bat.power_w:.1f} W" if bat.power_w else "0 W")
+            put("voltage", f"{bat.voltage_v:.2f} V" if bat.voltage_v else "—")
+            remaining = format_duration(bat.hours_remaining)
+            if remaining:
+                put("time", (_("{time} until full") if bat.is_charging else _("{time} remaining")).format(time=remaining))
+            else:
+                put("time", "—")
+            put("model", " ".join(x for x in (bat.manufacturer, bat.model) if x) or "—")
+            put("technology", bat.technology or "—")
+        if c.ac is None:
+            self.adapter_label.set_label(_("Unknown"))
+        else:
+            self.adapter_label.set_label(_("Connected") if c.ac else _("Not connected"))
+        if self.restore_switch is not None:
+            self._restore_syncing = True
+            self.restore_switch.set_active(bool(c.restore_enabled))
+            self._restore_syncing = False
+
+
+# ---------------------------------------------------------------------------
+class PerformancePage(Page):
+    page_id, title, icon = "performance", N_("Performance"), "power-profile-performance-symbolic"
+
+    def build(self) -> None:
+        c = self.controller
+        if self.has("power.profile"):
+            binding = self.keep(ChoiceGroupBinding(self, "power.profile"))
+            self.add(binding.group)
+        else:
+            self.add(self.empty_group(_("Power mode"), _("No power mode interface was found.")))
+
+        self.gpu_rows = {}
+        if c.gpus:
+            has_discrete = any(not g.integrated for g in c.gpus)
+            group = Adw.PreferencesGroup(
+                title=_("Graphics"),
+                description=_("A sleeping discrete GPU uses almost no power. In GNOME, right-click an app and choose "
+                              "“Launch using Discrete Graphics Card” to run it on the dedicated GPU.")
+                if has_discrete else "")
+            for gpu in c.gpus:
+                row = Adw.ActionRow(title=gpu.name)
+                row.add_prefix(Gtk.Image.new_from_icon_name("video-display-symbolic"))
+                state = pill("", "muted")
+                row.add_suffix(state)
+                group.add(row)
+                self.gpu_rows[gpu.address] = (row, state)
+            self.add(group)
+
+        if self.has("gpu.mode"):
+            binding = self.keep(ChoiceGroupBinding(self, "gpu.mode"))
+            self.add(binding.group)
+
+    def update_extra(self) -> None:
+        for gpu in self.controller.gpus:
+            if gpu.address not in self.gpu_rows:
+                continue
+            row, state = self.gpu_rows[gpu.address]
+            kind = _("Integrated") if gpu.integrated else _("Discrete")
+            parts = [kind, gpu.driver or _("no driver")]
+            telemetry = self.controller.telemetry.get(gpu.address)
+            if telemetry:
+                if telemetry.temperature_c is not None:
+                    parts.append(f"{telemetry.temperature_c:.0f} °C")
+                if telemetry.power_w is not None:
+                    parts.append(f"{telemetry.power_w:.1f} W")
+                if telemetry.utilization is not None:
+                    parts.append(_("{pct:.0f}% busy").format(pct=telemetry.utilization))
+            row.set_subtitle(" · ".join(parts))
+            if gpu.runtime_status in ("", "unsupported") and not gpu.power_state:
+                set_pill(state, _("On"), "muted")
+            elif gpu.sleeping:
+                set_pill(state, _("Sleeping"), "good")
+            else:
+                set_pill(state, _("Active"), "muted" if gpu.integrated else "warn")
+
+
+# ---------------------------------------------------------------------------
+class DevicesPage(Page):
+    page_id, title, icon = "devices", N_("Devices"), "input-keyboard-symbolic"
+
+    GROUPS = [
+        (N_("Keyboard"), ["input.fn_lock", "input.kbd_backlight"]),
+        (N_("Touchpad"), ["input.touchpad"]),
+        (N_("Power and ports"), ["device.usb_charging"]),
+        (N_("Privacy"), ["device.camera", "audio.mic_mute"]),
+        (N_("Cooling"), ["device.fan_mode"]),
+    ]
+
+    def build(self) -> None:
+        shown = 0
+        for title, ids in self.GROUPS:
+            present = [fid for fid in ids if self.has(fid)]
+            if not present:
+                continue
+            group = Adw.PreferencesGroup(title=_(title))
+            for fid in present:
+                self.keep(binding_for(self, fid, group))
+            self.add(group)
+            shown += 1
+        if not shown:
+            self.add(self.empty_group(_("Devices"), _("No device controls were found on this laptop.")))
+
+
+# ---------------------------------------------------------------------------
+def check_firmware():
+    """Ask fwupd for available updates. Returns (installed, updates)."""
+    if sysfs.is_fake():
+        return True, []
+    if not which("fwupdmgr"):
+        return False, []
+    try:
+        proc = run(["fwupdmgr", "get-updates", "--json"], timeout=120, check=False)
+    except CommandError:
+        return True, []
+    try:
+        data = json.loads(proc.stdout or "{}")
+    except ValueError:
+        return True, []
+    updates = []
+    for device in data.get("Devices", []):
+        releases = device.get("Releases") or []
+        if releases:
+            release = releases[0]
+            updates.append((device.get("Name", "?"), device.get("Version", "?"), release.get("Version", "?"),
+                            release.get("Summary", "")))
+    return True, updates
+
+
+class SystemPage(Page):
+    page_id, title, icon = "system", N_("System"), "preferences-system-details-symbolic"
+
+    def build(self) -> None:
+        dev, info = self.controller.device, self.controller.system
+        group = Adw.PreferencesGroup(title=_("This device"))
+        for title, value in (
+            (_("Model"), dev.display_name), (_("Machine type"), dev.machine_type or "—"),
+            (_("Manufacturer"), dev.vendor or "—"),
+            (_("BIOS version"), dev.bios_version or "—"), (_("BIOS date"), dev.bios_date or "—"),
+            (_("EC firmware"), dev.ec_version or "—"),
+        ):
+            group.add(info_row(title, value)[0])
+        self.add(group)
+
+        group = Adw.PreferencesGroup(title=_("Software"))
+        desktop = " ".join(x for x in (info.desktop.replace(":", " / "), f"({info.session_type})" if info.session_type else "") if x)
+        for title, value in (
+            (_("Operating system"), info.os_name), (_("Kernel"), info.kernel), (_("Desktop"), desktop or "—"),
+            (_("Processor"), _("{cpu} ({threads} threads)").format(cpu=info.cpu, threads=info.cpu_threads)),
+            (_("Memory"), f"{info.memory_gib:.1f} GiB"),
+        ):
+            group.add(info_row(title, value)[0])
+        drivers = Adw.ExpanderRow(title=_("Drivers in use"), subtitle=", ".join(info.modules) or _("None of the known drivers"))
+        for name, description in info.modules.items():
+            drivers.add_row(Adw.ActionRow(title=name, subtitle=description))
+        group.add(drivers)
+        self.add(group)
+
+        self.fw_group = Adw.PreferencesGroup(
+            title=_("Firmware updates"),
+            description=_("Checked through fwupd and the LVFS. If your model is not listed there, get BIOS "
+                          "updates from Lenovo's support website."))
+        self.fw_button = Gtk.Button(label=_("Check now"), valign=Gtk.Align.CENTER)
+        self.fw_button.connect("clicked", self._on_check_firmware)
+        self.fw_group.set_header_suffix(self.fw_button)
+        self.fw_rows = []
+        self.add(self.fw_group)
+
+        self.diag_group = Adw.PreferencesGroup(title=_("Diagnostics"))
+        buttons = Gtk.Box(spacing=6)
+        rerun = Gtk.Button(icon_name="view-refresh-symbolic", tooltip_text=_("Run again"), valign=Gtk.Align.CENTER)
+        rerun.add_css_class("flat")
+        rerun.connect("clicked", lambda *_a: self._run_diagnostics())
+        copy = Gtk.Button(label=_("Copy report"), valign=Gtk.Align.CENTER)
+        copy.connect("clicked", self._on_copy)
+        buttons.append(rerun)
+        buttons.append(copy)
+        self.diag_group.set_header_suffix(buttons)
+        self.diag_rows = []
+        self.add(self.diag_group)
+        self._run_diagnostics()
+
+    def _clear(self, group, rows) -> None:
+        for row in rows:
+            group.remove(row)
+        rows.clear()
+
+    def _on_check_firmware(self, button) -> None:
+        button.set_sensitive(False)
+        button.set_label(_("Checking…"))
+
+        def done(result, error):
+            button.set_sensitive(True)
+            button.set_label(_("Check now"))
+            self._clear(self.fw_group, self.fw_rows)
+            installed, updates = result if result else (True, [])
+            if not installed:
+                row = Adw.ActionRow(title=_("fwupd is not installed"), subtitle=_("Install the fwupd package to check for updates."))
+            elif not updates:
+                row = Adw.ActionRow(title=_("No firmware updates available"))
+                row.add_prefix(Gtk.Image.new_from_icon_name("emblem-ok-symbolic"))
+            else:
+                row = None
+                for name, current, new, summary in updates:
+                    item = Adw.ActionRow(title=name, subtitle=_("{current} → {new}").format(current=current, new=new)
+                                         + (f" · {summary}" if summary else ""))
+                    item.add_prefix(Gtk.Image.new_from_icon_name("software-update-available-symbolic"))
+                    self.fw_group.add(item)
+                    self.fw_rows.append(item)
+                hint = Adw.ActionRow(title=_("Install with GNOME Software, GNOME Firmware or: sudo fwupdmgr update"))
+                self.fw_group.add(hint)
+                self.fw_rows.append(hint)
+            if row is not None:
+                self.fw_group.add(row)
+                self.fw_rows.append(row)
+
+        run_in_thread(check_firmware, done)
+
+    def _run_diagnostics(self) -> None:
+        def done(checks, error):
+            self._clear(self.diag_group, self.diag_rows)
+            icons = {"ok": ("emblem-ok-symbolic", "check-icon"), "info": ("dialog-information-symbolic", "dim-label"),
+                     "warn": ("dialog-warning-symbolic", "warn-icon"), "error": ("dialog-error-symbolic", "error-icon")}
+            for check in checks or []:
+                row = Adw.ActionRow(title=check.title, subtitle=check.detail)
+                icon_name, css = icons[check.level]
+                image = Gtk.Image.new_from_icon_name(icon_name)
+                image.add_css_class(css)
+                row.add_prefix(image)
+                self.diag_group.add(row)
+                self.diag_rows.append(row)
+
+        run_in_thread(doctor.run_checks, done)
+
+    def _on_copy(self, _button) -> None:
+        def done(text, error):
+            if text:
+                Gdk.Display.get_default().get_clipboard().set(text)
+                self.window.toast(_("Report copied to the clipboard."))
+
+        run_in_thread(doctor.report_text, done)
+
+
+# ---------------------------------------------------------------------------
+class SettingsPage(Page):
+    page_id, title, icon = "settings", N_("Settings"), "preferences-desktop-appearance-symbolic"
+
+    SCHEMES = [("system", N_("Follow system")), ("light", N_("Light")), ("dark", N_("Dark"))]
+
+    def build(self) -> None:
+        app = self.window.get_application()
+        self.prefs = app.prefs
+        group = Adw.PreferencesGroup(title=_("Theme"), description=_("Pick a look. Full themes also set light or dark."))
+        self.flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.SINGLE, homogeneous=True, max_children_per_line=5,
+                                min_children_per_line=2, column_spacing=6, row_spacing=6)
+        self.tiles = {}
+        for theme in THEMES:
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+            swatch = Gtk.Box()
+            swatch.add_css_class("swatch")
+            swatch.add_css_class(f"swatch-{theme.id}")
+            box.append(swatch)
+            box.append(Gtk.Label(label=_(theme.name)))
+            child = Gtk.FlowBoxChild(child=box)
+            child.add_css_class("theme-tile")
+            self.flow.append(child)
+            self.tiles[theme.id] = child
+        self.flow.connect("child-activated", self._on_theme)
+        group.add(self.flow)
+        self.add(group)
+
+        group = Adw.PreferencesGroup(title=_("Appearance"))
+        self.scheme_row = Adw.ComboRow(title=_("Style"))
+        self.scheme_row.set_model(Gtk.StringList.new([_(label) for _v, label in self.SCHEMES]))
+        self.scheme_row.connect("notify::selected", self._on_scheme)
+        group.add(self.scheme_row)
+        self.add(group)
+
+        group = Adw.PreferencesGroup(title=_("Language"))
+        self.languages = ["system", *LANGUAGES]
+        labels = [_("System default"), *LANGUAGES.values()]
+        self.lang_row = Adw.ComboRow(title=_("Interface language"), subtitle=_("Applies the next time you open the app."))
+        self.lang_row.set_model(Gtk.StringList.new(labels))
+        self.lang_row.connect("notify::selected", self._on_language)
+        group.add(self.lang_row)
+        self.add(group)
+
+        group = Adw.PreferencesGroup(title=_("About"))
+        group.add(Adw.ActionRow(title=_("Lenovo Control is a community project"),
+                                subtitle=_("Not affiliated with or endorsed by Lenovo. It only uses standard Linux "
+                                           "kernel interfaces; nothing is installed in your firmware.")))
+        self.add(group)
+        self._syncing = False
+
+    def update_extra(self) -> None:
+        self._syncing = True
+        theme_id = self.prefs.get("theme", "system")
+        if theme_id in self.tiles:
+            self.flow.select_child(self.tiles[theme_id])
+        forced = THEME_BY_ID.get(theme_id, THEME_BY_ID["system"]).scheme
+        values = [v for v, _l in self.SCHEMES]
+        scheme = forced or self.prefs.get("color_scheme", "system")
+        self.scheme_row.set_selected(values.index(scheme) if scheme in values else 0)
+        self.scheme_row.set_sensitive(forced is None)
+        self.scheme_row.set_subtitle(_("Set by the selected theme") if forced else "")
+        lang = self.prefs.get("language", "system")
+        self.lang_row.set_selected(self.languages.index(lang) if lang in self.languages else 0)
+        self._syncing = False
+
+    def _save_and_apply(self) -> None:
+        ui_prefs.save(self.prefs)
+        self.window.get_application().themes.apply(self.prefs["theme"], self.prefs["color_scheme"])
+        self.update_extra()
+
+    def _on_theme(self, _flow, child) -> None:
+        if self._syncing:
+            return
+        self.prefs["theme"] = THEMES[child.get_index()].id
+        self._save_and_apply()
+
+    def _on_scheme(self, row, _pspec) -> None:
+        if self._syncing or row.get_selected() >= len(self.SCHEMES):
+            return
+        self.prefs["color_scheme"] = self.SCHEMES[row.get_selected()][0]
+        self._save_and_apply()
+
+    def _on_language(self, row, _pspec) -> None:
+        if self._syncing or row.get_selected() >= len(self.languages):
+            return
+        self.prefs["language"] = self.languages[row.get_selected()]
+        ui_prefs.save(self.prefs)
+        self.window.toast(_("Language saved. Reopen the app to apply it."))
+
+
+PAGES = [DashboardPage, BatteryPage, PerformancePage, DevicesPage, SystemPage, SettingsPage]

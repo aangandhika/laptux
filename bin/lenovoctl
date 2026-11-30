@@ -1,0 +1,14 @@
+#!/usr/bin/python3
+# lenovoctl: launcher. `make install` replaces @LIBDIR@ with the install location.
+import os
+import sys
+
+sys.dont_write_bytecode = True  # keep the install directory clean
+LIBDIR = "@LIBDIR@"
+if LIBDIR.startswith("@"):  # running from a source checkout
+    LIBDIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, LIBDIR)
+
+from lenovo_control.cli import main  # noqa: E402
+
+sys.exit(main())

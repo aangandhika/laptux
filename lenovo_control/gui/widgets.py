@@ -1,0 +1,328 @@
+"""Rows and groups bound to hardware features."""
+
+from __future__ import annotations
+
+from gi.repository import Adw, GLib, Gtk
+
+from ..features import CHOICE, THRESHOLDS, TOGGLE
+from ..i18n import _
+
+
+class Binding:
+    """Keeps one widget in sync with one feature."""
+
+    def __init__(self, page, feature_id: str):
+        self.page = page
+        self.controller = page.controller
+        self.feature_id = feature_id
+        self._syncing = False
+
+    @property
+    def feature(self):
+        return self.controller.features.get(self.feature_id)
+
+    def sync(self) -> None:
+        if self.feature_id in self.controller.busy:
+            return
+        self._syncing = True
+        try:
+            self._sync(self.controller.values.get(self.feature_id))
+        finally:
+            self._syncing = False
+
+    def _sync(self, value) -> None:
+        raise NotImplementedError
+
+    def set_busy(self, busy: bool) -> None:
+        for widget in self.widgets():
+            widget.set_sensitive(not busy)
+
+    def widgets(self) -> list[Gtk.Widget]:
+        return []
+
+    def apply(self, value) -> None:
+        if self._syncing:
+            return
+        self.set_busy(True)
+        feature = self.feature
+
+        def done(ok, message):
+            self.set_busy(False)
+            if not ok:
+                self.page.window.toast(message or _("Could not change this setting."))
+            elif feature is not None and feature.needs_reboot:
+                self.page.window.toast(_("Saved. Restart the computer to apply it."))
+            self.sync()
+            self.page.window.on_value_changed(self.feature_id)
+
+        self.controller.apply(self.feature_id, value, done)
+
+
+class SwitchBinding(Binding):
+    """An Adw.SwitchRow-like row (implemented with ActionRow + Gtk.Switch for libadwaita 1.4 compatibility)."""
+
+    def __init__(self, page, feature_id: str, title: str | None = None, subtitle: str | None = None,
+                 on_value=True, off_value=False):
+        super().__init__(page, feature_id)
+        feature = self.feature
+        self.on_value, self.off_value = on_value, off_value
+        self.row = Adw.ActionRow(title=title or _(feature.title), subtitle=subtitle if subtitle is not None
+                                 else _(feature.subtitle))
+        self.switch = Gtk.Switch(valign=Gtk.Align.CENTER)
+        self.row.add_suffix(self.switch)
+        self.row.set_activatable_widget(self.switch)
+        self.switch.connect("notify::active", self._on_toggle)
+        self.sync()
+
+    def widgets(self):
+        return [self.row]
+
+    def _sync(self, value) -> None:
+        self.switch.set_active(value == self.on_value)
+
+    def _on_toggle(self, switch, _pspec) -> None:
+        if not self._syncing:
+            self.apply(self.on_value if switch.get_active() else self.off_value)
+
+
+class ChoiceGroupBinding(Binding):
+    """A preferences group of radio rows, one per choice (with descriptions)."""
+
+    def __init__(self, page, feature_id: str, group: Adw.PreferencesGroup | None = None):
+        super().__init__(page, feature_id)
+        feature = self.feature
+        self.group = group or Adw.PreferencesGroup(title=_(feature.title), description=_(feature.subtitle))
+        self.checks: dict[str, Gtk.CheckButton] = {}
+        self.rows = []
+        leader = None
+        for choice in self.controller.choices.get(feature_id) or feature.choices():
+            row = Adw.ActionRow(title=_(choice.label), subtitle=_(choice.description) if choice.description else "")
+            check = Gtk.CheckButton(valign=Gtk.Align.CENTER)
+            if leader is None:
+                leader = check
+            else:
+                check.set_group(leader)
+            row.add_prefix(check)
+            row.set_activatable_widget(check)
+            check.connect("toggled", self._on_toggled, choice.value)
+            self.group.add(row)
+            self.checks[choice.value] = check
+            self.rows.append(row)
+        self.sync()
+
+    def widgets(self):
+        return self.rows
+
+    def _sync(self, value) -> None:
+        check = self.checks.get(value)
+        if check is not None:
+            check.set_active(True)
+        else:
+            for check in self.checks.values():
+                check.set_active(False)
+
+    def _on_toggled(self, check, value) -> None:
+        if check.get_active() and not self._syncing:
+            if self.controller.values.get(self.feature_id) != value:
+                self.apply(value)
+
+
+class ComboBinding(Binding):
+    def __init__(self, page, feature_id: str, title: str | None = None, subtitle: str | None = None):
+        super().__init__(page, feature_id)
+        feature = self.feature
+        self.values = [c.value for c in (self.controller.choices.get(feature_id) or feature.choices())]
+        labels = [_(c.label) for c in (self.controller.choices.get(feature_id) or feature.choices())]
+        self.row = Adw.ComboRow(title=title or _(feature.title),
+                                subtitle=subtitle if subtitle is not None else _(feature.subtitle))
+        self.row.set_model(Gtk.StringList.new(labels))
+        self.row.connect("notify::selected", self._on_selected)
+        self.sync()
+
+    def widgets(self):
+        return [self.row]
+
+    def _sync(self, value) -> None:
+        if value in self.values:
+            self.row.set_selected(self.values.index(value))
+
+    def _on_selected(self, row, _pspec) -> None:
+        index = row.get_selected()
+        if self._syncing or index < 0 or index >= len(self.values):
+            return
+        value = self.values[index]
+        if self.controller.values.get(self.feature_id) != value:
+            self.apply(value)
+
+
+class ThresholdBinding(Binding):
+    def __init__(self, page, feature_id: str, group: Adw.PreferencesGroup):
+        super().__init__(page, feature_id)
+        feature = self.feature
+        self.has_start = feature.has_start()
+        self.start_row = None
+        if self.has_start:
+            self.start_row = Adw.SpinRow.new_with_range(0, 99, 1)
+            self.start_row.set_title(_("Start charging below"))
+            self.start_row.set_subtitle(_("Percent"))
+            group.add(self.start_row)
+        self.end_row = Adw.SpinRow.new_with_range(1, 100, 1)
+        self.end_row.set_title(_("Stop charging at"))
+        self.end_row.set_subtitle(_("Percent"))
+        group.add(self.end_row)
+
+        presets_row = Adw.ActionRow(title=_("Presets"))
+        box = Gtk.Box(spacing=6, valign=Gtk.Align.CENTER)
+        presets = ([(_("Longest lifespan"), 50, 60), (_("Balanced"), 75, 80), (_("Full capacity"), 95, 100)]
+                   if self.has_start else
+                   [(_("Longest lifespan"), None, 60), (_("Balanced"), None, 80), (_("Full capacity"), None, 100)])
+        for label, start, end in presets:
+            button = Gtk.Button(label=label)
+            button.connect("clicked", self._on_preset, start, end)
+            box.append(button)
+        presets_row.add_suffix(box)
+        group.add(presets_row)
+
+        self.apply_row = Adw.ActionRow(title=_("Apply thresholds"))
+        self.apply_button = Gtk.Button(label=_("Apply"), valign=Gtk.Align.CENTER)
+        self.apply_button.add_css_class("suggested-action")
+        self.apply_button.connect("clicked", self._on_apply)
+        self.apply_row.add_suffix(self.apply_button)
+        group.add(self.apply_row)
+        self._presets_row = presets_row
+        self.sync()
+
+    def widgets(self):
+        return [w for w in (self.start_row, self.end_row, self._presets_row, self.apply_row) if w]
+
+    def _sync(self, value) -> None:
+        if not value:
+            return
+        start, end = value
+        if self.start_row is not None and start is not None:
+            self.start_row.set_value(start)
+        if end is not None:
+            self.end_row.set_value(end)
+
+    def _on_preset(self, _button, start, end) -> None:
+        if self.start_row is not None and start is not None:
+            self.start_row.set_value(start)
+        self.end_row.set_value(end)
+
+    def _on_apply(self, _button) -> None:
+        end = int(self.end_row.get_value())
+        start = int(self.start_row.get_value()) if self.start_row is not None else None
+        try:
+            value = self.feature.parse((start, end) if start is not None else (end,))
+        except ValueError as exc:
+            self.page.window.toast(str(exc))
+            return
+        self.apply(value)
+
+
+def profile_icon(value: str) -> str:
+    if value in ("low-power", "quiet", "power-saver", "cool"):
+        return "power-profile-power-saver-symbolic"
+    if value in ("performance", "balanced-performance", "max-power"):
+        return "power-profile-performance-symbolic"
+    return "power-profile-balanced-symbolic"
+
+
+class ModeButtonsBinding(Binding):
+    """Linked toggle buttons, like the Fn+Q mode selector in Vantage."""
+
+    def __init__(self, page, feature_id: str):
+        super().__init__(page, feature_id)
+        choices = self.controller.choices.get(feature_id) or self.feature.choices()
+        if len(choices) <= 3:
+            # One row of linked buttons, like the Fn+Q selector.
+            self.box = Gtk.Box(homogeneous=True)
+            self.box.add_css_class("linked")
+            add = self.box.append
+        else:
+            # Many modes (e.g. Legion: quiet/balanced/balanced-performance/performance/custom): wrap them.
+            self.box = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True,
+                                   max_children_per_line=3, min_children_per_line=1,
+                                   column_spacing=6, row_spacing=6)
+            add = self.box.append
+        self.box.add_css_class("mode-buttons")
+        self.description = Gtk.Label(xalign=0, wrap=True)
+        self.description.add_css_class("dim-label")
+        self.buttons: dict[str, Gtk.ToggleButton] = {}
+        self.texts = {}
+        leader = None
+        for choice in choices:
+            button = Gtk.ToggleButton()
+            content = Adw.ButtonContent(icon_name=profile_icon(choice.value), label=_(choice.label))
+            if hasattr(content, "set_can_shrink"):  # libadwaita 1.4+: ellipsize instead of forcing width
+                content.set_can_shrink(True)
+            button.set_child(content)
+            button.set_tooltip_text(_(choice.label))
+            if leader is None:
+                leader = button
+            else:
+                button.set_group(leader)
+            button.connect("toggled", self._on_toggled, choice.value)
+            add(button)
+            self.buttons[choice.value] = button
+            self.texts[choice.value] = _(choice.description)
+        self.sync()
+
+    def widgets(self):
+        return [self.box]
+
+    def _sync(self, value) -> None:
+        button = self.buttons.get(value)
+        if button is not None:
+            button.set_active(True)
+        self.description.set_label(self.texts.get(value, ""))
+
+    def _on_toggled(self, button, value) -> None:
+        if button.get_active() and not self._syncing and self.controller.values.get(self.feature_id) != value:
+            self.description.set_label(self.texts.get(value, ""))
+            self.apply(value)
+
+
+def info_row(title: str, value: str = "", subtitle: str = "") -> tuple[Adw.ActionRow, Gtk.Label]:
+    row = Adw.ActionRow(title=title, subtitle=subtitle)
+    label = Gtk.Label(label=value, xalign=1, wrap=True, selectable=True, max_width_chars=40,
+                      justify=Gtk.Justification.RIGHT)
+    if hasattr(label, "set_natural_wrap_mode"):  # GTK 4.6+: only wrap when there is no room
+        label.set_natural_wrap_mode(Gtk.NaturalWrapMode.NONE)
+    label.add_css_class("dim-label")
+    row.add_suffix(label)
+    return row, label
+
+
+def pill(text: str, kind: str = "accent") -> Gtk.Label:
+    label = Gtk.Label(label=text, valign=Gtk.Align.CENTER)
+    label.add_css_class("pill")
+    label.add_css_class(kind)
+    return label
+
+
+def set_pill(label: Gtk.Label, text: str, kind: str) -> None:
+    label.set_label(text)
+    for css in ("accent", "good", "warn", "bad", "muted"):
+        label.remove_css_class(css)
+    label.add_css_class(kind)
+
+
+def binding_for(page, feature_id: str, group: Adw.PreferencesGroup):
+    """Pick a sensible widget for a feature and add it to `group`."""
+    feature = page.controller.features[feature_id]
+    if feature.kind == TOGGLE:
+        binding = SwitchBinding(page, feature_id)
+        group.add(binding.row)
+    elif feature.kind == CHOICE:
+        binding = ComboBinding(page, feature_id)
+        group.add(binding.row)
+    elif feature.kind == THRESHOLDS:
+        binding = ThresholdBinding(page, feature_id, group)
+    else:
+        return None
+    return binding
+
+
+def idle(func, *args):
+    GLib.idle_add(lambda: (func(*args), False)[1])

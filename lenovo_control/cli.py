@@ -1,0 +1,350 @@
+"""`lenovoctl`: command-line interface."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+
+from . import __version__, demo, doctor, features, i18n, privileged, sysfs
+from .battery import ac_online, batteries
+from .commands import CommandError
+from .device import device_info, system_info
+from .features import THRESHOLDS
+from .gpu import list_gpus
+from .i18n import N_, _
+from .summary import battery_state, format_duration, health_label
+
+# Short commands: name -> (feature id, {argument: value})
+SHORTCUTS = {
+    "conservation": ("battery.charge_mode", {"on": "conservation", "off": "standard"}),
+    "rapid": ("battery.charge_mode", {"on": "rapid", "off": "standard"}),
+    "threshold": ("battery.thresholds", None),
+    "profile": ("power.profile", None),
+    "mode": ("power.profile", None),
+    "fnlock": ("input.fn_lock", None),
+    "usb": ("device.usb_charging", None),
+    "kbd": ("input.kbd_backlight", None),
+    "touchpad": ("input.touchpad", None),
+    "camera": ("device.camera", None),
+    "mic": ("audio.mic_mute", None),
+    "fan": ("device.fan_mode", None),
+    "gpu": ("gpu.mode", None),
+}
+
+CATEGORY_TITLES = {
+    "battery": N_("Battery"),
+    "power": N_("Performance"),
+    "gpu": N_("Graphics"),
+    "input": N_("Keyboard & touchpad"),
+    "device": N_("Devices"),
+}
+
+
+class Style:
+    def __init__(self, enabled: bool):
+        self.enabled = enabled
+
+    def _wrap(self, code: str, text: str) -> str:
+        return f"\033[{code}m{text}\033[0m" if self.enabled else text
+
+    def bold(self, text): return self._wrap("1", text)
+    def dim(self, text): return self._wrap("2", text)
+    def green(self, text): return self._wrap("32", text)
+    def yellow(self, text): return self._wrap("33", text)
+    def red(self, text): return self._wrap("31", text)
+    def cyan(self, text): return self._wrap("36", text)
+
+
+def _value(feature):
+    try:
+        return feature.get()
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def feature_dict(feature) -> dict:
+    value = _value(feature)
+    data = {
+        "id": feature.id,
+        "title": _(feature.title),
+        "value": None if value is None else feature.to_str(value),
+        "label": feature.describe_value(value),
+        "kind": feature.kind,
+        "backend": feature.backend,
+        "privileged": feature.privileged,
+        "needs_reboot": feature.needs_reboot,
+    }
+    if feature.choices():
+        data["choices"] = [c.value for c in feature.choices()]
+    return data
+
+
+def battery_dicts() -> list[dict]:
+    result = []
+    for bat in batteries():
+        entry = {k: v for k, v in bat.__dict__.items()}
+        entry["health_percent"] = None if bat.health_percent is None else round(bat.health_percent, 1)
+        entry["hours_remaining"] = None if bat.hours_remaining is None else round(bat.hours_remaining, 2)
+        result.append(entry)
+    return result
+
+
+def cmd_status(args, style: Style) -> int:
+    detected = features.detect()
+    if args.json:
+        dev = device_info()
+        print(json.dumps({
+            "device": {**dev.__dict__, "model": dev.model, "series": dev.series},
+            "ac_online": ac_online(),
+            "batteries": battery_dicts(),
+            "features": [feature_dict(f) for f in detected],
+        }, indent=2, ensure_ascii=False))
+        return 0
+
+    dev = device_info()
+    head = style.bold(dev.display_name)
+    extra = [x for x in (dev.machine_type, f"BIOS {dev.bios_version}" if dev.bios_version else "") if x]
+    print(head + (style.dim("  ·  " + "  ·  ".join(extra)) if extra else ""))
+
+    charge = next((f for f in detected if f.id == "battery.charge_mode"), None)
+    mode = _value(charge) if charge else None
+    for bat in batteries():
+        headline, detail = battery_state(bat, ac_online(), mode)
+        parts = [style.bold(f"{bat.capacity}%") if bat.capacity is not None else "?", headline]
+        if bat.health_percent is not None:
+            parts.append(_("health {pct:.0f}% ({rating})").format(pct=bat.health_percent, rating=health_label(bat)))
+        if bat.cycle_count is not None:
+            parts.append(_("{count} cycles").format(count=bat.cycle_count))
+        print(f"{_('Battery')} {bat.name}: " + "  ·  ".join(parts))
+        if detail:
+            print("  " + style.dim(detail))
+    print()
+
+    if not detected:
+        print(style.yellow(_("No supported hardware controls were found. Run `lenovoctl doctor` for details.")))
+        return 1
+    current = None
+    width = max(len(_(f.title)) for f in detected) + 2
+    for feature in detected:
+        if feature.category != current:
+            current = feature.category
+            print(style.bold(_(CATEGORY_TITLES.get(current, current))))
+        value = _value(feature)
+        label = f"{feature.describe_value(value):<30}"
+        label = style.green(label) if value not in (None, False, "0", "standard", "off") else label
+        hint = feature.id + (" " + style.dim("(" + _("needs reboot") + ")") if feature.needs_reboot else "")
+        print(f"  {_(feature.title):<{width}} {label} {style.dim(hint)}")
+    return 0
+
+
+def cmd_list(args, style: Style) -> int:
+    detected = features.detect()
+    if args.json:
+        print(json.dumps([feature_dict(f) for f in detected], indent=2, ensure_ascii=False))
+        return 0
+    for feature in detected:
+        print(style.bold(feature.id) + "  " + _(feature.title))
+        print("  " + _("value") + ":   " + feature.describe_value(_value(feature)))
+        if feature.kind == THRESHOLDS:
+            print("  " + _("values") + ":  " + _("STOP or START-STOP, for example 80 or 75-80"))
+        elif feature.choices():
+            print("  " + _("values") + ":  " + ", ".join(c.value for c in feature.choices()))
+        else:
+            print("  " + _("values") + ":  on, off")
+        print("  " + _("backend") + ": " + feature.backend + ("" if feature.privileged else "  " + style.dim(_("(no root needed)"))))
+    return 0
+
+
+def cmd_battery(args, style: Style) -> int:
+    if args.json:
+        print(json.dumps({"ac_online": ac_online(), "batteries": battery_dicts()}, indent=2, ensure_ascii=False))
+        return 0
+    bats = batteries()
+    if not bats:
+        print(_("No battery found."))
+        return 1
+    online = ac_online()
+    print(f"{_('Adapter')}: " + (_("connected") if online else _("not connected") if online is False else _("unknown")))
+    for bat in bats:
+        print()
+        print(style.bold(f"{_('Battery')} {bat.name}") + (f"  {bat.manufacturer} {bat.model}".rstrip()))
+        rows = [
+            (_("Charge"), f"{bat.capacity}%" if bat.capacity is not None else "?"),
+            (_("Status"), _(bat.status)),
+            (_("Health"), f"{bat.health_percent:.1f}% ({health_label(bat)})" if bat.health_percent else "?"),
+            (_("Full charge capacity"), f"{bat.energy_full_wh:.1f} Wh" if bat.energy_full_wh else "?"),
+            (_("Design capacity"), f"{bat.energy_design_wh:.1f} Wh" if bat.energy_design_wh else "?"),
+            (_("Cycle count"), str(bat.cycle_count) if bat.cycle_count is not None else _("not reported")),
+            (_("Power"), f"{bat.power_w:.1f} W" if bat.power_w else "0 W"),
+            (_("Voltage"), f"{bat.voltage_v:.2f} V" if bat.voltage_v else "?"),
+            (_("Technology"), bat.technology or "?"),
+        ]
+        remaining = format_duration(bat.hours_remaining)
+        if remaining:
+            rows.append((_("Time to full") if bat.is_charging else _("Time remaining"), remaining))
+        width = max(len(r[0]) for r in rows) + 2
+        for label, value in rows:
+            print(f"  {label:<{width}} {value}")
+    return 0
+
+
+def _resolve(feature_id: str, style: Style):
+    if feature_id not in features.FEATURE_IDS:
+        print(style.red(_("Unknown setting: {id}").format(id=feature_id)), file=sys.stderr)
+        print(_("Known settings: {ids}").format(ids=", ".join(features.FEATURE_IDS)), file=sys.stderr)
+        return None
+    feature = features.resolve(feature_id)
+    if feature is None:
+        print(style.yellow(_("{id} is not supported on this machine.").format(id=feature_id)), file=sys.stderr)
+    return feature
+
+
+def cmd_get(args, style: Style) -> int:
+    feature = _resolve(args.id, style)
+    if feature is None:
+        return 4
+    value = _value(feature)
+    print(feature.to_str(value) if value is not None else "")
+    return 0
+
+
+def apply_value(feature, raw: str, style: Style) -> int:
+    try:
+        value = feature.parse(raw)
+    except ValueError as exc:
+        print(style.red(str(exc)), file=sys.stderr)
+        return 3
+    try:
+        privileged.apply(feature, value)
+    except (privileged.PrivilegedError, sysfs.SysfsError, CommandError, OSError) as exc:
+        print(style.red(str(exc)), file=sys.stderr)
+        return 5
+    print(f"{_(feature.title)}: {style.green(feature.describe_value(value))}")
+    if feature.needs_reboot:
+        print(style.yellow(_("Restart the computer to apply this change.")))
+    return 0
+
+
+def cmd_set(args, style: Style) -> int:
+    feature = _resolve(args.id, style)
+    if feature is None:
+        return 4
+    return apply_value(feature, args.value, style)
+
+
+def cmd_shortcut(args, style: Style) -> int:
+    feature_id, mapping = SHORTCUTS[args.command]
+    feature = _resolve(feature_id, style)
+    if feature is None:
+        return 4
+    if args.value is None:
+        value = _value(feature)
+        if mapping:  # conservation / rapid: report as on/off
+            on = mapping["on"]
+            print("on" if value == on else "off")
+        else:
+            print(feature.describe_value(value))
+        return 0
+    raw = args.value
+    if mapping:
+        if raw.lower() not in mapping:
+            print(style.red(_("Expected on or off, got “{value}”.").format(value=raw)), file=sys.stderr)
+            return 3
+        raw = mapping[raw.lower()]
+    return apply_value(feature, raw, style)
+
+
+def cmd_doctor(args, style: Style) -> int:
+    if args.report:
+        print(doctor.report_text())
+        return 0
+    marks = {"ok": style.green("✔"), "info": style.cyan("ℹ"), "warn": style.yellow("⚠"), "error": style.red("✖")}
+    worst = 0
+    for check in doctor.run_checks():
+        print(f"{marks[check.level]} {check.title}")
+        if check.detail:
+            print("   " + style.dim(check.detail))
+        worst = max(worst, {"ok": 0, "info": 0, "warn": 1, "error": 2}[check.level])
+    return worst
+
+
+def cmd_info(args, style: Style) -> int:
+    dev, info = device_info(), system_info()
+    rows = [
+        (_("Model"), dev.display_name), (_("Machine type"), dev.machine_type or "-"),
+        (_("BIOS"), f"{dev.bios_version} ({dev.bios_date})"), (_("EC firmware"), dev.ec_version or "-"),
+        (_("Operating system"), info.os_name), (_("Kernel"), info.kernel),
+        (_("Processor"), f"{info.cpu} ({info.cpu_threads} threads)"), (_("Memory"), f"{info.memory_gib:.1f} GiB"),
+    ]
+    for gpu in list_gpus():
+        state = _("sleeping") if gpu.sleeping else _("active")
+        rows.append((_("Graphics"), f"{gpu.name} [{gpu.driver or '-'}, {state}]"))
+    width = max(len(r[0]) for r in rows) + 2
+    for label, value in rows:
+        print(f"{label:<{width}} {value}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="lenovoctl", description=_("Control Lenovo laptop hardware features on Linux."))
+    parser.add_argument("--version", action="version", version=f"lenovoctl {__version__}")
+    parser.add_argument("--demo", action="store_true", help=_("use a simulated laptop instead of the real hardware"))
+    parser.add_argument("--demo-profile", metavar="NAME",
+                        help=_("simulated laptop to use: {names}").format(names=", ".join(demo.PROFILES)))
+    parser.add_argument("--demo-reset", action="store_true", help=_("rebuild the simulated laptop"))
+    parser.add_argument("--lang", metavar="CODE", help=_("interface language, e.g. en or id"))
+    parser.add_argument("--no-color", action="store_true", help=_("disable colors"))
+    sub = parser.add_subparsers(dest="command")
+
+    p = sub.add_parser("status", help=_("overview of the battery and all settings"))
+    p.add_argument("--json", action="store_true")
+    p = sub.add_parser("list", help=_("list settings with their ids and accepted values"))
+    p.add_argument("--json", action="store_true")
+    p = sub.add_parser("battery", help=_("detailed battery health"))
+    p.add_argument("--json", action="store_true")
+    sub.add_parser("info", help=_("device and system information"))
+    p = sub.add_parser("get", help=_("print one setting"))
+    p.add_argument("id")
+    p = sub.add_parser("set", help=_("change one setting"))
+    p.add_argument("id")
+    p.add_argument("value")
+    p = sub.add_parser("doctor", help=_("check drivers and conflicts"))
+    p.add_argument("--report", action="store_true", help=_("print a full report for bug reports"))
+    for name, (fid, mapping) in SHORTCUTS.items():
+        p = sub.add_parser(name, help=_("shortcut for {id}").format(id=fid))
+        p.add_argument("value", nargs="?", help="on/off" if mapping else None)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument("--lang")
+    known, _rest = pre.parse_known_args(argv)
+    i18n.setup(known.lang)
+
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    style = Style(sys.stdout.isatty() and not args.no_color and "NO_COLOR" not in os.environ)
+    if args.demo or args.demo_profile:
+        profile = args.demo_profile or demo.DEFAULT_PROFILE
+        if profile not in demo.PROFILES:
+            parser.error(_("unknown demo profile {name}").format(name=profile))
+        demo.activate(profile, reset=args.demo_reset)
+    command = args.command or "status"
+    if command == "status" and not hasattr(args, "json"):
+        args.json = False
+    handlers = {"status": cmd_status, "list": cmd_list, "battery": cmd_battery, "info": cmd_info,
+                "get": cmd_get, "set": cmd_set, "doctor": cmd_doctor}
+    try:
+        if command in SHORTCUTS:
+            return cmd_shortcut(args, style)
+        return handlers[command](args, style)
+    except BrokenPipeError:  # e.g. `lenovoctl status | head`
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())

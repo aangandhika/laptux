@@ -1,0 +1,1239 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: lenovo_control/cli.py:117
+msgid "health {pct:.0f}% ({rating})"
+msgstr ""
+
+#: lenovo_control/cli.py:119
+msgid "{count} cycles"
+msgstr ""
+
+#: lenovo_control/cli.py:126
+msgid "No supported hardware controls were found. Run `lenovoctl doctor` for details."
+msgstr ""
+
+#: lenovo_control/cli.py:137
+msgid "needs reboot"
+msgstr ""
+
+#: lenovo_control/cli.py:149
+msgid "value"
+msgstr ""
+
+#: lenovo_control/cli.py:151
+msgid "STOP or START-STOP, for example 80 or 75-80"
+msgstr ""
+
+#: lenovo_control/cli.py:151 lenovo_control/cli.py:155 lenovo_control/cli.py:153
+msgid "values"
+msgstr ""
+
+#: lenovo_control/cli.py:156
+msgid "backend"
+msgstr ""
+
+#: lenovo_control/cli.py:156
+msgid "(no root needed)"
+msgstr ""
+
+#: lenovo_control/cli.py:166
+msgid "No battery found."
+msgstr ""
+
+#: lenovo_control/cli.py:169
+msgid "connected"
+msgstr ""
+
+#: lenovo_control/cli.py:169 lenovo_control/gui/pages.py:281
+msgid "Adapter"
+msgstr ""
+
+#: lenovo_control/cli.py:169
+msgid "not connected"
+msgstr ""
+
+#: lenovo_control/cli.py:169
+msgid "unknown"
+msgstr ""
+
+#: lenovo_control/cli.py:174 lenovo_control/gui/pages.py:239
+msgid "Charge"
+msgstr ""
+
+#: lenovo_control/cli.py:175 lenovo_control/gui/pages.py:239
+msgid "Status"
+msgstr ""
+
+#: lenovo_control/cli.py:176 lenovo_control/gui/pages.py:136 lenovo_control/gui/pages.py:239
+msgid "Health"
+msgstr ""
+
+#: lenovo_control/cli.py:177 lenovo_control/gui/pages.py:240
+msgid "Full charge capacity"
+msgstr ""
+
+#: lenovo_control/cli.py:178 lenovo_control/gui/pages.py:240
+msgid "Design capacity"
+msgstr ""
+
+#: lenovo_control/cli.py:179 lenovo_control/gui/pages.py:240
+msgid "Cycle count"
+msgstr ""
+
+#: lenovo_control/cli.py:179
+msgid "not reported"
+msgstr ""
+
+#: lenovo_control/cli.py:180 lenovo_control/gui/pages.py:140 lenovo_control/gui/pages.py:241
+msgid "Power"
+msgstr ""
+
+#: lenovo_control/cli.py:181 lenovo_control/gui/pages.py:241
+msgid "Voltage"
+msgstr ""
+
+#: lenovo_control/cli.py:182 lenovo_control/gui/pages.py:242
+msgid "Technology"
+msgstr ""
+
+#: lenovo_control/cli.py:186
+msgid "Time to full"
+msgstr ""
+
+#: lenovo_control/cli.py:186
+msgid "Time remaining"
+msgstr ""
+
+#: lenovo_control/cli.py:195
+msgid "Unknown setting: {id}"
+msgstr ""
+
+#: lenovo_control/cli.py:196
+msgid "Known settings: {ids}"
+msgstr ""
+
+#: lenovo_control/cli.py:200
+msgid "{id} is not supported on this machine."
+msgstr ""
+
+#: lenovo_control/cli.py:226
+msgid "Restart the computer to apply this change."
+msgstr ""
+
+#: lenovo_control/cli.py:253 lenovo_control/features/base.py:84
+msgid "Expected on or off, got “{value}”."
+msgstr ""
+
+#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:469
+msgid "Model"
+msgstr ""
+
+#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:469
+msgid "Machine type"
+msgstr ""
+
+#: lenovo_control/cli.py:277
+msgid "BIOS"
+msgstr ""
+
+#: lenovo_control/cli.py:277 lenovo_control/gui/pages.py:472
+msgid "EC firmware"
+msgstr ""
+
+#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:480
+msgid "Operating system"
+msgstr ""
+
+#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:480
+msgid "Kernel"
+msgstr ""
+
+#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:481
+msgid "Processor"
+msgstr ""
+
+#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:482
+msgid "Memory"
+msgstr ""
+
+#: lenovo_control/cli.py:282
+msgid "sleeping"
+msgstr ""
+
+#: lenovo_control/cli.py:282
+msgid "active"
+msgstr ""
+
+#: lenovo_control/cli.py:291
+msgid "Control Lenovo laptop hardware features on Linux."
+msgstr ""
+
+#: lenovo_control/cli.py:293
+msgid "use a simulated laptop instead of the real hardware"
+msgstr ""
+
+#: lenovo_control/cli.py:295
+msgid "simulated laptop to use: {names}"
+msgstr ""
+
+#: lenovo_control/cli.py:296
+msgid "rebuild the simulated laptop"
+msgstr ""
+
+#: lenovo_control/cli.py:297
+msgid "interface language, e.g. en or id"
+msgstr ""
+
+#: lenovo_control/cli.py:298
+msgid "disable colors"
+msgstr ""
+
+#: lenovo_control/cli.py:301
+msgid "overview of the battery and all settings"
+msgstr ""
+
+#: lenovo_control/cli.py:303
+msgid "list settings with their ids and accepted values"
+msgstr ""
+
+#: lenovo_control/cli.py:305
+msgid "detailed battery health"
+msgstr ""
+
+#: lenovo_control/cli.py:307
+msgid "device and system information"
+msgstr ""
+
+#: lenovo_control/cli.py:308
+msgid "print one setting"
+msgstr ""
+
+#: lenovo_control/cli.py:310
+msgid "change one setting"
+msgstr ""
+
+#: lenovo_control/cli.py:313
+msgid "check drivers and conflicts"
+msgstr ""
+
+#: lenovo_control/cli.py:314
+msgid "print a full report for bug reports"
+msgstr ""
+
+#: lenovo_control/cli.py:316
+msgid "shortcut for {id}"
+msgstr ""
+
+#: lenovo_control/cli.py:333
+msgid "unknown demo profile {name}"
+msgstr ""
+
+#: lenovo_control/cli.py:37 lenovo_control/cli.py:120 lenovo_control/cli.py:172
+msgid "Battery"
+msgstr ""
+
+#: lenovo_control/cli.py:38 lenovo_control/features/power.py:24 lenovo_control/gui/pages.py:355
+msgid "Performance"
+msgstr ""
+
+#: lenovo_control/cli.py:39 lenovo_control/cli.py:283 lenovo_control/gui/pages.py:369
+msgid "Graphics"
+msgstr ""
+
+#: lenovo_control/cli.py:40
+msgid "Keyboard & touchpad"
+msgstr ""
+
+#: lenovo_control/cli.py:41 lenovo_control/gui/pages.py:412 lenovo_control/gui/pages.py:434
+msgid "Devices"
+msgstr ""
+
+#: lenovo_control/device.py:68
+msgid "Unknown device"
+msgstr ""
+
+#: lenovo_control/doctor.py:100
+msgid "Try: sudo modprobe ideapad_laptop"
+msgstr ""
+
+#: lenovo_control/doctor.py:102 lenovo_control/doctor.py:108
+msgid "No battery charge control found"
+msgstr ""
+
+#: lenovo_control/doctor.py:103
+msgid "Your firmware may not offer Conservation mode to Linux."
+msgstr ""
+
+#: lenovo_control/doctor.py:105
+msgid "The thinkpad_acpi driver is not loaded"
+msgstr ""
+
+#: lenovo_control/doctor.py:106
+msgid "Try: sudo modprobe thinkpad_acpi"
+msgstr ""
+
+#: lenovo_control/doctor.py:110
+msgid "No battery found"
+msgstr ""
+
+#: lenovo_control/doctor.py:113
+msgid "Power modes are supported"
+msgstr ""
+
+#: lenovo_control/doctor.py:115
+msgid "No power mode interface found"
+msgstr ""
+
+#: lenovo_control/doctor.py:116
+msgid "Install power-profiles-daemon or check the platform_profile driver."
+msgstr ""
+
+#: lenovo_control/doctor.py:119
+msgid "Custom fan curves are not managed here"
+msgstr ""
+
+#: lenovo_control/doctor.py:120
+msgid "For fan curves on Legion/LOQ see the LenovoLegionLinux project."
+msgstr ""
+
+#: lenovo_control/doctor.py:125
+msgid "TLP also controls battery charging"
+msgstr ""
+
+#: lenovo_control/doctor.py:126
+msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
+msgstr ""
+
+#: lenovo_control/doctor.py:129
+msgid "GNOME “Preserve Battery Health” is on"
+msgstr ""
+
+#: lenovo_control/doctor.py:130
+msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
+msgstr ""
+
+#: lenovo_control/doctor.py:134
+msgid "Battery extensions may fight over the same setting"
+msgstr ""
+
+#: lenovo_control/doctor.py:136
+msgid "TLP and power-profiles-daemon are both running"
+msgstr ""
+
+#: lenovo_control/doctor.py:137
+msgid "They override each other. Keep only one of them enabled."
+msgstr ""
+
+#: lenovo_control/doctor.py:139
+msgid "pkexec is missing"
+msgstr ""
+
+#: lenovo_control/doctor.py:139
+msgid "Install the pkexec / polkit package."
+msgstr ""
+
+#: lenovo_control/doctor.py:141
+msgid "Helper not found"
+msgstr ""
+
+#: lenovo_control/doctor.py:143
+msgid "acpi_call is loaded"
+msgstr ""
+
+#: lenovo_control/doctor.py:144
+msgid "It is not needed: everything here uses official kernel interfaces."
+msgstr ""
+
+#: lenovo_control/doctor.py:74
+msgid "Lenovo laptop detected"
+msgstr ""
+
+#: lenovo_control/doctor.py:76
+msgid "This is not a Lenovo laptop"
+msgstr ""
+
+#: lenovo_control/doctor.py:77
+msgid "Generic Linux interfaces will still be used where available."
+msgstr ""
+
+#: lenovo_control/doctor.py:80
+msgid "Kernel {version}"
+msgstr ""
+
+#: lenovo_control/doctor.py:85
+msgid "Battery charging mode is supported"
+msgstr ""
+
+#: lenovo_control/doctor.py:88
+msgid "Rapid Charge needs Linux 6.19 or newer"
+msgstr ""
+
+#: lenovo_control/doctor.py:90
+msgid "This model does not report Rapid Charge support"
+msgstr ""
+
+#: lenovo_control/doctor.py:92
+msgid "Using the legacy conservation_mode interface"
+msgstr ""
+
+#: lenovo_control/doctor.py:93
+msgid "Linux 6.17 and newer use the standard charge_types interface instead."
+msgstr ""
+
+#: lenovo_control/doctor.py:95
+msgid "Battery charge thresholds are supported"
+msgstr ""
+
+#: lenovo_control/doctor.py:99
+msgid "The ideapad_laptop driver is not loaded"
+msgstr ""
+
+#: lenovo_control/features/base.py:102
+msgid "Expected a number between {low} and {high}."
+msgstr ""
+
+#: lenovo_control/features/base.py:115 lenovo_control/features/devices.py:185 lenovo_control/features/devices.py:104
+msgid "On"
+msgstr ""
+
+#: lenovo_control/features/base.py:115 lenovo_control/features/devices.py:186 lenovo_control/features/devices.py:104
+msgid "Off"
+msgstr ""
+
+#: lenovo_control/features/base.py:94
+msgid "Expected one of: {values}."
+msgstr ""
+
+#: lenovo_control/features/base.py:99
+msgid "Expected a whole number."
+msgstr ""
+
+#: lenovo_control/features/battery.py:142
+msgid "Charge thresholds"
+msgstr ""
+
+#: lenovo_control/features/battery.py:143
+msgid "Start charging below the first value and stop at the second."
+msgstr ""
+
+#: lenovo_control/features/battery.py:192 lenovo_control/features/battery.py:187
+msgid "Expected STOP or START-STOP, for example 80 or 75-80."
+msgstr ""
+
+#: lenovo_control/features/battery.py:194
+msgid "The stop threshold must be between 1 and 100."
+msgstr ""
+
+#: lenovo_control/features/battery.py:197
+msgid "The start threshold must be lower than the stop threshold."
+msgstr ""
+
+#: lenovo_control/features/battery.py:215
+msgid "Stop at {end}%"
+msgstr ""
+
+#: lenovo_control/features/battery.py:216
+msgid "Start at {start}%, stop at {end}%"
+msgstr ""
+
+#: lenovo_control/features/battery.py:235
+msgid "Automatic"
+msgstr ""
+
+#: lenovo_control/features/battery.py:235
+msgid "Normal charging."
+msgstr ""
+
+#: lenovo_control/features/battery.py:236
+msgid "Pause charging"
+msgstr ""
+
+#: lenovo_control/features/battery.py:236
+msgid "Do not charge even when plugged in."
+msgstr ""
+
+#: lenovo_control/features/battery.py:237
+msgid "Discharge on adapter"
+msgstr ""
+
+#: lenovo_control/features/battery.py:237
+msgid "Run from the battery even when plugged in (for calibration)."
+msgstr ""
+
+#: lenovo_control/features/battery.py:245
+msgid "Charge behaviour"
+msgstr ""
+
+#: lenovo_control/features/battery.py:246
+msgid "Temporary override. Resets to automatic after a reboot."
+msgstr ""
+
+#: lenovo_control/features/battery.py:32 lenovo_control/features/devices.py:65
+msgid "Standard"
+msgstr ""
+
+#: lenovo_control/features/battery.py:32
+msgid "Charges the battery to 100%."
+msgstr ""
+
+#: lenovo_control/features/battery.py:34 lenovo_control/gui/pages.py:176
+msgid "Conservation mode"
+msgstr ""
+
+#: lenovo_control/features/battery.py:35
+msgid "Stops charging at about 60–80% (depends on the model) while plugged in. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
+msgstr ""
+
+#: lenovo_control/features/battery.py:39 lenovo_control/gui/pages.py:183
+msgid "Rapid Charge"
+msgstr ""
+
+#: lenovo_control/features/battery.py:39
+msgid "Charges faster with higher power. More heat; use it only when you need it."
+msgstr ""
+
+#: lenovo_control/features/battery.py:40
+msgid "Adaptive"
+msgstr ""
+
+#: lenovo_control/features/battery.py:40
+msgid "Firmware decides how to charge based on your usage."
+msgstr ""
+
+#: lenovo_control/features/battery.py:41 lenovo_control/features/power.py:26
+msgid "Custom"
+msgstr ""
+
+#: lenovo_control/features/battery.py:41
+msgid "Uses the start/stop thresholds below."
+msgstr ""
+
+#: lenovo_control/features/battery.py:42
+msgid "Trickle"
+msgstr ""
+
+#: lenovo_control/features/battery.py:42
+msgid "Very slow charging."
+msgstr ""
+
+#: lenovo_control/features/battery.py:43
+msgid "Bypass"
+msgstr ""
+
+#: lenovo_control/features/battery.py:43
+msgid "The adapter powers the laptop directly."
+msgstr ""
+
+#: lenovo_control/features/battery.py:68
+msgid "Charging mode"
+msgstr ""
+
+#: lenovo_control/features/battery.py:69
+msgid "How the battery charges while the adapter is connected."
+msgstr ""
+
+#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+msgid "Low"
+msgstr ""
+
+#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+msgid "High"
+msgstr ""
+
+#: lenovo_control/features/devices.py:108
+msgid "Medium"
+msgstr ""
+
+#: lenovo_control/features/devices.py:118
+msgid "Keyboard backlight"
+msgstr ""
+
+#: lenovo_control/features/devices.py:119
+msgid "Fn+Space changes it from the keyboard."
+msgstr ""
+
+#: lenovo_control/features/devices.py:187
+msgid "Off when a mouse is connected"
+msgstr ""
+
+#: lenovo_control/features/devices.py:201
+msgid "Applies to your GNOME session."
+msgstr ""
+
+#: lenovo_control/features/devices.py:21
+msgid "Fn Lock"
+msgstr ""
+
+#: lenovo_control/features/devices.py:22
+msgid "Same as Fn+Esc: swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr ""
+
+#: lenovo_control/features/devices.py:234
+msgid "Mute microphone"
+msgstr ""
+
+#: lenovo_control/features/devices.py:235
+msgid "Mutes the default input device (PipeWire or PulseAudio)."
+msgstr ""
+
+#: lenovo_control/features/devices.py:32
+msgid "Always-on USB"
+msgstr ""
+
+#: lenovo_control/features/devices.py:33
+msgid "Keep charging phones and other gadgets from the USB port while the laptop sleeps or is off."
+msgstr ""
+
+#: lenovo_control/features/devices.py:44
+msgid "Camera"
+msgstr ""
+
+#: lenovo_control/features/devices.py:45
+msgid "Switch the built-in webcam on or off at the hardware level."
+msgstr ""
+
+#: lenovo_control/features/devices.py:55 lenovo_control/features/devices.py:200 lenovo_control/gui/pages.py:416
+msgid "Touchpad"
+msgstr ""
+
+#: lenovo_control/features/devices.py:56
+msgid "Enable or disable the touchpad in the embedded controller."
+msgstr ""
+
+#: lenovo_control/features/devices.py:64
+msgid "Super silent"
+msgstr ""
+
+#: lenovo_control/features/devices.py:64
+msgid "Lowest fan speed."
+msgstr ""
+
+#: lenovo_control/features/devices.py:65
+msgid "Default fan behaviour."
+msgstr ""
+
+#: lenovo_control/features/devices.py:66
+msgid "Dust cleaning"
+msgstr ""
+
+#: lenovo_control/features/devices.py:66
+msgid "Spins the fans up briefly to blow out dust."
+msgstr ""
+
+#: lenovo_control/features/devices.py:67
+msgid "Efficient thermal dissipation"
+msgstr ""
+
+#: lenovo_control/features/devices.py:67
+msgid "Higher fan speed for better cooling."
+msgstr ""
+
+#: lenovo_control/features/devices.py:75
+msgid "Fan mode"
+msgstr ""
+
+#: lenovo_control/features/devices.py:76
+msgid "Available on older IdeaPad models. Newer ones use the power mode instead."
+msgstr ""
+
+#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+msgid "Hybrid (on demand)"
+msgstr ""
+
+#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+msgid "Integrated GPU drives the desktop; the NVIDIA GPU wakes up only for apps that ask for it. Recommended."
+msgstr ""
+
+#: lenovo_control/features/graphics.py:20
+msgid "NVIDIA always on"
+msgstr ""
+
+#: lenovo_control/features/graphics.py:20
+msgid "Everything renders on the NVIDIA GPU. Fastest, shortest battery life."
+msgstr ""
+
+#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+msgid "Integrated only"
+msgstr ""
+
+#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+msgid "The NVIDIA driver is not loaded at all. Longest battery life."
+msgstr ""
+
+#: lenovo_control/features/graphics.py:35
+msgid "GPU mode"
+msgstr ""
+
+#: lenovo_control/features/graphics.py:36
+msgid "Takes effect after you restart the computer."
+msgstr ""
+
+#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+msgid "Quiet"
+msgstr ""
+
+#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+msgid "Lowest fan noise and power draw. Best on battery."
+msgstr ""
+
+#: lenovo_control/features/power.py:21
+msgid "Cool"
+msgstr ""
+
+#: lenovo_control/features/power.py:21
+msgid "Keeps the surface temperature low."
+msgstr ""
+
+#: lenovo_control/features/power.py:22 lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Balanced"
+msgstr ""
+
+#: lenovo_control/features/power.py:22
+msgid "Intelligent cooling: adapts performance and fan speed to what you are doing."
+msgstr ""
+
+#: lenovo_control/features/power.py:23
+msgid "Balanced performance"
+msgstr ""
+
+#: lenovo_control/features/power.py:23
+msgid "Leans towards performance while staying reasonably quiet."
+msgstr ""
+
+#: lenovo_control/features/power.py:24
+msgid "Maximum CPU and GPU power with faster fans. Best when plugged in."
+msgstr ""
+
+#: lenovo_control/features/power.py:25
+msgid "Maximum power"
+msgstr ""
+
+#: lenovo_control/features/power.py:25
+msgid "Highest power limits. Can be very loud."
+msgstr ""
+
+#: lenovo_control/features/power.py:26
+msgid "Uses limits configured by firmware or another tool."
+msgstr ""
+
+#: lenovo_control/features/power.py:53 lenovo_control/gui/pages.py:147 lenovo_control/gui/pages.py:363
+msgid "Power mode"
+msgstr ""
+
+#: lenovo_control/features/power.py:54
+msgid "Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models."
+msgstr ""
+
+#: lenovo_control/gui/app.py:65
+msgid "Lenovo Control contributors"
+msgstr ""
+
+#: lenovo_control/gui/app.py:66
+msgid "Battery, power and device settings for Lenovo laptops on Linux. Not affiliated with Lenovo."
+msgstr ""
+
+#: lenovo_control/gui/controller.py:137
+msgid "Unexpected error: {error}"
+msgstr ""
+
+#: lenovo_control/gui/controller.py:161
+msgid "Could not start pkexec: {error}"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:138
+msgid "Cycles"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:156
+msgid "Not available on this device."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:171
+msgid "Quick settings"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:177
+msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:184
+msgid "Charge faster when you are in a hurry."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:219
+msgid "Limit {end}%"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:229 lenovo_control/gui/pages.py:405
+msgid "Sleeping"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:231 lenovo_control/gui/pages.py:407
+msgid "Active"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:241
+msgid "Time estimate"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:242
+msgid "Manufacturer and model"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:264
+msgid "No charge control was found. See System → Diagnostics."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:268
+msgid "Battery health"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:282
+msgid "Power adapter"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:289
+msgid "Startup"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:291
+msgid "Re-apply battery settings after restart"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:292
+msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:327 lenovo_control/gui/pages.py:333
+msgid "Not reported"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:338
+msgid "{time} until full"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:338
+msgid "{time} remaining"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:346
+msgid "Connected"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:346
+msgid "Not connected"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:363
+msgid "No power mode interface was found."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:370
+msgid "A sleeping discrete GPU uses almost no power. In GNOME, right-click an app and choose “Launch using Discrete Graphics Card” to run it on the dedicated GPU."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:391
+msgid "Integrated"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:391
+msgid "Discrete"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:392
+msgid "no driver"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:400
+msgid "{pct:.0f}% busy"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:415
+msgid "Keyboard"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:417
+msgid "Power and ports"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:418
+msgid "Privacy"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:419
+msgid "Cooling"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:434
+msgid "No device controls were found on this laptop."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:463 lenovo_control/gui/themes.py:30
+msgid "System"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:467
+msgid "This device"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:470
+msgid "Manufacturer"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:471
+msgid "BIOS version"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:471
+msgid "BIOS date"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:477
+msgid "Software"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:480
+msgid "Desktop"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:481
+msgid "{cpu} ({threads} threads)"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:485
+msgid "Drivers in use"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:485
+msgid "None of the known drivers"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:492
+msgid "Firmware updates"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:493
+msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:495 lenovo_control/gui/pages.py:526
+msgid "Check now"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:501
+msgid "Diagnostics"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:503
+msgid "Run again"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:506
+msgid "Copy report"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:522
+msgid "Checking…"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:530
+msgid "fwupd is not installed"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:530
+msgid "Install the fwupd package to check for updates."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:532
+msgid "No firmware updates available"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:537
+msgid "{current} → {new}"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:542
+msgid "Install with GNOME Software, GNOME Firmware or: sudo fwupdmgr update"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:571
+msgid "Report copied to the clipboard."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:578
+msgid "Settings"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:580
+msgid "Follow system"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:580
+msgid "Light"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:580
+msgid "Dark"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:585
+msgid "Theme"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:585
+msgid "Pick a look. Full themes also set light or dark."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:604
+msgid "Appearance"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:605
+msgid "Style"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:611
+msgid "Language"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:613
+msgid "System default"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:614
+msgid "Interface language"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:614
+msgid "Applies the next time you open the app."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:620
+msgid "About"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:621
+msgid "Lenovo Control is a community project"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:622
+msgid "Not affiliated with or endorsed by Lenovo. It only uses standard Linux kernel interfaces; nothing is installed in your firmware."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:637
+msgid "Set by the selected theme"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:664
+msgid "Language saved. Reopen the app to apply it."
+msgstr ""
+
+#: lenovo_control/gui/pages.py:80
+msgid "My device"
+msgstr ""
+
+#: lenovo_control/gui/pages.py:97
+msgid "Machine type {mt}"
+msgstr ""
+
+#: lenovo_control/gui/themes.py:31
+msgid "Crimson"
+msgstr ""
+
+#: lenovo_control/gui/themes.py:32
+msgid "Ocean"
+msgstr ""
+
+#: lenovo_control/gui/themes.py:33
+msgid "Forest"
+msgstr ""
+
+#: lenovo_control/gui/themes.py:34
+msgid "Sunset"
+msgstr ""
+
+#: lenovo_control/gui/themes.py:35
+msgid "Midnight"
+msgstr ""
+
+#: lenovo_control/gui/themes.py:44
+msgid "Latte"
+msgstr ""
+
+#: lenovo_control/gui/widgets.py:166
+msgid "Start charging below"
+msgstr ""
+
+#: lenovo_control/gui/widgets.py:170
+msgid "Stop charging at"
+msgstr ""
+
+#: lenovo_control/gui/widgets.py:171 lenovo_control/gui/widgets.py:167
+msgid "Percent"
+msgstr ""
+
+#: lenovo_control/gui/widgets.py:174
+msgid "Presets"
+msgstr ""
+
+#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Longest lifespan"
+msgstr ""
+
+#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Full capacity"
+msgstr ""
+
+#: lenovo_control/gui/widgets.py:186
+msgid "Apply thresholds"
+msgstr ""
+
+#: lenovo_control/gui/widgets.py:187
+msgid "Apply"
+msgstr ""
+
+#: lenovo_control/gui/widgets.py:52
+msgid "Could not change this setting."
+msgstr ""
+
+#: lenovo_control/gui/widgets.py:54
+msgid "Saved. Restart the computer to apply it."
+msgstr ""
+
+#: lenovo_control/gui/window.py:49 lenovo_control/gui/window.py:45
+msgid "Refresh"
+msgstr ""
+
+#: lenovo_control/gui/window.py:50
+msgid "About Lenovo Control"
+msgstr ""
+
+#: lenovo_control/gui/window.py:52
+msgid "Main menu"
+msgstr ""
+
+#: lenovo_control/gui/window.py:56
+msgid "Demo mode: a simulated laptop. Nothing on this computer is changed."
+msgstr ""
+
+#: lenovo_control/gui/window.py:60
+msgid "Loading…"
+msgstr ""
+
+#: lenovo_control/privileged.py:58
+msgid "Authorization was cancelled."
+msgstr ""
+
+#: lenovo_control/privileged.py:60
+msgid "Not authorized to change hardware settings."
+msgstr ""
+
+#: lenovo_control/privileged.py:63
+msgid "The helper failed with exit code {code}."
+msgstr ""
+
+#: lenovo_control/privileged.py:74
+msgid "The helper is not installed: {path}"
+msgstr ""
+
+#: lenovo_control/summary.py:14
+msgid "{minutes} min"
+msgstr ""
+
+#: lenovo_control/summary.py:15
+msgid "{hours} h {minutes} min"
+msgstr ""
+
+#: lenovo_control/summary.py:21
+msgid "No battery"
+msgstr ""
+
+#: lenovo_control/summary.py:21
+msgid "Running from the adapter."
+msgstr ""
+
+#: lenovo_control/summary.py:26
+msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
+msgstr ""
+
+#: lenovo_control/summary.py:28 lenovo_control/summary.py:25
+msgid "Plugged in, not charging"
+msgstr ""
+
+#: lenovo_control/summary.py:29
+msgid "The battery reached its charge limit. The laptop is running directly from the adapter."
+msgstr ""
+
+#: lenovo_control/summary.py:34
+msgid "About {time} until full."
+msgstr ""
+
+#: lenovo_control/summary.py:36
+msgid "Rapid Charge is on."
+msgstr ""
+
+#: lenovo_control/summary.py:38
+msgid "Charging will stop at the conservation limit."
+msgstr ""
+
+#: lenovo_control/summary.py:41
+msgid "Fully charged"
+msgstr ""
+
+#: lenovo_control/summary.py:41
+msgid "Running directly from the adapter."
+msgstr ""
+
+#: lenovo_control/summary.py:44
+msgid "On battery"
+msgstr ""
+
+#: lenovo_control/summary.py:44
+msgid "About {time} remaining."
+msgstr ""
+
+#: lenovo_control/summary.py:49 lenovo_control/summary.py:39 lenovo_control/gui/pages.py:264
+msgid "Charging"
+msgstr ""
+
+#: lenovo_control/summary.py:49
+msgid "Discharging"
+msgstr ""
+
+#: lenovo_control/summary.py:49
+msgid "Not charging"
+msgstr ""
+
+#: lenovo_control/summary.py:49
+msgid "Full"
+msgstr ""
+
+#: lenovo_control/summary.py:49 lenovo_control/summary.py:55 lenovo_control/features/base.py:113
+msgid "Unknown"
+msgstr ""
+
+#: lenovo_control/summary.py:52
+msgid "Good"
+msgstr ""
+
+#: lenovo_control/summary.py:53
+msgid "Fair"
+msgstr ""
+
+#: lenovo_control/summary.py:54
+msgid "Worn"
+msgstr ""
+
+#: lenovo_control/sysfs.py:117
+msgid "Permission denied. Administrator rights are required."
+msgstr ""
+
+#: lenovo_control/sysfs.py:122
+msgid "This setting is no longer available (driver unloaded?)."
+msgstr ""
+
+#: lenovo_control/sysfs.py:85
+msgid "The firmware rejected this value. It may not be supported on this model."
+msgstr ""

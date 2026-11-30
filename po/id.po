@@ -1,0 +1,1246 @@
+# Indonesian translation for Lenovo Control.
+# This file is distributed under the same license as the Lenovo Control package.
+msgid ""
+msgstr ""
+"Project-Id-Version: lenovo-control\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lenovo_control/cli.py:117
+msgid "health {pct:.0f}% ({rating})"
+msgstr "kesehatan {pct:.0f}% ({rating})"
+
+#: lenovo_control/cli.py:119
+msgid "{count} cycles"
+msgstr "{count} siklus"
+
+#: lenovo_control/cli.py:126
+msgid "No supported hardware controls were found. Run `lenovoctl doctor` for details."
+msgstr "Tidak ada kontrol perangkat keras yang didukung. Jalankan `lenovoctl doctor` untuk detailnya."
+
+#: lenovo_control/cli.py:137
+msgid "needs reboot"
+msgstr "perlu restart"
+
+#: lenovo_control/cli.py:149
+msgid "value"
+msgstr "nilai"
+
+#: lenovo_control/cli.py:151
+msgid "STOP or START-STOP, for example 80 or 75-80"
+msgstr "BERHENTI atau MULAI-BERHENTI, misalnya 80 atau 75-80"
+
+#: lenovo_control/cli.py:151 lenovo_control/cli.py:155 lenovo_control/cli.py:153
+msgid "values"
+msgstr "pilihan"
+
+#: lenovo_control/cli.py:156
+msgid "backend"
+msgstr "backend"
+
+#: lenovo_control/cli.py:156
+msgid "(no root needed)"
+msgstr "(tanpa hak root)"
+
+#: lenovo_control/cli.py:166
+msgid "No battery found."
+msgstr "Baterai tidak ditemukan."
+
+#: lenovo_control/cli.py:169
+msgid "connected"
+msgstr "terhubung"
+
+#: lenovo_control/cli.py:169 lenovo_control/gui/pages.py:281
+msgid "Adapter"
+msgstr "Adaptor"
+
+#: lenovo_control/cli.py:169
+msgid "not connected"
+msgstr "tidak terhubung"
+
+#: lenovo_control/cli.py:169
+msgid "unknown"
+msgstr "tidak diketahui"
+
+#: lenovo_control/cli.py:174 lenovo_control/gui/pages.py:239
+msgid "Charge"
+msgstr "Isi daya"
+
+#: lenovo_control/cli.py:175 lenovo_control/gui/pages.py:239
+msgid "Status"
+msgstr "Status"
+
+#: lenovo_control/cli.py:176 lenovo_control/gui/pages.py:136 lenovo_control/gui/pages.py:239
+msgid "Health"
+msgstr "Kesehatan"
+
+#: lenovo_control/cli.py:177 lenovo_control/gui/pages.py:240
+msgid "Full charge capacity"
+msgstr "Kapasitas saat penuh"
+
+#: lenovo_control/cli.py:178 lenovo_control/gui/pages.py:240
+msgid "Design capacity"
+msgstr "Kapasitas desain"
+
+#: lenovo_control/cli.py:179 lenovo_control/gui/pages.py:240
+msgid "Cycle count"
+msgstr "Jumlah siklus"
+
+#: lenovo_control/cli.py:179
+msgid "not reported"
+msgstr "tidak dilaporkan"
+
+#: lenovo_control/cli.py:180 lenovo_control/gui/pages.py:140 lenovo_control/gui/pages.py:241
+msgid "Power"
+msgstr "Daya"
+
+#: lenovo_control/cli.py:181 lenovo_control/gui/pages.py:241
+msgid "Voltage"
+msgstr "Tegangan"
+
+#: lenovo_control/cli.py:182 lenovo_control/gui/pages.py:242
+msgid "Technology"
+msgstr "Teknologi"
+
+#: lenovo_control/cli.py:186
+msgid "Time to full"
+msgstr "Waktu hingga penuh"
+
+#: lenovo_control/cli.py:186
+msgid "Time remaining"
+msgstr "Sisa waktu"
+
+#: lenovo_control/cli.py:195
+msgid "Unknown setting: {id}"
+msgstr "Pengaturan tidak dikenal: {id}"
+
+#: lenovo_control/cli.py:196
+msgid "Known settings: {ids}"
+msgstr "Pengaturan yang tersedia: {ids}"
+
+#: lenovo_control/cli.py:200
+msgid "{id} is not supported on this machine."
+msgstr "{id} tidak didukung di perangkat ini."
+
+#: lenovo_control/cli.py:226
+msgid "Restart the computer to apply this change."
+msgstr "Restart komputer untuk menerapkan perubahan ini."
+
+#: lenovo_control/cli.py:253 lenovo_control/features/base.py:84
+msgid "Expected on or off, got “{value}”."
+msgstr "Harus on atau off, bukan “{value}”."
+
+#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:469
+msgid "Model"
+msgstr "Model"
+
+#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:469
+msgid "Machine type"
+msgstr "Tipe mesin"
+
+#: lenovo_control/cli.py:277
+msgid "BIOS"
+msgstr "BIOS"
+
+#: lenovo_control/cli.py:277 lenovo_control/gui/pages.py:472
+msgid "EC firmware"
+msgstr "Firmware EC"
+
+#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:480
+msgid "Operating system"
+msgstr "Sistem operasi"
+
+#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:480
+msgid "Kernel"
+msgstr "Kernel"
+
+#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:481
+msgid "Processor"
+msgstr "Prosesor"
+
+#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:482
+msgid "Memory"
+msgstr "Memori"
+
+#: lenovo_control/cli.py:282
+msgid "sleeping"
+msgstr "tidur"
+
+#: lenovo_control/cli.py:282
+msgid "active"
+msgstr "aktif"
+
+#: lenovo_control/cli.py:291
+msgid "Control Lenovo laptop hardware features on Linux."
+msgstr "Atur fitur perangkat keras laptop Lenovo di Linux."
+
+#: lenovo_control/cli.py:293
+msgid "use a simulated laptop instead of the real hardware"
+msgstr "pakai laptop simulasi, bukan perangkat keras asli"
+
+#: lenovo_control/cli.py:295
+msgid "simulated laptop to use: {names}"
+msgstr "laptop simulasi yang dipakai: {names}"
+
+#: lenovo_control/cli.py:296
+msgid "rebuild the simulated laptop"
+msgstr "buat ulang laptop simulasi"
+
+#: lenovo_control/cli.py:297
+msgid "interface language, e.g. en or id"
+msgstr "bahasa antarmuka, misalnya en atau id"
+
+#: lenovo_control/cli.py:298
+msgid "disable colors"
+msgstr "matikan warna"
+
+#: lenovo_control/cli.py:301
+msgid "overview of the battery and all settings"
+msgstr "ringkasan baterai dan semua pengaturan"
+
+#: lenovo_control/cli.py:303
+msgid "list settings with their ids and accepted values"
+msgstr "daftar pengaturan beserta id dan nilai yang diterima"
+
+#: lenovo_control/cli.py:305
+msgid "detailed battery health"
+msgstr "kesehatan baterai secara rinci"
+
+#: lenovo_control/cli.py:307
+msgid "device and system information"
+msgstr "informasi perangkat dan sistem"
+
+#: lenovo_control/cli.py:308
+msgid "print one setting"
+msgstr "tampilkan satu pengaturan"
+
+#: lenovo_control/cli.py:310
+msgid "change one setting"
+msgstr "ubah satu pengaturan"
+
+#: lenovo_control/cli.py:313
+msgid "check drivers and conflicts"
+msgstr "periksa driver dan konflik"
+
+#: lenovo_control/cli.py:314
+msgid "print a full report for bug reports"
+msgstr "cetak laporan lengkap untuk laporan bug"
+
+#: lenovo_control/cli.py:316
+msgid "shortcut for {id}"
+msgstr "pintasan untuk {id}"
+
+#: lenovo_control/cli.py:333
+msgid "unknown demo profile {name}"
+msgstr "profil demo tidak dikenal: {name}"
+
+#: lenovo_control/cli.py:37 lenovo_control/cli.py:120 lenovo_control/cli.py:172
+msgid "Battery"
+msgstr "Baterai"
+
+#: lenovo_control/cli.py:38 lenovo_control/features/power.py:24 lenovo_control/gui/pages.py:355
+msgid "Performance"
+msgstr "Performa"
+
+#: lenovo_control/cli.py:39 lenovo_control/cli.py:283 lenovo_control/gui/pages.py:369
+msgid "Graphics"
+msgstr "Grafis"
+
+#: lenovo_control/cli.py:40
+msgid "Keyboard & touchpad"
+msgstr "Keyboard & touchpad"
+
+#: lenovo_control/cli.py:41 lenovo_control/gui/pages.py:412 lenovo_control/gui/pages.py:434
+msgid "Devices"
+msgstr "Perangkat"
+
+#: lenovo_control/device.py:68
+msgid "Unknown device"
+msgstr "Perangkat tidak dikenal"
+
+#: lenovo_control/doctor.py:100
+msgid "Try: sudo modprobe ideapad_laptop"
+msgstr "Coba: sudo modprobe ideapad_laptop"
+
+#: lenovo_control/doctor.py:102 lenovo_control/doctor.py:108
+msgid "No battery charge control found"
+msgstr "Kontrol pengisian baterai tidak ditemukan"
+
+#: lenovo_control/doctor.py:103
+msgid "Your firmware may not offer Conservation mode to Linux."
+msgstr "Firmware laptop ini mungkin tidak menyediakan Mode Konservasi untuk Linux."
+
+#: lenovo_control/doctor.py:105
+msgid "The thinkpad_acpi driver is not loaded"
+msgstr "Driver thinkpad_acpi belum dimuat"
+
+#: lenovo_control/doctor.py:106
+msgid "Try: sudo modprobe thinkpad_acpi"
+msgstr "Coba: sudo modprobe thinkpad_acpi"
+
+#: lenovo_control/doctor.py:110
+msgid "No battery found"
+msgstr "Baterai tidak ditemukan"
+
+#: lenovo_control/doctor.py:113
+msgid "Power modes are supported"
+msgstr "Mode daya didukung"
+
+#: lenovo_control/doctor.py:115
+msgid "No power mode interface found"
+msgstr "Antarmuka mode daya tidak ditemukan"
+
+#: lenovo_control/doctor.py:116
+msgid "Install power-profiles-daemon or check the platform_profile driver."
+msgstr "Pasang power-profiles-daemon atau periksa driver platform_profile."
+
+#: lenovo_control/doctor.py:119
+msgid "Custom fan curves are not managed here"
+msgstr "Kurva kipas kustom tidak diatur di sini"
+
+#: lenovo_control/doctor.py:120
+msgid "For fan curves on Legion/LOQ see the LenovoLegionLinux project."
+msgstr "Untuk kurva kipas di Legion/LOQ, lihat proyek LenovoLegionLinux."
+
+#: lenovo_control/doctor.py:125
+msgid "TLP also controls battery charging"
+msgstr "TLP juga mengatur pengisian baterai"
+
+#: lenovo_control/doctor.py:126
+msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
+msgstr "Hapus pengaturan TLP ini atau biarkan satu aplikasi saja yang mengatur pengisian: {lines}"
+
+#: lenovo_control/doctor.py:129
+msgid "GNOME “Preserve Battery Health” is on"
+msgstr "“Preserve Battery Health” di GNOME sedang aktif"
+
+#: lenovo_control/doctor.py:130
+msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
+msgstr "UPower menerapkannya saat startup. Itu aman untuk Mode Konservasi, tapi kalau kamu memilih Standar atau Pengisian Cepat di sini, matikan opsi itu di Settings → Power."
+
+#: lenovo_control/doctor.py:134
+msgid "Battery extensions may fight over the same setting"
+msgstr "Ekstensi baterai lain bisa berebut pengaturan yang sama"
+
+#: lenovo_control/doctor.py:136
+msgid "TLP and power-profiles-daemon are both running"
+msgstr "TLP dan power-profiles-daemon berjalan bersamaan"
+
+#: lenovo_control/doctor.py:137
+msgid "They override each other. Keep only one of them enabled."
+msgstr "Keduanya saling menimpa. Aktifkan salah satu saja."
+
+#: lenovo_control/doctor.py:139
+msgid "pkexec is missing"
+msgstr "pkexec tidak ada"
+
+#: lenovo_control/doctor.py:139
+msgid "Install the pkexec / polkit package."
+msgstr "Pasang paket pkexec / polkit."
+
+#: lenovo_control/doctor.py:141
+msgid "Helper not found"
+msgstr "Helper tidak ditemukan"
+
+#: lenovo_control/doctor.py:143
+msgid "acpi_call is loaded"
+msgstr "acpi_call sedang dimuat"
+
+#: lenovo_control/doctor.py:144
+msgid "It is not needed: everything here uses official kernel interfaces."
+msgstr "Modul ini tidak diperlukan: semua fitur di sini memakai antarmuka resmi kernel."
+
+#: lenovo_control/doctor.py:74
+msgid "Lenovo laptop detected"
+msgstr "Laptop Lenovo terdeteksi"
+
+#: lenovo_control/doctor.py:76
+msgid "This is not a Lenovo laptop"
+msgstr "Ini bukan laptop Lenovo"
+
+#: lenovo_control/doctor.py:77
+msgid "Generic Linux interfaces will still be used where available."
+msgstr "Antarmuka Linux standar tetap dipakai jika tersedia."
+
+#: lenovo_control/doctor.py:80
+msgid "Kernel {version}"
+msgstr "Kernel {version}"
+
+#: lenovo_control/doctor.py:85
+msgid "Battery charging mode is supported"
+msgstr "Mode pengisian baterai didukung"
+
+#: lenovo_control/doctor.py:88
+msgid "Rapid Charge needs Linux 6.19 or newer"
+msgstr "Pengisian Cepat butuh Linux 6.19 atau lebih baru"
+
+#: lenovo_control/doctor.py:90
+msgid "This model does not report Rapid Charge support"
+msgstr "Model ini tidak melaporkan dukungan Pengisian Cepat"
+
+#: lenovo_control/doctor.py:92
+msgid "Using the legacy conservation_mode interface"
+msgstr "Memakai antarmuka lama conservation_mode"
+
+#: lenovo_control/doctor.py:93
+msgid "Linux 6.17 and newer use the standard charge_types interface instead."
+msgstr "Linux 6.17 ke atas memakai antarmuka standar charge_types."
+
+#: lenovo_control/doctor.py:95
+msgid "Battery charge thresholds are supported"
+msgstr "Batas pengisian baterai didukung"
+
+#: lenovo_control/doctor.py:99
+msgid "The ideapad_laptop driver is not loaded"
+msgstr "Driver ideapad_laptop belum dimuat"
+
+#: lenovo_control/features/base.py:102
+msgid "Expected a number between {low} and {high}."
+msgstr "Harus angka antara {low} dan {high}."
+
+#: lenovo_control/features/base.py:115 lenovo_control/features/devices.py:185 lenovo_control/features/devices.py:104
+msgid "On"
+msgstr "Aktif"
+
+#: lenovo_control/features/base.py:115 lenovo_control/features/devices.py:186 lenovo_control/features/devices.py:104
+msgid "Off"
+msgstr "Mati"
+
+#: lenovo_control/features/base.py:94
+msgid "Expected one of: {values}."
+msgstr "Harus salah satu dari: {values}."
+
+#: lenovo_control/features/base.py:99
+msgid "Expected a whole number."
+msgstr "Harus bilangan bulat."
+
+#: lenovo_control/features/battery.py:142
+msgid "Charge thresholds"
+msgstr "Batas pengisian"
+
+#: lenovo_control/features/battery.py:143
+msgid "Start charging below the first value and stop at the second."
+msgstr "Mulai mengisi di bawah nilai pertama dan berhenti di nilai kedua."
+
+#: lenovo_control/features/battery.py:192 lenovo_control/features/battery.py:187
+msgid "Expected STOP or START-STOP, for example 80 or 75-80."
+msgstr "Harus BERHENTI atau MULAI-BERHENTI, misalnya 80 atau 75-80."
+
+#: lenovo_control/features/battery.py:194
+msgid "The stop threshold must be between 1 and 100."
+msgstr "Batas berhenti harus antara 1 dan 100."
+
+#: lenovo_control/features/battery.py:197
+msgid "The start threshold must be lower than the stop threshold."
+msgstr "Batas mulai harus lebih rendah dari batas berhenti."
+
+#: lenovo_control/features/battery.py:215
+msgid "Stop at {end}%"
+msgstr "Berhenti di {end}%"
+
+#: lenovo_control/features/battery.py:216
+msgid "Start at {start}%, stop at {end}%"
+msgstr "Mulai di {start}%, berhenti di {end}%"
+
+#: lenovo_control/features/battery.py:235
+msgid "Automatic"
+msgstr "Otomatis"
+
+#: lenovo_control/features/battery.py:235
+msgid "Normal charging."
+msgstr "Pengisian normal."
+
+#: lenovo_control/features/battery.py:236
+msgid "Pause charging"
+msgstr "Jeda pengisian"
+
+#: lenovo_control/features/battery.py:236
+msgid "Do not charge even when plugged in."
+msgstr "Tidak mengisi walaupun adaptor tercolok."
+
+#: lenovo_control/features/battery.py:237
+msgid "Discharge on adapter"
+msgstr "Kosongkan saat tercolok"
+
+#: lenovo_control/features/battery.py:237
+msgid "Run from the battery even when plugged in (for calibration)."
+msgstr "Pakai daya baterai walaupun adaptor tercolok (untuk kalibrasi)."
+
+#: lenovo_control/features/battery.py:245
+msgid "Charge behaviour"
+msgstr "Perilaku pengisian"
+
+#: lenovo_control/features/battery.py:246
+msgid "Temporary override. Resets to automatic after a reboot."
+msgstr "Pengaturan sementara. Kembali ke otomatis setelah restart."
+
+#: lenovo_control/features/battery.py:32 lenovo_control/features/devices.py:65
+msgid "Standard"
+msgstr "Standar"
+
+#: lenovo_control/features/battery.py:32
+msgid "Charges the battery to 100%."
+msgstr "Mengisi baterai sampai 100%."
+
+#: lenovo_control/features/battery.py:34 lenovo_control/gui/pages.py:176
+msgid "Conservation mode"
+msgstr "Mode Konservasi"
+
+#: lenovo_control/features/battery.py:35
+msgid "Stops charging at about 60–80% (depends on the model) while plugged in. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
+msgstr "Berhenti mengisi di sekitar 60–80% (tergantung model) selama adaptor tercolok. Setelah itu laptop mengambil daya langsung dari adaptor dan baterai hanya beristirahat. Paling cocok kalau charger terpasang seharian."
+
+#: lenovo_control/features/battery.py:39 lenovo_control/gui/pages.py:183
+msgid "Rapid Charge"
+msgstr "Pengisian Cepat"
+
+#: lenovo_control/features/battery.py:39
+msgid "Charges faster with higher power. More heat; use it only when you need it."
+msgstr "Mengisi lebih cepat dengan daya lebih besar. Lebih panas; pakai hanya saat perlu."
+
+#: lenovo_control/features/battery.py:40
+msgid "Adaptive"
+msgstr "Adaptif"
+
+#: lenovo_control/features/battery.py:40
+msgid "Firmware decides how to charge based on your usage."
+msgstr "Firmware menentukan cara mengisi berdasarkan pola pemakaianmu."
+
+#: lenovo_control/features/battery.py:41 lenovo_control/features/power.py:26
+msgid "Custom"
+msgstr "Kustom"
+
+#: lenovo_control/features/battery.py:41
+msgid "Uses the start/stop thresholds below."
+msgstr "Memakai batas mulai/berhenti di bawah."
+
+#: lenovo_control/features/battery.py:42
+msgid "Trickle"
+msgstr "Trickle"
+
+#: lenovo_control/features/battery.py:42
+msgid "Very slow charging."
+msgstr "Pengisian sangat lambat."
+
+#: lenovo_control/features/battery.py:43
+msgid "Bypass"
+msgstr "Bypass"
+
+#: lenovo_control/features/battery.py:43
+msgid "The adapter powers the laptop directly."
+msgstr "Adaptor memberi daya langsung ke laptop."
+
+#: lenovo_control/features/battery.py:68
+msgid "Charging mode"
+msgstr "Mode pengisian"
+
+#: lenovo_control/features/battery.py:69
+msgid "How the battery charges while the adapter is connected."
+msgstr "Cara baterai diisi saat adaptor terhubung."
+
+#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+msgid "Low"
+msgstr "Redup"
+
+#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+msgid "High"
+msgstr "Terang"
+
+#: lenovo_control/features/devices.py:108
+msgid "Medium"
+msgstr "Sedang"
+
+#: lenovo_control/features/devices.py:118
+msgid "Keyboard backlight"
+msgstr "Lampu keyboard"
+
+#: lenovo_control/features/devices.py:119
+msgid "Fn+Space changes it from the keyboard."
+msgstr "Bisa juga diubah dengan Fn+Spasi."
+
+#: lenovo_control/features/devices.py:187
+msgid "Off when a mouse is connected"
+msgstr "Mati saat mouse terhubung"
+
+#: lenovo_control/features/devices.py:201
+msgid "Applies to your GNOME session."
+msgstr "Berlaku untuk sesi GNOME kamu."
+
+#: lenovo_control/features/devices.py:21
+msgid "Fn Lock"
+msgstr "Fn Lock"
+
+#: lenovo_control/features/devices.py:22
+msgid "Same as Fn+Esc: swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr "Sama dengan Fn+Esc: menukar baris F1–F12 antara tombol pintas dan tombol fungsi standar."
+
+#: lenovo_control/features/devices.py:234
+msgid "Mute microphone"
+msgstr "Bisukan mikrofon"
+
+#: lenovo_control/features/devices.py:235
+msgid "Mutes the default input device (PipeWire or PulseAudio)."
+msgstr "Membisukan perangkat input utama (PipeWire atau PulseAudio)."
+
+#: lenovo_control/features/devices.py:32
+msgid "Always-on USB"
+msgstr "USB Selalu Aktif"
+
+#: lenovo_control/features/devices.py:33
+msgid "Keep charging phones and other gadgets from the USB port while the laptop sleeps or is off."
+msgstr "Tetap mengisi HP dan gawai lain dari port USB saat laptop tidur atau mati."
+
+#: lenovo_control/features/devices.py:44
+msgid "Camera"
+msgstr "Kamera"
+
+#: lenovo_control/features/devices.py:45
+msgid "Switch the built-in webcam on or off at the hardware level."
+msgstr "Nyalakan atau matikan webcam bawaan langsung di tingkat perangkat keras."
+
+#: lenovo_control/features/devices.py:55 lenovo_control/features/devices.py:200 lenovo_control/gui/pages.py:416
+msgid "Touchpad"
+msgstr "Touchpad"
+
+#: lenovo_control/features/devices.py:56
+msgid "Enable or disable the touchpad in the embedded controller."
+msgstr "Aktifkan atau nonaktifkan touchpad lewat embedded controller."
+
+#: lenovo_control/features/devices.py:64
+msgid "Super silent"
+msgstr "Super senyap"
+
+#: lenovo_control/features/devices.py:64
+msgid "Lowest fan speed."
+msgstr "Kecepatan kipas paling rendah."
+
+#: lenovo_control/features/devices.py:65
+msgid "Default fan behaviour."
+msgstr "Perilaku kipas bawaan."
+
+#: lenovo_control/features/devices.py:66
+msgid "Dust cleaning"
+msgstr "Pembersihan debu"
+
+#: lenovo_control/features/devices.py:66
+msgid "Spins the fans up briefly to blow out dust."
+msgstr "Memutar kipas kencang sebentar untuk meniup debu."
+
+#: lenovo_control/features/devices.py:67
+msgid "Efficient thermal dissipation"
+msgstr "Pendinginan efisien"
+
+#: lenovo_control/features/devices.py:67
+msgid "Higher fan speed for better cooling."
+msgstr "Kipas lebih kencang untuk pendinginan lebih baik."
+
+#: lenovo_control/features/devices.py:75
+msgid "Fan mode"
+msgstr "Mode kipas"
+
+#: lenovo_control/features/devices.py:76
+msgid "Available on older IdeaPad models. Newer ones use the power mode instead."
+msgstr "Tersedia di model IdeaPad lama. Model baru memakai mode daya."
+
+#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+msgid "Hybrid (on demand)"
+msgstr "Hybrid (sesuai kebutuhan)"
+
+#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+msgid "Integrated GPU drives the desktop; the NVIDIA GPU wakes up only for apps that ask for it. Recommended."
+msgstr "GPU terintegrasi menjalankan desktop; GPU NVIDIA hanya bangun untuk aplikasi yang memintanya. Direkomendasikan."
+
+#: lenovo_control/features/graphics.py:20
+msgid "NVIDIA always on"
+msgstr "NVIDIA selalu aktif"
+
+#: lenovo_control/features/graphics.py:20
+msgid "Everything renders on the NVIDIA GPU. Fastest, shortest battery life."
+msgstr "Semua dirender di GPU NVIDIA. Paling cepat, baterai paling boros."
+
+#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+msgid "Integrated only"
+msgstr "Hanya terintegrasi"
+
+#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+msgid "The NVIDIA driver is not loaded at all. Longest battery life."
+msgstr "Driver NVIDIA tidak dimuat sama sekali. Baterai paling awet."
+
+#: lenovo_control/features/graphics.py:35
+msgid "GPU mode"
+msgstr "Mode GPU"
+
+#: lenovo_control/features/graphics.py:36
+msgid "Takes effect after you restart the computer."
+msgstr "Berlaku setelah komputer di-restart."
+
+#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+msgid "Quiet"
+msgstr "Senyap"
+
+#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+msgid "Lowest fan noise and power draw. Best on battery."
+msgstr "Kipas paling pelan dan konsumsi daya paling kecil. Terbaik saat memakai baterai."
+
+#: lenovo_control/features/power.py:21
+msgid "Cool"
+msgstr "Sejuk"
+
+#: lenovo_control/features/power.py:21
+msgid "Keeps the surface temperature low."
+msgstr "Menjaga suhu permukaan tetap rendah."
+
+#: lenovo_control/features/power.py:22 lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Balanced"
+msgstr "Seimbang"
+
+#: lenovo_control/features/power.py:22
+msgid "Intelligent cooling: adapts performance and fan speed to what you are doing."
+msgstr "Pendinginan cerdas: menyesuaikan performa dan kecepatan kipas dengan aktivitasmu."
+
+#: lenovo_control/features/power.py:23
+msgid "Balanced performance"
+msgstr "Seimbang-performa"
+
+#: lenovo_control/features/power.py:23
+msgid "Leans towards performance while staying reasonably quiet."
+msgstr "Condong ke performa tapi tetap cukup senyap."
+
+#: lenovo_control/features/power.py:24
+msgid "Maximum CPU and GPU power with faster fans. Best when plugged in."
+msgstr "Daya CPU dan GPU maksimal dengan kipas lebih kencang. Terbaik saat adaptor tercolok."
+
+#: lenovo_control/features/power.py:25
+msgid "Maximum power"
+msgstr "Daya maksimum"
+
+#: lenovo_control/features/power.py:25
+msgid "Highest power limits. Can be very loud."
+msgstr "Batas daya tertinggi. Bisa sangat bising."
+
+#: lenovo_control/features/power.py:26
+msgid "Uses limits configured by firmware or another tool."
+msgstr "Memakai batas yang diatur firmware atau aplikasi lain."
+
+#: lenovo_control/features/power.py:53 lenovo_control/gui/pages.py:147 lenovo_control/gui/pages.py:363
+msgid "Power mode"
+msgstr "Mode daya"
+
+#: lenovo_control/features/power.py:54
+msgid "Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models."
+msgstr "Di banyak model IdeaPad, Legion, dan LOQ juga bisa diganti dengan Fn+Q."
+
+#: lenovo_control/gui/app.py:65
+msgid "Lenovo Control contributors"
+msgstr "Kontributor Lenovo Control"
+
+#: lenovo_control/gui/app.py:66
+msgid "Battery, power and device settings for Lenovo laptops on Linux. Not affiliated with Lenovo."
+msgstr "Pengaturan baterai, daya, dan perangkat untuk laptop Lenovo di Linux. Tidak berafiliasi dengan Lenovo."
+
+#: lenovo_control/gui/controller.py:137
+msgid "Unexpected error: {error}"
+msgstr "Kesalahan tak terduga: {error}"
+
+#: lenovo_control/gui/controller.py:161
+msgid "Could not start pkexec: {error}"
+msgstr "Gagal menjalankan pkexec: {error}"
+
+#: lenovo_control/gui/pages.py:138
+msgid "Cycles"
+msgstr "Siklus"
+
+#: lenovo_control/gui/pages.py:156
+msgid "Not available on this device."
+msgstr "Tidak tersedia di perangkat ini."
+
+#: lenovo_control/gui/pages.py:171
+msgid "Quick settings"
+msgstr "Pengaturan cepat"
+
+#: lenovo_control/gui/pages.py:177
+msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
+msgstr "Jaga baterai di sekitar 60–80% selama adaptor tercolok. Direkomendasikan kalau charger terpasang seharian."
+
+#: lenovo_control/gui/pages.py:184
+msgid "Charge faster when you are in a hurry."
+msgstr "Mengisi lebih cepat saat kamu sedang buru-buru."
+
+#: lenovo_control/gui/pages.py:219
+msgid "Limit {end}%"
+msgstr "Batas {end}%"
+
+#: lenovo_control/gui/pages.py:229 lenovo_control/gui/pages.py:405
+msgid "Sleeping"
+msgstr "Tidur"
+
+#: lenovo_control/gui/pages.py:231 lenovo_control/gui/pages.py:407
+msgid "Active"
+msgstr "Aktif"
+
+#: lenovo_control/gui/pages.py:241
+msgid "Time estimate"
+msgstr "Perkiraan waktu"
+
+#: lenovo_control/gui/pages.py:242
+msgid "Manufacturer and model"
+msgstr "Produsen dan model"
+
+#: lenovo_control/gui/pages.py:264
+msgid "No charge control was found. See System → Diagnostics."
+msgstr "Kontrol pengisian tidak ditemukan. Lihat Sistem → Diagnostik."
+
+#: lenovo_control/gui/pages.py:268
+msgid "Battery health"
+msgstr "Kesehatan baterai"
+
+#: lenovo_control/gui/pages.py:282
+msgid "Power adapter"
+msgstr "Adaptor daya"
+
+#: lenovo_control/gui/pages.py:289
+msgid "Startup"
+msgstr "Saat startup"
+
+#: lenovo_control/gui/pages.py:291
+msgid "Re-apply battery settings after restart"
+msgstr "Terapkan ulang pengaturan baterai setelah restart"
+
+#: lenovo_control/gui/pages.py:292
+msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
+msgstr "Kebanyakan firmware Lenovo sudah mengingatnya; ini hanya pengaman tambahan."
+
+#: lenovo_control/gui/pages.py:327 lenovo_control/gui/pages.py:333
+msgid "Not reported"
+msgstr "Tidak dilaporkan"
+
+#: lenovo_control/gui/pages.py:338
+msgid "{time} until full"
+msgstr "{time} lagi hingga penuh"
+
+#: lenovo_control/gui/pages.py:338
+msgid "{time} remaining"
+msgstr "sisa {time}"
+
+#: lenovo_control/gui/pages.py:346
+msgid "Connected"
+msgstr "Terhubung"
+
+#: lenovo_control/gui/pages.py:346
+msgid "Not connected"
+msgstr "Tidak terhubung"
+
+#: lenovo_control/gui/pages.py:363
+msgid "No power mode interface was found."
+msgstr "Antarmuka mode daya tidak ditemukan."
+
+#: lenovo_control/gui/pages.py:370
+msgid "A sleeping discrete GPU uses almost no power. In GNOME, right-click an app and choose “Launch using Discrete Graphics Card” to run it on the dedicated GPU."
+msgstr "GPU diskrit yang sedang tidur hampir tidak memakai daya. Di GNOME, klik kanan sebuah aplikasi lalu pilih “Launch using Discrete Graphics Card” untuk menjalankannya di GPU dedicated."
+
+#: lenovo_control/gui/pages.py:391
+msgid "Integrated"
+msgstr "Terintegrasi"
+
+#: lenovo_control/gui/pages.py:391
+msgid "Discrete"
+msgstr "Diskrit"
+
+#: lenovo_control/gui/pages.py:392
+msgid "no driver"
+msgstr "tanpa driver"
+
+#: lenovo_control/gui/pages.py:400
+msgid "{pct:.0f}% busy"
+msgstr "{pct:.0f}% sibuk"
+
+#: lenovo_control/gui/pages.py:415
+msgid "Keyboard"
+msgstr "Keyboard"
+
+#: lenovo_control/gui/pages.py:417
+msgid "Power and ports"
+msgstr "Daya dan port"
+
+#: lenovo_control/gui/pages.py:418
+msgid "Privacy"
+msgstr "Privasi"
+
+#: lenovo_control/gui/pages.py:419
+msgid "Cooling"
+msgstr "Pendinginan"
+
+#: lenovo_control/gui/pages.py:434
+msgid "No device controls were found on this laptop."
+msgstr "Tidak ada kontrol perangkat yang ditemukan di laptop ini."
+
+#: lenovo_control/gui/pages.py:463 lenovo_control/gui/themes.py:30
+msgid "System"
+msgstr "Sistem"
+
+#: lenovo_control/gui/pages.py:467
+msgid "This device"
+msgstr "Perangkat ini"
+
+#: lenovo_control/gui/pages.py:470
+msgid "Manufacturer"
+msgstr "Produsen"
+
+#: lenovo_control/gui/pages.py:471
+msgid "BIOS version"
+msgstr "Versi BIOS"
+
+#: lenovo_control/gui/pages.py:471
+msgid "BIOS date"
+msgstr "Tanggal BIOS"
+
+#: lenovo_control/gui/pages.py:477
+msgid "Software"
+msgstr "Perangkat lunak"
+
+#: lenovo_control/gui/pages.py:480
+msgid "Desktop"
+msgstr "Desktop"
+
+#: lenovo_control/gui/pages.py:481
+msgid "{cpu} ({threads} threads)"
+msgstr "{cpu} ({threads} thread)"
+
+#: lenovo_control/gui/pages.py:485
+msgid "Drivers in use"
+msgstr "Driver yang dipakai"
+
+#: lenovo_control/gui/pages.py:485
+msgid "None of the known drivers"
+msgstr "Tidak ada driver yang dikenal"
+
+#: lenovo_control/gui/pages.py:492
+msgid "Firmware updates"
+msgstr "Pembaruan firmware"
+
+#: lenovo_control/gui/pages.py:493
+msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
+msgstr "Diperiksa lewat fwupd dan LVFS. Kalau modelmu tidak ada di sana, ambil pembaruan BIOS dari situs dukungan Lenovo."
+
+#: lenovo_control/gui/pages.py:495 lenovo_control/gui/pages.py:526
+msgid "Check now"
+msgstr "Periksa sekarang"
+
+#: lenovo_control/gui/pages.py:501
+msgid "Diagnostics"
+msgstr "Diagnostik"
+
+#: lenovo_control/gui/pages.py:503
+msgid "Run again"
+msgstr "Jalankan lagi"
+
+#: lenovo_control/gui/pages.py:506
+msgid "Copy report"
+msgstr "Salin laporan"
+
+#: lenovo_control/gui/pages.py:522
+msgid "Checking…"
+msgstr "Memeriksa…"
+
+#: lenovo_control/gui/pages.py:530
+msgid "fwupd is not installed"
+msgstr "fwupd belum terpasang"
+
+#: lenovo_control/gui/pages.py:530
+msgid "Install the fwupd package to check for updates."
+msgstr "Pasang paket fwupd untuk memeriksa pembaruan."
+
+#: lenovo_control/gui/pages.py:532
+msgid "No firmware updates available"
+msgstr "Tidak ada pembaruan firmware"
+
+#: lenovo_control/gui/pages.py:537
+msgid "{current} → {new}"
+msgstr "{current} → {new}"
+
+#: lenovo_control/gui/pages.py:542
+msgid "Install with GNOME Software, GNOME Firmware or: sudo fwupdmgr update"
+msgstr "Pasang lewat GNOME Software, GNOME Firmware, atau: sudo fwupdmgr update"
+
+#: lenovo_control/gui/pages.py:571
+msgid "Report copied to the clipboard."
+msgstr "Laporan disalin ke clipboard."
+
+#: lenovo_control/gui/pages.py:578
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: lenovo_control/gui/pages.py:580
+msgid "Follow system"
+msgstr "Ikuti sistem"
+
+#: lenovo_control/gui/pages.py:580
+msgid "Light"
+msgstr "Terang"
+
+#: lenovo_control/gui/pages.py:580
+msgid "Dark"
+msgstr "Gelap"
+
+#: lenovo_control/gui/pages.py:585
+msgid "Theme"
+msgstr "Tema"
+
+#: lenovo_control/gui/pages.py:585
+msgid "Pick a look. Full themes also set light or dark."
+msgstr "Pilih tampilan. Tema penuh juga menentukan mode terang atau gelap."
+
+#: lenovo_control/gui/pages.py:604
+msgid "Appearance"
+msgstr "Tampilan"
+
+#: lenovo_control/gui/pages.py:605
+msgid "Style"
+msgstr "Gaya"
+
+#: lenovo_control/gui/pages.py:611
+msgid "Language"
+msgstr "Bahasa"
+
+#: lenovo_control/gui/pages.py:613
+msgid "System default"
+msgstr "Bawaan sistem"
+
+#: lenovo_control/gui/pages.py:614
+msgid "Interface language"
+msgstr "Bahasa antarmuka"
+
+#: lenovo_control/gui/pages.py:614
+msgid "Applies the next time you open the app."
+msgstr "Berlaku saat aplikasi dibuka lagi."
+
+#: lenovo_control/gui/pages.py:620
+msgid "About"
+msgstr "Tentang"
+
+#: lenovo_control/gui/pages.py:621
+msgid "Lenovo Control is a community project"
+msgstr "Lenovo Control adalah proyek komunitas"
+
+#: lenovo_control/gui/pages.py:622
+msgid "Not affiliated with or endorsed by Lenovo. It only uses standard Linux kernel interfaces; nothing is installed in your firmware."
+msgstr "Tidak berafiliasi dengan atau didukung oleh Lenovo. Aplikasi ini hanya memakai antarmuka standar kernel Linux; tidak ada yang dipasang ke firmware laptopmu."
+
+#: lenovo_control/gui/pages.py:637
+msgid "Set by the selected theme"
+msgstr "Ditentukan oleh tema yang dipilih"
+
+#: lenovo_control/gui/pages.py:664
+msgid "Language saved. Reopen the app to apply it."
+msgstr "Bahasa disimpan. Buka ulang aplikasi untuk menerapkannya."
+
+#: lenovo_control/gui/pages.py:80
+msgid "My device"
+msgstr "Perangkatku"
+
+#: lenovo_control/gui/pages.py:97
+msgid "Machine type {mt}"
+msgstr "Tipe mesin {mt}"
+
+#: lenovo_control/gui/themes.py:31
+msgid "Crimson"
+msgstr "Merah Tua"
+
+#: lenovo_control/gui/themes.py:32
+msgid "Ocean"
+msgstr "Samudra"
+
+#: lenovo_control/gui/themes.py:33
+msgid "Forest"
+msgstr "Hutan"
+
+#: lenovo_control/gui/themes.py:34
+msgid "Sunset"
+msgstr "Senja"
+
+#: lenovo_control/gui/themes.py:35
+msgid "Midnight"
+msgstr "Tengah Malam"
+
+#: lenovo_control/gui/themes.py:44
+msgid "Latte"
+msgstr "Latte"
+
+#: lenovo_control/gui/widgets.py:166
+msgid "Start charging below"
+msgstr "Mulai mengisi di bawah"
+
+#: lenovo_control/gui/widgets.py:170
+msgid "Stop charging at"
+msgstr "Berhenti mengisi di"
+
+#: lenovo_control/gui/widgets.py:171 lenovo_control/gui/widgets.py:167
+msgid "Percent"
+msgstr "Persen"
+
+#: lenovo_control/gui/widgets.py:174
+msgid "Presets"
+msgstr "Preset"
+
+#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Longest lifespan"
+msgstr "Umur terpanjang"
+
+#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Full capacity"
+msgstr "Kapasitas penuh"
+
+#: lenovo_control/gui/widgets.py:186
+msgid "Apply thresholds"
+msgstr "Terapkan batas"
+
+#: lenovo_control/gui/widgets.py:187
+msgid "Apply"
+msgstr "Terapkan"
+
+#: lenovo_control/gui/widgets.py:52
+msgid "Could not change this setting."
+msgstr "Pengaturan ini gagal diubah."
+
+#: lenovo_control/gui/widgets.py:54
+msgid "Saved. Restart the computer to apply it."
+msgstr "Tersimpan. Restart komputer untuk menerapkannya."
+
+#: lenovo_control/gui/window.py:49 lenovo_control/gui/window.py:45
+msgid "Refresh"
+msgstr "Muat ulang"
+
+#: lenovo_control/gui/window.py:50
+msgid "About Lenovo Control"
+msgstr "Tentang Lenovo Control"
+
+#: lenovo_control/gui/window.py:52
+msgid "Main menu"
+msgstr "Menu utama"
+
+#: lenovo_control/gui/window.py:56
+msgid "Demo mode: a simulated laptop. Nothing on this computer is changed."
+msgstr "Mode demo: laptop simulasi. Tidak ada yang diubah di komputer ini."
+
+#: lenovo_control/gui/window.py:60
+msgid "Loading…"
+msgstr "Memuat…"
+
+#: lenovo_control/privileged.py:58
+msgid "Authorization was cancelled."
+msgstr "Otorisasi dibatalkan."
+
+#: lenovo_control/privileged.py:60
+msgid "Not authorized to change hardware settings."
+msgstr "Tidak punya izin untuk mengubah pengaturan perangkat keras."
+
+#: lenovo_control/privileged.py:63
+msgid "The helper failed with exit code {code}."
+msgstr "Helper gagal dengan kode keluar {code}."
+
+#: lenovo_control/privileged.py:74
+msgid "The helper is not installed: {path}"
+msgstr "Helper belum terpasang: {path}"
+
+#: lenovo_control/summary.py:14
+msgid "{minutes} min"
+msgstr "{minutes} mnt"
+
+#: lenovo_control/summary.py:15
+msgid "{hours} h {minutes} min"
+msgstr "{hours} j {minutes} mnt"
+
+#: lenovo_control/summary.py:21
+msgid "No battery"
+msgstr "Tanpa baterai"
+
+#: lenovo_control/summary.py:21
+msgid "Running from the adapter."
+msgstr "Memakai daya dari adaptor."
+
+#: lenovo_control/summary.py:26
+msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
+msgstr "Mode Konservasi menahan baterai di batasnya. Laptop memakai daya langsung dari adaptor dan baterai sedang beristirahat."
+
+#: lenovo_control/summary.py:28 lenovo_control/summary.py:25
+msgid "Plugged in, not charging"
+msgstr "Tercolok, tidak mengisi"
+
+#: lenovo_control/summary.py:29
+msgid "The battery reached its charge limit. The laptop is running directly from the adapter."
+msgstr "Baterai sudah mencapai batas pengisian. Laptop memakai daya langsung dari adaptor."
+
+#: lenovo_control/summary.py:34
+msgid "About {time} until full."
+msgstr "Sekitar {time} lagi hingga penuh."
+
+#: lenovo_control/summary.py:36
+msgid "Rapid Charge is on."
+msgstr "Pengisian Cepat aktif."
+
+#: lenovo_control/summary.py:38
+msgid "Charging will stop at the conservation limit."
+msgstr "Pengisian akan berhenti di batas konservasi."
+
+#: lenovo_control/summary.py:41
+msgid "Fully charged"
+msgstr "Terisi penuh"
+
+#: lenovo_control/summary.py:41
+msgid "Running directly from the adapter."
+msgstr "Memakai daya langsung dari adaptor."
+
+#: lenovo_control/summary.py:44
+msgid "On battery"
+msgstr "Memakai baterai"
+
+#: lenovo_control/summary.py:44
+msgid "About {time} remaining."
+msgstr "Sekitar {time} tersisa."
+
+#: lenovo_control/summary.py:49 lenovo_control/summary.py:39 lenovo_control/gui/pages.py:264
+msgid "Charging"
+msgstr "Mengisi"
+
+#: lenovo_control/summary.py:49
+msgid "Discharging"
+msgstr "Memakai baterai"
+
+#: lenovo_control/summary.py:49
+msgid "Not charging"
+msgstr "Tidak mengisi"
+
+#: lenovo_control/summary.py:49
+msgid "Full"
+msgstr "Penuh"
+
+#: lenovo_control/summary.py:49 lenovo_control/summary.py:55 lenovo_control/features/base.py:113
+msgid "Unknown"
+msgstr "Tidak diketahui"
+
+#: lenovo_control/summary.py:52
+msgid "Good"
+msgstr "Baik"
+
+#: lenovo_control/summary.py:53
+msgid "Fair"
+msgstr "Cukup"
+
+#: lenovo_control/summary.py:54
+msgid "Worn"
+msgstr "Aus"
+
+#: lenovo_control/sysfs.py:117
+msgid "Permission denied. Administrator rights are required."
+msgstr "Akses ditolak. Diperlukan hak administrator."
+
+#: lenovo_control/sysfs.py:122
+msgid "This setting is no longer available (driver unloaded?)."
+msgstr "Pengaturan ini sudah tidak tersedia (driver dilepas?)."
+
+#: lenovo_control/sysfs.py:85
+msgid "The firmware rejected this value. It may not be supported on this model."
+msgstr "Firmware menolak nilai ini. Mungkin tidak didukung di model ini."

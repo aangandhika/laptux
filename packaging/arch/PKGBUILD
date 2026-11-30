@@ -1,0 +1,22 @@
+# Maintainer: Lenovo Control contributors
+# Build from a local checkout:  cd packaging/arch && makepkg -si
+pkgname=lenovo-control
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Battery conservation, power modes and device settings for Lenovo laptops (Vantage alternative)"
+arch=('any')
+license=('GPL-3.0-or-later')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit')
+makedepends=('make' 'gettext')
+optdepends=('power-profiles-daemon: power modes without root'
+            'fwupd: firmware update check'
+            'envycontrol: switch hybrid GPU mode')
+install=lenovo-control.install
+source=()
+
+package() {
+    cd "$startdir/../.."
+    make DESTDIR="$pkgdir" PREFIX=/usr install
+    install -Dm644 data/polkit/50-lenovo-control.rules \
+        "$pkgdir/usr/share/doc/$pkgname/examples/50-lenovo-control.rules"
+}

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Lenovo Control
+GenericName=Laptop Settings
+GenericName[id]=Pengaturan Laptop
+Comment=Battery conservation, power modes and device settings for Lenovo laptops
+Comment[id]=Mode konservasi baterai, mode daya, dan pengaturan perangkat untuk laptop Lenovo
+Exec=lenovo-control
+Icon=io.github.lenovocontrol.LenovoControl
+Terminal=false
+Categories=Settings;HardwareSettings;System;GTK;
+Keywords=battery;conservation;rapid;charge;threshold;vantage;lenovo;ideapad;legion;loq;yoga;thinkpad;thinkbook;power;fn;lock;baterai;konservasi;
+StartupNotify=true

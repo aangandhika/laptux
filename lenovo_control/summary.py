@@ -1,0 +1,60 @@
+"""Human-readable explanations shared by the CLI and the GUI."""
+
+from __future__ import annotations
+
+from .battery import BatteryInfo
+from .i18n import N_, _
+
+
+def format_duration(hours: float | None) -> str:
+    if hours is None:
+        return ""
+    minutes = int(round(hours * 60))
+    if minutes < 60:
+        return _("{minutes} min").format(minutes=minutes)
+    return _("{hours} h {minutes} min").format(hours=minutes // 60, minutes=minutes % 60)
+
+
+def battery_state(bat: BatteryInfo | None, ac: bool | None, charge_mode: str | None) -> tuple[str, str]:
+    """(headline, explanation) for the current battery state."""
+    if bat is None:
+        return _("No battery"), _("Running from the adapter.")
+    status = bat.status
+    if status == "Not charging" or (status == "Unknown" and ac):
+        if charge_mode == "conservation":
+            return (_("Plugged in, not charging"),
+                    _("Conservation mode is holding the battery at its limit. "
+                      "The laptop is running directly from the adapter and the battery is resting."))
+        return (_("Plugged in, not charging"),
+                _("The battery reached its charge limit. The laptop is running directly from the adapter."))
+    if status == "Charging":
+        detail = []
+        remaining = format_duration(bat.hours_remaining)
+        if remaining:
+            detail.append(_("About {time} until full.").format(time=remaining))
+        if charge_mode == "rapid":
+            detail.append(_("Rapid Charge is on."))
+        elif charge_mode == "conservation":
+            detail.append(_("Charging will stop at the conservation limit."))
+        return _("Charging"), " ".join(detail)
+    if status == "Full":
+        return _("Fully charged"), _("Running directly from the adapter.")
+    if status == "Discharging":
+        remaining = format_duration(bat.hours_remaining)
+        return _("On battery"), (_("About {time} remaining.").format(time=remaining) if remaining else "")
+    return _(status), ""
+
+
+# Kernel battery states, listed so they get translated.
+KERNEL_STATUSES = (N_("Charging"), N_("Discharging"), N_("Not charging"), N_("Full"), N_("Unknown"))
+
+HEALTH_TEXT = {
+    "good": N_("Good"),
+    "fair": N_("Fair"),
+    "poor": N_("Worn"),
+    "unknown": N_("Unknown"),
+}
+
+
+def health_label(bat: BatteryInfo) -> str:
+    return _(HEALTH_TEXT[bat.health_rating])
