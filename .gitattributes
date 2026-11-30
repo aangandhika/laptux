@@ -1,0 +1,6 @@
+# Keep LF line endings in the repository and in checkouts on every OS, so that
+# shell scripts, Makefile and .po files work when a Windows checkout is used.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.svg text eol=lf
