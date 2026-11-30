@@ -72,8 +72,12 @@ install_deps() {
 }
 
 refresh_caches() {
-    has gtk-update-icon-cache && gtk-update-icon-cache -q -t -f "$PREFIX/share/icons/hicolor" || true
-    has update-desktop-database && update-desktop-database -q "$PREFIX/share/applications" || true
+    if has gtk-update-icon-cache; then
+        gtk-update-icon-cache -q -t -f "$PREFIX/share/icons/hicolor" || true
+    fi
+    if has update-desktop-database; then
+        update-desktop-database -q "$PREFIX/share/applications" || true
+    fi
 }
 
 if [ "$UNINSTALL" -eq 1 ]; then
