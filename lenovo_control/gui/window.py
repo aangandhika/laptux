@@ -6,11 +6,12 @@ from gi.repository import Adw, Gio, GLib, Gtk
 
 from .. import APP_ID, APP_NAME, sysfs
 from ..i18n import _
-from . import prefs as ui_prefs
+from .. import prefs as ui_prefs
 from .controller import Controller
 from .pages import PAGES
 
 REFRESH_SECONDS = 3
+HIDDEN_REFRESH_EVERY = 10  # ticks: every 30 s while only the tray icon is shown
 
 
 class MainWindow(Adw.ApplicationWindow):
@@ -72,14 +73,19 @@ class MainWindow(Adw.ApplicationWindow):
         self.add_action(action)
         app.set_accels_for_action("win.refresh", ["F5", "<Control>r"])
 
+        self.connect("notify::visible", lambda *_a: self.is_visible() and self.pages and self._on_refreshed(self.controller))
         self.controller.connect("detected", self._on_detected)
         self.controller.connect("refreshed", self._on_refreshed)
         self.controller.detect()
+        self._ticks = 0
+        self._closed = False
         self._timer = GLib.timeout_add_seconds(REFRESH_SECONDS, self._tick)
         self.connect("close-request", self._on_close)
 
     # -- lifecycle -----------------------------------------------------------
     def _on_detected(self, _controller) -> None:
+        if self._closed:
+            return
         for page_class in PAGES:
             page = page_class(self)
             self.pages[page.page_id] = page
@@ -92,6 +98,7 @@ class MainWindow(Adw.ApplicationWindow):
             row.set_child(box)
             self.sidebar_list.append(row)
         self.show_page(self.start_page if self.start_page in self.pages else "dashboard")
+        self.get_application().refresh_tray(force=True)
 
     def show_page(self, page_id: str) -> None:
         index = list(self.pages).index(page_id)
@@ -109,20 +116,37 @@ class MainWindow(Adw.ApplicationWindow):
         app.prefs["last_page"] = page_id
 
     def _tick(self) -> bool:
+        if self._closed:
+            return False
+        self._ticks += 1
         if self.is_visible():
             self.controller.refresh()
+        elif self.get_application().tray is not None and self._ticks % HIDDEN_REFRESH_EVERY == 0:
+            self.controller.refresh()  # keep the tray menu reasonably fresh, but rarely
         return True
 
     def _on_refreshed(self, _controller) -> None:
-        for page in self.pages.values():
-            page.update()
+        if self._closed:
+            return
+        if self.is_visible():
+            for page in self.pages.values():
+                page.update()
+        self.get_application().refresh_tray()
 
     def _on_close(self, *_args) -> bool:
-        ui_prefs.save(self.get_application().prefs)
+        app = self.get_application()
+        ui_prefs.save(app.prefs)
+        if app.tray_active() and app.prefs.get("close_to_tray", "on") == "on":
+            self.set_visible(False)  # keep running in the tray; Quit is in the tray menu
+            return True
+        self.shutdown()
+        return False
+
+    def shutdown(self) -> None:
+        self._closed = True
         if self._timer:
             GLib.source_remove(self._timer)
             self._timer = 0
-        return False
 
     # -- used by pages ------------------------------------------------------
     def toast(self, message: str) -> None:

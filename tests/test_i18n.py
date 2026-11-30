@@ -31,19 +31,39 @@ class TranslationTest(unittest.TestCase):
         self.assertEqual(i18n._("Conservation mode"), "Mode Konservasi")
         self.assertEqual(i18n._("not a known string"), "not a known string")
 
-    def test_locale_detection(self):
+    def test_default_is_english_whatever_the_system_locale(self):
         old = dict(os.environ)
         try:
-            os.environ.pop("LANGUAGE", None)
-            os.environ.pop("LC_ALL", None)
-            os.environ.pop("LC_MESSAGES", None)
+            for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES"):
+                os.environ.pop(var, None)
             os.environ["LANG"] = "id_ID.UTF-8"
+            self.assertEqual(i18n.setup(None), "en")
+            self.assertEqual(i18n._("Conservation mode"), "Conservation mode")
+            # "system" is still available for scripts and follows the locale
             self.assertEqual(i18n.setup("system"), "id")
-            os.environ["LANG"] = "de_DE.UTF-8"
+            os.environ["LANG"] = "sw_KE.UTF-8"
             self.assertEqual(i18n.setup("system"), "en")
         finally:
             os.environ.clear()
             os.environ.update(old)
+
+    def test_language_codes(self):
+        self.assertEqual(len(i18n.LANGUAGES), 17)
+        self.assertEqual(next(iter(i18n.LANGUAGES)), "en")
+        self.assertEqual(i18n.setup("zh"), "zh_CN")
+        self.assertEqual(i18n.setup("pt_BR"), "pt")
+        self.assertEqual(i18n.setup("xx"), "en")
+        self.assertTrue(i18n.is_rtl("ar"))
+        self.assertTrue(i18n.is_rtl("ur"))
+        self.assertFalse(i18n.is_rtl("id"))
+
+    def test_every_offered_language_has_a_translation(self):
+        for code in i18n.LANGUAGES:
+            if code == "en":
+                continue
+            self.assertTrue(os.path.exists(os.path.join(paths.PO_DIR, f"{code}.po")), code)
+            self.assertEqual(i18n.setup(code), code)
+            self.assertNotEqual(i18n._("Conservation mode"), "Conservation mode", code)
 
     def test_every_translation_keeps_placeholders(self):
         for name in os.listdir(paths.PO_DIR):

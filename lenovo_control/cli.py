@@ -7,7 +7,7 @@ import json
 import os
 import sys
 
-from . import __version__, demo, doctor, features, i18n, privileged, sysfs
+from . import __version__, demo, doctor, features, i18n, prefs, privileged, sysfs
 from .battery import ac_online, batteries
 from .commands import CommandError
 from .device import device_info, system_info
@@ -294,7 +294,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--demo-profile", metavar="NAME",
                         help=_("simulated laptop to use: {names}").format(names=", ".join(demo.PROFILES)))
     parser.add_argument("--demo-reset", action="store_true", help=_("rebuild the simulated laptop"))
-    parser.add_argument("--lang", metavar="CODE", help=_("interface language, e.g. en or id"))
+    parser.add_argument("--lang", metavar="CODE",
+                        help=_("interface language: {codes} (default: the one chosen in the app, otherwise English)")
+                        .format(codes=", ".join(i18n.LANGUAGES)))
     parser.add_argument("--no-color", action="store_true", help=_("disable colors"))
     sub = parser.add_subparsers(dest="command")
 
@@ -322,7 +324,7 @@ def main(argv: list[str] | None = None) -> int:
     pre = argparse.ArgumentParser(add_help=False)
     pre.add_argument("--lang")
     known, _rest = pre.parse_known_args(argv)
-    i18n.setup(known.lang)
+    i18n.setup(known.lang or prefs.load().get("language") or i18n.DEFAULT_LANGUAGE)
 
     parser = build_parser()
     args = parser.parse_args(argv)

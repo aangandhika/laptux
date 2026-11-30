@@ -40,7 +40,11 @@ You don't need Lenovo software for that on Linux. The kernel's `ideapad_laptop` 
 
 ¹ Through a small helper started with `pkexec`, so you are asked for your password once (or never, see below).
 
-Also included: a command-line tool (`lenovoctl`), automatic re-apply after boot and resume, 9 color themes, light/dark mode, and English and Indonesian translations.
+Also included:
+
+* **Tray icon.** Closing the window keeps the app running in the tray. Left-click the icon to open the window again; the right-click menu has the battery status, Conservation mode, Rapid Charge, the power modes and **Quit**. Optionally it starts hidden at login.
+* **17 languages:** English (default), Bahasa Indonesia, 中文（简体）, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو, Deutsch, 日本語, Türkçe, Tiếng Việt, 한국어 and ไทย. The app starts in English; pick another language under Settings and the window switches instantly. Arabic and Urdu are laid out right-to-left.
+* A command-line tool (`lenovoctl`), automatic re-apply after boot and resume, 9 color themes and light/dark mode.
 
 Features show up only when the laptop and kernel actually support them; nothing is hard-coded per model.
 
@@ -100,7 +104,7 @@ lenovoctl doctor                   # drivers, kernel support and conflicts
 lenovoctl status --json            # for scripts and status bars
 ```
 
-Add `--lang id` for Indonesian (the system language is used by default).
+The CLI uses the language chosen in the app (English by default). Override it with `--lang`, for example `--lang id`, `--lang ja` or `--lang zh_CN`.
 
 ## How it works
 
@@ -118,6 +122,8 @@ Run `lenovoctl doctor` first. Common cases:
 * **Conservation mode turns itself off.** Another tool is managing charging too: TLP with `START/STOP_CHARGE_THRESH_BAT0`, a GNOME battery extension, or GNOME Settings → Power → "Preserve Battery Health". Use only one. `doctor` detects these.
 * **The battery stays at 100% after turning Conservation mode on.** That's expected. It won't discharge on its own; it simply stops charging. Use it on battery until it drops below the limit.
 * **Power mode keeps changing back.** TLP and power-profiles-daemon are probably both installed. Keep only one.
+* **No tray icon / closing the window quits the app.** Your desktop has no tray. Ubuntu and its derivatives ship the AppIndicator extension; on stock GNOME install and enable "AppIndicator and KStatusNotifierItem Support". KDE Plasma, Cinnamon, XFCE and Budgie work out of the box.
+* **Some language shows boxes instead of letters.** Install the Noto fonts: `sudo apt install fonts-noto-core fonts-noto-cjk` (Fedora: `google-noto-sans-fonts google-noto-sans-cjk-fonts`).
 
 ## Contributing
 

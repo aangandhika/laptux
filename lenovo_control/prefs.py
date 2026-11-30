@@ -1,11 +1,12 @@
-"""Per-user interface preferences (~/.config/lenovo-control/ui.json)."""
+"""Per-user preferences shared by the GUI and the CLI (~/.config/lenovo-control/ui.json)."""
 
 from __future__ import annotations
 
 import json
 import os
 
-DEFAULTS = {"theme": "system", "color_scheme": "system", "language": "system", "last_page": "dashboard"}
+DEFAULTS = {"theme": "system", "color_scheme": "system", "language": "en", "last_page": "dashboard",
+            "close_to_tray": "on"}
 
 
 def _file() -> str:

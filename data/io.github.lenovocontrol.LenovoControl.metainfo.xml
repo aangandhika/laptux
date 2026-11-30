@@ -20,7 +20,8 @@
       <li>Fn Lock, Always-on USB, keyboard backlight, camera, microphone and touchpad</li>
       <li>Hybrid GPU status and mode on NVIDIA laptops</li>
       <li>Firmware update check through fwupd and built-in diagnostics</li>
-      <li>Several color themes, English and Indonesian</li>
+      <li>Tray icon with quick toggles; closing the window keeps it running</li>
+      <li>17 languages (English by default) and several color themes</li>
     </ul>
     <p>Not affiliated with, endorsed by, or sponsored by Lenovo.</p>
   </description>

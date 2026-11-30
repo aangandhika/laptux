@@ -1,0 +1,1270 @@
+# Thai translation for Lenovo Control.
+# This file is distributed under the same license as the Lenovo Control package.
+msgid ""
+msgstr ""
+"Project-Id-Version: lenovo-control\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lenovo_control/cli.py:117
+msgid "health {pct:.0f}% ({rating})"
+msgstr "สุขภาพ {pct:.0f}% ({rating})"
+
+#: lenovo_control/cli.py:119
+msgid "{count} cycles"
+msgstr "{count} รอบ"
+
+#: lenovo_control/cli.py:126
+msgid "No supported hardware controls were found. Run `lenovoctl doctor` for details."
+msgstr "ไม่พบการควบคุมฮาร์ดแวร์ที่รองรับ เรียกใช้ `lenovoctl doctor` เพื่อดูรายละเอียด"
+
+#: lenovo_control/cli.py:137
+msgid "needs reboot"
+msgstr "ต้องรีสตาร์ต"
+
+#: lenovo_control/cli.py:149
+msgid "value"
+msgstr "ค่า"
+
+#: lenovo_control/cli.py:151
+msgid "STOP or START-STOP, for example 80 or 75-80"
+msgstr "หยุด หรือ เริ่ม-หยุด เช่น 80 หรือ 75-80"
+
+#: lenovo_control/cli.py:151 lenovo_control/cli.py:155 lenovo_control/cli.py:153
+msgid "values"
+msgstr "ค่าที่ใช้ได้"
+
+#: lenovo_control/cli.py:156
+msgid "backend"
+msgstr "แบ็กเอนด์"
+
+#: lenovo_control/cli.py:156
+msgid "(no root needed)"
+msgstr "(ไม่ต้องใช้ root)"
+
+#: lenovo_control/cli.py:166
+msgid "No battery found."
+msgstr "ไม่พบแบตเตอรี่"
+
+#: lenovo_control/cli.py:169
+msgid "connected"
+msgstr "เชื่อมต่อแล้ว"
+
+#: lenovo_control/cli.py:169 lenovo_control/gui/pages.py:282
+msgid "Adapter"
+msgstr "อะแดปเตอร์"
+
+#: lenovo_control/cli.py:169
+msgid "not connected"
+msgstr "ไม่ได้เชื่อมต่อ"
+
+#: lenovo_control/cli.py:169
+msgid "unknown"
+msgstr "ไม่ทราบ"
+
+#: lenovo_control/cli.py:174 lenovo_control/gui/pages.py:240
+msgid "Charge"
+msgstr "ระดับแบตเตอรี่"
+
+#: lenovo_control/cli.py:175 lenovo_control/gui/pages.py:240
+msgid "Status"
+msgstr "สถานะ"
+
+#: lenovo_control/cli.py:176 lenovo_control/gui/pages.py:137 lenovo_control/gui/pages.py:240
+msgid "Health"
+msgstr "สุขภาพ"
+
+#: lenovo_control/cli.py:177 lenovo_control/gui/pages.py:241
+msgid "Full charge capacity"
+msgstr "ความจุเมื่อชาร์จเต็ม"
+
+#: lenovo_control/cli.py:178 lenovo_control/gui/pages.py:241
+msgid "Design capacity"
+msgstr "ความจุตามการออกแบบ"
+
+#: lenovo_control/cli.py:179 lenovo_control/gui/pages.py:241
+msgid "Cycle count"
+msgstr "จำนวนรอบการชาร์จ"
+
+#: lenovo_control/cli.py:179
+msgid "not reported"
+msgstr "ไม่ได้รายงาน"
+
+#: lenovo_control/cli.py:180 lenovo_control/gui/pages.py:141 lenovo_control/gui/pages.py:242
+msgid "Power"
+msgstr "กำลังไฟ"
+
+#: lenovo_control/cli.py:181 lenovo_control/gui/pages.py:242
+msgid "Voltage"
+msgstr "แรงดันไฟ"
+
+#: lenovo_control/cli.py:182 lenovo_control/gui/pages.py:243
+msgid "Technology"
+msgstr "เทคโนโลยี"
+
+#: lenovo_control/cli.py:186
+msgid "Time to full"
+msgstr "เวลาจนกว่าจะเต็ม"
+
+#: lenovo_control/cli.py:186
+msgid "Time remaining"
+msgstr "เวลาที่เหลือ"
+
+#: lenovo_control/cli.py:195
+msgid "Unknown setting: {id}"
+msgstr "ไม่รู้จักการตั้งค่า: {id}"
+
+#: lenovo_control/cli.py:196
+msgid "Known settings: {ids}"
+msgstr "การตั้งค่าที่มี: {ids}"
+
+#: lenovo_control/cli.py:200
+msgid "{id} is not supported on this machine."
+msgstr "เครื่องนี้ไม่รองรับ {id}"
+
+#: lenovo_control/cli.py:226
+msgid "Restart the computer to apply this change."
+msgstr "รีสตาร์ตคอมพิวเตอร์เพื่อใช้การเปลี่ยนแปลงนี้"
+
+#: lenovo_control/cli.py:253 lenovo_control/features/base.py:87
+msgid "Expected on or off, got “{value}”."
+msgstr "ต้องเป็น on หรือ off แต่ได้รับ “{value}”"
+
+#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:470
+msgid "Model"
+msgstr "รุ่น"
+
+#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:470
+msgid "Machine type"
+msgstr "ประเภทเครื่อง"
+
+#: lenovo_control/cli.py:277
+msgid "BIOS"
+msgstr "BIOS"
+
+#: lenovo_control/cli.py:277 lenovo_control/gui/pages.py:473
+msgid "EC firmware"
+msgstr "เฟิร์มแวร์ EC"
+
+#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:481
+msgid "Operating system"
+msgstr "ระบบปฏิบัติการ"
+
+#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:481
+msgid "Kernel"
+msgstr "เคอร์เนล"
+
+#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:482
+msgid "Processor"
+msgstr "โปรเซสเซอร์"
+
+#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:483
+msgid "Memory"
+msgstr "หน่วยความจำ"
+
+#: lenovo_control/cli.py:282
+msgid "sleeping"
+msgstr "พักเครื่อง"
+
+#: lenovo_control/cli.py:282
+msgid "active"
+msgstr "ทำงาน"
+
+#: lenovo_control/cli.py:291
+msgid "Control Lenovo laptop hardware features on Linux."
+msgstr "ควบคุมฟีเจอร์ฮาร์ดแวร์ของโน้ตบุ๊ก Lenovo บน Linux"
+
+#: lenovo_control/cli.py:293
+msgid "use a simulated laptop instead of the real hardware"
+msgstr "ใช้โน้ตบุ๊กจำลองแทนฮาร์ดแวร์จริง"
+
+#: lenovo_control/cli.py:295
+msgid "simulated laptop to use: {names}"
+msgstr "โน้ตบุ๊กจำลองที่จะใช้: {names}"
+
+#: lenovo_control/cli.py:296
+msgid "rebuild the simulated laptop"
+msgstr "สร้างโน้ตบุ๊กจำลองใหม่"
+
+#: lenovo_control/cli.py:298
+msgid "interface language: {codes} (default: the one chosen in the app, otherwise English)"
+msgstr "ภาษาของอินเทอร์เฟซ: {codes} (ค่าเริ่มต้น: ภาษาที่เลือกในแอป ถ้าไม่มีจะเป็นภาษาอังกฤษ)"
+
+#: lenovo_control/cli.py:300
+msgid "disable colors"
+msgstr "ปิดสี"
+
+#: lenovo_control/cli.py:303
+msgid "overview of the battery and all settings"
+msgstr "ภาพรวมของแบตเตอรี่และการตั้งค่าทั้งหมด"
+
+#: lenovo_control/cli.py:305
+msgid "list settings with their ids and accepted values"
+msgstr "แสดงรายการการตั้งค่าพร้อม id และค่าที่ยอมรับ"
+
+#: lenovo_control/cli.py:307
+msgid "detailed battery health"
+msgstr "สุขภาพแบตเตอรี่แบบละเอียด"
+
+#: lenovo_control/cli.py:309
+msgid "device and system information"
+msgstr "ข้อมูลอุปกรณ์และระบบ"
+
+#: lenovo_control/cli.py:310
+msgid "print one setting"
+msgstr "แสดงการตั้งค่าหนึ่งรายการ"
+
+#: lenovo_control/cli.py:312
+msgid "change one setting"
+msgstr "เปลี่ยนการตั้งค่าหนึ่งรายการ"
+
+#: lenovo_control/cli.py:315
+msgid "check drivers and conflicts"
+msgstr "ตรวจสอบไดรเวอร์และความขัดแย้ง"
+
+#: lenovo_control/cli.py:316
+msgid "print a full report for bug reports"
+msgstr "พิมพ์รายงานฉบับเต็มสำหรับแจ้งปัญหา"
+
+#: lenovo_control/cli.py:318
+msgid "shortcut for {id}"
+msgstr "ทางลัดสำหรับ {id}"
+
+#: lenovo_control/cli.py:335
+msgid "unknown demo profile {name}"
+msgstr "ไม่รู้จักโปรไฟล์เดโม: {name}"
+
+#: lenovo_control/cli.py:37 lenovo_control/cli.py:120 lenovo_control/cli.py:172
+msgid "Battery"
+msgstr "แบตเตอรี่"
+
+#: lenovo_control/cli.py:38 lenovo_control/features/power.py:24 lenovo_control/gui/pages.py:356
+msgid "Performance"
+msgstr "ประสิทธิภาพ"
+
+#: lenovo_control/cli.py:39 lenovo_control/cli.py:283 lenovo_control/gui/pages.py:370
+msgid "Graphics"
+msgstr "กราฟิก"
+
+#: lenovo_control/cli.py:40
+msgid "Keyboard & touchpad"
+msgstr "คีย์บอร์ดและทัชแพด"
+
+#: lenovo_control/cli.py:41 lenovo_control/gui/pages.py:413 lenovo_control/gui/pages.py:435
+msgid "Devices"
+msgstr "อุปกรณ์"
+
+#: lenovo_control/device.py:68
+msgid "Unknown device"
+msgstr "อุปกรณ์ที่ไม่รู้จัก"
+
+#: lenovo_control/doctor.py:100
+msgid "Try: sudo modprobe ideapad_laptop"
+msgstr "ลองใช้: sudo modprobe ideapad_laptop"
+
+#: lenovo_control/doctor.py:102 lenovo_control/doctor.py:108
+msgid "No battery charge control found"
+msgstr "ไม่พบการควบคุมการชาร์จแบตเตอรี่"
+
+#: lenovo_control/doctor.py:103
+msgid "Your firmware may not offer Conservation mode to Linux."
+msgstr "เฟิร์มแวร์อาจไม่ได้เปิดให้ Linux ใช้โหมดถนอมแบตเตอรี่"
+
+#: lenovo_control/doctor.py:105
+msgid "The thinkpad_acpi driver is not loaded"
+msgstr "ไม่ได้โหลดไดรเวอร์ thinkpad_acpi"
+
+#: lenovo_control/doctor.py:106
+msgid "Try: sudo modprobe thinkpad_acpi"
+msgstr "ลองใช้: sudo modprobe thinkpad_acpi"
+
+#: lenovo_control/doctor.py:110
+msgid "No battery found"
+msgstr "ไม่พบแบตเตอรี่"
+
+#: lenovo_control/doctor.py:113
+msgid "Power modes are supported"
+msgstr "รองรับโหมดพลังงาน"
+
+#: lenovo_control/doctor.py:115
+msgid "No power mode interface found"
+msgstr "ไม่พบอินเทอร์เฟซโหมดพลังงาน"
+
+#: lenovo_control/doctor.py:116
+msgid "Install power-profiles-daemon or check the platform_profile driver."
+msgstr "ติดตั้ง power-profiles-daemon หรือตรวจสอบไดรเวอร์ platform_profile"
+
+#: lenovo_control/doctor.py:119
+msgid "Custom fan curves are not managed here"
+msgstr "ไม่ได้จัดการเส้นโค้งพัดลมแบบกำหนดเองที่นี่"
+
+#: lenovo_control/doctor.py:120
+msgid "For fan curves on Legion/LOQ see the LenovoLegionLinux project."
+msgstr "สำหรับเส้นโค้งพัดลมบน Legion/LOQ ดูโครงการ LenovoLegionLinux"
+
+#: lenovo_control/doctor.py:125
+msgid "TLP also controls battery charging"
+msgstr "TLP ก็ควบคุมการชาร์จแบตเตอรี่อยู่ด้วย"
+
+#: lenovo_control/doctor.py:126
+msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
+msgstr "ลบการตั้งค่า TLP เหล่านี้ หรือให้มีเครื่องมือเดียวที่จัดการการชาร์จ: {lines}"
+
+#: lenovo_control/doctor.py:129
+msgid "GNOME “Preserve Battery Health” is on"
+msgstr "“Preserve Battery Health” ของ GNOME เปิดอยู่"
+
+#: lenovo_control/doctor.py:130
+msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
+msgstr "UPower จะใช้การตั้งค่านี้ตอนเริ่มระบบ ซึ่งไม่มีปัญหากับโหมดถนอมแบตเตอรี่ แต่ถ้าคุณเลือกมาตรฐานหรือชาร์จเร็วที่นี่ ให้ปิดใน การตั้งค่า → พลังงาน"
+
+#: lenovo_control/doctor.py:134
+msgid "Battery extensions may fight over the same setting"
+msgstr "ส่วนขยายแบตเตอรี่หลายตัวอาจแย่งกันใช้การตั้งค่าเดียวกัน"
+
+#: lenovo_control/doctor.py:136
+msgid "TLP and power-profiles-daemon are both running"
+msgstr "TLP และ power-profiles-daemon ทำงานพร้อมกัน"
+
+#: lenovo_control/doctor.py:137
+msgid "They override each other. Keep only one of them enabled."
+msgstr "ทั้งสองจะเขียนทับกัน ให้เปิดใช้เพียงตัวเดียว"
+
+#: lenovo_control/doctor.py:139
+msgid "pkexec is missing"
+msgstr "ไม่มี pkexec"
+
+#: lenovo_control/doctor.py:139
+msgid "Install the pkexec / polkit package."
+msgstr "ติดตั้งแพ็กเกจ pkexec / polkit"
+
+#: lenovo_control/doctor.py:141
+msgid "Helper not found"
+msgstr "ไม่พบตัวช่วย"
+
+#: lenovo_control/doctor.py:143
+msgid "acpi_call is loaded"
+msgstr "โหลด acpi_call อยู่"
+
+#: lenovo_control/doctor.py:144
+msgid "It is not needed: everything here uses official kernel interfaces."
+msgstr "ไม่จำเป็นต้องใช้ เพราะทุกอย่างที่นี่ใช้อินเทอร์เฟซทางการของเคอร์เนล"
+
+#: lenovo_control/doctor.py:74
+msgid "Lenovo laptop detected"
+msgstr "ตรวจพบโน้ตบุ๊ก Lenovo"
+
+#: lenovo_control/doctor.py:76
+msgid "This is not a Lenovo laptop"
+msgstr "เครื่องนี้ไม่ใช่โน้ตบุ๊ก Lenovo"
+
+#: lenovo_control/doctor.py:77
+msgid "Generic Linux interfaces will still be used where available."
+msgstr "จะยังคงใช้อินเทอร์เฟซมาตรฐานของ Linux เมื่อมี"
+
+#: lenovo_control/doctor.py:80
+msgid "Kernel {version}"
+msgstr "เคอร์เนล {version}"
+
+#: lenovo_control/doctor.py:85
+msgid "Battery charging mode is supported"
+msgstr "รองรับโหมดการชาร์จแบตเตอรี่"
+
+#: lenovo_control/doctor.py:88
+msgid "Rapid Charge needs Linux 6.19 or newer"
+msgstr "การชาร์จเร็วต้องใช้ Linux 6.19 ขึ้นไป"
+
+#: lenovo_control/doctor.py:90
+msgid "This model does not report Rapid Charge support"
+msgstr "รุ่นนี้ไม่ได้รายงานว่ารองรับการชาร์จเร็ว"
+
+#: lenovo_control/doctor.py:92
+msgid "Using the legacy conservation_mode interface"
+msgstr "กำลังใช้อินเทอร์เฟซเดิม conservation_mode"
+
+#: lenovo_control/doctor.py:93
+msgid "Linux 6.17 and newer use the standard charge_types interface instead."
+msgstr "Linux 6.17 ขึ้นไปใช้อินเทอร์เฟซมาตรฐาน charge_types แทน"
+
+#: lenovo_control/doctor.py:95
+msgid "Battery charge thresholds are supported"
+msgstr "รองรับเกณฑ์การชาร์จแบตเตอรี่"
+
+#: lenovo_control/doctor.py:99
+msgid "The ideapad_laptop driver is not loaded"
+msgstr "ไม่ได้โหลดไดรเวอร์ ideapad_laptop"
+
+#: lenovo_control/features/base.py:102
+msgid "Expected a whole number."
+msgstr "ต้องเป็นจำนวนเต็ม"
+
+#: lenovo_control/features/base.py:105
+msgid "Expected a number between {low} and {high}."
+msgstr "ต้องเป็นตัวเลขระหว่าง {low} ถึง {high}"
+
+#: lenovo_control/features/base.py:118 lenovo_control/features/devices.py:185 lenovo_control/features/devices.py:104
+msgid "On"
+msgstr "เปิด"
+
+#: lenovo_control/features/base.py:118 lenovo_control/features/devices.py:186 lenovo_control/features/devices.py:104
+msgid "Off"
+msgstr "ปิด"
+
+#: lenovo_control/features/base.py:97
+msgid "Expected one of: {values}."
+msgstr "ต้องเป็นหนึ่งในค่าเหล่านี้: {values}"
+
+#: lenovo_control/features/battery.py:142
+msgid "Charge thresholds"
+msgstr "เกณฑ์การชาร์จ"
+
+#: lenovo_control/features/battery.py:143
+msgid "Start charging below the first value and stop at the second."
+msgstr "เริ่มชาร์จเมื่อต่ำกว่าค่าแรก และหยุดที่ค่าที่สอง"
+
+#: lenovo_control/features/battery.py:192 lenovo_control/features/battery.py:187
+msgid "Expected STOP or START-STOP, for example 80 or 75-80."
+msgstr "ต้องเป็น หยุด หรือ เริ่ม-หยุด เช่น 80 หรือ 75-80"
+
+#: lenovo_control/features/battery.py:194
+msgid "The stop threshold must be between 1 and 100."
+msgstr "เกณฑ์หยุดต้องอยู่ระหว่าง 1 ถึง 100"
+
+#: lenovo_control/features/battery.py:197
+msgid "The start threshold must be lower than the stop threshold."
+msgstr "เกณฑ์เริ่มต้องต่ำกว่าเกณฑ์หยุด"
+
+#: lenovo_control/features/battery.py:215
+msgid "Stop at {end}%"
+msgstr "หยุดที่ {end}%"
+
+#: lenovo_control/features/battery.py:216
+msgid "Start at {start}%, stop at {end}%"
+msgstr "เริ่มที่ {start}% หยุดที่ {end}%"
+
+#: lenovo_control/features/battery.py:235
+msgid "Automatic"
+msgstr "อัตโนมัติ"
+
+#: lenovo_control/features/battery.py:235
+msgid "Normal charging."
+msgstr "ชาร์จตามปกติ"
+
+#: lenovo_control/features/battery.py:236
+msgid "Pause charging"
+msgstr "หยุดชาร์จชั่วคราว"
+
+#: lenovo_control/features/battery.py:236
+msgid "Do not charge even when plugged in."
+msgstr "ไม่ชาร์จแม้เสียบปลั๊กอยู่"
+
+#: lenovo_control/features/battery.py:237
+msgid "Discharge on adapter"
+msgstr "ใช้แบตเตอรี่ขณะเสียบปลั๊ก"
+
+#: lenovo_control/features/battery.py:237
+msgid "Run from the battery even when plugged in (for calibration)."
+msgstr "ใช้ไฟจากแบตเตอรี่แม้เสียบปลั๊กอยู่ (สำหรับปรับเทียบ)"
+
+#: lenovo_control/features/battery.py:245
+msgid "Charge behaviour"
+msgstr "ลักษณะการชาร์จ"
+
+#: lenovo_control/features/battery.py:246
+msgid "Temporary override. Resets to automatic after a reboot."
+msgstr "การตั้งค่าชั่วคราว จะกลับเป็นอัตโนมัติหลังรีสตาร์ต"
+
+#: lenovo_control/features/battery.py:32 lenovo_control/features/devices.py:65
+msgid "Standard"
+msgstr "มาตรฐาน"
+
+#: lenovo_control/features/battery.py:32
+msgid "Charges the battery to 100%."
+msgstr "ชาร์จแบตเตอรี่จนถึง 100%"
+
+#: lenovo_control/features/battery.py:34 lenovo_control/gui/pages.py:177 lenovo_control/gui/tray.py:239
+msgid "Conservation mode"
+msgstr "โหมดถนอมแบตเตอรี่"
+
+#: lenovo_control/features/battery.py:35
+msgid "Stops charging at about 60–80% (depends on the model) while plugged in. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
+msgstr "หยุดชาร์จที่ประมาณ 60–80% (ขึ้นอยู่กับรุ่น) ขณะเสียบปลั๊ก จากนั้นโน้ตบุ๊กจะใช้ไฟจากอะแดปเตอร์โดยตรงและแบตเตอรี่เพียงแค่พัก เหมาะที่สุดหากคุณเสียบสายชาร์จไว้ทั้งวัน"
+
+#: lenovo_control/features/battery.py:39 lenovo_control/gui/pages.py:184 lenovo_control/gui/tray.py:243
+msgid "Rapid Charge"
+msgstr "ชาร์จเร็ว"
+
+#: lenovo_control/features/battery.py:39
+msgid "Charges faster with higher power. More heat; use it only when you need it."
+msgstr "ชาร์จเร็วขึ้นด้วยกำลังไฟที่สูงกว่า ร้อนมากขึ้น ใช้เฉพาะเมื่อจำเป็น"
+
+#: lenovo_control/features/battery.py:40
+msgid "Adaptive"
+msgstr "ปรับตัวได้"
+
+#: lenovo_control/features/battery.py:40
+msgid "Firmware decides how to charge based on your usage."
+msgstr "เฟิร์มแวร์จะตัดสินใจวิธีชาร์จตามการใช้งานของคุณ"
+
+#: lenovo_control/features/battery.py:41 lenovo_control/features/power.py:26
+msgid "Custom"
+msgstr "กำหนดเอง"
+
+#: lenovo_control/features/battery.py:41
+msgid "Uses the start/stop thresholds below."
+msgstr "ใช้เกณฑ์เริ่ม/หยุดด้านล่าง"
+
+#: lenovo_control/features/battery.py:42
+msgid "Trickle"
+msgstr "ชาร์จหยด"
+
+#: lenovo_control/features/battery.py:42
+msgid "Very slow charging."
+msgstr "ชาร์จช้ามาก"
+
+#: lenovo_control/features/battery.py:43
+msgid "Bypass"
+msgstr "บายพาส"
+
+#: lenovo_control/features/battery.py:43
+msgid "The adapter powers the laptop directly."
+msgstr "อะแดปเตอร์จ่ายไฟให้โน้ตบุ๊กโดยตรง"
+
+#: lenovo_control/features/battery.py:68
+msgid "Charging mode"
+msgstr "โหมดการชาร์จ"
+
+#: lenovo_control/features/battery.py:69
+msgid "How the battery charges while the adapter is connected."
+msgstr "วิธีชาร์จแบตเตอรี่ขณะเชื่อมต่ออะแดปเตอร์"
+
+#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+msgid "Low"
+msgstr "ต่ำ"
+
+#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+msgid "High"
+msgstr "สูง"
+
+#: lenovo_control/features/devices.py:108
+msgid "Medium"
+msgstr "ปานกลาง"
+
+#: lenovo_control/features/devices.py:118
+msgid "Keyboard backlight"
+msgstr "ไฟคีย์บอร์ด"
+
+#: lenovo_control/features/devices.py:119
+msgid "Fn+Space changes it from the keyboard."
+msgstr "เปลี่ยนได้ด้วย Fn+Space เช่นกัน"
+
+#: lenovo_control/features/devices.py:187
+msgid "Off when a mouse is connected"
+msgstr "ปิดเมื่อเชื่อมต่อเมาส์"
+
+#: lenovo_control/features/devices.py:201
+msgid "Applies to your GNOME session."
+msgstr "ใช้กับเซสชัน GNOME ของคุณ"
+
+#: lenovo_control/features/devices.py:21
+msgid "Fn Lock"
+msgstr "ล็อก Fn"
+
+#: lenovo_control/features/devices.py:22
+msgid "Same as Fn+Esc: swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr "เหมือนกด Fn+Esc: สลับแถว F1–F12 ระหว่างปุ่มลัดกับปุ่มฟังก์ชันมาตรฐาน"
+
+#: lenovo_control/features/devices.py:234
+msgid "Mute microphone"
+msgstr "ปิดเสียงไมโครโฟน"
+
+#: lenovo_control/features/devices.py:235
+msgid "Mutes the default input device (PipeWire or PulseAudio)."
+msgstr "ปิดเสียงอุปกรณ์รับเสียงหลัก (PipeWire หรือ PulseAudio)"
+
+#: lenovo_control/features/devices.py:32
+msgid "Always-on USB"
+msgstr "USB จ่ายไฟตลอด"
+
+#: lenovo_control/features/devices.py:33
+msgid "Keep charging phones and other gadgets from the USB port while the laptop sleeps or is off."
+msgstr "ชาร์จโทรศัพท์และอุปกรณ์อื่นผ่าน USB ต่อไปได้ขณะโน้ตบุ๊กพักเครื่องหรือปิดอยู่"
+
+#: lenovo_control/features/devices.py:44
+msgid "Camera"
+msgstr "กล้อง"
+
+#: lenovo_control/features/devices.py:45
+msgid "Switch the built-in webcam on or off at the hardware level."
+msgstr "เปิดหรือปิดเว็บแคมในตัวที่ระดับฮาร์ดแวร์"
+
+#: lenovo_control/features/devices.py:55 lenovo_control/features/devices.py:200 lenovo_control/gui/pages.py:417
+msgid "Touchpad"
+msgstr "ทัชแพด"
+
+#: lenovo_control/features/devices.py:56
+msgid "Enable or disable the touchpad in the embedded controller."
+msgstr "เปิดหรือปิดทัชแพดผ่านตัวควบคุมฝังตัว"
+
+#: lenovo_control/features/devices.py:64
+msgid "Super silent"
+msgstr "เงียบพิเศษ"
+
+#: lenovo_control/features/devices.py:64
+msgid "Lowest fan speed."
+msgstr "ความเร็วพัดลมต่ำสุด"
+
+#: lenovo_control/features/devices.py:65
+msgid "Default fan behaviour."
+msgstr "พัดลมทำงานตามค่าเริ่มต้น"
+
+#: lenovo_control/features/devices.py:66
+msgid "Dust cleaning"
+msgstr "ทำความสะอาดฝุ่น"
+
+#: lenovo_control/features/devices.py:66
+msgid "Spins the fans up briefly to blow out dust."
+msgstr "เร่งพัดลมชั่วครู่เพื่อเป่าฝุ่นออก"
+
+#: lenovo_control/features/devices.py:67
+msgid "Efficient thermal dissipation"
+msgstr "ระบายความร้อนอย่างมีประสิทธิภาพ"
+
+#: lenovo_control/features/devices.py:67
+msgid "Higher fan speed for better cooling."
+msgstr "พัดลมเร็วขึ้นเพื่อระบายความร้อนได้ดีขึ้น"
+
+#: lenovo_control/features/devices.py:75
+msgid "Fan mode"
+msgstr "โหมดพัดลม"
+
+#: lenovo_control/features/devices.py:76
+msgid "Available on older IdeaPad models. Newer ones use the power mode instead."
+msgstr "มีในรุ่น IdeaPad รุ่นเก่า รุ่นใหม่ใช้โหมดพลังงานแทน"
+
+#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+msgid "Hybrid (on demand)"
+msgstr "ไฮบริด (ตามความต้องการ)"
+
+#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+msgid "Integrated GPU drives the desktop; the NVIDIA GPU wakes up only for apps that ask for it. Recommended."
+msgstr "GPU ในตัวดูแลเดสก์ท็อป ส่วน GPU NVIDIA จะตื่นเฉพาะเมื่อแอปเรียกใช้ แนะนำ"
+
+#: lenovo_control/features/graphics.py:20
+msgid "NVIDIA always on"
+msgstr "NVIDIA เปิดตลอด"
+
+#: lenovo_control/features/graphics.py:20
+msgid "Everything renders on the NVIDIA GPU. Fastest, shortest battery life."
+msgstr "ทุกอย่างเรนเดอร์บน GPU NVIDIA เร็วที่สุด แต่แบตเตอรี่หมดเร็วที่สุด"
+
+#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+msgid "Integrated only"
+msgstr "GPU ในตัวเท่านั้น"
+
+#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+msgid "The NVIDIA driver is not loaded at all. Longest battery life."
+msgstr "ไม่โหลดไดรเวอร์ NVIDIA เลย แบตเตอรี่ใช้ได้นานที่สุด"
+
+#: lenovo_control/features/graphics.py:35
+msgid "GPU mode"
+msgstr "โหมด GPU"
+
+#: lenovo_control/features/graphics.py:36
+msgid "Takes effect after you restart the computer."
+msgstr "มีผลหลังจากรีสตาร์ตคอมพิวเตอร์"
+
+#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+msgid "Quiet"
+msgstr "เงียบ"
+
+#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+msgid "Lowest fan noise and power draw. Best on battery."
+msgstr "พัดลมเงียบและใช้ไฟน้อยที่สุด เหมาะที่สุดเมื่อใช้แบตเตอรี่"
+
+#: lenovo_control/features/power.py:21
+msgid "Cool"
+msgstr "เย็น"
+
+#: lenovo_control/features/power.py:21
+msgid "Keeps the surface temperature low."
+msgstr "รักษาอุณหภูมิผิวเครื่องให้ต่ำ"
+
+#: lenovo_control/features/power.py:22 lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Balanced"
+msgstr "สมดุล"
+
+#: lenovo_control/features/power.py:22
+msgid "Intelligent cooling: adapts performance and fan speed to what you are doing."
+msgstr "ระบายความร้อนอัจฉริยะ: ปรับประสิทธิภาพและความเร็วพัดลมตามสิ่งที่คุณทำ"
+
+#: lenovo_control/features/power.py:23
+msgid "Balanced performance"
+msgstr "สมดุลเน้นประสิทธิภาพ"
+
+#: lenovo_control/features/power.py:23
+msgid "Leans towards performance while staying reasonably quiet."
+msgstr "เน้นประสิทธิภาพแต่ยังค่อนข้างเงียบ"
+
+#: lenovo_control/features/power.py:24
+msgid "Maximum CPU and GPU power with faster fans. Best when plugged in."
+msgstr "กำลัง CPU และ GPU สูงสุดพร้อมพัดลมที่เร็วขึ้น เหมาะที่สุดเมื่อเสียบปลั๊ก"
+
+#: lenovo_control/features/power.py:25
+msgid "Maximum power"
+msgstr "กำลังสูงสุด"
+
+#: lenovo_control/features/power.py:25
+msgid "Highest power limits. Can be very loud."
+msgstr "ขีดจำกัดพลังงานสูงที่สุด อาจเสียงดังมาก"
+
+#: lenovo_control/features/power.py:26
+msgid "Uses limits configured by firmware or another tool."
+msgstr "ใช้ขีดจำกัดที่ตั้งไว้โดยเฟิร์มแวร์หรือเครื่องมืออื่น"
+
+#: lenovo_control/features/power.py:53 lenovo_control/gui/pages.py:148 lenovo_control/gui/pages.py:364
+msgid "Power mode"
+msgstr "โหมดพลังงาน"
+
+#: lenovo_control/features/power.py:54
+msgid "Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models."
+msgstr "ในหลายรุ่นของ IdeaPad, Legion และ LOQ สลับได้ด้วย Fn+Q เช่นกัน"
+
+#: lenovo_control/gui/app.py:180
+msgid "Lenovo Control contributors"
+msgstr "ผู้ร่วมพัฒนา Lenovo Control"
+
+#: lenovo_control/gui/app.py:181
+msgid "Battery, power and device settings for Lenovo laptops on Linux. Not affiliated with Lenovo."
+msgstr "การตั้งค่าแบตเตอรี่ พลังงาน และอุปกรณ์สำหรับโน้ตบุ๊ก Lenovo บน Linux ไม่มีส่วนเกี่ยวข้องกับ Lenovo"
+
+#: lenovo_control/gui/controller.py:144
+msgid "Unexpected error: {error}"
+msgstr "ข้อผิดพลาดที่ไม่คาดคิด: {error}"
+
+#: lenovo_control/gui/controller.py:168
+msgid "Could not start pkexec: {error}"
+msgstr "ไม่สามารถเริ่ม pkexec: {error}"
+
+#: lenovo_control/gui/pages.py:139
+msgid "Cycles"
+msgstr "รอบ"
+
+#: lenovo_control/gui/pages.py:157
+msgid "Not available on this device."
+msgstr "ไม่มีในอุปกรณ์นี้"
+
+#: lenovo_control/gui/pages.py:172
+msgid "Quick settings"
+msgstr "การตั้งค่าด่วน"
+
+#: lenovo_control/gui/pages.py:178
+msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
+msgstr "รักษาแบตเตอรี่ไว้ที่ประมาณ 60–80% ขณะเสียบปลั๊ก แนะนำหากเสียบสายชาร์จไว้ทั้งวัน"
+
+#: lenovo_control/gui/pages.py:185
+msgid "Charge faster when you are in a hurry."
+msgstr "ชาร์จเร็วขึ้นเมื่อคุณรีบ"
+
+#: lenovo_control/gui/pages.py:220
+msgid "Limit {end}%"
+msgstr "ขีดจำกัด {end}%"
+
+#: lenovo_control/gui/pages.py:230 lenovo_control/gui/pages.py:406
+msgid "Sleeping"
+msgstr "พักเครื่อง"
+
+#: lenovo_control/gui/pages.py:232 lenovo_control/gui/pages.py:408
+msgid "Active"
+msgstr "ทำงาน"
+
+#: lenovo_control/gui/pages.py:242
+msgid "Time estimate"
+msgstr "เวลาโดยประมาณ"
+
+#: lenovo_control/gui/pages.py:243
+msgid "Manufacturer and model"
+msgstr "ผู้ผลิตและรุ่น"
+
+#: lenovo_control/gui/pages.py:265
+msgid "No charge control was found. See System → Diagnostics."
+msgstr "ไม่พบการควบคุมการชาร์จ ดูที่ ระบบ → การวินิจฉัย"
+
+#: lenovo_control/gui/pages.py:269
+msgid "Battery health"
+msgstr "สุขภาพแบตเตอรี่"
+
+#: lenovo_control/gui/pages.py:283
+msgid "Power adapter"
+msgstr "อะแดปเตอร์ไฟ"
+
+#: lenovo_control/gui/pages.py:290
+msgid "Startup"
+msgstr "การเริ่มระบบ"
+
+#: lenovo_control/gui/pages.py:292
+msgid "Re-apply battery settings after restart"
+msgstr "ใช้การตั้งค่าแบตเตอรี่อีกครั้งหลังรีสตาร์ต"
+
+#: lenovo_control/gui/pages.py:293
+msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
+msgstr "เฟิร์มแวร์ Lenovo ส่วนใหญ่จำค่าเหล่านี้ไว้อยู่แล้ว นี่เป็นเพียงการป้องกันเพิ่มเติม"
+
+#: lenovo_control/gui/pages.py:328 lenovo_control/gui/pages.py:334
+msgid "Not reported"
+msgstr "ไม่ได้รายงาน"
+
+#: lenovo_control/gui/pages.py:339
+msgid "{time} until full"
+msgstr "อีก {time} จะเต็ม"
+
+#: lenovo_control/gui/pages.py:339
+msgid "{time} remaining"
+msgstr "เหลือ {time}"
+
+#: lenovo_control/gui/pages.py:347
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+#: lenovo_control/gui/pages.py:347
+msgid "Not connected"
+msgstr "ไม่ได้เชื่อมต่อ"
+
+#: lenovo_control/gui/pages.py:364
+msgid "No power mode interface was found."
+msgstr "ไม่พบอินเทอร์เฟซโหมดพลังงาน"
+
+#: lenovo_control/gui/pages.py:371
+msgid "A sleeping discrete GPU uses almost no power. In GNOME, right-click an app and choose “Launch using Discrete Graphics Card” to run it on the dedicated GPU."
+msgstr "GPU แยกที่กำลังพักแทบไม่ใช้ไฟ ใน GNOME ให้คลิกขวาที่แอปแล้วเลือก “Launch using Discrete Graphics Card” เพื่อรันบน GPU แยก"
+
+#: lenovo_control/gui/pages.py:392
+msgid "Integrated"
+msgstr "ในตัว"
+
+#: lenovo_control/gui/pages.py:392
+msgid "Discrete"
+msgstr "แยก"
+
+#: lenovo_control/gui/pages.py:393
+msgid "no driver"
+msgstr "ไม่มีไดรเวอร์"
+
+#: lenovo_control/gui/pages.py:401
+msgid "{pct:.0f}% busy"
+msgstr "ใช้งาน {pct:.0f}%"
+
+#: lenovo_control/gui/pages.py:416
+msgid "Keyboard"
+msgstr "คีย์บอร์ด"
+
+#: lenovo_control/gui/pages.py:418
+msgid "Power and ports"
+msgstr "พลังงานและพอร์ต"
+
+#: lenovo_control/gui/pages.py:419
+msgid "Privacy"
+msgstr "ความเป็นส่วนตัว"
+
+#: lenovo_control/gui/pages.py:420
+msgid "Cooling"
+msgstr "การระบายความร้อน"
+
+#: lenovo_control/gui/pages.py:435
+msgid "No device controls were found on this laptop."
+msgstr "ไม่พบการควบคุมอุปกรณ์บนโน้ตบุ๊กเครื่องนี้"
+
+#: lenovo_control/gui/pages.py:464 lenovo_control/gui/themes.py:30
+msgid "System"
+msgstr "ระบบ"
+
+#: lenovo_control/gui/pages.py:468
+msgid "This device"
+msgstr "อุปกรณ์นี้"
+
+#: lenovo_control/gui/pages.py:471
+msgid "Manufacturer"
+msgstr "ผู้ผลิต"
+
+#: lenovo_control/gui/pages.py:472
+msgid "BIOS version"
+msgstr "เวอร์ชัน BIOS"
+
+#: lenovo_control/gui/pages.py:472
+msgid "BIOS date"
+msgstr "วันที่ BIOS"
+
+#: lenovo_control/gui/pages.py:478
+msgid "Software"
+msgstr "ซอฟต์แวร์"
+
+#: lenovo_control/gui/pages.py:481
+msgid "Desktop"
+msgstr "เดสก์ท็อป"
+
+#: lenovo_control/gui/pages.py:482
+msgid "{cpu} ({threads} threads)"
+msgstr "{cpu} ({threads} เธรด)"
+
+#: lenovo_control/gui/pages.py:486
+msgid "Drivers in use"
+msgstr "ไดรเวอร์ที่ใช้งานอยู่"
+
+#: lenovo_control/gui/pages.py:486
+msgid "None of the known drivers"
+msgstr "ไม่มีไดรเวอร์ที่รู้จัก"
+
+#: lenovo_control/gui/pages.py:493
+msgid "Firmware updates"
+msgstr "การอัปเดตเฟิร์มแวร์"
+
+#: lenovo_control/gui/pages.py:494
+msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
+msgstr "ตรวจสอบผ่าน fwupd และ LVFS หากไม่มีรุ่นของคุณ ให้ดาวน์โหลดอัปเดต BIOS จากเว็บไซต์ฝ่ายสนับสนุนของ Lenovo"
+
+#: lenovo_control/gui/pages.py:496 lenovo_control/gui/pages.py:527
+msgid "Check now"
+msgstr "ตรวจสอบตอนนี้"
+
+#: lenovo_control/gui/pages.py:502
+msgid "Diagnostics"
+msgstr "การวินิจฉัย"
+
+#: lenovo_control/gui/pages.py:504
+msgid "Run again"
+msgstr "เรียกใช้อีกครั้ง"
+
+#: lenovo_control/gui/pages.py:507
+msgid "Copy report"
+msgstr "คัดลอกรายงาน"
+
+#: lenovo_control/gui/pages.py:523
+msgid "Checking…"
+msgstr "กำลังตรวจสอบ…"
+
+#: lenovo_control/gui/pages.py:531
+msgid "fwupd is not installed"
+msgstr "ยังไม่ได้ติดตั้ง fwupd"
+
+#: lenovo_control/gui/pages.py:531
+msgid "Install the fwupd package to check for updates."
+msgstr "ติดตั้งแพ็กเกจ fwupd เพื่อตรวจหาอัปเดต"
+
+#: lenovo_control/gui/pages.py:533
+msgid "No firmware updates available"
+msgstr "ไม่มีการอัปเดตเฟิร์มแวร์"
+
+#: lenovo_control/gui/pages.py:538
+msgid "{current} → {new}"
+msgstr "{current} → {new}"
+
+#: lenovo_control/gui/pages.py:543
+msgid "Install with GNOME Software, GNOME Firmware or: sudo fwupdmgr update"
+msgstr "ติดตั้งด้วย GNOME Software, GNOME Firmware หรือ: sudo fwupdmgr update"
+
+#: lenovo_control/gui/pages.py:572
+msgid "Report copied to the clipboard."
+msgstr "คัดลอกรายงานไปยังคลิปบอร์ดแล้ว"
+
+#: lenovo_control/gui/pages.py:579
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+#: lenovo_control/gui/pages.py:581
+msgid "Follow system"
+msgstr "ตามระบบ"
+
+#: lenovo_control/gui/pages.py:581
+msgid "Light"
+msgstr "สว่าง"
+
+#: lenovo_control/gui/pages.py:581
+msgid "Dark"
+msgstr "มืด"
+
+#: lenovo_control/gui/pages.py:586
+msgid "Theme"
+msgstr "ธีม"
+
+#: lenovo_control/gui/pages.py:586
+msgid "Pick a look. Full themes also set light or dark."
+msgstr "เลือกรูปลักษณ์ ธีมเต็มรูปแบบจะกำหนดโหมดสว่างหรือมืดด้วย"
+
+#: lenovo_control/gui/pages.py:605
+msgid "Appearance"
+msgstr "รูปลักษณ์"
+
+#: lenovo_control/gui/pages.py:606
+msgid "Style"
+msgstr "สไตล์"
+
+#: lenovo_control/gui/pages.py:612
+msgid "Language"
+msgstr "ภาษา"
+
+#: lenovo_control/gui/pages.py:614
+msgid "Interface language"
+msgstr "ภาษาของอินเทอร์เฟซ"
+
+#: lenovo_control/gui/pages.py:614
+msgid "English is the default."
+msgstr "ค่าเริ่มต้นคือภาษาอังกฤษ"
+
+#: lenovo_control/gui/pages.py:624
+msgid "Run in the background"
+msgstr "ทำงานเบื้องหลัง"
+
+#: lenovo_control/gui/pages.py:627
+msgid "Close to tray"
+msgstr "ปิดแล้วย่อไปที่ถาดระบบ"
+
+#: lenovo_control/gui/pages.py:628
+msgid "Closing the window keeps the app in the tray. Right-click the tray icon and choose Quit to exit."
+msgstr "เมื่อปิดหน้าต่าง แอปจะยังอยู่ในถาดระบบ หากต้องการออก ให้คลิกขวาที่ไอคอนในถาดแล้วเลือก ออก"
+
+#: lenovo_control/gui/pages.py:629
+msgid "No tray found. On GNOME, turn on the AppIndicator extension; until then closing the window quits the app."
+msgstr "ไม่พบถาดระบบ บน GNOME ให้เปิดส่วนขยาย AppIndicator ก่อน ระหว่างนี้การปิดหน้าต่างจะออกจากแอป"
+
+#: lenovo_control/gui/pages.py:636
+msgid "Start at login"
+msgstr "เริ่มเมื่อเข้าสู่ระบบ"
+
+#: lenovo_control/gui/pages.py:637
+msgid "Starts hidden in the tray when you log in."
+msgstr "เริ่มทำงานแบบซ่อนในถาดระบบเมื่อคุณเข้าสู่ระบบ"
+
+#: lenovo_control/gui/pages.py:646
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+#: lenovo_control/gui/pages.py:647
+msgid "Lenovo Control is a community project"
+msgstr "Lenovo Control เป็นโครงการของชุมชน"
+
+#: lenovo_control/gui/pages.py:648
+msgid "Not affiliated with or endorsed by Lenovo. It only uses standard Linux kernel interfaces; nothing is installed in your firmware."
+msgstr "ไม่มีส่วนเกี่ยวข้องและไม่ได้รับการรับรองจาก Lenovo ใช้เพียงอินเทอร์เฟซมาตรฐานของเคอร์เนล Linux และไม่ติดตั้งสิ่งใดลงในเฟิร์มแวร์ของคุณ"
+
+#: lenovo_control/gui/pages.py:663
+msgid "Set by the selected theme"
+msgstr "กำหนดโดยธีมที่เลือก"
+
+#: lenovo_control/gui/pages.py:81
+msgid "My device"
+msgstr "อุปกรณ์ของฉัน"
+
+#: lenovo_control/gui/pages.py:98
+msgid "Machine type {mt}"
+msgstr "ประเภทเครื่อง {mt}"
+
+#: lenovo_control/gui/themes.py:31
+msgid "Crimson"
+msgstr "แดงเข้ม"
+
+#: lenovo_control/gui/themes.py:32
+msgid "Ocean"
+msgstr "มหาสมุทร"
+
+#: lenovo_control/gui/themes.py:33
+msgid "Forest"
+msgstr "ป่าไม้"
+
+#: lenovo_control/gui/themes.py:34
+msgid "Sunset"
+msgstr "อาทิตย์อัสดง"
+
+#: lenovo_control/gui/themes.py:35
+msgid "Midnight"
+msgstr "เที่ยงคืน"
+
+#: lenovo_control/gui/themes.py:44
+msgid "Latte"
+msgstr "ลาเต้"
+
+#: lenovo_control/gui/tray.py:231
+msgid "Open Lenovo Control"
+msgstr "เปิด Lenovo Control"
+
+#: lenovo_control/gui/tray.py:261
+msgid "Quit"
+msgstr "ออก"
+
+#: lenovo_control/gui/widgets.py:166
+msgid "Start charging below"
+msgstr "เริ่มชาร์จเมื่อต่ำกว่า"
+
+#: lenovo_control/gui/widgets.py:170
+msgid "Stop charging at"
+msgstr "หยุดชาร์จที่"
+
+#: lenovo_control/gui/widgets.py:171 lenovo_control/gui/widgets.py:167
+msgid "Percent"
+msgstr "เปอร์เซ็นต์"
+
+#: lenovo_control/gui/widgets.py:174
+msgid "Presets"
+msgstr "ค่าที่ตั้งไว้ล่วงหน้า"
+
+#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Longest lifespan"
+msgstr "อายุการใช้งานยาวที่สุด"
+
+#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Full capacity"
+msgstr "ความจุเต็ม"
+
+#: lenovo_control/gui/widgets.py:186
+msgid "Apply thresholds"
+msgstr "ใช้เกณฑ์"
+
+#: lenovo_control/gui/widgets.py:187
+msgid "Apply"
+msgstr "ใช้"
+
+#: lenovo_control/gui/widgets.py:52
+msgid "Could not change this setting."
+msgstr "ไม่สามารถเปลี่ยนการตั้งค่านี้"
+
+#: lenovo_control/gui/widgets.py:54
+msgid "Saved. Restart the computer to apply it."
+msgstr "บันทึกแล้ว รีสตาร์ตคอมพิวเตอร์เพื่อใช้งาน"
+
+#: lenovo_control/gui/window.py:50 lenovo_control/gui/window.py:46
+msgid "Refresh"
+msgstr "รีเฟรช"
+
+#: lenovo_control/gui/window.py:51
+msgid "About Lenovo Control"
+msgstr "เกี่ยวกับ Lenovo Control"
+
+#: lenovo_control/gui/window.py:53
+msgid "Main menu"
+msgstr "เมนูหลัก"
+
+#: lenovo_control/gui/window.py:57
+msgid "Demo mode: a simulated laptop. Nothing on this computer is changed."
+msgstr "โหมดเดโม: โน้ตบุ๊กจำลอง ไม่มีการเปลี่ยนแปลงใดๆ บนคอมพิวเตอร์เครื่องนี้"
+
+#: lenovo_control/gui/window.py:61
+msgid "Loading…"
+msgstr "กำลังโหลด…"
+
+#: lenovo_control/privileged.py:58
+msgid "Authorization was cancelled."
+msgstr "ยกเลิกการยืนยันสิทธิ์แล้ว"
+
+#: lenovo_control/privileged.py:60
+msgid "Not authorized to change hardware settings."
+msgstr "ไม่มีสิทธิ์เปลี่ยนการตั้งค่าฮาร์ดแวร์"
+
+#: lenovo_control/privileged.py:63
+msgid "The helper failed with exit code {code}."
+msgstr "ตัวช่วยล้มเหลวด้วยรหัสออก {code}"
+
+#: lenovo_control/privileged.py:74
+msgid "The helper is not installed: {path}"
+msgstr "ยังไม่ได้ติดตั้งตัวช่วย: {path}"
+
+#: lenovo_control/summary.py:14
+msgid "{minutes} min"
+msgstr "{minutes} นาที"
+
+#: lenovo_control/summary.py:15
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ชม. {minutes} นาที"
+
+#: lenovo_control/summary.py:21
+msgid "No battery"
+msgstr "ไม่มีแบตเตอรี่"
+
+#: lenovo_control/summary.py:21
+msgid "Running from the adapter."
+msgstr "ใช้ไฟจากอะแดปเตอร์"
+
+#: lenovo_control/summary.py:26
+msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
+msgstr "โหมดถนอมแบตเตอรี่กำลังคงระดับแบตเตอรี่ไว้ที่ขีดจำกัด โน้ตบุ๊กใช้ไฟจากอะแดปเตอร์โดยตรงและแบตเตอรี่กำลังพัก"
+
+#: lenovo_control/summary.py:28 lenovo_control/summary.py:25
+msgid "Plugged in, not charging"
+msgstr "เสียบปลั๊กอยู่ ไม่ได้ชาร์จ"
+
+#: lenovo_control/summary.py:29
+msgid "The battery reached its charge limit. The laptop is running directly from the adapter."
+msgstr "แบตเตอรี่ถึงขีดจำกัดการชาร์จแล้ว โน้ตบุ๊กใช้ไฟจากอะแดปเตอร์โดยตรง"
+
+#: lenovo_control/summary.py:34
+msgid "About {time} until full."
+msgstr "อีกประมาณ {time} จะเต็ม"
+
+#: lenovo_control/summary.py:36
+msgid "Rapid Charge is on."
+msgstr "เปิดการชาร์จเร็วอยู่"
+
+#: lenovo_control/summary.py:38
+msgid "Charging will stop at the conservation limit."
+msgstr "การชาร์จจะหยุดที่ขีดจำกัดของโหมดถนอมแบตเตอรี่"
+
+#: lenovo_control/summary.py:41
+msgid "Fully charged"
+msgstr "ชาร์จเต็มแล้ว"
+
+#: lenovo_control/summary.py:41
+msgid "Running directly from the adapter."
+msgstr "ใช้ไฟจากอะแดปเตอร์โดยตรง"
+
+#: lenovo_control/summary.py:44
+msgid "On battery"
+msgstr "ใช้แบตเตอรี่"
+
+#: lenovo_control/summary.py:44
+msgid "About {time} remaining."
+msgstr "เหลือประมาณ {time}"
+
+#: lenovo_control/summary.py:49 lenovo_control/summary.py:39 lenovo_control/gui/pages.py:265
+msgid "Charging"
+msgstr "กำลังชาร์จ"
+
+#: lenovo_control/summary.py:49
+msgid "Discharging"
+msgstr "กำลังคายประจุ"
+
+#: lenovo_control/summary.py:49
+msgid "Not charging"
+msgstr "ไม่ได้ชาร์จ"
+
+#: lenovo_control/summary.py:49
+msgid "Full"
+msgstr "เต็ม"
+
+#: lenovo_control/summary.py:49 lenovo_control/summary.py:55 lenovo_control/features/base.py:116
+msgid "Unknown"
+msgstr "ไม่ทราบ"
+
+#: lenovo_control/summary.py:52
+msgid "Good"
+msgstr "ดี"
+
+#: lenovo_control/summary.py:53
+msgid "Fair"
+msgstr "พอใช้"
+
+#: lenovo_control/summary.py:54
+msgid "Worn"
+msgstr "เสื่อม"
+
+#: lenovo_control/sysfs.py:117
+msgid "Permission denied. Administrator rights are required."
+msgstr "ถูกปฏิเสธสิทธิ์ ต้องใช้สิทธิ์ผู้ดูแลระบบ"
+
+#: lenovo_control/sysfs.py:122
+msgid "This setting is no longer available (driver unloaded?)."
+msgstr "การตั้งค่านี้ไม่มีให้ใช้อีกแล้ว (ไดรเวอร์ถูกถอดออก?)"
+
+#: lenovo_control/sysfs.py:85
+msgid "The firmware rejected this value. It may not be supported on this model."
+msgstr "เฟิร์มแวร์ปฏิเสธค่านี้ รุ่นนี้อาจไม่รองรับ"

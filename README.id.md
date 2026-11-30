@@ -34,7 +34,11 @@ Di Linux kamu **tidak butuh software dari Lenovo** untuk itu. Driver `ideapad_la
 
 ¹ Lewat helper kecil yang dijalankan dengan `pkexec`, jadi kamu diminta kata sandi sekali (atau tidak sama sekali, lihat di bawah).
 
-Ada juga: tool baris perintah (`lenovoctl`), penerapan ulang otomatis setelah boot dan bangun dari sleep, 9 tema warna, mode terang/gelap, serta bahasa Inggris dan Indonesia.
+Ada juga:
+
+* **Ikon tray.** Menutup jendela tidak menutup aplikasi; aplikasi tetap berjalan di tray. Klik kiri ikonnya untuk membuka jendela lagi. Menu klik kanan berisi status baterai, Mode Konservasi, Pengisian Cepat, mode daya, dan **Keluar**. Bisa juga diatur untuk jalan tersembunyi saat login.
+* **17 bahasa:** English (bawaan), Bahasa Indonesia, 中文（简体）, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو, Deutsch, 日本語, Türkçe, Tiếng Việt, 한국어 dan ไทย. Aplikasi dibuka dalam bahasa Inggris. Pilih bahasa lain di Pengaturan, dan jendela langsung berganti bahasa. Bahasa Arab dan Urdu ditampilkan dari kanan ke kiri.
+* Tool baris perintah (`lenovoctl`), penerapan ulang otomatis setelah boot dan bangun dari sleep, 9 tema warna, serta mode terang/gelap.
 
 Fitur hanya muncul kalau laptop dan kernel memang mendukungnya. Tidak ada daftar model yang ditulis manual.
 
@@ -79,7 +83,7 @@ lenovoctl battery                  # kesehatan, kapasitas, siklus, daya
 lenovoctl doctor                   # cek driver, dukungan kernel, dan konflik
 ```
 
-Bahasa mengikuti sistem. Tambahkan `--lang id` untuk memaksa bahasa Indonesia, atau pilih di halaman **Pengaturan**.
+Bahasa default-nya Inggris. Ganti di halaman **Pengaturan**; perintah `lenovoctl` ikut memakai bahasa yang kamu pilih di aplikasi. Bisa juga dipaksa per perintah, misalnya `--lang id`.
 
 ## Cara kerjanya
 
@@ -95,6 +99,8 @@ Jalankan `lenovoctl doctor` dulu. Kasus yang sering terjadi:
 * **"Kontrol pengisian baterai tidak ditemukan".** Cek apakah driver termuat (`lsmod | grep ideapad`). Beberapa model murah memang tidak menyediakan Mode Konservasi untuk Linux.
 * **Pengisian Cepat tidak muncul.** Fitur ini butuh Linux 6.19 ke atas, dan hanya muncul kalau firmware melaporkan dukungannya.
 * **Mode Konservasi mati sendiri.** Ada aplikasi lain yang ikut mengatur pengisian: TLP (`START/STOP_CHARGE_THRESH_BAT0`), ekstensi baterai GNOME, atau Settings → Power → "Preserve Battery Health". Pakai salah satu saja. `doctor` bisa mendeteksinya.
+* **Ikon tray tidak muncul / menutup jendela malah keluar dari aplikasi.** Desktop-mu belum punya tray. Ubuntu dan turunannya sudah membawa ekstensi AppIndicator; di GNOME biasa, pasang dan aktifkan "AppIndicator and KStatusNotifierItem Support".
+* **Huruf bahasa tertentu tampil sebagai kotak.** Pasang font Noto: `sudo apt install fonts-noto-core fonts-noto-cjk`.
 * **Baterai tetap 100% setelah Mode Konservasi dinyalakan.** Itu normal. Baterai tidak dikuras otomatis, hanya berhenti diisi. Pakai laptop tanpa charger sampai baterai turun di bawah batasnya.
 
 ## Ikut mengembangkan

@@ -1,0 +1,1270 @@
+# Turkish translation for Lenovo Control.
+# This file is distributed under the same license as the Lenovo Control package.
+msgid ""
+msgstr ""
+"Project-Id-Version: lenovo-control\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lenovo_control/cli.py:117
+msgid "health {pct:.0f}% ({rating})"
+msgstr "sağlık %{pct:.0f} ({rating})"
+
+#: lenovo_control/cli.py:119
+msgid "{count} cycles"
+msgstr "{count} döngü"
+
+#: lenovo_control/cli.py:126
+msgid "No supported hardware controls were found. Run `lenovoctl doctor` for details."
+msgstr "Desteklenen donanım ayarı bulunamadı. Ayrıntılar için `lenovoctl doctor` komutunu çalıştırın."
+
+#: lenovo_control/cli.py:137
+msgid "needs reboot"
+msgstr "yeniden başlatma gerekir"
+
+#: lenovo_control/cli.py:149
+msgid "value"
+msgstr "değer"
+
+#: lenovo_control/cli.py:151
+msgid "STOP or START-STOP, for example 80 or 75-80"
+msgstr "DURDUR veya BAŞLAT-DURDUR, örneğin 80 veya 75-80"
+
+#: lenovo_control/cli.py:151 lenovo_control/cli.py:155 lenovo_control/cli.py:153
+msgid "values"
+msgstr "değerler"
+
+#: lenovo_control/cli.py:156
+msgid "backend"
+msgstr "arka uç"
+
+#: lenovo_control/cli.py:156
+msgid "(no root needed)"
+msgstr "(root gerekmez)"
+
+#: lenovo_control/cli.py:166
+msgid "No battery found."
+msgstr "Pil bulunamadı."
+
+#: lenovo_control/cli.py:169
+msgid "connected"
+msgstr "bağlı"
+
+#: lenovo_control/cli.py:169 lenovo_control/gui/pages.py:282
+msgid "Adapter"
+msgstr "Adaptör"
+
+#: lenovo_control/cli.py:169
+msgid "not connected"
+msgstr "bağlı değil"
+
+#: lenovo_control/cli.py:169
+msgid "unknown"
+msgstr "bilinmiyor"
+
+#: lenovo_control/cli.py:174 lenovo_control/gui/pages.py:240
+msgid "Charge"
+msgstr "Şarj"
+
+#: lenovo_control/cli.py:175 lenovo_control/gui/pages.py:240
+msgid "Status"
+msgstr "Durum"
+
+#: lenovo_control/cli.py:176 lenovo_control/gui/pages.py:137 lenovo_control/gui/pages.py:240
+msgid "Health"
+msgstr "Sağlık"
+
+#: lenovo_control/cli.py:177 lenovo_control/gui/pages.py:241
+msgid "Full charge capacity"
+msgstr "Tam şarj kapasitesi"
+
+#: lenovo_control/cli.py:178 lenovo_control/gui/pages.py:241
+msgid "Design capacity"
+msgstr "Tasarım kapasitesi"
+
+#: lenovo_control/cli.py:179 lenovo_control/gui/pages.py:241
+msgid "Cycle count"
+msgstr "Döngü sayısı"
+
+#: lenovo_control/cli.py:179
+msgid "not reported"
+msgstr "bildirilmiyor"
+
+#: lenovo_control/cli.py:180 lenovo_control/gui/pages.py:141 lenovo_control/gui/pages.py:242
+msgid "Power"
+msgstr "Güç"
+
+#: lenovo_control/cli.py:181 lenovo_control/gui/pages.py:242
+msgid "Voltage"
+msgstr "Gerilim"
+
+#: lenovo_control/cli.py:182 lenovo_control/gui/pages.py:243
+msgid "Technology"
+msgstr "Teknoloji"
+
+#: lenovo_control/cli.py:186
+msgid "Time to full"
+msgstr "Dolmasına kalan süre"
+
+#: lenovo_control/cli.py:186
+msgid "Time remaining"
+msgstr "Kalan süre"
+
+#: lenovo_control/cli.py:195
+msgid "Unknown setting: {id}"
+msgstr "Bilinmeyen ayar: {id}"
+
+#: lenovo_control/cli.py:196
+msgid "Known settings: {ids}"
+msgstr "Kullanılabilir ayarlar: {ids}"
+
+#: lenovo_control/cli.py:200
+msgid "{id} is not supported on this machine."
+msgstr "{id} bu bilgisayarda desteklenmiyor."
+
+#: lenovo_control/cli.py:226
+msgid "Restart the computer to apply this change."
+msgstr "Bu değişikliği uygulamak için bilgisayarı yeniden başlatın."
+
+#: lenovo_control/cli.py:253 lenovo_control/features/base.py:87
+msgid "Expected on or off, got “{value}”."
+msgstr "on veya off bekleniyordu, “{value}” girildi."
+
+#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:470
+msgid "Model"
+msgstr "Model"
+
+#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:470
+msgid "Machine type"
+msgstr "Makine türü"
+
+#: lenovo_control/cli.py:277
+msgid "BIOS"
+msgstr "BIOS"
+
+#: lenovo_control/cli.py:277 lenovo_control/gui/pages.py:473
+msgid "EC firmware"
+msgstr "EC donanım yazılımı"
+
+#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:481
+msgid "Operating system"
+msgstr "İşletim sistemi"
+
+#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:481
+msgid "Kernel"
+msgstr "Çekirdek"
+
+#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:482
+msgid "Processor"
+msgstr "İşlemci"
+
+#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:483
+msgid "Memory"
+msgstr "Bellek"
+
+#: lenovo_control/cli.py:282
+msgid "sleeping"
+msgstr "uykuda"
+
+#: lenovo_control/cli.py:282
+msgid "active"
+msgstr "etkin"
+
+#: lenovo_control/cli.py:291
+msgid "Control Lenovo laptop hardware features on Linux."
+msgstr "Linux'ta Lenovo dizüstü bilgisayarların donanım özelliklerini yönetin."
+
+#: lenovo_control/cli.py:293
+msgid "use a simulated laptop instead of the real hardware"
+msgstr "gerçek donanım yerine sanal bir dizüstü kullan"
+
+#: lenovo_control/cli.py:295
+msgid "simulated laptop to use: {names}"
+msgstr "kullanılacak sanal dizüstü: {names}"
+
+#: lenovo_control/cli.py:296
+msgid "rebuild the simulated laptop"
+msgstr "sanal dizüstünü yeniden oluştur"
+
+#: lenovo_control/cli.py:298
+msgid "interface language: {codes} (default: the one chosen in the app, otherwise English)"
+msgstr "arayüz dili: {codes} (varsayılan: uygulamada seçilen dil, yoksa İngilizce)"
+
+#: lenovo_control/cli.py:300
+msgid "disable colors"
+msgstr "renkleri kapat"
+
+#: lenovo_control/cli.py:303
+msgid "overview of the battery and all settings"
+msgstr "pilin ve tüm ayarların özeti"
+
+#: lenovo_control/cli.py:305
+msgid "list settings with their ids and accepted values"
+msgstr "ayarları kimlikleri ve kabul edilen değerleriyle listele"
+
+#: lenovo_control/cli.py:307
+msgid "detailed battery health"
+msgstr "ayrıntılı pil sağlığı"
+
+#: lenovo_control/cli.py:309
+msgid "device and system information"
+msgstr "cihaz ve sistem bilgileri"
+
+#: lenovo_control/cli.py:310
+msgid "print one setting"
+msgstr "bir ayarı göster"
+
+#: lenovo_control/cli.py:312
+msgid "change one setting"
+msgstr "bir ayarı değiştir"
+
+#: lenovo_control/cli.py:315
+msgid "check drivers and conflicts"
+msgstr "sürücüleri ve çakışmaları denetle"
+
+#: lenovo_control/cli.py:316
+msgid "print a full report for bug reports"
+msgstr "hata bildirimi için tam rapor yazdır"
+
+#: lenovo_control/cli.py:318
+msgid "shortcut for {id}"
+msgstr "{id} için kısayol"
+
+#: lenovo_control/cli.py:335
+msgid "unknown demo profile {name}"
+msgstr "bilinmeyen demo profili: {name}"
+
+#: lenovo_control/cli.py:37 lenovo_control/cli.py:120 lenovo_control/cli.py:172
+msgid "Battery"
+msgstr "Pil"
+
+#: lenovo_control/cli.py:38 lenovo_control/features/power.py:24 lenovo_control/gui/pages.py:356
+msgid "Performance"
+msgstr "Performans"
+
+#: lenovo_control/cli.py:39 lenovo_control/cli.py:283 lenovo_control/gui/pages.py:370
+msgid "Graphics"
+msgstr "Grafik"
+
+#: lenovo_control/cli.py:40
+msgid "Keyboard & touchpad"
+msgstr "Klavye ve dokunmatik yüzey"
+
+#: lenovo_control/cli.py:41 lenovo_control/gui/pages.py:413 lenovo_control/gui/pages.py:435
+msgid "Devices"
+msgstr "Cihazlar"
+
+#: lenovo_control/device.py:68
+msgid "Unknown device"
+msgstr "Bilinmeyen cihaz"
+
+#: lenovo_control/doctor.py:100
+msgid "Try: sudo modprobe ideapad_laptop"
+msgstr "Deneyin: sudo modprobe ideapad_laptop"
+
+#: lenovo_control/doctor.py:102 lenovo_control/doctor.py:108
+msgid "No battery charge control found"
+msgstr "Pil şarj denetimi bulunamadı"
+
+#: lenovo_control/doctor.py:103
+msgid "Your firmware may not offer Conservation mode to Linux."
+msgstr "Donanım yazılımı, Linux'a koruma modunu sunmuyor olabilir."
+
+#: lenovo_control/doctor.py:105
+msgid "The thinkpad_acpi driver is not loaded"
+msgstr "thinkpad_acpi sürücüsü yüklü değil"
+
+#: lenovo_control/doctor.py:106
+msgid "Try: sudo modprobe thinkpad_acpi"
+msgstr "Deneyin: sudo modprobe thinkpad_acpi"
+
+#: lenovo_control/doctor.py:110
+msgid "No battery found"
+msgstr "Pil bulunamadı"
+
+#: lenovo_control/doctor.py:113
+msgid "Power modes are supported"
+msgstr "Güç modları destekleniyor"
+
+#: lenovo_control/doctor.py:115
+msgid "No power mode interface found"
+msgstr "Güç modu arayüzü bulunamadı"
+
+#: lenovo_control/doctor.py:116
+msgid "Install power-profiles-daemon or check the platform_profile driver."
+msgstr "power-profiles-daemon kurun veya platform_profile sürücüsünü denetleyin."
+
+#: lenovo_control/doctor.py:119
+msgid "Custom fan curves are not managed here"
+msgstr "Özel fan eğrileri burada yönetilmiyor"
+
+#: lenovo_control/doctor.py:120
+msgid "For fan curves on Legion/LOQ see the LenovoLegionLinux project."
+msgstr "Legion/LOQ fan eğrileri için LenovoLegionLinux projesine bakın."
+
+#: lenovo_control/doctor.py:125
+msgid "TLP also controls battery charging"
+msgstr "TLP de pil şarjını yönetiyor"
+
+#: lenovo_control/doctor.py:126
+msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
+msgstr "Bu TLP ayarlarını kaldırın veya şarjı yalnızca tek bir araç yönetsin: {lines}"
+
+#: lenovo_control/doctor.py:129
+msgid "GNOME “Preserve Battery Health” is on"
+msgstr "GNOME'un “Preserve Battery Health” ayarı açık"
+
+#: lenovo_control/doctor.py:130
+msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
+msgstr "UPower bunu başlangıçta uygular. Koruma moduyla sorun olmaz, ancak burada Standart veya Hızlı Şarj'ı seçerseniz Ayarlar → Güç bölümünden kapatın."
+
+#: lenovo_control/doctor.py:134
+msgid "Battery extensions may fight over the same setting"
+msgstr "Pil eklentileri aynı ayar için çakışabilir"
+
+#: lenovo_control/doctor.py:136
+msgid "TLP and power-profiles-daemon are both running"
+msgstr "TLP ve power-profiles-daemon aynı anda çalışıyor"
+
+#: lenovo_control/doctor.py:137
+msgid "They override each other. Keep only one of them enabled."
+msgstr "Birbirlerinin ayarlarını eziyorlar. Yalnızca birini açık bırakın."
+
+#: lenovo_control/doctor.py:139
+msgid "pkexec is missing"
+msgstr "pkexec eksik"
+
+#: lenovo_control/doctor.py:139
+msgid "Install the pkexec / polkit package."
+msgstr "pkexec / polkit paketini kurun."
+
+#: lenovo_control/doctor.py:141
+msgid "Helper not found"
+msgstr "Yardımcı bulunamadı"
+
+#: lenovo_control/doctor.py:143
+msgid "acpi_call is loaded"
+msgstr "acpi_call yüklü"
+
+#: lenovo_control/doctor.py:144
+msgid "It is not needed: everything here uses official kernel interfaces."
+msgstr "Buna gerek yok: buradaki her şey resmi çekirdek arayüzlerini kullanır."
+
+#: lenovo_control/doctor.py:74
+msgid "Lenovo laptop detected"
+msgstr "Lenovo dizüstü bilgisayar algılandı"
+
+#: lenovo_control/doctor.py:76
+msgid "This is not a Lenovo laptop"
+msgstr "Bu bir Lenovo dizüstü bilgisayar değil"
+
+#: lenovo_control/doctor.py:77
+msgid "Generic Linux interfaces will still be used where available."
+msgstr "Mevcut olduğunda standart Linux arayüzleri yine kullanılır."
+
+#: lenovo_control/doctor.py:80
+msgid "Kernel {version}"
+msgstr "Çekirdek {version}"
+
+#: lenovo_control/doctor.py:85
+msgid "Battery charging mode is supported"
+msgstr "Pil şarj modu destekleniyor"
+
+#: lenovo_control/doctor.py:88
+msgid "Rapid Charge needs Linux 6.19 or newer"
+msgstr "Hızlı Şarj için Linux 6.19 veya daha yenisi gerekir"
+
+#: lenovo_control/doctor.py:90
+msgid "This model does not report Rapid Charge support"
+msgstr "Bu model Hızlı Şarj desteği bildirmiyor"
+
+#: lenovo_control/doctor.py:92
+msgid "Using the legacy conservation_mode interface"
+msgstr "Eski conservation_mode arayüzü kullanılıyor"
+
+#: lenovo_control/doctor.py:93
+msgid "Linux 6.17 and newer use the standard charge_types interface instead."
+msgstr "Linux 6.17 ve sonrası bunun yerine standart charge_types arayüzünü kullanır."
+
+#: lenovo_control/doctor.py:95
+msgid "Battery charge thresholds are supported"
+msgstr "Pil şarj eşikleri destekleniyor"
+
+#: lenovo_control/doctor.py:99
+msgid "The ideapad_laptop driver is not loaded"
+msgstr "ideapad_laptop sürücüsü yüklü değil"
+
+#: lenovo_control/features/base.py:102
+msgid "Expected a whole number."
+msgstr "Tam sayı bekleniyordu."
+
+#: lenovo_control/features/base.py:105
+msgid "Expected a number between {low} and {high}."
+msgstr "{low} ile {high} arasında bir sayı bekleniyordu."
+
+#: lenovo_control/features/base.py:118 lenovo_control/features/devices.py:185 lenovo_control/features/devices.py:104
+msgid "On"
+msgstr "Açık"
+
+#: lenovo_control/features/base.py:118 lenovo_control/features/devices.py:186 lenovo_control/features/devices.py:104
+msgid "Off"
+msgstr "Kapalı"
+
+#: lenovo_control/features/base.py:97
+msgid "Expected one of: {values}."
+msgstr "Şunlardan biri bekleniyordu: {values}."
+
+#: lenovo_control/features/battery.py:142
+msgid "Charge thresholds"
+msgstr "Şarj eşikleri"
+
+#: lenovo_control/features/battery.py:143
+msgid "Start charging below the first value and stop at the second."
+msgstr "İlk değerin altında şarja başlar, ikinci değerde durur."
+
+#: lenovo_control/features/battery.py:192 lenovo_control/features/battery.py:187
+msgid "Expected STOP or START-STOP, for example 80 or 75-80."
+msgstr "DURDUR veya BAŞLAT-DURDUR bekleniyordu, örneğin 80 veya 75-80."
+
+#: lenovo_control/features/battery.py:194
+msgid "The stop threshold must be between 1 and 100."
+msgstr "Durdurma eşiği 1 ile 100 arasında olmalıdır."
+
+#: lenovo_control/features/battery.py:197
+msgid "The start threshold must be lower than the stop threshold."
+msgstr "Başlatma eşiği, durdurma eşiğinden düşük olmalıdır."
+
+#: lenovo_control/features/battery.py:215
+msgid "Stop at {end}%"
+msgstr "%{end} değerinde dur"
+
+#: lenovo_control/features/battery.py:216
+msgid "Start at {start}%, stop at {end}%"
+msgstr "%{start} değerinde başla, %{end} değerinde dur"
+
+#: lenovo_control/features/battery.py:235
+msgid "Automatic"
+msgstr "Otomatik"
+
+#: lenovo_control/features/battery.py:235
+msgid "Normal charging."
+msgstr "Normal şarj."
+
+#: lenovo_control/features/battery.py:236
+msgid "Pause charging"
+msgstr "Şarjı duraklat"
+
+#: lenovo_control/features/battery.py:236
+msgid "Do not charge even when plugged in."
+msgstr "Prize takılıyken bile şarj etme."
+
+#: lenovo_control/features/battery.py:237
+msgid "Discharge on adapter"
+msgstr "Prizdeyken deşarj et"
+
+#: lenovo_control/features/battery.py:237
+msgid "Run from the battery even when plugged in (for calibration)."
+msgstr "Prize takılıyken bile pille çalış (kalibrasyon için)."
+
+#: lenovo_control/features/battery.py:245
+msgid "Charge behaviour"
+msgstr "Şarj davranışı"
+
+#: lenovo_control/features/battery.py:246
+msgid "Temporary override. Resets to automatic after a reboot."
+msgstr "Geçici ayar. Yeniden başlatınca otomatiğe döner."
+
+#: lenovo_control/features/battery.py:32 lenovo_control/features/devices.py:65
+msgid "Standard"
+msgstr "Standart"
+
+#: lenovo_control/features/battery.py:32
+msgid "Charges the battery to 100%."
+msgstr "Pili %100'e kadar şarj eder."
+
+#: lenovo_control/features/battery.py:34 lenovo_control/gui/pages.py:177 lenovo_control/gui/tray.py:239
+msgid "Conservation mode"
+msgstr "Koruma modu"
+
+#: lenovo_control/features/battery.py:35
+msgid "Stops charging at about 60–80% (depends on the model) while plugged in. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
+msgstr "Prize takılıyken şarjı yaklaşık %60–80'de durdurur (modele göre değişir). Ardından dizüstü doğrudan adaptörden çalışır ve pil yalnızca dinlenir. Şarj aleti bütün gün takılıysa en iyisi budur."
+
+#: lenovo_control/features/battery.py:39 lenovo_control/gui/pages.py:184 lenovo_control/gui/tray.py:243
+msgid "Rapid Charge"
+msgstr "Hızlı Şarj"
+
+#: lenovo_control/features/battery.py:39
+msgid "Charges faster with higher power. More heat; use it only when you need it."
+msgstr "Daha yüksek güçle daha hızlı şarj eder. Daha çok ısınır; yalnızca gerektiğinde kullanın."
+
+#: lenovo_control/features/battery.py:40
+msgid "Adaptive"
+msgstr "Uyarlanabilir"
+
+#: lenovo_control/features/battery.py:40
+msgid "Firmware decides how to charge based on your usage."
+msgstr "Donanım yazılımı, kullanımınıza göre nasıl şarj edeceğine karar verir."
+
+#: lenovo_control/features/battery.py:41 lenovo_control/features/power.py:26
+msgid "Custom"
+msgstr "Özel"
+
+#: lenovo_control/features/battery.py:41
+msgid "Uses the start/stop thresholds below."
+msgstr "Aşağıdaki başlatma/durdurma eşiklerini kullanır."
+
+#: lenovo_control/features/battery.py:42
+msgid "Trickle"
+msgstr "Damla şarj"
+
+#: lenovo_control/features/battery.py:42
+msgid "Very slow charging."
+msgstr "Çok yavaş şarj."
+
+#: lenovo_control/features/battery.py:43
+msgid "Bypass"
+msgstr "Baypas"
+
+#: lenovo_control/features/battery.py:43
+msgid "The adapter powers the laptop directly."
+msgstr "Adaptör dizüstüne doğrudan güç verir."
+
+#: lenovo_control/features/battery.py:68
+msgid "Charging mode"
+msgstr "Şarj modu"
+
+#: lenovo_control/features/battery.py:69
+msgid "How the battery charges while the adapter is connected."
+msgstr "Adaptör bağlıyken pilin nasıl şarj edileceği."
+
+#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+msgid "Low"
+msgstr "Düşük"
+
+#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+msgid "High"
+msgstr "Yüksek"
+
+#: lenovo_control/features/devices.py:108
+msgid "Medium"
+msgstr "Orta"
+
+#: lenovo_control/features/devices.py:118
+msgid "Keyboard backlight"
+msgstr "Klavye aydınlatması"
+
+#: lenovo_control/features/devices.py:119
+msgid "Fn+Space changes it from the keyboard."
+msgstr "Fn+Boşluk ile de değiştirilebilir."
+
+#: lenovo_control/features/devices.py:187
+msgid "Off when a mouse is connected"
+msgstr "Fare bağlıyken kapalı"
+
+#: lenovo_control/features/devices.py:201
+msgid "Applies to your GNOME session."
+msgstr "GNOME oturumunuza uygulanır."
+
+#: lenovo_control/features/devices.py:21
+msgid "Fn Lock"
+msgstr "Fn Kilidi"
+
+#: lenovo_control/features/devices.py:22
+msgid "Same as Fn+Esc: swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr "Fn+Esc ile aynı: F1–F12 sırasını kısayol tuşları ile standart işlev tuşları arasında değiştirir."
+
+#: lenovo_control/features/devices.py:234
+msgid "Mute microphone"
+msgstr "Mikrofonu sessize al"
+
+#: lenovo_control/features/devices.py:235
+msgid "Mutes the default input device (PipeWire or PulseAudio)."
+msgstr "Varsayılan giriş aygıtını sessize alır (PipeWire veya PulseAudio)."
+
+#: lenovo_control/features/devices.py:32
+msgid "Always-on USB"
+msgstr "Sürekli açık USB"
+
+#: lenovo_control/features/devices.py:33
+msgid "Keep charging phones and other gadgets from the USB port while the laptop sleeps or is off."
+msgstr "Dizüstü uykudayken veya kapalıyken telefon ve diğer cihazları USB'den şarj etmeye devam eder."
+
+#: lenovo_control/features/devices.py:44
+msgid "Camera"
+msgstr "Kamera"
+
+#: lenovo_control/features/devices.py:45
+msgid "Switch the built-in webcam on or off at the hardware level."
+msgstr "Dahili web kamerasını donanım düzeyinde açar veya kapatır."
+
+#: lenovo_control/features/devices.py:55 lenovo_control/features/devices.py:200 lenovo_control/gui/pages.py:417
+msgid "Touchpad"
+msgstr "Dokunmatik yüzey"
+
+#: lenovo_control/features/devices.py:56
+msgid "Enable or disable the touchpad in the embedded controller."
+msgstr "Dokunmatik yüzeyi gömülü denetleyiciden açar veya kapatır."
+
+#: lenovo_control/features/devices.py:64
+msgid "Super silent"
+msgstr "Süper sessiz"
+
+#: lenovo_control/features/devices.py:64
+msgid "Lowest fan speed."
+msgstr "En düşük fan hızı."
+
+#: lenovo_control/features/devices.py:65
+msgid "Default fan behaviour."
+msgstr "Varsayılan fan davranışı."
+
+#: lenovo_control/features/devices.py:66
+msgid "Dust cleaning"
+msgstr "Toz temizleme"
+
+#: lenovo_control/features/devices.py:66
+msgid "Spins the fans up briefly to blow out dust."
+msgstr "Tozu dışarı atmak için fanları kısa süre hızlandırır."
+
+#: lenovo_control/features/devices.py:67
+msgid "Efficient thermal dissipation"
+msgstr "Verimli ısı dağıtımı"
+
+#: lenovo_control/features/devices.py:67
+msgid "Higher fan speed for better cooling."
+msgstr "Daha iyi soğutma için daha hızlı fanlar."
+
+#: lenovo_control/features/devices.py:75
+msgid "Fan mode"
+msgstr "Fan modu"
+
+#: lenovo_control/features/devices.py:76
+msgid "Available on older IdeaPad models. Newer ones use the power mode instead."
+msgstr "Eski IdeaPad modellerinde bulunur. Yeni modeller bunun yerine güç modunu kullanır."
+
+#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+msgid "Hybrid (on demand)"
+msgstr "Hibrit (gerektiğinde)"
+
+#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+msgid "Integrated GPU drives the desktop; the NVIDIA GPU wakes up only for apps that ask for it. Recommended."
+msgstr "Masaüstünü tümleşik GPU yönetir; NVIDIA GPU yalnızca onu isteyen uygulamalar için uyanır. Önerilir."
+
+#: lenovo_control/features/graphics.py:20
+msgid "NVIDIA always on"
+msgstr "NVIDIA her zaman açık"
+
+#: lenovo_control/features/graphics.py:20
+msgid "Everything renders on the NVIDIA GPU. Fastest, shortest battery life."
+msgstr "Her şey NVIDIA GPU'da işlenir. En hızlısı, ama pil ömrü en kısa."
+
+#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+msgid "Integrated only"
+msgstr "Yalnızca tümleşik"
+
+#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+msgid "The NVIDIA driver is not loaded at all. Longest battery life."
+msgstr "NVIDIA sürücüsü hiç yüklenmez. Pil ömrü en uzun."
+
+#: lenovo_control/features/graphics.py:35
+msgid "GPU mode"
+msgstr "GPU modu"
+
+#: lenovo_control/features/graphics.py:36
+msgid "Takes effect after you restart the computer."
+msgstr "Bilgisayarı yeniden başlattıktan sonra geçerli olur."
+
+#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+msgid "Quiet"
+msgstr "Sessiz"
+
+#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+msgid "Lowest fan noise and power draw. Best on battery."
+msgstr "En düşük fan sesi ve güç tüketimi. Pille kullanım için en iyisi."
+
+#: lenovo_control/features/power.py:21
+msgid "Cool"
+msgstr "Serin"
+
+#: lenovo_control/features/power.py:21
+msgid "Keeps the surface temperature low."
+msgstr "Kasa yüzeyinin sıcaklığını düşük tutar."
+
+#: lenovo_control/features/power.py:22 lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Balanced"
+msgstr "Dengeli"
+
+#: lenovo_control/features/power.py:22
+msgid "Intelligent cooling: adapts performance and fan speed to what you are doing."
+msgstr "Akıllı soğutma: performansı ve fan hızını yaptığınız işe göre ayarlar."
+
+#: lenovo_control/features/power.py:23
+msgid "Balanced performance"
+msgstr "Dengeli performans"
+
+#: lenovo_control/features/power.py:23
+msgid "Leans towards performance while staying reasonably quiet."
+msgstr "Oldukça sessiz kalırken performansa öncelik verir."
+
+#: lenovo_control/features/power.py:24
+msgid "Maximum CPU and GPU power with faster fans. Best when plugged in."
+msgstr "En yüksek CPU ve GPU gücü, daha hızlı fanlar. Prize takılıyken en iyisi."
+
+#: lenovo_control/features/power.py:25
+msgid "Maximum power"
+msgstr "En yüksek güç"
+
+#: lenovo_control/features/power.py:25
+msgid "Highest power limits. Can be very loud."
+msgstr "En yüksek güç sınırları. Çok gürültülü olabilir."
+
+#: lenovo_control/features/power.py:26
+msgid "Uses limits configured by firmware or another tool."
+msgstr "Donanım yazılımının veya başka bir aracın belirlediği sınırları kullanır."
+
+#: lenovo_control/features/power.py:53 lenovo_control/gui/pages.py:148 lenovo_control/gui/pages.py:364
+msgid "Power mode"
+msgstr "Güç modu"
+
+#: lenovo_control/features/power.py:54
+msgid "Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models."
+msgstr "Birçok IdeaPad, Legion ve LOQ modelinde Fn+Q ile de değiştirilebilir."
+
+#: lenovo_control/gui/app.py:180
+msgid "Lenovo Control contributors"
+msgstr "Lenovo Control katkıcıları"
+
+#: lenovo_control/gui/app.py:181
+msgid "Battery, power and device settings for Lenovo laptops on Linux. Not affiliated with Lenovo."
+msgstr "Linux'ta Lenovo dizüstü bilgisayarlar için pil, güç ve cihaz ayarları. Lenovo ile bağlantısı yoktur."
+
+#: lenovo_control/gui/controller.py:144
+msgid "Unexpected error: {error}"
+msgstr "Beklenmeyen hata: {error}"
+
+#: lenovo_control/gui/controller.py:168
+msgid "Could not start pkexec: {error}"
+msgstr "pkexec başlatılamadı: {error}"
+
+#: lenovo_control/gui/pages.py:139
+msgid "Cycles"
+msgstr "Döngü"
+
+#: lenovo_control/gui/pages.py:157
+msgid "Not available on this device."
+msgstr "Bu cihazda kullanılamaz."
+
+#: lenovo_control/gui/pages.py:172
+msgid "Quick settings"
+msgstr "Hızlı ayarlar"
+
+#: lenovo_control/gui/pages.py:178
+msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
+msgstr "Prize takılıyken pili yaklaşık %60–80'de tutar. Şarj aleti bütün gün takılıysa önerilir."
+
+#: lenovo_control/gui/pages.py:185
+msgid "Charge faster when you are in a hurry."
+msgstr "Aceleniz olduğunda daha hızlı şarj eder."
+
+#: lenovo_control/gui/pages.py:220
+msgid "Limit {end}%"
+msgstr "Sınır %{end}"
+
+#: lenovo_control/gui/pages.py:230 lenovo_control/gui/pages.py:406
+msgid "Sleeping"
+msgstr "Uykuda"
+
+#: lenovo_control/gui/pages.py:232 lenovo_control/gui/pages.py:408
+msgid "Active"
+msgstr "Etkin"
+
+#: lenovo_control/gui/pages.py:242
+msgid "Time estimate"
+msgstr "Tahmini süre"
+
+#: lenovo_control/gui/pages.py:243
+msgid "Manufacturer and model"
+msgstr "Üretici ve model"
+
+#: lenovo_control/gui/pages.py:265
+msgid "No charge control was found. See System → Diagnostics."
+msgstr "Şarj denetimi bulunamadı. Sistem → Tanılama bölümüne bakın."
+
+#: lenovo_control/gui/pages.py:269
+msgid "Battery health"
+msgstr "Pil sağlığı"
+
+#: lenovo_control/gui/pages.py:283
+msgid "Power adapter"
+msgstr "Güç adaptörü"
+
+#: lenovo_control/gui/pages.py:290
+msgid "Startup"
+msgstr "Başlangıç"
+
+#: lenovo_control/gui/pages.py:292
+msgid "Re-apply battery settings after restart"
+msgstr "Yeniden başlatmadan sonra pil ayarlarını tekrar uygula"
+
+#: lenovo_control/gui/pages.py:293
+msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
+msgstr "Çoğu Lenovo donanım yazılımı bunları zaten hatırlar; bu yalnızca bir güvencedir."
+
+#: lenovo_control/gui/pages.py:328 lenovo_control/gui/pages.py:334
+msgid "Not reported"
+msgstr "Bildirilmiyor"
+
+#: lenovo_control/gui/pages.py:339
+msgid "{time} until full"
+msgstr "Dolmasına {time}"
+
+#: lenovo_control/gui/pages.py:339
+msgid "{time} remaining"
+msgstr "{time} kaldı"
+
+#: lenovo_control/gui/pages.py:347
+msgid "Connected"
+msgstr "Bağlı"
+
+#: lenovo_control/gui/pages.py:347
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+#: lenovo_control/gui/pages.py:364
+msgid "No power mode interface was found."
+msgstr "Güç modu arayüzü bulunamadı."
+
+#: lenovo_control/gui/pages.py:371
+msgid "A sleeping discrete GPU uses almost no power. In GNOME, right-click an app and choose “Launch using Discrete Graphics Card” to run it on the dedicated GPU."
+msgstr "Uykudaki harici GPU neredeyse hiç güç harcamaz. GNOME'da bir uygulamaya sağ tıklayıp “Launch using Discrete Graphics Card” seçeneğini seçerek onu harici GPU'da çalıştırabilirsiniz."
+
+#: lenovo_control/gui/pages.py:392
+msgid "Integrated"
+msgstr "Tümleşik"
+
+#: lenovo_control/gui/pages.py:392
+msgid "Discrete"
+msgstr "Harici"
+
+#: lenovo_control/gui/pages.py:393
+msgid "no driver"
+msgstr "sürücü yok"
+
+#: lenovo_control/gui/pages.py:401
+msgid "{pct:.0f}% busy"
+msgstr "%{pct:.0f} kullanımda"
+
+#: lenovo_control/gui/pages.py:416
+msgid "Keyboard"
+msgstr "Klavye"
+
+#: lenovo_control/gui/pages.py:418
+msgid "Power and ports"
+msgstr "Güç ve bağlantı noktaları"
+
+#: lenovo_control/gui/pages.py:419
+msgid "Privacy"
+msgstr "Gizlilik"
+
+#: lenovo_control/gui/pages.py:420
+msgid "Cooling"
+msgstr "Soğutma"
+
+#: lenovo_control/gui/pages.py:435
+msgid "No device controls were found on this laptop."
+msgstr "Bu dizüstünde denetlenebilir cihaz bulunamadı."
+
+#: lenovo_control/gui/pages.py:464 lenovo_control/gui/themes.py:30
+msgid "System"
+msgstr "Sistem"
+
+#: lenovo_control/gui/pages.py:468
+msgid "This device"
+msgstr "Bu cihaz"
+
+#: lenovo_control/gui/pages.py:471
+msgid "Manufacturer"
+msgstr "Üretici"
+
+#: lenovo_control/gui/pages.py:472
+msgid "BIOS version"
+msgstr "BIOS sürümü"
+
+#: lenovo_control/gui/pages.py:472
+msgid "BIOS date"
+msgstr "BIOS tarihi"
+
+#: lenovo_control/gui/pages.py:478
+msgid "Software"
+msgstr "Yazılım"
+
+#: lenovo_control/gui/pages.py:481
+msgid "Desktop"
+msgstr "Masaüstü"
+
+#: lenovo_control/gui/pages.py:482
+msgid "{cpu} ({threads} threads)"
+msgstr "{cpu} ({threads} iş parçacığı)"
+
+#: lenovo_control/gui/pages.py:486
+msgid "Drivers in use"
+msgstr "Kullanılan sürücüler"
+
+#: lenovo_control/gui/pages.py:486
+msgid "None of the known drivers"
+msgstr "Bilinen sürücülerin hiçbiri"
+
+#: lenovo_control/gui/pages.py:493
+msgid "Firmware updates"
+msgstr "Donanım yazılımı güncellemeleri"
+
+#: lenovo_control/gui/pages.py:494
+msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
+msgstr "fwupd ve LVFS üzerinden denetlenir. Modeliniz orada yoksa BIOS güncellemelerini Lenovo destek sitesinden alın."
+
+#: lenovo_control/gui/pages.py:496 lenovo_control/gui/pages.py:527
+msgid "Check now"
+msgstr "Şimdi denetle"
+
+#: lenovo_control/gui/pages.py:502
+msgid "Diagnostics"
+msgstr "Tanılama"
+
+#: lenovo_control/gui/pages.py:504
+msgid "Run again"
+msgstr "Yeniden çalıştır"
+
+#: lenovo_control/gui/pages.py:507
+msgid "Copy report"
+msgstr "Raporu kopyala"
+
+#: lenovo_control/gui/pages.py:523
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+#: lenovo_control/gui/pages.py:531
+msgid "fwupd is not installed"
+msgstr "fwupd kurulu değil"
+
+#: lenovo_control/gui/pages.py:531
+msgid "Install the fwupd package to check for updates."
+msgstr "Güncellemeleri denetlemek için fwupd paketini kurun."
+
+#: lenovo_control/gui/pages.py:533
+msgid "No firmware updates available"
+msgstr "Donanım yazılımı güncellemesi yok"
+
+#: lenovo_control/gui/pages.py:538
+msgid "{current} → {new}"
+msgstr "{current} → {new}"
+
+#: lenovo_control/gui/pages.py:543
+msgid "Install with GNOME Software, GNOME Firmware or: sudo fwupdmgr update"
+msgstr "GNOME Yazılım, GNOME Firmware veya şu komutla kurun: sudo fwupdmgr update"
+
+#: lenovo_control/gui/pages.py:572
+msgid "Report copied to the clipboard."
+msgstr "Rapor panoya kopyalandı."
+
+#: lenovo_control/gui/pages.py:579
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: lenovo_control/gui/pages.py:581
+msgid "Follow system"
+msgstr "Sistemi izle"
+
+#: lenovo_control/gui/pages.py:581
+msgid "Light"
+msgstr "Açık"
+
+#: lenovo_control/gui/pages.py:581
+msgid "Dark"
+msgstr "Koyu"
+
+#: lenovo_control/gui/pages.py:586
+msgid "Theme"
+msgstr "Tema"
+
+#: lenovo_control/gui/pages.py:586
+msgid "Pick a look. Full themes also set light or dark."
+msgstr "Bir görünüm seçin. Tam temalar açık veya koyu modu da belirler."
+
+#: lenovo_control/gui/pages.py:605
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: lenovo_control/gui/pages.py:606
+msgid "Style"
+msgstr "Stil"
+
+#: lenovo_control/gui/pages.py:612
+msgid "Language"
+msgstr "Dil"
+
+#: lenovo_control/gui/pages.py:614
+msgid "Interface language"
+msgstr "Arayüz dili"
+
+#: lenovo_control/gui/pages.py:614
+msgid "English is the default."
+msgstr "Varsayılan dil İngilizcedir."
+
+#: lenovo_control/gui/pages.py:624
+msgid "Run in the background"
+msgstr "Arka planda çalış"
+
+#: lenovo_control/gui/pages.py:627
+msgid "Close to tray"
+msgstr "Kapatınca sistem tepsisine küçült"
+
+#: lenovo_control/gui/pages.py:628
+msgid "Closing the window keeps the app in the tray. Right-click the tray icon and choose Quit to exit."
+msgstr "Pencereyi kapatınca uygulama sistem tepsisinde kalır. Çıkmak için tepsi simgesine sağ tıklayıp Çık'ı seçin."
+
+#: lenovo_control/gui/pages.py:629
+msgid "No tray found. On GNOME, turn on the AppIndicator extension; until then closing the window quits the app."
+msgstr "Sistem tepsisi bulunamadı. GNOME'da AppIndicator eklentisini açın; o zamana kadar pencereyi kapatmak uygulamadan çıkar."
+
+#: lenovo_control/gui/pages.py:636
+msgid "Start at login"
+msgstr "Oturum açılınca başlat"
+
+#: lenovo_control/gui/pages.py:637
+msgid "Starts hidden in the tray when you log in."
+msgstr "Oturum açtığınızda sistem tepsisinde gizli olarak başlar."
+
+#: lenovo_control/gui/pages.py:646
+msgid "About"
+msgstr "Hakkında"
+
+#: lenovo_control/gui/pages.py:647
+msgid "Lenovo Control is a community project"
+msgstr "Lenovo Control bir topluluk projesidir"
+
+#: lenovo_control/gui/pages.py:648
+msgid "Not affiliated with or endorsed by Lenovo. It only uses standard Linux kernel interfaces; nothing is installed in your firmware."
+msgstr "Lenovo ile bağlantısı yoktur ve Lenovo tarafından onaylanmamıştır. Yalnızca standart Linux çekirdek arayüzlerini kullanır; donanım yazılımınıza hiçbir şey kurulmaz."
+
+#: lenovo_control/gui/pages.py:663
+msgid "Set by the selected theme"
+msgstr "Seçilen tema belirler"
+
+#: lenovo_control/gui/pages.py:81
+msgid "My device"
+msgstr "Cihazım"
+
+#: lenovo_control/gui/pages.py:98
+msgid "Machine type {mt}"
+msgstr "Makine türü {mt}"
+
+#: lenovo_control/gui/themes.py:31
+msgid "Crimson"
+msgstr "Kızıl"
+
+#: lenovo_control/gui/themes.py:32
+msgid "Ocean"
+msgstr "Okyanus"
+
+#: lenovo_control/gui/themes.py:33
+msgid "Forest"
+msgstr "Orman"
+
+#: lenovo_control/gui/themes.py:34
+msgid "Sunset"
+msgstr "Gün batımı"
+
+#: lenovo_control/gui/themes.py:35
+msgid "Midnight"
+msgstr "Gece yarısı"
+
+#: lenovo_control/gui/themes.py:44
+msgid "Latte"
+msgstr "Latte"
+
+#: lenovo_control/gui/tray.py:231
+msgid "Open Lenovo Control"
+msgstr "Lenovo Control'ü aç"
+
+#: lenovo_control/gui/tray.py:261
+msgid "Quit"
+msgstr "Çık"
+
+#: lenovo_control/gui/widgets.py:166
+msgid "Start charging below"
+msgstr "Şu değerin altında şarja başla"
+
+#: lenovo_control/gui/widgets.py:170
+msgid "Stop charging at"
+msgstr "Şu değerde şarjı durdur"
+
+#: lenovo_control/gui/widgets.py:171 lenovo_control/gui/widgets.py:167
+msgid "Percent"
+msgstr "Yüzde"
+
+#: lenovo_control/gui/widgets.py:174
+msgid "Presets"
+msgstr "Hazır ayarlar"
+
+#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Longest lifespan"
+msgstr "En uzun ömür"
+
+#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+msgid "Full capacity"
+msgstr "Tam kapasite"
+
+#: lenovo_control/gui/widgets.py:186
+msgid "Apply thresholds"
+msgstr "Eşikleri uygula"
+
+#: lenovo_control/gui/widgets.py:187
+msgid "Apply"
+msgstr "Uygula"
+
+#: lenovo_control/gui/widgets.py:52
+msgid "Could not change this setting."
+msgstr "Bu ayar değiştirilemedi."
+
+#: lenovo_control/gui/widgets.py:54
+msgid "Saved. Restart the computer to apply it."
+msgstr "Kaydedildi. Uygulamak için bilgisayarı yeniden başlatın."
+
+#: lenovo_control/gui/window.py:50 lenovo_control/gui/window.py:46
+msgid "Refresh"
+msgstr "Yenile"
+
+#: lenovo_control/gui/window.py:51
+msgid "About Lenovo Control"
+msgstr "Lenovo Control hakkında"
+
+#: lenovo_control/gui/window.py:53
+msgid "Main menu"
+msgstr "Ana menü"
+
+#: lenovo_control/gui/window.py:57
+msgid "Demo mode: a simulated laptop. Nothing on this computer is changed."
+msgstr "Demo modu: sanal bir dizüstü. Bu bilgisayarda hiçbir şey değiştirilmez."
+
+#: lenovo_control/gui/window.py:61
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+#: lenovo_control/privileged.py:58
+msgid "Authorization was cancelled."
+msgstr "Yetkilendirme iptal edildi."
+
+#: lenovo_control/privileged.py:60
+msgid "Not authorized to change hardware settings."
+msgstr "Donanım ayarlarını değiştirme yetkiniz yok."
+
+#: lenovo_control/privileged.py:63
+msgid "The helper failed with exit code {code}."
+msgstr "Yardımcı {code} çıkış koduyla başarısız oldu."
+
+#: lenovo_control/privileged.py:74
+msgid "The helper is not installed: {path}"
+msgstr "Yardımcı kurulu değil: {path}"
+
+#: lenovo_control/summary.py:14
+msgid "{minutes} min"
+msgstr "{minutes} dk"
+
+#: lenovo_control/summary.py:15
+msgid "{hours} h {minutes} min"
+msgstr "{hours} sa {minutes} dk"
+
+#: lenovo_control/summary.py:21
+msgid "No battery"
+msgstr "Pil yok"
+
+#: lenovo_control/summary.py:21
+msgid "Running from the adapter."
+msgstr "Adaptörden çalışıyor."
+
+#: lenovo_control/summary.py:26
+msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
+msgstr "Koruma modu pili sınırında tutuyor. Dizüstü doğrudan adaptörden çalışıyor ve pil dinleniyor."
+
+#: lenovo_control/summary.py:28 lenovo_control/summary.py:25
+msgid "Plugged in, not charging"
+msgstr "Prize takılı, şarj olmuyor"
+
+#: lenovo_control/summary.py:29
+msgid "The battery reached its charge limit. The laptop is running directly from the adapter."
+msgstr "Pil şarj sınırına ulaştı. Dizüstü doğrudan adaptörden çalışıyor."
+
+#: lenovo_control/summary.py:34
+msgid "About {time} until full."
+msgstr "Dolmasına yaklaşık {time}."
+
+#: lenovo_control/summary.py:36
+msgid "Rapid Charge is on."
+msgstr "Hızlı Şarj açık."
+
+#: lenovo_control/summary.py:38
+msgid "Charging will stop at the conservation limit."
+msgstr "Şarj, koruma sınırında duracak."
+
+#: lenovo_control/summary.py:41
+msgid "Fully charged"
+msgstr "Tamamen dolu"
+
+#: lenovo_control/summary.py:41
+msgid "Running directly from the adapter."
+msgstr "Doğrudan adaptörden çalışıyor."
+
+#: lenovo_control/summary.py:44
+msgid "On battery"
+msgstr "Pille çalışıyor"
+
+#: lenovo_control/summary.py:44
+msgid "About {time} remaining."
+msgstr "Yaklaşık {time} kaldı."
+
+#: lenovo_control/summary.py:49 lenovo_control/summary.py:39 lenovo_control/gui/pages.py:265
+msgid "Charging"
+msgstr "Şarj oluyor"
+
+#: lenovo_control/summary.py:49
+msgid "Discharging"
+msgstr "Boşalıyor"
+
+#: lenovo_control/summary.py:49
+msgid "Not charging"
+msgstr "Şarj olmuyor"
+
+#: lenovo_control/summary.py:49
+msgid "Full"
+msgstr "Dolu"
+
+#: lenovo_control/summary.py:49 lenovo_control/summary.py:55 lenovo_control/features/base.py:116
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+#: lenovo_control/summary.py:52
+msgid "Good"
+msgstr "İyi"
+
+#: lenovo_control/summary.py:53
+msgid "Fair"
+msgstr "Orta"
+
+#: lenovo_control/summary.py:54
+msgid "Worn"
+msgstr "Yıpranmış"
+
+#: lenovo_control/sysfs.py:117
+msgid "Permission denied. Administrator rights are required."
+msgstr "İzin reddedildi. Yönetici hakları gerekiyor."
+
+#: lenovo_control/sysfs.py:122
+msgid "This setting is no longer available (driver unloaded?)."
+msgstr "Bu ayar artık kullanılamıyor (sürücü kaldırıldı mı?)."
+
+#: lenovo_control/sysfs.py:85
+msgid "The firmware rejected this value. It may not be supported on this model."
+msgstr "Donanım yazılımı bu değeri reddetti. Bu model desteklemiyor olabilir."

@@ -15,7 +15,7 @@ cd lenovo-control
 ./bin/lenovoctl --demo status      # CLI against the same machine
 make test                          # unit tests
 make check                         # tests + translation coverage
-xvfb-run python3 tests/gui_smoke.py   # clicks through the GUI headlessly
+xvfb-run dbus-run-session python3 tests/gui_smoke.py   # clicks through the GUI and tray headlessly
 ```
 
 Everything runs from the source tree; nothing has to be installed. Without `--demo`, the source checkout talks to your real hardware. Privileged changes then go through `pkexec ./bin/lenovo-control-helper`, and polkit asks for your password because the policy only covers the installed path.
@@ -58,7 +58,8 @@ Rules for the helper: it must never accept paths from the caller, every value mu
 1. `make pot` regenerates `po/lenovo-control.pot`.
 2. Copy it to `po/<lang>.po` (or update the existing file) and translate the `msgstr` lines. Keep `{placeholders}` unchanged.
 3. `make check` reports missing strings. `./bin/lenovo-control --demo --lang <lang>` shows the result immediately, without compiling.
-4. Add the language name to `LANGUAGES` in `lenovo_control/i18n.py`.
+4. Add the language, in its own name, to `LANGUAGES` in `lenovo_control/i18n.py` (and to `RTL_LANGUAGES` if it is written right-to-left).
+5. Optionally translate `GenericName`/`Comment` in the desktop file and the `<message>` in the polkit policy.
 
 ## Reporting hardware results
 

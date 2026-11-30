@@ -24,7 +24,7 @@ Architecture: all
 Maintainer: Lenovo Control contributors <noreply@example.invalid>
 Installed-Size: $SIZE
 Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.4), pkexec | policykit-1
-Recommends: power-profiles-daemon | tuned-ppd, fwupd
+Recommends: power-profiles-daemon | tuned-ppd, fwupd, fonts-noto-core, fonts-noto-cjk, gnome-shell-extension-appindicator | gnome-shell-extension-ubuntu-appindicators
 Suggests: nvidia-prime
 Description: Battery, power and device settings for Lenovo laptops
  A community-made control center for Lenovo laptops on Linux, inspired by

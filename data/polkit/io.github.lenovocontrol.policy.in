@@ -11,6 +11,21 @@
     <description xml:lang="id">Ubah pengaturan baterai dan perangkat keras laptop</description>
     <message>Authentication is required to change battery, power or device settings</message>
     <message xml:lang="id">Autentikasi diperlukan untuk mengubah pengaturan baterai, daya, atau perangkat</message>
+    <message xml:lang="zh_CN">更改电池、电源或设备设置需要身份验证</message>
+    <message xml:lang="hi">बैटरी, पावर या डिवाइस सेटिंग्स बदलने के लिए प्रमाणीकरण आवश्यक है</message>
+    <message xml:lang="es">Se requiere autenticación para cambiar los ajustes de batería, energía o dispositivos</message>
+    <message xml:lang="fr">Une authentification est requise pour modifier les réglages de batterie, d'alimentation ou des périphériques</message>
+    <message xml:lang="ar">تلزم المصادقة لتغيير إعدادات البطارية أو الطاقة أو الأجهزة</message>
+    <message xml:lang="bn">ব্যাটারি, পাওয়ার বা ডিভাইস সেটিংস বদলাতে প্রমাণীকরণ প্রয়োজন</message>
+    <message xml:lang="pt">É necessária autenticação para alterar as configurações de bateria, energia ou dispositivos</message>
+    <message xml:lang="ru">Для изменения настроек батареи, питания или устройств требуется аутентификация</message>
+    <message xml:lang="ur">بیٹری، پاور یا ڈیوائس کی ترتیبات بدلنے کے لیے تصدیق درکار ہے</message>
+    <message xml:lang="de">Zum Ändern von Akku-, Energie- oder Geräteeinstellungen ist eine Authentifizierung erforderlich</message>
+    <message xml:lang="ja">バッテリー、電源、デバイスの設定を変更するには認証が必要です</message>
+    <message xml:lang="tr">Pil, güç veya cihaz ayarlarını değiştirmek için kimlik doğrulaması gerekiyor</message>
+    <message xml:lang="vi">Cần xác thực để thay đổi thiết lập pin, nguồn hoặc thiết bị</message>
+    <message xml:lang="ko">배터리, 전원 또는 장치 설정을 변경하려면 인증이 필요합니다</message>
+    <message xml:lang="th">ต้องยืนยันตัวตนเพื่อเปลี่ยนการตั้งค่าแบตเตอรี่ พลังงาน หรืออุปกรณ์</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

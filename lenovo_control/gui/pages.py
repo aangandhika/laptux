@@ -3,14 +3,15 @@
 from __future__ import annotations
 
 import json
+import os
 
-from gi.repository import Adw, Gdk, Gtk
+from gi.repository import Adw, Gdk, GLib, Gtk
 
 from .. import doctor, sysfs
 from ..commands import CommandError, run, which
-from ..i18n import LANGUAGES, N_, _
+from ..i18n import LANGUAGES, N_, _, active_language
 from ..summary import battery_state, format_duration, health_label
-from . import prefs as ui_prefs
+from .. import prefs as ui_prefs
 from .controller import run_in_thread
 from .themes import THEMES, THEME_BY_ID
 from .widgets import (ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding, binding_for, info_row, pill,
@@ -609,12 +610,37 @@ class SettingsPage(Page):
         self.add(group)
 
         group = Adw.PreferencesGroup(title=_("Language"))
-        self.languages = ["system", *LANGUAGES]
-        labels = [_("System default"), *LANGUAGES.values()]
-        self.lang_row = Adw.ComboRow(title=_("Interface language"), subtitle=_("Applies the next time you open the app."))
-        self.lang_row.set_model(Gtk.StringList.new(labels))
+        self.languages = list(LANGUAGES)
+        self.lang_row = Adw.ComboRow(title=_("Interface language"), subtitle=_("English is the default."))
+        self.lang_row.set_model(Gtk.StringList.new(list(LANGUAGES.values())))
         self.lang_row.connect("notify::selected", self._on_language)
         group.add(self.lang_row)
+        self.add(group)
+
+        from .app import autostart_path, set_autostart
+        from .tray import Tray
+
+        self._set_autostart = set_autostart
+        group = Adw.PreferencesGroup(title=_("Run in the background"))
+        has_tray = Tray.available()
+        self.tray_row = Adw.ActionRow(
+            title=_("Close to tray"),
+            subtitle=_("Closing the window keeps the app in the tray. Right-click the tray icon and choose Quit to exit.")
+            if has_tray else _("No tray found. On GNOME, turn on the AppIndicator extension; until then closing the "
+                               "window quits the app."))
+        self.tray_switch = Gtk.Switch(valign=Gtk.Align.CENTER, sensitive=has_tray)
+        self.tray_row.add_suffix(self.tray_switch)
+        self.tray_row.set_activatable_widget(self.tray_switch)
+        self.tray_switch.connect("notify::active", self._on_tray)
+        group.add(self.tray_row)
+        self.autostart_row = Adw.ActionRow(title=_("Start at login"),
+                                           subtitle=_("Starts hidden in the tray when you log in."))
+        self.autostart_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
+        self.autostart_row.add_suffix(self.autostart_switch)
+        self.autostart_row.set_activatable_widget(self.autostart_switch)
+        self.autostart_switch.connect("notify::active", self._on_autostart)
+        self._autostart_path = autostart_path
+        group.add(self.autostart_row)
         self.add(group)
 
         group = Adw.PreferencesGroup(title=_("About"))
@@ -635,8 +661,10 @@ class SettingsPage(Page):
         self.scheme_row.set_selected(values.index(scheme) if scheme in values else 0)
         self.scheme_row.set_sensitive(forced is None)
         self.scheme_row.set_subtitle(_("Set by the selected theme") if forced else "")
-        lang = self.prefs.get("language", "system")
+        lang = active_language()
         self.lang_row.set_selected(self.languages.index(lang) if lang in self.languages else 0)
+        self.tray_switch.set_active(self.tray_switch.get_sensitive() and self.prefs.get("close_to_tray", "on") == "on")
+        self.autostart_switch.set_active(os.path.exists(self._autostart_path()))
         self._syncing = False
 
     def _save_and_apply(self) -> None:
@@ -656,12 +684,29 @@ class SettingsPage(Page):
         self.prefs["color_scheme"] = self.SCHEMES[row.get_selected()][0]
         self._save_and_apply()
 
+    def _on_tray(self, switch, _pspec) -> None:
+        if self._syncing:
+            return
+        self.prefs["close_to_tray"] = "on" if switch.get_active() else "off"
+        ui_prefs.save(self.prefs)
+        self.window.get_application().update_tray_setting()
+        self.window.get_application().refresh_tray(force=True)
+
+    def _on_autostart(self, switch, _pspec) -> None:
+        if self._syncing:
+            return
+        try:
+            self._set_autostart(switch.get_active())
+        except OSError as exc:
+            self.window.toast(str(exc))
+
     def _on_language(self, row, _pspec) -> None:
         if self._syncing or row.get_selected() >= len(self.languages):
             return
-        self.prefs["language"] = self.languages[row.get_selected()]
-        ui_prefs.save(self.prefs)
-        self.window.toast(_("Language saved. Reopen the app to apply it."))
+        code = self.languages[row.get_selected()]
+        if code != active_language():
+            # Rebuild the window in the new language once this signal handler has returned.
+            GLib.idle_add(lambda: (self.window.get_application().switch_language(code), False)[1])
 
 
 PAGES = [DashboardPage, BatteryPage, PerformancePage, DevicesPage, SystemPage, SettingsPage]

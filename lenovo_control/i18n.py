@@ -14,7 +14,30 @@ import os
 from . import paths
 
 DOMAIN = "lenovo-control"
-LANGUAGES = {"en": "English", "id": "Bahasa Indonesia"}
+# Offered in the app, in their own names. English is the default.
+# Indonesian, then the world's most spoken languages (Ethnologue 2025) plus Thai,
+# one variant each (no Malay next to Indonesian, no British next to US English).
+LANGUAGES = {
+    "en": "English",
+    "id": "Bahasa Indonesia",
+    "zh_CN": "中文（简体）",
+    "hi": "हिन्दी",
+    "es": "Español",
+    "fr": "Français",
+    "ar": "العربية",
+    "bn": "বাংলা",
+    "pt": "Português",
+    "ru": "Русский",
+    "ur": "اردو",
+    "de": "Deutsch",
+    "ja": "日本語",
+    "tr": "Türkçe",
+    "vi": "Tiếng Việt",
+    "ko": "한국어",
+    "th": "ไทย",
+}
+DEFAULT_LANGUAGE = "en"
+RTL_LANGUAGES = {"ar", "fa", "he", "ur"}
 
 _catalog: gettext.NullTranslations = gettext.NullTranslations()
 _active_language = "en"
@@ -31,6 +54,10 @@ def _(message: str) -> str:
 
 def active_language() -> str:
     return _active_language
+
+
+def is_rtl(language: str | None = None) -> bool:
+    return (language or _active_language).split("_")[0] in RTL_LANGUAGES
 
 
 class _PoTranslations(gettext.NullTranslations):
@@ -96,8 +123,15 @@ def parse_po(path: str) -> dict[str, str]:
 
 
 def _wanted_languages(override: str | None) -> list[str]:
-    if override and override != "system":
-        return [override]
+    """Language codes to try, best first.
+
+    `None`/"" means the default (English). "system" follows LANGUAGE/LC_*/LANG.
+    """
+    if not override:
+        return [DEFAULT_LANGUAGE]
+    if override != "system":
+        aliases = {"zh": "zh_CN", "zh_Hans": "zh_CN", "pt_BR": "pt", "pt_PT": "pt"}
+        return [aliases.get(override, override), override.split("_")[0]]
     langs: list[str] = []
     for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
         value = os.environ.get(var)
@@ -113,23 +147,33 @@ def _wanted_languages(override: str | None) -> list[str]:
     return langs or ["en"]
 
 
+def _canonical(code: str) -> str:
+    """Map locale codes such as id_ID or zh onto the codes in LANGUAGES."""
+    if code in LANGUAGES:
+        return code
+    base = code.split("_")[0]
+    return next((key for key in LANGUAGES if key.split("_")[0] == base), code)
+
+
 def setup(language: str | None = None) -> str:
-    """Load the catalog for `language` ("system", "en", "id", ...). Returns the code used."""
+    """Load the catalog for `language` (a code from LANGUAGES, "system", or None for English).
+
+    Returns the code actually used ("en" when nothing matches).
+    """
     global _catalog, _active_language
     for code in _wanted_languages(language):
         if code.startswith("en"):
-            _catalog, _active_language = gettext.NullTranslations(), "en"
-            return "en"
+            break
         try:
             _catalog = gettext.translation(DOMAIN, paths.LOCALEDIR, languages=[code])
-            _active_language = code.split("_")[0]
+            _active_language = _canonical(code)
             return _active_language
         except (OSError, FileNotFoundError):
             pass
         po_file = os.path.join(paths.PO_DIR, f"{code}.po")
         if os.path.exists(po_file):
             _catalog = _PoTranslations(parse_po(po_file))
-            _active_language = code.split("_")[0]
+            _active_language = _canonical(code)
             return _active_language
     _catalog, _active_language = gettext.NullTranslations(), "en"
     return "en"

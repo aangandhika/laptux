@@ -10,7 +10,10 @@ depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit')
 makedepends=('make' 'gettext')
 optdepends=('power-profiles-daemon: power modes without root'
             'fwupd: firmware update check'
-            'envycontrol: switch hybrid GPU mode')
+            'envycontrol: switch hybrid GPU mode'
+            'noto-fonts: scripts for all 17 languages'
+            'noto-fonts-cjk: Chinese, Japanese and Korean'
+            'gnome-shell-extension-appindicator: tray icon on GNOME')
 install=lenovo-control.install
 source=()
 

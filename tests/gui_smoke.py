@@ -1,27 +1,34 @@
-"""GUI smoke test (needs a display, e.g. `xvfb-run python3 tests/gui_smoke.py`).
+"""GUI smoke test (needs a display, e.g. `xvfb-run dbus-run-session python3 tests/gui_smoke.py`).
 
-Starts the app on the simulated IdeaPad Gaming 3, clicks through every page,
-changes settings through the real widgets and checks that the simulated
-sysfs files changed.
+Starts the app on the simulated IdeaPad Gaming 3 next to a fake tray host,
+clicks through every page, changes settings through the real widgets and the
+tray menu, checks that the simulated sysfs files changed, closes the window to
+the tray and finally quits from the tray menu.
 """
 
 import os
+import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-os.environ.setdefault("XDG_CONFIG_HOME", tempfile.mkdtemp())
-os.environ.setdefault("XDG_CACHE_HOME", tempfile.mkdtemp())
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+os.environ["XDG_CONFIG_HOME"] = tempfile.mkdtemp()
+os.environ["XDG_CACHE_HOME"] = tempfile.mkdtemp()
 
 import gi  # noqa: E402
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import GLib  # noqa: E402
+from gi.repository import Gio, GLib  # noqa: E402
 
-from lenovo_control import demo, sysfs  # noqa: E402
+from lenovo_control import demo, i18n, sysfs  # noqa: E402
 from lenovo_control.gui import app as app_module  # noqa: E402
+from lenovo_control.gui.tray import ID_CONSERVATION, ID_QUIT, ID_RAPID  # noqa: E402
 from lenovo_control.gui.widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding  # noqa: E402
+
+host = subprocess.Popen([sys.executable, os.path.join(HERE, "fake_tray_host.py")], stdout=subprocess.PIPE, text=True)
+assert host.stdout.readline().strip() == "ready"
 
 root = demo.activate("ideapad-gaming-3", reset=True)
 charge_types = os.path.join(root, "sys/class/power_supply/BAT0/charge_types")
@@ -33,22 +40,32 @@ def check(name, condition):
     print(("PASS " if condition else "FAIL ") + name, flush=True)
 
 
-def wait_then(seconds, func):
+def later(seconds, func):
     GLib.timeout_add(int(seconds * 1000), lambda: (func(), False)[1])
 
 
+def menu_call(method, args, signature, callback):
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+    bus.call(application.tray.service_name, "/MenuBar", "com.canonical.dbusmenu", method,
+             GLib.Variant(signature, args), None, Gio.DBusCallFlags.NONE, 3000, None,
+             lambda b, res: callback(b.call_finish(res)))
+
+
+i18n.setup("en")
 application = app_module.Application(start_page="dashboard")
 application.set_application_id("io.github.lenovocontrol.LenovoControl.Test")
 
 
 def step1():
-    window = application.props.active_window
-    check("window opened", window is not None)
+    window = application.main_window
+    check("window opened", window is not None and window.is_visible())
     check("all pages built", set(window.pages) == {"dashboard", "battery", "performance", "devices", "system", "settings"})
+    check("English by default", window.content_page.get_title() == "My device")
+    check("tray registered with the tray host", application.tray_active())
     battery = window.pages["battery"]
     radio = next(b for b in battery.bindings if isinstance(b, ChoiceGroupBinding) and b.feature_id == "battery.charge_mode")
     radio.checks["rapid"].set_active(True)
-    wait_then(1.0, lambda: step2(window))
+    later(1.0, lambda: step2(window))
 
 
 def step2(window):
@@ -58,36 +75,65 @@ def step2(window):
     conservation = next(b for b in switches if b.on_value == "conservation")
     rapid = next(b for b in switches if b.on_value == "rapid")
     check("dashboard rapid switch follows radio", rapid.switch.get_active() and not conservation.switch.get_active())
-    conservation.switch.set_active(True)
-    wait_then(1.0, lambda: step3(window, conservation, rapid))
-
-
-def step3(window, conservation, rapid):
-    check("conservation written to sysfs", "[Long_Life]" in open(charge_types).read())
-    check("rapid switch turned itself off", not rapid.switch.get_active())
-    modes = next(b for b in window.pages["dashboard"].bindings if isinstance(b, ModeButtonsBinding))
+    modes = next(b for b in dashboard.bindings if isinstance(b, ModeButtonsBinding))
     modes.buttons["performance"].set_active(True)
     for page_id in window.pages:
         window.show_page(page_id)
     window.pages["settings"].flow.get_child_at_index(6).activate()  # Nord
-    wait_then(1.0, lambda: step4(window))
+    later(1.0, lambda: step3(window))
 
 
-def step4(window):
+def step3(window):
     from lenovo_control.commands import DemoStore
 
     check("power mode stored", DemoStore.get("power.profile") == "performance")
     check("theme saved", application.prefs["theme"] == "nord")
+
+    def got_layout(result):
+        _revision, (root_id, _props, children) = result.unpack()
+        labels = {child[0]: child[1].get("label", "") for child in children}
+        states = {child[0]: child[1].get("toggle-state") for child in children}
+        check("tray menu has Open and Quit", labels.get(ID_QUIT) == "Quit" and "Open Lenovo Control" in labels.values())
+        check("tray menu shows Rapid Charge as checked", states.get(ID_RAPID) == 1 and states.get(ID_CONSERVATION) == 0)
+        check("tray status line shows the battery", any(str(v).startswith("Battery 60%") for v in labels.values()))
+        menu_call("Event", (ID_CONSERVATION, "clicked", GLib.Variant("s", ""), 0), "(isvu)",
+                  lambda _r: later(1.0, lambda: step4(window)))
+
+    menu_call("GetLayout", (0, -1, []), "(iias)", got_layout)
+
+
+def step4(window):
+    check("conservation turned on from the tray", "[Long_Life]" in open(charge_types).read())
+    window.close()
+    later(0.5, lambda: step5(window))
+
+
+def step5(window):
+    check("closing the window hides it to the tray", not window.is_visible())
+    check("app keeps running in the tray", application.main_window is window)
+    application.show_window()
+    check("tray can bring the window back", window.is_visible())
+    window.pages["settings"].lang_row.set_selected(list(i18n.LANGUAGES).index("ja"))
+    later(1.5, step6)
+
+
+def step6():
+    window = application.main_window
+    check("switching language rebuilds the window", i18n.active_language() == "ja" and window.is_visible())
+    check("window title translated", window.content_page.get_title() != "Settings")
     check("demo root active", sysfs.is_fake())
-    application.quit()
+    menu_call("Event", (ID_QUIT, "clicked", GLib.Variant("s", ""), 0), "(isvu)", lambda _r: None)
+    later(5.0, lambda: (check("Quit in the tray menu exits", False), application.quit()))
 
 
 def on_activate(_app):
-    wait_then(2.0, step1)
+    later(2.5, step1)
 
 
 application.connect("activate", on_activate)
 application.run([sys.argv[0]])
+results.append(("Quit in the tray menu exits", not any(n == "Quit in the tray menu exits" for n, _ in results)))
+host.terminate()
 failed = [name for name, ok in results if not ok]
 print(f"{len(results) - len(failed)}/{len(results)} checks passed")
 sys.exit(1 if failed or not results else 0)
