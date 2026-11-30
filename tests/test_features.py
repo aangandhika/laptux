@@ -4,7 +4,6 @@ from lenovo_control import features, sysfs
 from lenovo_control.battery import ac_online, batteries
 from lenovo_control.device import device_info
 from lenovo_control.features.battery import ChargeTypes, IdeapadConservationLegacy
-
 from tests.helpers import FakeMachineTest
 
 BAT = "/sys/class/power_supply/BAT0/"

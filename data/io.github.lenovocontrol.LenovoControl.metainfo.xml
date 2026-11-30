@@ -25,6 +25,24 @@
     </ul>
     <p>Not affiliated with, endorsed by, or sponsored by Lenovo.</p>
   </description>
+  <url type="homepage">https://github.com/aangandhika/lenovo-control</url>
+  <url type="bugtracker">https://github.com/aangandhika/lenovo-control/issues</url>
+  <url type="vcs-browser">https://github.com/aangandhika/lenovo-control</url>
+  <url type="translate">https://github.com/aangandhika/lenovo-control/blob/main/docs/TRANSLATING.md</url>
+  <url type="contribute">https://github.com/aangandhika/lenovo-control/blob/main/CONTRIBUTING.md</url>
+  <developer id="io.github.aangandhika">
+    <name>A. Andhika and contributors</name>
+  </developer>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/aangandhika/lenovo-control/main/docs/screenshots/dashboard.png</image>
+      <caption>Battery, power mode and quick settings at a glance</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/aangandhika/lenovo-control/main/docs/screenshots/battery.png</image>
+      <caption>Charging modes and battery health</caption>
+    </screenshot>
+  </screenshots>
   <launchable type="desktop-id">io.github.lenovocontrol.LenovoControl.desktop</launchable>
   <provides>
     <binary>lenovo-control</binary>

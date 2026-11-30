@@ -5,6 +5,7 @@
 #   sudo make install-passwordless   optional polkit rule (no password for admins)
 #   sudo make uninstall
 #   make test                  unit tests (no hardware needed)
+#   make check / make lint     translations complete / ruff + shellcheck
 #
 # Packagers: use DESTDIR=... and the *DIR variables below.
 
@@ -27,7 +28,7 @@ PY_FILES = $(shell find lenovo_control -name '*.py' -not -path '*/__pycache__/*'
 LANGS    = $(basename $(notdir $(wildcard po/*.po)))
 MSGFMT  := $(shell command -v msgfmt 2>/dev/null)
 
-.PHONY: all build install install-passwordless uninstall test check pot deb clean
+.PHONY: all build install install-passwordless uninstall test check lint pot deb clean
 
 all: build
 
@@ -89,6 +90,10 @@ test:
 
 check: test
 	$(PYTHON) tools/extract_strings.py --check
+
+lint:
+	ruff check .
+	shellcheck install.sh packaging/debian/build-deb.sh
 
 pot:
 	$(PYTHON) tools/extract_strings.py

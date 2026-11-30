@@ -9,8 +9,17 @@ from __future__ import annotations
 
 from .base import CHOICE, RANGE, THRESHOLDS, TOGGLE, Choice, Feature, FeatureError  # noqa: F401
 from .battery import ChargeBehaviour, ChargeThresholds, ChargeTypes, IdeapadConservationLegacy
-from .devices import (AlwaysOnUsb, CameraPower, FanMode, FnLock, GnomeTouchpad, KbdBacklightSysfs,
-                      KbdBacklightUPower, MicMute, TouchpadEC)
+from .devices import (
+    AlwaysOnUsb,
+    CameraPower,
+    FanMode,
+    FnLock,
+    GnomeTouchpad,
+    KbdBacklightSysfs,
+    KbdBacklightUPower,
+    MicMute,
+    TouchpadEC,
+)
 from .graphics import EnvyControl, PrimeSelect
 from .power import PlatformProfile, PowerProfilesDaemon
 

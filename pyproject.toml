@@ -1,0 +1,21 @@
+# Lenovo Control is installed with `make install` / install.sh / distribution
+# packages (it needs system files: polkit, systemd, desktop entry). This file
+# only configures development tools.
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP"]
+ignore = [
+  "E501",   # long strings in user-facing text are fine; the formatter keeps code tidy
+  "B008",
+  "UP006",  # keep typing compatible with Python 3.9 at runtime
+  "UP007",
+  "UP035",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["lenovo_control"]

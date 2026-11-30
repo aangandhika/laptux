@@ -4,7 +4,6 @@ import json
 import unittest
 
 from lenovo_control import cli
-
 from tests.helpers import FakeMachineTest
 
 

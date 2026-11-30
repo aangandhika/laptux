@@ -3,7 +3,6 @@ import unittest
 
 from lenovo_control import helper, state
 from lenovo_control.privileged import EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED, explain_exit
-
 from tests.helpers import FakeMachineTest
 
 STATE = "/var/lib/lenovo-control/state.json"

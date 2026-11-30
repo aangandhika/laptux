@@ -14,7 +14,7 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
 
-from .. import APP_ID, APP_NAME, __version__, demo, i18n, paths  # noqa: E402
+from .. import APP_ID, APP_NAME, HOMEPAGE, ISSUES, __version__, demo, i18n, paths  # noqa: E402
 from .. import prefs as ui_prefs  # noqa: E402
 
 MIN_ADW_MINOR = 4
@@ -181,6 +181,8 @@ class Application(Adw.Application):
             comments=_("Battery, power and device settings for Lenovo laptops on Linux. "
                        "Not affiliated with Lenovo."),
             license_type=Gtk.License.GPL_3_0,
+            website=HOMEPAGE,
+            issue_url=ISSUES,
         )
         if hasattr(Adw, "AboutDialog"):
             Adw.AboutDialog(**kwargs).present(self.props.active_window)

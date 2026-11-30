@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an idea or a Lenovo Vantage feature that is missing.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the use case. "I keep my laptop plugged in all day and …"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What should Lenovo Control do? Mockups are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: interface
+    attributes:
+      label: Kernel interface or tool (if known)
+      description: For hardware features, which sysfs attribute, D-Bus service or command exposes it? See docs/HARDWARE.md.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on this myself.

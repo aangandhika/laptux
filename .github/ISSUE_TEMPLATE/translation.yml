@@ -1,0 +1,35 @@
+name: Translation issue
+description: A wrong, awkward or missing translation.
+labels: ["i18n"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Bahasa Indonesia (id)
+        - Chinese, Simplified (zh_CN)
+        - Hindi (hi)
+        - Spanish (es)
+        - French (fr)
+        - Arabic (ar)
+        - Bengali (bn)
+        - Portuguese (pt)
+        - Russian (ru)
+        - Urdu (ur)
+        - German (de)
+        - Japanese (ja)
+        - Turkish (tr)
+        - Vietnamese (vi)
+        - Korean (ko)
+        - Thai (th)
+        - A new language
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Current text, suggested text, and where it appears
+      description: Screenshots help. You can also open a pull request directly; see docs/TRANSLATING.md.
+    validations:
+      required: true

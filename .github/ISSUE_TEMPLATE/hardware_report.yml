@@ -1,0 +1,50 @@
+name: Hardware report
+description: Tell us how Lenovo Control works on your laptop (working or not). Very valuable!
+title: "[Hardware] "
+labels: ["hardware-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Reports from real machines are how we build the compatibility list.
+  - type: input
+    id: model
+    attributes:
+      label: Laptop model
+      placeholder: IdeaPad Gaming 3 15ACH6 (82K2)
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and kernel (`uname -r`)
+      placeholder: Ubuntu 26.04, 7.0.0-14-generic
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      description: Tick the features you tested and that behave correctly.
+      options:
+        - label: Conservation mode
+        - label: Rapid Charge
+        - label: Charge thresholds (ThinkPad)
+        - label: Power modes / Fn+Q is reflected
+        - label: Fn Lock
+        - label: Always-on USB
+        - label: Keyboard backlight
+        - label: Battery health values look right
+        - label: GPU status / GPU mode
+        - label: Tray icon
+  - type: textarea
+    id: broken
+    attributes:
+      label: What does not work or looks wrong?
+  - type: textarea
+    id: report
+    attributes:
+      label: Output of `lenovoctl doctor --report`
+      render: text
+    validations:
+      required: true

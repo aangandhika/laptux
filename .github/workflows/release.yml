@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches the version
+        run: |
+          version=$(python3 -c 'import lenovo_control; print(lenovo_control.__version__)')
+          test "v$version" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} != v$version"; exit 1; }
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -t .
+      - name: Build .deb and source tarball
+        run: |
+          sudo apt-get update && sudo apt-get install -y gettext
+          make deb
+          version=${GITHUB_REF_NAME#v}
+          git archive --format=tar.gz --prefix="lenovo-control-${version}/" -o "dist/lenovo-control-${version}.tar.gz" HEAD
+          (cd dist && sha256sum * > SHA256SUMS)
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" dist/* --title "Lenovo Control ${GITHUB_REF_NAME#v}" --notes-file notes.md

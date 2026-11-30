@@ -1,76 +1,191 @@
-# Contributing
+# Contributing to Lenovo Control
 
-Thanks for helping. Bug reports from real hardware, new hardware backends, translations and UI improvements are all welcome.
+Thank you for helping! Contributions of every size are welcome, and you don't need a Lenovo laptop: the whole app, GUI included, runs against simulated machines.
+
+This guide explains how to set up a development environment, the conventions we follow and how pull requests are reviewed. By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Table of contents
+
+- [Ways to contribute](#ways-to-contribute)
+- [Reporting bugs and hardware results](#reporting-bugs-and-hardware-results)
+- [Development setup](#development-setup)
+- [Project layout](#project-layout)
+- [Running tests and linters](#running-tests-and-linters)
+- [Coding guidelines](#coding-guidelines)
+- [Commit messages](#commit-messages)
+- [Pull request process](#pull-request-process)
+- [Adding hardware support](#adding-hardware-support)
+- [Translations](#translations)
+- [Security issues](#security-issues)
+- [Licensing of contributions](#licensing-of-contributions)
+
+## Ways to contribute
+
+- **Test on real hardware** and file a [hardware report](https://github.com/aangandhika/lenovo-control/issues/new?template=hardware_report.yml). This is the most valuable contribution right now.
+- **Report bugs** or **suggest features** through the [issue forms](https://github.com/aangandhika/lenovo-control/issues/new/choose).
+- **Improve translations**, especially as a native speaker. See [docs/TRANSLATING.md](docs/TRANSLATING.md).
+- **Improve the documentation**: typos, clearer explanations, distro-specific notes.
+- **Write code**: fix an issue labelled [`good first issue`](https://github.com/aangandhika/lenovo-control/labels/good%20first%20issue) or [`help wanted`](https://github.com/aangandhika/lenovo-control/labels/help%20wanted), or add a hardware backend.
+- **Package it** for your distribution.
+
+Before you start on a large change, please open an issue first so we can agree on the approach. That avoids wasted work.
+
+## Reporting bugs and hardware results
+
+1. Search the [existing issues](https://github.com/aangandhika/lenovo-control/issues) first.
+2. Run `lenovoctl doctor --report` and paste its output into the issue. It contains the model, BIOS, kernel, drivers and the values of every setting, and nothing personal such as serial numbers.
+3. Describe what you expected and what happened. If relevant, also say what Lenovo Vantage does on Windows.
 
 ## Development setup
 
-```bash
-git clone https://github.com/YOUR-USERNAME/lenovo-control.git
-cd lenovo-control
-# Debian/Ubuntu: sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gettext
-# Fedora:        sudo dnf install python3-gobject gtk4 libadwaita gettext
-# Arch:          sudo pacman -S python-gobject gtk4 libadwaita gettext
+### 1. Get the code
 
-./bin/lenovo-control --demo        # GUI against a simulated IdeaPad Gaming 3
-./bin/lenovoctl --demo status      # CLI against the same machine
-make test                          # unit tests
-make check                         # tests + translation coverage
-xvfb-run dbus-run-session python3 tests/gui_smoke.py   # clicks through the GUI and tray headlessly
+Fork the repository on GitHub, then:
+
+```bash
+git clone https://github.com/<your-user>/lenovo-control.git
+cd lenovo-control
+git remote add upstream https://github.com/aangandhika/lenovo-control.git
 ```
 
-Everything runs from the source tree; nothing has to be installed. Without `--demo`, the source checkout talks to your real hardware. Privileged changes then go through `pkexec ./bin/lenovo-control-helper`, and polkit asks for your password because the policy only covers the installed path.
+### 2. Install the dependencies
 
-Demo profiles live in `lenovo_control/demo.py` (`ideapad-gaming-3`, `ideapad-legacy`, `legion-5`, `thinkpad-t14`, `generic`). They build a fake `/sys`, `/proc` and `/etc` tree under `~/.cache/lenovo-control/demo/`. Use `--demo-reset` to start fresh.
+| Distribution | Command |
+|---|---|
+| Debian / Ubuntu | `sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gettext make` |
+| Fedora | `sudo dnf install python3-gobject gtk4 libadwaita gettext make` |
+| Arch | `sudo pacman -S python-gobject gtk4 libadwaita gettext make` |
+| openSUSE | `sudo zypper install python3-gobject typelib-1_0-Gtk-4_0 typelib-1_0-Adw-1 gettext-runtime make` |
+
+For linting and the headless GUI test you also need `ruff`, `shellcheck`, `xvfb` (or `xorg-server-xvfb`) and `dbus`. Install ruff with `pipx install ruff` or from your distribution.
+
+### 3. Run from the source tree
+
+Nothing has to be installed:
+
+```bash
+./bin/lenovo-control --demo                        # GUI, simulated IdeaPad Gaming 3
+./bin/lenovo-control --demo-profile thinkpad-t14   # other profiles: ideapad-legacy, legion-5, generic
+./bin/lenovoctl --demo status                      # CLI on the same simulated laptop
+./bin/lenovo-control --demo --lang ar              # any language, e.g. right-to-left Arabic
+```
+
+Demo profiles live in `lenovo_control/demo.py`. They build a fake `/sys`, `/proc` and `/etc` tree under `~/.cache/lenovo-control/demo/`; add `--demo-reset` to start fresh.
+
+Without `--demo`, the source checkout talks to your real hardware. Privileged changes then go through `pkexec ./bin/lenovo-control-helper`. Polkit will ask for your password every time, because the installed policy only covers the installed helper path.
 
 ## Project layout
 
 ```
-lenovo_control/
-  sysfs.py          all file access (resolved against a fake root in demo/tests)
-  commands.py       external tools (busctl, gsettings, wpctl, prime-select...)
-  device.py         DMI + system information
-  battery.py        read-only battery health
-  gpu.py            GPU list and runtime power state
-  features/         one class per backend, registered in features/__init__.py
-  helper.py         privileged helper (pkexec / systemd)
-  privileged.py     decides direct vs. helper
-  state.py          settings re-applied at boot/resume
-  doctor.py         diagnostics
-  cli.py            lenovoctl
-  gui/              GTK 4 + libadwaita app
-po/                 translations (id.po, template lenovo-control.pot)
-data/               desktop file, AppStream, icon, polkit, systemd
-packaging/          deb, Arch, RPM
+lenovo_control/          Python package (core has no GTK dependency)
+├── sysfs.py             all file access, resolved against a fake root in demo/tests
+├── commands.py          external tools (busctl, gsettings, wpctl, prime-select, …)
+├── device.py            DMI and system information
+├── battery.py           read-only battery health
+├── gpu.py               GPU list and runtime power state
+├── features/            one class per backend, registered in features/__init__.py
+├── helper.py            privileged helper (pkexec / systemd)
+├── privileged.py        decides between direct writes and the helper
+├── state.py             settings re-applied at boot and resume
+├── doctor.py            diagnostics
+├── i18n.py              translations (gettext, with a .po fallback)
+├── cli.py               lenovoctl
+└── gui/                 GTK 4 + libadwaita app, tray (StatusNotifierItem)
+bin/                     launchers (lenovo-control, lenovoctl, lenovo-control-helper)
+data/                    desktop file, AppStream, icon, polkit, systemd units
+po/                      translations (*.po) and the template (lenovo-control.pot)
+packaging/               .deb build script, Arch PKGBUILD, RPM spec
+tests/                   unit tests, GUI smoke test, fake tray host
+tools/                   developer scripts (string extraction)
+docs/                    architecture, hardware interfaces, translating, releasing
 ```
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how these fit together.
+
+## Running tests and linters
+
+| Command | What it does |
+|---|---|
+| `make test` | Unit tests against all demo profiles. No hardware or display needed. |
+| `make check` | Unit tests, plus a check that every translation is complete. |
+| `make lint` | `ruff` on the Python code and `shellcheck` on the shell scripts |
+| `xvfb-run -a dbus-run-session python3 tests/gui_smoke.py` | Starts the real GUI headlessly, clicks through every page, drives the tray menu, closes to tray and quits |
+| `make deb` | Builds the Debian package into `dist/` |
+
+CI runs all of these on every push and pull request. Please run `make check lint` locally before pushing.
+
+## Coding guidelines
+
+- **Python 3.9+.** Use `from __future__ import annotations` in new modules.
+- **Keep the core GTK-free.** Everything outside `lenovo_control/gui/` must work with only the standard library, so the CLI and the helper run without a desktop.
+- **All file access goes through `sysfs.path()` / `sysfs.read()` / `sysfs.write()`**, and external programs go through `commands.run()`. This keeps demo mode and the tests working.
+- **Never block the GTK main loop.** Hardware reads and writes go through `Controller` / `run_in_thread`.
+- **Style** is enforced by `ruff`, configured in `pyproject.toml`. Lines may be up to 120 characters.
+- **User-facing text**: short, plain sentences in sentence case. Wrap it in `_()` (or `N_()` for constants) and use `{named}` placeholders, never string concatenation.
+- **Tests**: new features and bug fixes come with tests. Add or extend a demo profile when you need new fake hardware.
+
+## Commit messages
+
+We use [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<type>(<optional scope>): <summary in the imperative, max 72 chars>
+
+<optional body: what and why, wrapped at 72 characters>
+
+<optional footer, e.g. "Fixes #123">
+```
+
+| Type | Use for |
+|---|---|
+| `feat` | A new feature or hardware backend |
+| `fix` | A bug fix |
+| `docs` | Documentation only |
+| `i18n` | Translations |
+| `test` | Tests only |
+| `refactor` | Code changes that neither fix a bug nor add a feature |
+| `ci`, `build`, `chore` | CI, packaging, maintenance |
+
+Examples: `feat(battery): support charge_types on Dell laptops`, `fix(tray): rebuild menu after language switch`, `i18n(ja): improve battery wording`.
+
+## Pull request process
+
+1. **Branch from `main`** with a descriptive name, such as `feat/legion-fan-curves`, `fix/tray-rtl` or `i18n/de-review`.
+2. **Keep pull requests focused.** One topic per PR is easier to review and to revert.
+3. **Fill in the pull request template.** Link the issue (`Fixes #123`), describe how you tested, and add screenshots for UI changes (light and dark if relevant).
+4. **Make CI green.** Unit tests, translation check, lint, GUI smoke test and the package build must pass.
+5. **Update the docs.** Change the README, `docs/` and `CHANGELOG.md` (under *Unreleased*) when behaviour changes.
+6. **Review.** A maintainer will review, usually within a week. Please respond to the comments, and push follow-up commits rather than force-pushing during review.
+7. **Merge.** PRs are squash-merged, so the PR title should be a good Conventional Commit message.
+
+New user-visible strings don't need to be translated in the same PR. The translation check in CI will list them, and maintainers or translators will fill them in.
 
 ## Adding hardware support
 
-1. Find the kernel interface (see [docs/HARDWARE.md](docs/HARDWARE.md)). Prefer mainline sysfs attributes or standard D-Bus services over raw ACPI calls.
-2. Add a backend class in `lenovo_control/features/`. Subclass `Feature` (sysfs) or `CommandFeature` (external tool or D-Bus) and implement `available()`, `get()`, `set()`, plus `choices()` for choice settings. Set `privileged`, `persist` and `needs_reboot` correctly.
-3. Register it in `CANDIDATES` in `features/__init__.py`. Order matters: the first available backend wins.
-4. Add or extend a demo profile in `demo.py` and write tests in `tests/`.
-5. Mark user-visible strings with `_()` (or `N_()` for constants), then run `make pot` and update `po/id.po`.
+1. **Find the kernel interface.** Prefer mainline sysfs attributes and standard D-Bus services over raw ACPI calls. [docs/HARDWARE.md](docs/HARDWARE.md) lists what is already used.
+2. **Write a backend** in `lenovo_control/features/`.
+   - Subclass `Feature` for sysfs, or `CommandFeature` for an external tool or D-Bus service.
+   - Implement `available()`, `get()` and `set()`, plus `choices()` for choice settings.
+   - Set `privileged`, `persist`, `needs_reboot` and `volatile` correctly.
+3. **Register it** in `CANDIDATES` in `features/__init__.py`. Order matters: the first available backend wins.
+4. **Simulate the hardware** by adding or extending a profile in `lenovo_control/demo.py`.
+5. **Test it** in `tests/` for detection, reading, writing and validation, including rejected values.
+6. **Update the docs**: `docs/HARDWARE.md` and the hardware table in the README.
 
-Rules for the helper: it must never accept paths from the caller, every value must be validated with `Feature.parse()`, and user-level settings (D-Bus as the user, gsettings) must stay `privileged = False` so they are never run as root.
+Rules for privileged code:
+
+- The helper must never accept paths from the caller.
+- Every value must be validated with `Feature.parse()` against what the hardware advertises.
+- Settings that belong to the user's session (D-Bus as the user, gsettings, PipeWire) must stay `privileged = False`, so they never run as root.
 
 ## Translations
 
-1. `make pot` regenerates `po/lenovo-control.pot`.
-2. Copy it to `po/<lang>.po` (or update the existing file) and translate the `msgstr` lines. Keep `{placeholders}` unchanged.
-3. `make check` reports missing strings. `./bin/lenovo-control --demo --lang <lang>` shows the result immediately, without compiling.
-4. Add the language, in its own name, to `LANGUAGES` in `lenovo_control/i18n.py` (and to `RTL_LANGUAGES` if it is written right-to-left).
-5. Optionally translate `GenericName`/`Comment` in the desktop file and the `<message>` in the polkit policy.
+See [docs/TRANSLATING.md](docs/TRANSLATING.md). In short: `make pot`, edit `po/<lang>.po`, then check the result with `./bin/lenovo-control --demo --lang <lang>` and `make check`.
 
-## Reporting hardware results
+## Security issues
 
-Please include:
+Please **don't** open public issues for security problems. Follow [SECURITY.md](SECURITY.md) instead.
 
-* `lenovoctl doctor --report`
-* Your exact model (for example *IdeaPad Gaming 3 15ACH6*) and BIOS version
-* What happened compared with Lenovo Vantage on Windows, if you know
+## Licensing of contributions
 
-## Style
-
-* Python 3.9+, standard library only outside the GUI.
-* Keep the core (`lenovo_control/*.py`, `features/`) free of GTK imports so the CLI and helper work without a desktop.
-* User-facing text: short, plain sentences, sentence case.
+Lenovo Control is licensed under the [GPL-3.0-or-later](LICENSE). By submitting a contribution you agree that it is licensed under the same terms, and that you have the right to submit it.

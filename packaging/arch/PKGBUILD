@@ -1,10 +1,11 @@
-# Maintainer: Lenovo Control contributors
+# Maintainer: A. Andhika <44998582+aangandhika@users.noreply.github.com>
 # Build from a local checkout:  cd packaging/arch && makepkg -si
 pkgname=lenovo-control
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Battery conservation, power modes and device settings for Lenovo laptops (Vantage alternative)"
 arch=('any')
+url="https://github.com/aangandhika/lenovo-control"
 license=('GPL-3.0-or-later')
 depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit')
 makedepends=('make' 'gettext')

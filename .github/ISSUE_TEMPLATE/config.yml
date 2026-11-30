@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting and FAQ
+    url: https://github.com/aangandhika/lenovo-control#troubleshooting-and-faq
+    about: Most problems are solved by `lenovoctl doctor` and the FAQ. Please check there first.
+  - name: Report a security vulnerability
+    url: https://github.com/aangandhika/lenovo-control/security/advisories/new
+    about: Please report security issues privately, not as a public issue.

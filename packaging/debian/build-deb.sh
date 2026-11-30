@@ -21,7 +21,8 @@ Version: $VERSION
 Section: utils
 Priority: optional
 Architecture: all
-Maintainer: Lenovo Control contributors <noreply@example.invalid>
+Maintainer: A. Andhika <44998582+aangandhika@users.noreply.github.com>
+Homepage: https://github.com/aangandhika/lenovo-control
 Installed-Size: $SIZE
 Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.4), pkexec | policykit-1
 Recommends: power-profiles-daemon | tuned-ppd, fwupd, fonts-noto-core, fonts-noto-cjk, gnome-shell-extension-appindicator | gnome-shell-extension-ubuntu-appindicators

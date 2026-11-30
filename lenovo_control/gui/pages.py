@@ -8,14 +8,13 @@ import os
 from gi.repository import Adw, Gdk, GLib, Gtk
 
 from .. import doctor, sysfs
+from .. import prefs as ui_prefs
 from ..commands import CommandError, run, which
 from ..i18n import LANGUAGES, N_, _, active_language
 from ..summary import battery_state, format_duration, health_label
-from .. import prefs as ui_prefs
 from .controller import run_in_thread
-from .themes import THEMES, THEME_BY_ID
-from .widgets import (ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding, binding_for, info_row, pill,
-                      set_pill)
+from .themes import THEME_BY_ID, THEMES
+from .widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding, binding_for, info_row, pill, set_pill
 
 
 class Page(Adw.PreferencesPage):
