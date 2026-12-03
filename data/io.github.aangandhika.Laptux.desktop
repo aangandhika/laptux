@@ -39,5 +39,5 @@ Exec=laptux-gui
 Icon=io.github.aangandhika.Laptux
 Terminal=false
 Categories=Settings;HardwareSettings;GTK;
-Keywords=laptux;laptop;battery;conservation;rapid;charge;threshold;vantage;lenovo;ideapad;legion;loq;yoga;thinkpad;thinkbook;msi;asus;hp;dell;acer;samsung;framework;power;fn;lock;baterai;konservasi;
+Keywords=laptux;laptop;battery;conservation;rapid;charge;threshold;vantage;msi center;armoury crate;omen gaming hub;predatorsense;lenovo;ideapad;legion;loq;yoga;thinkpad;thinkbook;msi;asus;hp;dell;acer;samsung;framework;power;fn;lock;baterai;konservasi;
 StartupNotify=true

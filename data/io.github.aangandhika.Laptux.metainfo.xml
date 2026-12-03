@@ -56,9 +56,6 @@
     <binary>laptux-gui</binary>
     <binary>laptux</binary>
   </provides>
-  <replaces>
-    <id>io.github.lenovocontrol.LenovoControl</id>
-  </replaces>
   <categories>
     <category>Settings</category>
     <category>HardwareSettings</category>
@@ -68,6 +65,10 @@
     <keyword>battery</keyword>
     <keyword>conservation</keyword>
     <keyword>vantage</keyword>
+    <keyword>msi center</keyword>
+    <keyword>armoury crate</keyword>
+    <keyword>omen gaming hub</keyword>
+    <keyword>predatorsense</keyword>
     <keyword>ideapad</keyword>
     <keyword>legion</keyword>
     <keyword>thinkpad</keyword>
