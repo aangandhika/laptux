@@ -20,7 +20,7 @@ body:
     id: interface
     attributes:
       label: Kernel interface or tool (if known)
-      description: For hardware features, which sysfs attribute, D-Bus service or command exposes it? See docs/HARDWARE.md.
+      description: For hardware features, which sysfs attribute, D-Bus service or command exposes it? See docs/vendors/ in the repository.
   - type: checkboxes
     id: help
     attributes:

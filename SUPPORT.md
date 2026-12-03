@@ -1,7 +1,7 @@
 # Getting help
 
 1. **Run the diagnostics.** `laptux doctor` checks drivers, kernel support and conflicting tools, and usually tells you what is wrong.
-2. **Read the FAQ** in the [README](README.md#troubleshooting-and-faq) and the hardware notes in [docs/HARDWARE.md](docs/HARDWARE.md).
+2. **Read the FAQ** in the [README](README.md#troubleshooting-and-faq) and the hardware notes in [docs/vendors/](docs/vendors/).
 3. **Search the [issues](https://github.com/aangandhika/laptux/issues?q=is%3Aissue)**, including closed ones. Someone may already have hit the same problem.
 4. **Still stuck?** [Open an issue](https://github.com/aangandhika/laptux/issues/new/choose) using the template that fits, and attach the output of `laptux doctor --report`.
 

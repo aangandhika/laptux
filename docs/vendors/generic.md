@@ -1,0 +1,80 @@
+# Standard Linux interfaces (generic backends)
+
+The generic backends in `laptux/backends/generic/` work on any laptop, with or without a vendor plugin. They use standard kernel classes and desktop services. A vendor plugin such as [Lenovo](lenovo.md) is tried first and only adds what is missing here.
+
+Fixture: `tests/fixtures/sysfs/generic/generic-only` (a laptop with no vendor plugin: `platform_profile`, a stop threshold and a keyboard backlight).
+
+## Battery charging
+
+### `charge_types`
+
+`/sys/class/power_supply/BAT*/charge_types` lists the supported modes, with the active one in brackets (`Fast Standard [Long_Life]`). Several drivers use it, such as `ideapad_laptop` and `dell-laptop`.
+
+| Token | Value in Laptux | Generic label |
+|---|---|---|
+| `Standard` | `standard` | Standard |
+| `Long_Life` | `conservation` | Long life |
+| `Fast` | `rapid` | Fast charging |
+| `Adaptive` | `adaptive` | Adaptive |
+| `Custom` | `custom` | Custom (uses the start/stop thresholds) |
+| `Trickle` | `trickle` | Trickle |
+| `Bypass` | `bypass` | Bypass |
+
+Unknown tokens are shown as they are. A vendor plugin can rename the choices, for example "Conservation mode" on Lenovo.
+
+### Thresholds
+
+`/sys/class/power_supply/BAT*/charge_control_start_threshold` and `charge_control_end_threshold`; the older names `charge_start_threshold` and `charge_stop_threshold` work too. They are two features, `battery.charge_start_threshold` and `battery.charge_end_threshold`. The kernel rejects a start at or above the stop, so the CLI, the GUI, the helper and the restore service all write them in a safe order (`registry.write_order()`). Some laptops, such as many ASUS models, only have the stop threshold.
+
+### `charge_behaviour`
+
+`[auto] inhibit-charge force-discharge`, for example on ThinkPad. It is a temporary override: Laptux never re-applies it at boot.
+
+### Battery status
+
+Capacity, health, cycle count, power draw, voltage and time left come from `/sys/class/power_supply` (read-only). Batteries with `scope=Device`, such as a wireless mouse, are ignored.
+
+## Power mode
+
+1. **power-profiles-daemon or tuned-ppd over D-Bus** (`org.freedesktop.UPower.PowerProfiles`, or the older `net.hadess.PowerProfiles`). It runs as the user, so no root is needed, and GNOME and KDE stay in sync. The daemon maps its three profiles onto the firmware.
+2. **`/sys/firmware/acpi/platform_profile`** with `platform_profile_choices`, used when no daemon is running. Writing needs root. `custom` is a state the kernel reports and refuses to accept here, so it is shown but never offered.
+
+## Keyboard backlight
+
+UPower's `KbdBacklight` D-Bus interface when available (no root), else the LED class `/sys/class/leds/*::kbd_backlight` (root). Levels are named Off, Low, (Medium,) High from `max_brightness`.
+
+## Touchpad
+
+GNOME's `org.gnome.desktop.peripherals.touchpad send-events` through `gsettings`: on, off, or off while a mouse is connected. It only appears when `/proc/bus/input/devices` lists a touchpad. It works on X11 and Wayland, without root.
+
+## Microphone
+
+Mutes the default input device with `wpctl` (PipeWire), else `pactl` (PulseAudio), as the user.
+
+## Graphics
+
+GPUs are found by PCI class (`0x0300`, `0x0302`, `0x0380`). The sleeping or active state comes from `power/runtime_status` and `power_state`, and reading them never wakes a sleeping GPU. `nvidia-smi` would, so NVIDIA telemetry is only queried when the GPU is already active.
+
+GPU mode uses `prime-select` (Ubuntu's `nvidia-prime`: `on-demand`, `nvidia`, `intel`) or `envycontrol` (`hybrid`, `nvidia`, `integrated`). The change needs a restart. On laptops without a MUX switch the built-in screen always runs on the integrated GPU; a vendor's `devices.toml` can say so for a model.
+
+## Sensors
+
+Temperatures and fan speeds from `/sys/class/hwmon/*/temp*_input` and `fan*_input`, with their `*_label`. Read-only, no root.
+
+## Firmware updates
+
+`fwupdmgr get-updates --json` on the System page, for models published on LVFS.
+
+## Conflict checks
+
+`laptux doctor` warns about other tools that manage the same settings: TLP charge thresholds, GNOME's "Preserve Battery Health", GNOME battery extensions, TLP together with power-profiles-daemon. It also checks for `pkexec`, the helper and a loaded `acpi_call` module.
+
+## Checking a new machine
+
+```bash
+laptux report
+ls /sys/class/power_supply/BAT*/
+cat /sys/class/power_supply/BAT*/charge_types
+cat /sys/firmware/acpi/platform_profile_choices
+ls /sys/class/leds/ | grep kbd_backlight
+```

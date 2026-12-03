@@ -62,7 +62,7 @@ Setiap pengaturan punya perintah pendek. Jalankan tanpa nilai untuk melihat nila
 | `conservation` | `on`, `off` | Mode Konservasi: baterai ditahan di sekitar 60–80% selama dicolok. `off` kembali ke Standar. |
 | `rapid` | `on`, `off` | Pengisian Cepat. Menyalakannya otomatis mematikan Mode Konservasi, karena hanya satu mode pengisian yang bisa aktif. `off` kembali ke Standar. |
 | `threshold` | `STOP` atau `START-STOP`, misalnya `80` atau `75-80` | Batas pengisian untuk ThinkPad dan laptop lain yang mendukungnya. |
-| `profile` (atau `mode`) | `quiet`, `balanced`, `performance` | Mode daya, sama dengan <kbd>Fn</kbd>+<kbd>Q</kbd>. Beberapa model punya nilai tambahan, misalnya `balanced-performance` dan `custom` di Legion. |
+| `profile` (atau `mode`) | `quiet`, `balanced`, `performance` | Mode daya, sama dengan <kbd>Fn</kbd>+<kbd>Q</kbd>. Beberapa model punya nilai tambahan, misalnya `max-power` di Legion yang punya Extreme Mode. |
 | `fnlock` | `on`, `off` | Sama dengan <kbd>Fn</kbd>+<kbd>Esc</kbd>. |
 | `usb` | `on`, `off` | USB Selalu Aktif: tetap mengisi daya HP walau laptop tidur atau mati. |
 | `kbd` | `off`, `low`, `high`, `max`, atau angka level | Lampu keyboard. Jumlah level tergantung keyboard. |
