@@ -2,45 +2,35 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
-## 2026-12-03: Phase 1 (rename) in progress, waiting for the icon choice
+## 2026-12-03: Phase 1 (rename) finished, waiting for approval of Phase 2
 
-PR #5 (Phase 0 follow-ups) was merged. Branch `refactor/f1-rename` holds the rename.
+PR #6 (`refactor/f1-rename`) was merged into `main` after CI passed 8/8.
 
 **Done**
 
-- Every identity in `docs/AUDIT.md` §4.1 is renamed. The deb, RPM and Arch packages provide and replace `lenovo-control` and conflict with it, and the metainfo has `<replaces>` for the old App ID.
-- Texts are now brand-neutral, and the SPEC §14 disclaimer appears in the About dialog, the Settings page and both READMEs.
-- `po/id.po` is complete. The other 15 catalogs keep their translations and only miss the disclaimer, which the new gate reports without blocking.
-- Version 0.2.0, with a CHANGELOG entry.
-- The `.deb` root directory is now mode 0755.
-- CI checks CRLF line endings, `100755` modes and `.deb` removal.
-- SPEC §7 lists the exceptions of the `grep` check.
+- **Renames:** every identity in `docs/AUDIT.md` §4.1. The deb, RPM and Arch packages provide and replace `lenovo-control` and conflict with it, and the metainfo has `<replaces>` for the old App ID.
+- **Wording:** texts are brand-neutral. The SPEC §14 disclaimer appears in the About dialog, the Settings page and both READMEs.
+- **Translations:**
+  - English is the source and default language and is always complete; the coverage report says so.
+  - `po/id.po` is complete.
+  - The other 15 catalogs only miss the disclaimer. That is the release gate (`make check-release`), not the merge gate.
+- **Release prep:** version 0.2.0, with a CHANGELOG entry.
+- **Packaging fix:** the `.deb` root directory is now mode 0755.
+- **CI:** it checks CRLF line endings, `100755` modes and `.deb` removal.
+- **SPEC §7** lists the exceptions of the `grep` check.
+- **Icon:** a new original icon, the maintainer's choice AB2: a bright laptop whose screen shows a penguin head in profile above a slider.
+- **Keywords:** the desktop entry and the metainfo list MSI, ASUS, HP, Dell, Acer, Samsung and Framework.
+- **GitHub:** the repository is now `aangandhika/laptux`. The old URL redirects (checked with `git ls-remote`). The description and topics name the brands on the roadmap.
 
-**Checks:** `make check lint typecheck deb` pass, the GUI smoke test passes 19/19, and the `grep` check finds only the allowed exceptions.
+**Local remote setup:** `origin` fetches from `https://github.com/aangandhika/laptux.git` and pushes over SSH to `git@github.com:aangandhika/laptux.git`. The SSH push runs through Windows OpenSSH (`core.sshCommand`), because the gh token cannot change workflow files.
 
-**Repository renamed:** the maintainer said "ya", and `aangandhika/lenovo-control` is now `aangandhika/laptux`.
+**Next: Phase 2** (`refactor/f2-core`), but only after the maintainer approves (SPEC §23). Plan:
 
-- `origin` fetches from `https://github.com/aangandhika/laptux.git` and pushes over SSH to `git@github.com:aangandhika/laptux.git`.
-- `git ls-remote` on the old URL still answers through GitHub's redirect.
-- The description and topics are updated.
+1. `SysfsRoot`, feature model, registry (vendor first, then generic), `write_manifest` and the new helper (SPEC §10).
+2. Generic backends (§11.1), with the demo profiles converted into fixtures under `tests/fixtures/sysfs/`.
+3. `laptux report` with `--capture` and redaction.
 
-**Icon:** the maintainer asked for a mix of A and B: the bright laptop from A with a penguin head in the middle of the screen. Two variants are waiting for the choice: AB1 (a penguin rising from the bottom of the screen) and AB2 (a penguin head over one slider).
-
-Earlier waiting point: a choice between three original icon drafts. They are kept outside the repo, under `%TEMP%\laptux-icons` on the maintainer's PC:
-
-- A: three sliders on a laptop
-- B: a penguin peeking over the laptop lid
-- C: a penguin whose belly is the battery gauge
-
-**Next**
-
-1. Replace `data/icons/hicolor/scalable/apps/io.github.aangandhika.Laptux.svg` with the chosen icon (it still holds the old icon under the new name), and commit it.
-2. Mark the PR ready and merge it once CI passes.
-3. Phase 1 checkpoint: ask for an explicit "ya" before `gh repo rename laptux`. After the rename:
-   - `git remote set-url origin https://github.com/aangandhika/laptux.git`
-   - set the pushurl to `git@github.com:aangandhika/laptux.git`
-   - check that `git ls-remote https://github.com/aangandhika/lenovo-control.git` still works
-   - update the repo description and topics
+Lenovo must keep working at the end of the phase.
 
 ## 2026-12-03: Phase 0 follow-ups (`chore/f0-followups`)
 
