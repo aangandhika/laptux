@@ -18,7 +18,15 @@ PR #5 (Phase 0 follow-ups) was merged. Branch `refactor/f1-rename` holds the ren
 
 **Checks:** `make check lint typecheck deb` pass, the GUI smoke test passes 19/19, and the `grep` check finds only the allowed exceptions.
 
-**Waiting on the maintainer:** a choice between three original icon drafts. They are kept outside the repo, under `%TEMP%\laptux-icons` on the maintainer's PC:
+**Repository renamed:** the maintainer said "ya", and `aangandhika/lenovo-control` is now `aangandhika/laptux`.
+
+- `origin` fetches from `https://github.com/aangandhika/laptux.git` and pushes over SSH to `git@github.com:aangandhika/laptux.git`.
+- `git ls-remote` on the old URL still answers through GitHub's redirect.
+- The description and topics are updated.
+
+**Icon:** the maintainer asked for a mix of A and B: the bright laptop from A with a penguin head in the middle of the screen. Two variants are waiting for the choice: AB1 (a penguin rising from the bottom of the screen) and AB2 (a penguin head over one slider).
+
+Earlier waiting point: a choice between three original icon drafts. They are kept outside the repo, under `%TEMP%\laptux-icons` on the maintainer's PC:
 
 - A: three sliders on a laptop
 - B: a penguin peeking over the laptop lid
