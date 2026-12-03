@@ -41,7 +41,7 @@ $Distro = if ($env:LAPTUX_WSL_DISTRO) { $env:LAPTUX_WSL_DISTRO } else { 'Ubuntu-
 $RepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 
 # Translate the Windows path into a Linux path inside the distro
-# (for example C:/Users/me/src/laptux -> /mnt/c/Users/me/src/laptux).
+# (for example C:/Users/me/projects/laptux -> /mnt/c/Users/me/projects/laptux).
 $LinuxRoot = & wsl.exe -d $Distro --exec wslpath -a ($RepoRoot -replace '\\', '/')
 if ($LASTEXITCODE -ne 0 -or -not $LinuxRoot) {
     [Console]::Error.WriteLine("laptux: cannot reach WSL distro '$Distro'. Check 'wsl -l -v'.")

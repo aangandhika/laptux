@@ -18,7 +18,7 @@ Audit of `aangandhika/lenovo-control` at commit `8fe3faa` before it becomes Lapt
 | Check | Result |
 |---|---|
 | `wsl -l -v` | `Ubuntu-26.04`, VERSION 2. A `docker-desktop` distro is also present. |
-| `tools/wsl.ps1 uname -s` / `pwd` | `Linux` / `/mnt/c/Users/dhika/src/laptux` |
+| `tools/wsl.ps1 uname -s` / `pwd` | `Linux` / `/mnt/c/Users/dhika/projects/laptux` (the repo moved there from `src\laptux` on 2026-12-03) |
 | `git --version` | 2.52.0.windows.1, repo `core.autocrlf=false`, `core.eol=lf` |
 | `gh auth status` | logged in as `aangandhika`, ADMIN on the repo |
 | WSL distro | Ubuntu 26.04.1 LTS, WSL kernel 6.18.58.1, Python 3.14.4, `python3-gi` 3.56.2, `make`, `dpkg-dev`, `fakeroot`, `appstreamcli` |
