@@ -1,25 +1,29 @@
-"""Building blocks for hardware features.
+"""The feature model (SPEC.md §9).
 
-A *feature* is one setting the user can see and change (charging mode, Fn Lock,
-power mode, ...). Several *backends* may implement the same feature id; the
-registry picks the first one that is available on the running machine.
+A *feature* is one setting the user can see and change (charging mode, Fn Lock, power mode, ...),
+named by a vendor-neutral ID such as `battery.charge_mode`. Several *backends* implement the same
+ID: generic ones in `laptux.backends.generic`, vendor-specific ones in `laptux.vendors.<id>`. The
+registry (`laptux.core.registry`) asks the matching vendor first, then the generic backends, and
+uses the first one that is available on the running machine.
 
-To add support for new hardware, subclass `Feature` (or `CommandFeature` when
-an external tool is involved) and register it in `features/__init__.py`.
+To add a backend, subclass `Feature` (or `CommandFeature` when an external tool or D-Bus service is
+involved) and list it in the `BACKENDS` of its package.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ..core import sysfs
-from ..core.commands import DemoStore
-from ..core.i18n import _
+from . import sysfs
+from .commands import DemoStore
+from .i18n import _
 
 TOGGLE = "toggle"
 CHOICE = "choice"
 RANGE = "range"
-THRESHOLDS = "thresholds"
+
+STABLE = "stable"  # mainline kernel interfaces and standard services, shown by default
+EXPERIMENTAL = "experimental"  # attributes of out-of-tree drivers, shown only when the user opts in
 
 _TRUE = {"1", "on", "true", "yes", "enable", "enabled"}
 _FALSE = {"0", "off", "false", "no", "disable", "disabled"}
@@ -53,6 +57,20 @@ class Feature:
     #: Can change behind our back (hotkeys, other apps)? Non-volatile values are
     #: read once and after changes instead of on every refresh.
     volatile: bool = True
+    #: SPEC.md §9: the interface decides the tier, not where the driver comes from.
+    tier: str = STABLE
+
+    @property
+    def area(self) -> str:
+        return self.id.split(".", 1)[0]
+
+    @property
+    def needs_root(self) -> bool:
+        return self.privileged
+
+    @property
+    def persistent(self) -> bool:
+        return self.persist
 
     # -- to implement -----------------------------------------------------
     def available(self) -> bool:

@@ -1,103 +1,18 @@
-"""Keyboard, touchpad, USB, camera, microphone and fan features."""
+"""Keyboard backlight, touchpad and microphone through standard interfaces (SPEC.md §11.1)."""
 
 from __future__ import annotations
 
 import os
 import re
 
-from ..core import sysfs
-from ..core.commands import output, run, which
-from ..core.i18n import N_
-from .base import CHOICE, TOGGLE, Choice, CommandFeature, Feature, SysfsToggle
-from .battery import ideapad_attr
+from ...core import sysfs
+from ...core.commands import output, run, which
+from ...core.features import CHOICE, TOGGLE, Choice, CommandFeature, Feature
+from ...core.i18n import N_
 
 
 # --------------------------------------------------------------------------
-# ideapad_laptop attributes (VPC2004 device)
-# --------------------------------------------------------------------------
-class FnLock(SysfsToggle):
-    id = "input.fn_lock"
-    category = "input"
-    title = N_("Fn Lock")
-    subtitle = N_("Same as Fn+Esc: swaps the F1–F12 row between hotkeys and standard function keys.")
-    backend = "ideapad_laptop: fn_lock"
-
-    def attr(self):
-        return ideapad_attr("fn_lock")
-
-
-class AlwaysOnUsb(SysfsToggle):
-    id = "device.usb_charging"
-    category = "device"
-    title = N_("Always-on USB")
-    subtitle = N_("Keep charging phones and other gadgets from the USB port while the laptop sleeps or is off.")
-    persist = True
-    backend = "ideapad_laptop: usb_charging"
-
-    def attr(self):
-        return ideapad_attr("usb_charging")
-
-
-class CameraPower(SysfsToggle):
-    id = "device.camera"
-    category = "device"
-    title = N_("Camera")
-    subtitle = N_("Switch the built-in webcam on or off at the hardware level.")
-    backend = "ideapad_laptop: camera_power"
-
-    def attr(self):
-        return ideapad_attr("camera_power")
-
-
-class TouchpadEC(SysfsToggle):
-    id = "input.touchpad"
-    category = "input"
-    title = N_("Touchpad")
-    subtitle = N_("Enable or disable the touchpad in the embedded controller.")
-    backend = "ideapad_laptop: touchpad"
-
-    def attr(self):
-        return ideapad_attr("touchpad")
-
-
-FAN_MODES = {
-    "0": (N_("Super silent"), N_("Lowest fan speed.")),
-    "1": (N_("Standard"), N_("Default fan behaviour.")),
-    "2": (N_("Dust cleaning"), N_("Spins the fans up briefly to blow out dust.")),
-    "4": (N_("Efficient thermal dissipation"), N_("Higher fan speed for better cooling.")),
-}
-
-
-class FanMode(Feature):
-    id = "device.fan_mode"
-    category = "device"
-    kind = CHOICE
-    title = N_("Fan mode")
-    subtitle = N_("Available on older IdeaPad models. Newer ones use the power mode instead.")
-    backend = "ideapad_laptop: fan_mode"
-
-    def available(self) -> bool:
-        return ideapad_attr("fan_mode") is not None
-
-    def get(self):
-        value = sysfs.read(ideapad_attr("fan_mode"))
-        if value == "133":  # some firmware reports super silent like this
-            return "0"
-        return value
-
-    def choices(self):
-        return [Choice(k, *v) for k, v in FAN_MODES.items()]
-
-    def aliases(self):
-        return {"silent": "0", "quiet": "0", "standard": "1", "normal": "1", "dust": "2",
-                "clean": "2", "cooling": "4", "max": "4"}
-
-    def set(self, value) -> None:
-        sysfs.write(ideapad_attr("fan_mode"), value)
-
-
-# --------------------------------------------------------------------------
-# Keyboard backlight
+# Keyboard backlight: UPower without root, the LED class through the helper otherwise
 # --------------------------------------------------------------------------
 def level_choices(maximum: int) -> list[Choice]:
     if maximum <= 1:
@@ -112,7 +27,7 @@ def level_choices(maximum: int) -> list[Choice]:
 
 
 class _KbdBacklightBase(Feature):
-    id = "input.kbd_backlight"
+    id = "keyboard.backlight"
     category = "input"
     kind = CHOICE
     title = N_("Keyboard backlight")
@@ -196,11 +111,16 @@ def has_touchpad() -> bool:
     return any("touchpad" in line.lower() for line in devices.splitlines() if line.startswith("N:"))
 
 
-class GnomeTouchpad(CommandFeature):
+class TouchpadBase(Feature):
+    """Shared by every `input.touchpad` backend."""
+
     id = "input.touchpad"
     category = "input"
-    kind = CHOICE
     title = N_("Touchpad")
+
+
+class GnomeTouchpad(TouchpadBase, CommandFeature):
+    kind = CHOICE
     subtitle = N_("Applies to your GNOME session.")
     privileged = False
     backend = "GNOME (gsettings)"

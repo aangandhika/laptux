@@ -77,18 +77,18 @@ Without `--demo`, the source checkout talks to your real hardware. Privileged ch
 ## Project layout
 
 ```
-laptux/          Python package (core has no GTK dependency)
-├── sysfs.py             all file access, resolved against a fake root in demo/tests
-├── commands.py          external tools (busctl, gsettings, wpctl, prime-select, …)
-├── device.py            DMI and system information
-├── battery.py           read-only battery health
-├── gpu.py               GPU list and runtime power state
-├── features/            one class per backend, registered in features/__init__.py
+laptux/          Python package (everything outside gui/ works without GTK)
+├── core/                hardware-independent core
+│   ├── sysfs.py         SysfsRoot: all file access, against a recorded tree in demo/tests
+│   ├── features.py      the feature model (Feature, CommandFeature, kinds, tiers)
+│   ├── model.py         the feature IDs, in display order
+│   ├── registry.py      picks a backend per feature: matching vendor first, then generic
+│   ├── plugins.py       the vendor plugin contract (Vendor) and discovery
+│   ├── privileged.py    decides between direct writes and the helper
+│   └── …                commands, device, state, prefs, doctor, demo, i18n, paths, summary
+├── backends/generic/    standard kernel interfaces and desktop services, for every brand
+├── vendors/<id>/        vendor plugins (vendors/lenovo/ today)
 ├── helper.py            privileged helper (pkexec / systemd)
-├── privileged.py        decides between direct writes and the helper
-├── state.py             settings re-applied at boot and resume
-├── doctor.py            diagnostics
-├── i18n.py              translations (gettext, with a .po fallback)
 ├── cli.py               laptux
 └── gui/                 GTK 4 + libadwaita app, tray (StatusNotifierItem)
 bin/                     launchers (laptux-gui, laptux, laptux-helper)
@@ -165,11 +165,12 @@ New user-visible strings must be translated into Indonesian in the same PR; CI f
 ## Adding hardware support
 
 1. **Find the kernel interface.** Prefer mainline sysfs attributes and standard D-Bus services over raw ACPI calls. [docs/HARDWARE.md](docs/HARDWARE.md) lists what is already used.
-2. **Write a backend** in `laptux/features/`.
-   - Subclass `Feature` for sysfs, or `CommandFeature` for an external tool or D-Bus service.
+2. **Write a backend.** Standard interfaces go in `laptux/backends/generic/`; anything specific to one brand goes in its plugin, `laptux/vendors/<id>/`.
+   - Subclass `Feature` (from `laptux.core.features`) for sysfs, or `CommandFeature` for an external tool or D-Bus service.
+   - Use a feature ID from `laptux/core/model.py`.
    - Implement `available()`, `get()` and `set()`, plus `choices()` for choice settings.
-   - Set `privileged`, `persist`, `needs_reboot` and `volatile` correctly.
-3. **Register it** in `CANDIDATES` in `features/__init__.py`. Order matters: the first available backend wins.
+   - Set `privileged`, `persist`, `needs_reboot`, `volatile` and `tier` correctly. Attributes of out-of-tree drivers are `experimental`.
+3. **Register it** in the `BACKENDS` table of its package. Vendor backends are tried before generic ones, and within a table the first available backend wins. A vendor plugin imports only from `laptux.core` and `laptux.backends.generic`.
 4. **Simulate the hardware** by adding or extending a profile in `laptux/demo.py`.
 5. **Test it** in `tests/` for detection, reading, writing and validation, including rejected values.
 6. **Update the docs**: `docs/HARDWARE.md` and the hardware table in the README.

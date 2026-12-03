@@ -11,6 +11,7 @@ from ..core import doctor, sysfs
 from ..core import prefs as ui_prefs
 from ..core.commands import CommandError, run, which
 from ..core.i18n import LANGUAGES, N_, _, active_language
+from ..core.model import END_THRESHOLD
 from ..core.summary import DISCLAIMER, battery_state, format_duration, health_label
 from .controller import run_in_thread
 from .themes import THEME_BY_ID, THEMES
@@ -185,7 +186,7 @@ class DashboardPage(Page):
                                             on_value="rapid", off_value="standard"))
                 quick.add(b.row)
                 rows += 1
-        for fid in ("device.usb_charging", "input.fn_lock", "input.kbd_backlight", "audio.mic_mute"):
+        for fid in ("usb.always_on", "keyboard.fn_lock", "keyboard.backlight", "audio.mic_mute"):
             if self.has(fid):
                 self.keep(binding_for(self, fid, quick))
                 rows += 1
@@ -215,8 +216,8 @@ class DashboardPage(Page):
         if feature is not None and mode is not None:
             set_pill(self.mode_pill, feature.describe_value(mode), "muted" if mode == "standard" else "accent")
             self.mode_pill.set_visible(True)
-        elif "battery.thresholds" in c.values and c.values["battery.thresholds"]:
-            set_pill(self.mode_pill, _("Limit {end}%").format(end=c.values["battery.thresholds"][1]), "accent")
+        elif c.values.get(END_THRESHOLD):
+            set_pill(self.mode_pill, _("Limit {end}%").format(end=c.values[END_THRESHOLD]), "accent")
             self.mode_pill.set_visible(True)
         else:
             self.mode_pill.set_visible(False)
@@ -249,10 +250,10 @@ class BatteryPage(Page):
             binding = self.keep(ChoiceGroupBinding(self, "battery.charge_mode"))
             self.add(binding.group)
             any_control = True
-        if self.has("battery.thresholds"):
-            feature = c.features["battery.thresholds"]
-            group = Adw.PreferencesGroup(title=_(feature.title), description=_(feature.subtitle))
-            self.keep(binding_for(self, "battery.thresholds", group))
+        if self.has(END_THRESHOLD):
+            group = Adw.PreferencesGroup(title=_("Charge thresholds"),
+                                         description=_("Start charging below the first value and stop at the second."))
+            self.keep(binding_for(self, END_THRESHOLD, group))
             self.add(group)
             any_control = True
         if self.has("battery.charge_behaviour"):
@@ -412,11 +413,11 @@ class DevicesPage(Page):
     page_id, title, icon = "devices", N_("Devices"), "input-keyboard-symbolic"
 
     GROUPS = [
-        (N_("Keyboard"), ["input.fn_lock", "input.kbd_backlight"]),
+        (N_("Keyboard"), ["keyboard.fn_lock", "keyboard.backlight"]),
         (N_("Touchpad"), ["input.touchpad"]),
-        (N_("Power and ports"), ["device.usb_charging"]),
-        (N_("Privacy"), ["device.camera", "audio.mic_mute"]),
-        (N_("Cooling"), ["device.fan_mode"]),
+        (N_("Power and ports"), ["usb.always_on"]),
+        (N_("Privacy"), ["camera.power", "audio.mic_mute"]),
+        (N_("Cooling"), ["fan.mode"]),
     ]
 
     def build(self) -> None:

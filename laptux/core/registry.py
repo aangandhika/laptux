@@ -1,0 +1,100 @@
+"""Which backend serves each feature on this machine (SPEC.md §8).
+
+For every feature ID the registry tries the backends of the vendor plugins that match the laptop's
+DMI first, then the generic backends, and uses the first one that is available.
+"""
+
+from __future__ import annotations
+
+from ..backends import generic
+from . import model, plugins
+from .device import device_info
+from .features import EXPERIMENTAL, Feature
+from .i18n import _
+
+FEATURE_IDS = model.FEATURE_IDS
+
+
+def candidates(feature_id: str) -> list[type[Feature]]:
+    """Backends for this ID, matching vendors first, then generic."""
+    found: list[type[Feature]] = []
+    for plugin in plugins.matching(device_info().vendor):
+        found.extend(plugin.BACKENDS.get(feature_id, []))
+    found.extend(generic.BACKENDS.get(feature_id, []))
+    return found
+
+
+def resolve(feature_id: str, experimental: bool = True) -> Feature | None:
+    for backend in candidates(feature_id):
+        feature = backend()
+        if feature.tier == EXPERIMENTAL and not experimental:
+            continue
+        try:
+            if feature.available():
+                return feature
+        except Exception:  # noqa: BLE001 - a misbehaving backend must not break detection
+            continue
+    return None
+
+
+def detect(experimental: bool = False) -> list[Feature]:
+    """All features available on this machine, in display order."""
+    found = []
+    for feature_id in FEATURE_IDS:
+        feature = resolve(feature_id, experimental)
+        if feature is not None:
+            found.append(feature)
+    return found
+
+
+def explain(feature_id: str) -> list[tuple[str, str]]:
+    """(backend, status) for every candidate: for the Diagnostics page and `laptux report`."""
+    rows = []
+    chosen = False
+    for backend in candidates(feature_id):
+        feature = backend()
+        try:
+            available = feature.available()
+        except Exception as exc:  # noqa: BLE001
+            rows.append((feature.backend, f"error: {exc}"))
+            continue
+        if available and not chosen:
+            rows.append((feature.backend, "used"))
+            chosen = True
+        elif available:
+            rows.append((feature.backend, "available, not used"))
+        else:
+            rows.append((feature.backend, "not available"))
+    return rows
+
+
+# -- charge thresholds: the kernel rejects start >= stop, so both are written in a safe order --------
+def check_thresholds(values: dict) -> None:
+    """Raise ValueError when the requested thresholds would give start >= stop."""
+    if model.START_THRESHOLD not in values and model.END_THRESHOLD not in values:
+        return
+    start = values.get(model.START_THRESHOLD)
+    end = values.get(model.END_THRESHOLD)
+    if start is None and model.END_THRESHOLD in values:
+        feature = resolve(model.START_THRESHOLD)
+        start = feature.get() if feature is not None else None
+    if end is None and model.START_THRESHOLD in values:
+        feature = resolve(model.END_THRESHOLD)
+        end = feature.get() if feature is not None else None
+    if start is not None and end is not None and start >= end:
+        raise ValueError(_("The start threshold must be lower than the stop threshold."))
+
+
+def write_order(values: dict) -> list[tuple[str, object]]:
+    """The (ID, value) pairs in an order that the kernel accepts."""
+    others = [(fid, value) for fid, value in values.items()
+              if fid not in (model.START_THRESHOLD, model.END_THRESHOLD)]
+    start, end = values.get(model.START_THRESHOLD), values.get(model.END_THRESHOLD)
+    if start is None or end is None:
+        pairs = [(fid, values[fid]) for fid in (model.START_THRESHOLD, model.END_THRESHOLD) if fid in values]
+        return others + pairs
+    feature = resolve(model.END_THRESHOLD)
+    current_end = feature.get() if feature is not None else None
+    if current_end is not None and start >= current_end:
+        return others + [(model.END_THRESHOLD, end), (model.START_THRESHOLD, start)]
+    return others + [(model.START_THRESHOLD, start), (model.END_THRESHOLD, end)]

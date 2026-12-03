@@ -10,9 +10,9 @@ or used on demand. Two common tools are supported:
 
 from __future__ import annotations
 
-from ..core.commands import output, run, which
-from ..core.i18n import N_
-from .base import CHOICE, Choice, CommandFeature
+from ...core.commands import output, run, which
+from ...core.features import CHOICE, Choice, CommandFeature
+from ...core.i18n import N_
 
 GPU_MODE_TEXT = {
     "on-demand": (N_("Hybrid (on demand)"), N_("Integrated GPU drives the desktop; the NVIDIA GPU wakes up only for apps that ask for it. Recommended.")),

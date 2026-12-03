@@ -8,31 +8,32 @@ import os
 import sys
 import textwrap
 
-from . import __version__, features
+from . import __version__
+from .backends.generic.battery import CHARGE_MODE_TEXT, describe_thresholds, parse_thresholds
 from .backends.generic.gpu import list_gpus
 from .backends.generic.power_supply import ac_online, batteries
-from .core import demo, doctor, i18n, prefs, privileged, sysfs
+from .core import demo, doctor, i18n, prefs, privileged, registry, sysfs
 from .core.commands import CommandError
 from .core.device import device_info, system_info
+from .core.features import RANGE
 from .core.i18n import N_, _
+from .core.model import END_THRESHOLD, START_THRESHOLD
 from .core.summary import battery_state, format_duration, health_label
-from .features import THRESHOLDS
-from .features.battery import CHARGE_MODE_TEXT
 
 # Short commands: name -> (feature id, {argument: value})
 SHORTCUTS = {
     "conservation": ("battery.charge_mode", {"on": "conservation", "off": "standard"}),
     "rapid": ("battery.charge_mode", {"on": "rapid", "off": "standard"}),
-    "threshold": ("battery.thresholds", None),
+    "threshold": (END_THRESHOLD, None),  # sets both thresholds, see cmd_thresholds
     "profile": ("power.profile", None),
     "mode": ("power.profile", None),
-    "fnlock": ("input.fn_lock", None),
-    "usb": ("device.usb_charging", None),
-    "kbd": ("input.kbd_backlight", None),
+    "fnlock": ("keyboard.fn_lock", None),
+    "usb": ("usb.always_on", None),
+    "kbd": ("keyboard.backlight", None),
     "touchpad": ("input.touchpad", None),
-    "camera": ("device.camera", None),
+    "camera": ("camera.power", None),
     "mic": ("audio.mic_mute", None),
-    "fan": ("device.fan_mode", None),
+    "fan": ("fan.mode", None),
     "gpu": ("gpu.mode", None),
 }
 
@@ -126,7 +127,7 @@ def battery_dicts() -> list[dict]:
 
 
 def cmd_status(args, style: Style) -> int:
-    detected = features.detect()
+    detected = registry.detect()
     if args.json:
         dev = device_info()
         print(json.dumps({
@@ -174,15 +175,16 @@ def cmd_status(args, style: Style) -> int:
 
 
 def cmd_list(args, style: Style) -> int:
-    detected = features.detect()
+    detected = registry.detect()
     if args.json:
         print(json.dumps([feature_dict(f) for f in detected], indent=2, ensure_ascii=False))
         return 0
     for feature in detected:
         print(style.bold(feature.id) + "  " + _(feature.title))
         print("  " + _("value") + ":   " + feature.describe_value(_value(feature)))
-        if feature.kind == THRESHOLDS:
-            print("  " + _("values") + ":  " + _("STOP or START-STOP, for example 80 or 75-80"))
+        if feature.kind == RANGE:
+            low, high, _step = feature.bounds()
+            print("  " + _("values") + ":  " + f"{low}–{high}")
         elif feature.choices():
             print("  " + _("values") + ":  " + ", ".join(c.value for c in feature.choices()))
         else:
@@ -225,11 +227,11 @@ def cmd_battery(args, style: Style) -> int:
 
 
 def _resolve(feature_id: str, style: Style):
-    if feature_id not in features.FEATURE_IDS:
+    if feature_id not in registry.FEATURE_IDS:
         print(style.red(_("Unknown setting: {id}").format(id=feature_id)), file=sys.stderr)
-        print(_("Known settings: {ids}").format(ids=", ".join(features.FEATURE_IDS)), file=sys.stderr)
+        print(_("Known settings: {ids}").format(ids=", ".join(registry.FEATURE_IDS)), file=sys.stderr)
         return None
-    feature = features.resolve(feature_id)
+    feature = registry.resolve(feature_id)
     if feature is None:
         print(style.yellow(_("{id} is not supported on this machine.").format(id=feature_id)), file=sys.stderr)
     return feature
@@ -268,7 +270,36 @@ def cmd_set(args, style: Style) -> int:
     return apply_value(feature, args.value, style)
 
 
+def cmd_thresholds(args, style: Style) -> int:
+    """`laptux threshold [STOP|START-STOP]`: both charge thresholds, written in a safe order."""
+    end = _resolve(END_THRESHOLD, style)
+    if end is None:
+        return 4
+    start = registry.resolve(START_THRESHOLD)
+    if args.value is None:
+        print(describe_thresholds(_value(start) if start else None, _value(end)))
+        return 0
+    try:
+        values = parse_thresholds(args.value, start is not None, _value(start) if start else None)
+    except ValueError as exc:
+        print(style.red(str(exc)), file=sys.stderr)
+        return 3
+    items = [(end, values[END_THRESHOLD])]
+    if start is not None and START_THRESHOLD in values:
+        items.append((start, values[START_THRESHOLD]))
+    try:
+        privileged.apply_many(items)
+    except (privileged.PrivilegedError, sysfs.SysfsError, CommandError, OSError) as exc:
+        print(style.red(str(exc)), file=sys.stderr)
+        return 5
+    shown = describe_thresholds(values.get(START_THRESHOLD), values[END_THRESHOLD])
+    print(f"{_('Charge thresholds')}: {style.green(shown)}")
+    return 0
+
+
 def cmd_shortcut(args, style: Style) -> int:
+    if args.command == "threshold":
+        return cmd_thresholds(args, style)
     feature_id, mapping = SHORTCUTS[args.command]
     feature = _resolve(feature_id, style)
     if feature is None:

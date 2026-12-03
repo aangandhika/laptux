@@ -10,12 +10,12 @@ import threading
 
 from gi.repository import Gio, GLib, GObject
 
-from .. import features
 from ..backends.generic.gpu import list_gpus, nvidia_telemetry
 from ..backends.generic.power_supply import ac_online, batteries
-from ..core import privileged, state, sysfs
+from ..core import privileged, registry, state, sysfs
 from ..core.commands import CommandError
 from ..core.device import device_info, system_info
+from ..core.features import Feature
 from ..core.i18n import _
 
 
@@ -39,7 +39,7 @@ class Controller(GObject.Object):
 
     def __init__(self):
         super().__init__()
-        self.features: dict[str, features.Feature] = {}
+        self.features: dict[str, Feature] = {}
         self.values: dict[str, object] = {}
         self.choices: dict[str, list] = {}
         self.batteries = []
@@ -56,7 +56,7 @@ class Controller(GObject.Object):
     # -- detection & refresh ----------------------------------------------
     def detect(self) -> None:
         def work():
-            found = {f.id: f for f in features.detect()}
+            found = {f.id: f for f in registry.detect()}
             return found, device_info(), system_info()
 
         def done(result, error):
@@ -145,6 +145,32 @@ class Controller(GObject.Object):
                 finish(False, _("Unexpected error: {error}").format(error=error))
 
         run_in_thread(work, done)
+
+    def apply_many(self, values: dict, callback=None) -> None:
+        """Apply several settings at once (one password prompt), in an order the kernel accepts."""
+        items = [(self.features[fid], value) for fid, value in values.items() if fid in self.features]
+        if not items:
+            return
+        ids = [feature.id for feature, _value in items]
+        self.busy.update(ids)
+
+        def done(_result, error):
+            for fid in ids:
+                self.busy.discard(fid)
+            if error is None:
+                for feature, value in items:
+                    self.values[feature.id] = value
+            if callback:
+                if error is None:
+                    callback(True, "")
+                elif isinstance(error, (privileged.PrivilegedError, sysfs.SysfsError, CommandError, OSError,
+                                        ValueError)):
+                    callback(False, str(error))
+                else:
+                    callback(False, _("Unexpected error: {error}").format(error=error))
+            self.refresh()
+
+        run_in_thread(lambda: privileged.apply_many(items), done)
 
     def set_restore(self, enabled: bool, callback=None) -> None:
         def finish(ok, message=""):
