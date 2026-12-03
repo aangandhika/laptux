@@ -1369,3 +1369,6 @@ msgstr "Dimatikan untuk model ini"
 
 msgid "No MUX switch: the built-in screen always runs on the integrated GPU. The GPU mode only decides when the NVIDIA GPU may start."
 msgstr "Tanpa MUX switch: layar bawaan selalu memakai GPU terintegrasi. Mode GPU hanya menentukan kapan GPU NVIDIA boleh menyala."
+
+msgid "Current mode: {mode}"
+msgstr "Mode saat ini: {mode}"

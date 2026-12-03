@@ -1,12 +1,14 @@
 import shutil
 import unittest
 
+from laptux import helper
 from laptux.backends.generic.battery import ChargeTypes, parse_thresholds
 from laptux.backends.generic.devices import KbdBacklightSysfs
 from laptux.backends.generic.power_supply import ac_online, batteries
 from laptux.core import privileged, registry, sysfs
 from laptux.core.device import device_info
 from laptux.core.model import END_THRESHOLD, START_THRESHOLD
+from laptux.core.privileged import EXIT_INVALID
 from laptux.vendors.lenovo.ideapad import IdeapadConservationLegacy
 from tests.helpers import FakeMachineTest
 
@@ -160,6 +162,23 @@ class ThinkPad(FakeMachineTest):
         ids = [f.id for f in registry.detect()]
         self.assertNotIn("battery.charge_mode", ids)
         self.assertNotIn("keyboard.fn_lock", ids)
+
+
+class Legion(FakeMachineTest):
+    profile = "legion-5"
+
+    def test_custom_profile_is_a_state_not_a_choice(self):
+        # Gamezone lists "custom" in platform_profile_choices, but the kernel refuses to write it
+        # there (drivers/acpi/platform_profile.c): it is only ever reported.
+        feature = registry.resolve("power.profile")
+        self.assertEqual([c.value for c in feature.choices()], ["quiet", "balanced", "balanced-performance", "performance"])
+        with self.assertRaises(ValueError):
+            feature.parse("custom")
+        self.assertEqual(helper.main(["set", "power.profile", "custom"]), EXIT_INVALID)
+        self.write("/sys/firmware/acpi/platform_profile", "custom")
+        self.assertEqual(feature.get(), "custom")
+        self.assertEqual(feature.describe_value("custom"), "Custom")
+        self.assertEqual(feature.describe_value("balanced"), "Balanced")
 
 
 class Generic(FakeMachineTest):
