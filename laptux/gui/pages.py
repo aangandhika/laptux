@@ -7,7 +7,7 @@ import os
 
 from gi.repository import Adw, Gdk, GLib, Gtk
 
-from ..core import doctor, report, sysfs
+from ..core import doctor, registry, report, sysfs
 from ..core import prefs as ui_prefs
 from ..core.commands import CommandError, run, which
 from ..core.i18n import LANGUAGES, N_, _, active_language
@@ -483,8 +483,30 @@ def check_firmware():
     return True, updates
 
 
+BACKEND_STATUS = {"used": N_("Used"), "available, not used": N_("Available, not used"),
+                  "not available": N_("Not available")}
+
+
 class SystemPage(Page):
     page_id, title, icon = "system", N_("System"), "preferences-system-details-symbolic"
+
+    def _backend_group(self) -> Adw.PreferencesGroup:
+        """SPEC.md §11.1: which backend serves each setting, and why the others do not."""
+        group = Adw.PreferencesGroup(
+            title=_("Backends"),
+            description=_("Each setting uses the first backend that works: the laptop maker's plugin first, "
+                          "then standard Linux interfaces."))
+        for feature_id, rows in self.controller.explained.items():
+            if not rows:
+                continue
+            candidates = registry.candidates(feature_id)
+            title = _(candidates[0].title) if candidates else feature_id
+            used = next((backend for backend, status in rows if status == "used"), None)
+            expander = Adw.ExpanderRow(title=title, subtitle=used or _("Not available on this laptop"))
+            for backend, status in rows:
+                expander.add_row(Adw.ActionRow(title=backend, subtitle=_(BACKEND_STATUS.get(status, status))))
+            group.add(expander)
+        return group
 
     def build(self) -> None:
         dev, info = self.controller.device, self.controller.system
@@ -515,12 +537,14 @@ class SystemPage(Page):
         self.fw_group = Adw.PreferencesGroup(
             title=_("Firmware updates"),
             description=_("Checked through fwupd and the LVFS. If your model is not listed there, get BIOS "
-                          "updates from Lenovo's support website."))
+                          "updates from your laptop maker's support website."))
         self.fw_button = Gtk.Button(label=_("Check now"), valign=Gtk.Align.CENTER)
         self.fw_button.connect("clicked", self._on_check_firmware)
         self.fw_group.set_header_suffix(self.fw_button)
         self.fw_rows = []
         self.add(self.fw_group)
+
+        self.add(self._backend_group())
 
         self.diag_group = Adw.PreferencesGroup(title=_("Diagnostics"))
         buttons = Gtk.Box(spacing=6)

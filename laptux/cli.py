@@ -108,6 +108,7 @@ def feature_dict(feature) -> dict:
         "value": None if value is None else feature.to_str(value),
         "label": feature.describe_value(value),
         "kind": feature.kind,
+        "tier": feature.tier,
         "backend": feature.backend,
         "privileged": feature.privileged,
         "needs_reboot": feature.needs_reboot,
@@ -201,6 +202,7 @@ def cmd_list(args, style: Style) -> int:
             print("  " + _("values") + ":  " + ", ".join(c.value for c in feature.choices()))
         else:
             print("  " + _("values") + ":  on, off")
+        print("  " + _("tier") + ":    " + feature.tier)
         print("  " + _("backend") + ": " + feature.backend + ("" if feature.privileged else "  " + style.dim(_("(no root needed)"))))
     return 0
 

@@ -909,10 +909,6 @@ msgstr "알려진 드라이버 없음"
 msgid "Firmware updates"
 msgstr "펌웨어 업데이트"
 
-#: laptux/gui/pages.py:494
-msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
-msgstr "fwupd와 LVFS로 확인합니다. 모델이 목록에 없으면 Lenovo 지원 웹사이트에서 BIOS 업데이트를 받으세요."
-
 #: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "지금 확인"

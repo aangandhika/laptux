@@ -55,17 +55,19 @@ class Controller(GObject.Object):
         self.want_telemetry = False  # nvidia-smi keeps the GPU awake: only while its page is shown
         self._refreshing = False
         self.sensors: list = []
+        self.explained: dict[str, list[tuple[str, str]]] = {}
         self._reading_sensors = False
 
     # -- detection & refresh ----------------------------------------------
     def detect(self) -> None:
         def work():
             found = {f.id: f for f in registry.detect()}
-            return found, device_info(), system_info()
+            explained = {fid: registry.explain(fid) for fid in registry.FEATURE_IDS}
+            return found, device_info(), system_info(), explained
 
         def done(result, error):
             if result:
-                self.features, self.device, self.system = result
+                self.features, self.device, self.system, self.explained = result
             self._read_into_self(self._read_all(full=True))
             self.emit("detected")
 

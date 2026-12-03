@@ -909,10 +909,6 @@ msgstr "Keiner der bekannten Treiber"
 msgid "Firmware updates"
 msgstr "Firmware-Aktualisierungen"
 
-#: laptux/gui/pages.py:494
-msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
-msgstr "Geprüft über fwupd und den LVFS. Fehlt Ihr Modell dort, laden Sie BIOS-Updates von der Support-Website von Lenovo."
-
 #: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "Jetzt prüfen"

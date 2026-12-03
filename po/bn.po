@@ -909,10 +909,6 @@ msgstr "কোনো পরিচিত ড্রাইভার নেই"
 msgid "Firmware updates"
 msgstr "ফার্মওয়্যার আপডেট"
 
-#: laptux/gui/pages.py:494
-msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
-msgstr "fwupd ও LVFS দিয়ে পরীক্ষা করা হয়। আপনার মডেল সেখানে না থাকলে Lenovo-র সাপোর্ট ওয়েবসাইট থেকে BIOS আপডেট নিন।"
-
 #: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "এখনই পরীক্ষা করুন"

@@ -909,10 +909,6 @@ msgstr "Нет известных драйверов"
 msgid "Firmware updates"
 msgstr "Обновления прошивки"
 
-#: laptux/gui/pages.py:494
-msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
-msgstr "Проверяется через fwupd и LVFS. Если вашей модели там нет, скачивайте обновления BIOS с сайта поддержки Lenovo."
-
 #: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "Проверить"
