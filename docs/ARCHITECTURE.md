@@ -69,11 +69,19 @@ Every backend declares a few attributes:
 
 `Feature.parse()` validates user input against the hardware's own list of choices. Both the CLI and the helper use it, so the helper never trusts its caller.
 
-### sysfs access and demo mode
+### sysfs access, fixtures and demo mode
 
-All file access goes through one `SysfsRoot` in `laptux/core/sysfs.py`. Paths are written as real absolute paths (`/sys/class/power_supply/...`) and resolved with `sysfs.path()`. When the root is moved to a fake tree:
+All file access goes through one `SysfsRoot` in `laptux/core/sysfs.py`. Paths are written as real absolute paths (`/sys/class/power_supply/...`) and resolved with `sysfs.path()`. Normal users can point the root at a recorded tree with `LAPTUX_SYSFS_ROOT`; root and the helper always use the real `/`.
 
-- `demo.py` builds realistic `/sys`, `/proc` and `/etc` trees for five laptops;
+Recorded laptops are **fixtures** in `tests/fixtures/sysfs/<vendor>/<name>/`:
+
+- `manifest.toml` holds the metadata. `synthetic = true` marks hand-made trees; trees recorded on a real laptop have `synthetic = false`.
+- `tree.toml` holds the recorded files, empty directories, symlinks and the values of D-Bus services for demo mode. It is stored as text because sysfs names such as `VPC2004:00` cannot be checked out by Git on Windows.
+- `core/fixtures.py` builds a fixture into a real tree. `laptux report --capture` produces an archive in the same format, so a report from real hardware becomes a fixture as it is.
+
+When the root is moved to such a tree:
+
+- `core/demo.py` builds a private, writable copy of a fixture (`--demo-profile NAME`), and the tests do the same;
 - writes are emulated, so bracketed lists like `Fast [Standard] Long_Life` behave like the real kernel attributes and invalid values are rejected;
 - `CommandFeature` backends read and write a small JSON store instead of calling D-Bus or external tools.
 
@@ -129,8 +137,13 @@ GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, w
 
 | Test | What it covers |
 |---|---|
-| `tests/test_features.py` | Detection, reading, writing and validation on every demo profile |
-| `tests/test_helper.py` | Helper validation, refusal of bad input, persistence and restore |
-| `tests/test_cli.py` | CLI output, shortcuts, errors and translations |
+| `tests/test_features.py` | Detection, reading, writing and validation on every fixture, the threshold order, standard interfaces without a vendor plugin |
+| `tests/test_registry.py` | Vendor backends before generic ones, the experimental tier, `explain()`, feature IDs, the plugin import rule |
+| `tests/test_helper.py` | Every refusal of SPEC.md §10 (unknown feature, range, start ≥ stop, path-like values, values the hardware does not offer, symlinks out of `/sys`, writes outside the manifest, the environment root, isolated Python, trusted commands), persistence and restore |
+| `tests/test_sysfs.py` | `SysfsRoot`, `LAPTUX_SYSFS_ROOT` for users and not for root, `inside_sys()` |
+| `tests/test_fixtures.py` | Fixture manifests, no serial number, UUID or MAC address, probing every fixture in under 300 ms |
+| `tests/test_sensors.py` | hwmon temperatures and fans |
+| `tests/test_report.py` | `laptux report` text and JSON, and `--capture` without serial numbers, UUIDs or MAC addresses, unpacking into a working fixture |
+| `tests/test_cli.py` | CLI output, shortcuts, errors, translations, and no GTK for `--help` |
 | `tests/test_i18n.py` | `.po` parser, default language, language codes, placeholders in every catalog |
 | `tests/gui_smoke.py` | The real GUI under Xvfb with a fake tray host (`tests/fake_tray_host.py`): pages, widgets, tray menu, close to tray, language switch, quit |

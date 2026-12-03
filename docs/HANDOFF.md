@@ -2,6 +2,46 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-03: Phase 2 (core, generic backends, helper, report) finished, waiting for approval of Phase 3
+
+Branch `refactor/f2-core`, PR #10. It is merged once CI passes; Phase 3 starts only after the maintainer approves.
+
+**Done (SPEC §23 Phase 2)**
+
+- **Layout (§8):**
+  - `laptux/core/`: `sysfs` (SysfsRoot, `LAPTUX_SYSFS_ROOT`, write guard), `features`, `model`, `registry`, `plugins`, `manifest`, `fixtures`, `report`, and the shared services.
+  - `laptux/backends/generic/`, `laptux/vendors/lenovo/`, `laptux/helper/`, `laptux/cli/`, `laptux/ui/`.
+- **Registry:** matching vendor plugins first, then generic. The Lenovo `conservation_mode` backend steps aside when the standard `charge_types` exists. The tier (`stable`/`experimental`) is on every backend.
+- **IDs (§9):** they follow the SPEC. The thresholds are two features, written in a safe order (`registry.write_order`) by the CLI, the GUI, the helper and the restore service.
+- **Helper (§10):** write manifests for generic and Lenovo; `sysfs.guarded()` checks the path segment by segment and that its real location stays inside `/sys`; trusted command mode; the environment root is ignored. Every refusal has a test.
+- **Fixtures (§15):** `tests/fixtures/sysfs/<vendor>/<name>/` with `manifest.toml` and `tree.toml` (text, because of Windows paths). Five fixtures: four Lenovo and `generic-only`. Demo mode uses them, and `make install` ships them.
+- **Generic §11.1:**
+  - hwmon sensors: CLI, and the GUI refreshes them every 2 s while visible;
+  - the backend diagnostics on the System page.
+- **Report §11.4:**
+  - `laptux report`, with `--json` and `--capture` (allow-list, redaction, fixture format);
+  - `laptux list` shows the tier;
+  - the CLI never loads GTK (tested).
+- **Tests:** 90 unit tests, the GUI smoke test 20/20, probing under 300 ms per fixture.
+
+**Left for later phases, on purpose**
+
+- **The "Experimental features" switch** in Settings (§11.5, `ui.json` `experimental_features`) arrives in Phase 4 with the first experimental backends (msi-ec). The registry already filters the tier.
+- **Phase 3 (Lenovo plugin):**
+  - `devices.toml` and label overrides ("Conservation mode" for `battery.charge_mode`);
+  - the Lenovo checks still in `core/doctor.py` move into the plugin;
+  - `docs/vendors/lenovo.md` (from `docs/HARDWARE.md`);
+  - parity tests for every feature in `docs/AUDIT.md`.
+- **CI in an Ubuntu 26.04 container** (§15): CI still runs on the `ubuntu-24.04` runner, with install and removal of the `.deb`.
+
+**Verify**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 make check lint typecheck deb
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 xvfb-run -a dbus-run-session -- python3 tests/gui_smoke.py
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 python3 bin/laptux --demo report
+```
+
 ## 2026-12-03: Phases 0 and 1 finished, waiting for approval of Phase 2
 
 **State of `main`**
