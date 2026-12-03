@@ -1,6 +1,6 @@
 # Laptux — Spesifikasi Proyek
 
-Disusun: 3 Desember 2026, diperbarui 3 Desember 2026 setelah Fase 0 · Pemelihara: aangandhika (GitHub) · Dokumen ini adalah sumber kebenaran tertinggi untuk proyek.
+Disusun: 3 Desember 2026, diperbarui 3 Desember 2026 setelah Fase 1 · Pemelihara: aangandhika (GitHub) · Dokumen ini adalah sumber kebenaran tertinggi untuk proyek.
 
 Kata kunci mengikuti gaya RFC 2119: **HARUS** = wajib, **SEBAIKNYA** = dianjurkan, **BOLEH** = opsional.
 
@@ -8,12 +8,12 @@ Kata kunci mengikuti gaya RFC 2119: **HARUS** = wajib, **SEBAIKNYA** = dianjurka
 
 ## 1. Konteks
 
-Laptux adalah control center open source (GPL-3.0-or-later) untuk laptop di Linux. Aplikasi ini menggantikan aplikasi vendor yang hanya tersedia di Windows, seperti Lenovo Vantage, MSI Center, Armoury Crate, OMEN Gaming Hub, dan AcerSense. Proyek ini adalah kelanjutan repo `aangandhika/lenovo-control` (Python, GTK 4 + libadwaita, CLI, helper pkexec). Repo tersebut di-rename lalu direstrukturisasi menjadi **inti generik + plugin per vendor**. Penggunanya adalah pemilik laptop yang memakai distro desktop Linux. Target uji hardware asli adalah AnduinOS 2.0 LTS.
+Laptux adalah control center open source (GPL-3.0-or-later) untuk laptop di Linux. Aplikasi ini menggantikan aplikasi vendor yang hanya tersedia di Windows, seperti Lenovo Vantage, MSI Center, Armoury Crate, OMEN Gaming Hub, dan AcerSense. Laptux ditulis dengan Python (GTK 4 + libadwaita, CLI, helper pkexec) dan disusun sebagai **inti generik + plugin per vendor**. Penggunanya adalah pemilik laptop yang memakai distro desktop Linux. Target uji hardware asli adalah AnduinOS 2.0 LTS.
 
 ## 2. Tujuan
 
 - Pengguna laptop merek apa pun mendapat fitur dasar (mode daya, batas pengisian baterai, backlight keyboard, sensor suhu dan kipas) selama kernel menyediakan interface standar, **tanpa** plugin vendor.
-- Pengguna Lenovo mendapat semua fitur lenovo-control saat ini tanpa regresi.
+- Pengguna Lenovo mendapat semua fitur Lenovo yang sudah ada tanpa regresi.
 - Pengguna MSI mendapat batas pengisian baterai (msi-ec versi mainline). Bila mereka memasang msi-ec versi DKMS dan menyalakan fitur eksperimental, mereka juga mendapat mode performa, mode kipas, cooler boost, kamera, dan swap Fn/Win.
 - Kontributor bisa menambah vendor baru dengan menyalin `laptux/vendors/_template/` tanpa mengubah inti.
 - Pemelihara bisa mengerjakan vendor berikutnya dalam **paket kerja kecil yang mandiri**, kapan saja ada sisa kuota Claude Code sebelum reset mingguan (lihat §17).
@@ -28,7 +28,6 @@ Laptux adalah control center open source (GPL-3.0-or-later) untuk laptop di Linu
 - Paket Flatpak dan Snap, karena helper root, polkit, dan unit systemd harus terpasang di host.
 - Windows dan macOS.
 - Daemon sistem permanen (D-Bus system service).
-- Migrasi konfigurasi lama lenovo-control, karena belum ada pengguna.
 
 ## 4. Profil proyek
 
@@ -78,39 +77,33 @@ Proyek ini aplikasi Linux, tetapi pemelihara bekerja dari Windows. Pembagiannya:
 
 Versi minimum yang dipakai repo saat ini HARUS dicatat di `docs/AUDIT.md` pada Fase 0.
 
-## 7. Identitas baru (rename)
+## 7. Identitas
 
-| Hal | Lama | Baru |
-|---|---|---|
-| Nama tampilan | Lenovo Control | Laptux, dengan tagline "Laptux — laptop control center for Linux" |
-| Repo GitHub | `aangandhika/lenovo-control` | `aangandhika/laptux` |
-| Paket Python | `lenovo_control` | `laptux` |
-| Perintah GUI | `lenovo-control` | `laptux-gui` (dijalankan dari file .desktop) |
-| CLI | `lenovoctl` | `laptux` |
-| App ID dan nama D-Bus | dibaca dari repo di Fase 0 | `io.github.aangandhika.Laptux` |
-| Helper | `/usr/libexec/lenovo-control/lenovo-control-helper` | `/usr/libexec/laptux/laptux-helper` |
-| Aturan polkit | `/etc/polkit-1/rules.d/50-lenovo-control.rules` | `/etc/polkit-1/rules.d/50-laptux.rules` |
-| Action polkit | dibaca dari repo di Fase 0 | prefiks `io.github.aangandhika.Laptux.` |
-| Konfigurasi UI | `~/.config/lenovo-control/ui.json` | `~/.config/laptux/ui.json` |
-| State | `/var/lib/lenovo-control/state.json` | `/var/lib/laptux/state.json` |
-| Unit systemd | dibaca dari repo di Fase 0 | `lenovo-control` diganti `laptux` di nama unit |
-| Domain gettext | dibaca dari repo di Fase 0 | `laptux` |
-| Environment variable | prefiks `LENOVO_CONTROL_` (bila ada) | prefiks `LAPTUX_` |
-| Paket distro | `lenovo-control` | `laptux`, dengan `Provides`, `Replaces`, dan `Conflicts: lenovo-control` |
+| Hal | Nilai |
+|---|---|
+| Nama tampilan | Laptux, dengan tagline "Laptux — laptop control center for Linux" |
+| Repo GitHub | `aangandhika/laptux` |
+| Paket Python | `laptux` |
+| Perintah GUI | `laptux-gui` (dijalankan dari file .desktop) |
+| CLI | `laptux` |
+| App ID dan nama D-Bus | `io.github.aangandhika.Laptux` |
+| Helper | `/usr/libexec/laptux/laptux-helper` |
+| Aturan polkit | `/etc/polkit-1/rules.d/50-laptux.rules` |
+| Action polkit | `io.github.aangandhika.Laptux.helper` |
+| Konfigurasi UI | `~/.config/laptux/ui.json` |
+| State | `/var/lib/laptux/state.json` |
+| Unit systemd | `laptux-restore.service` dan hook `system-sleep/laptux` |
+| Domain gettext | `laptux` |
+| Environment variable | prefiks `LAPTUX_` |
+| Paket distro | `laptux` |
 
-Aturan rename:
-- Kode yang memang khusus Lenovo (backend `ideapad_laptop`, `thinkpad_acpi`, `lenovo-wmi-gamezone`, label "Conservation mode") TIDAK diganti namanya. Kode itu dipindah ke `laptux/vendors/lenovo/`.
-- Setelah Fase 1, `grep -rniE "lenovo[-_ ]?control|lenovoctl" .` hanya boleh menemukan:
-  - CHANGELOG;
-  - kalimat "sebelumnya bernama lenovo-control" di README dan README.id.md;
-  - baris `Provides`/`Replaces`/`Conflicts` di file packaging, termasuk padanannya: `Obsoletes` di spec RPM dan `<replaces>` (App ID lama) di metainfo AppStream;
-  - dokumen yang mencatat sejarah proyek: `SPEC.md`, `CLAUDE.md`, `docs/AUDIT.md`, `docs/HANDOFF.md`.
-
-  Direktori `.git` tidak ikut dicek.
-- Ikon atau logo yang memakai unsur merek Lenovo HARUS diganti dengan ikon netral. Logo vendor tidak boleh dipakai di aplikasi.
-- Repo baru bernama `lenovo-control` TIDAK BOLEH dibuat di akun ini, karena redirect dari nama lama akan berhenti bekerja.
-- Ikon baru HARUS desain orisinal. Boleh bertema pinguin, tetapi tidak menyalin gambar Tux maupun logo vendor. Di Fase 1 agent membuat 3 opsi SVG, menunjukkannya ke pemelihara, lalu memakai opsi yang dipilih.
-- Screenshot di README, README.id.md, dan metainfo dibuat ulang di Fase 5, bukan di Fase 1, karena UI masih berubah di Fase 2–4. Sampai saat itu screenshot lama tetap dipakai.
+Aturan identitas:
+- Semua teks publik (kode, dokumentasi, paket, metadata, deskripsi dan topics repo) hanya memakai nama Laptux.
+- Kode yang memang khusus Lenovo (backend `ideapad_laptop`, `thinkpad_acpi`, `lenovo-wmi-gamezone`, label "Conservation mode") tetap memakai nama Lenovo. Kode itu dipindah ke `laptux/vendors/lenovo/`.
+- Ikon dan logo tidak boleh memakai unsur merek vendor, dan logo vendor tidak boleh dipakai di aplikasi.
+- Ikon adalah desain orisinal pilihan pemelihara di Fase 1: laptop cerah yang layarnya menampilkan kepala pinguin dari samping di atas sebuah slider. Ikon tidak menyalin gambar Tux.
+- Screenshot di README, README.id.md, dan metainfo dibuat ulang di Fase 5, karena UI masih berubah di Fase 2–4.
+- Topics repo dan keyword aplikasi menyebut merek laptop dan aplikasi vendor yang digantikan Laptux, seperti Lenovo Vantage, MSI Center, Armoury Crate, OMEN Gaming Hub, dan PredatorSense. GitHub membatasi topics maksimal 20.
 - Per 3 Desember 2026 belum ada repo GitHub bernama persis `laptux`, dan nama `laptux` masih kosong di PyPI. Fase 0 HARUS mengecek AUR, Debian/Ubuntu, dan Fedora. Bila ada paket distro bernama `laptux`, agent berhenti dan bertanya ke pemelihara.
 
 ## 8. Arsitektur dan struktur repo
@@ -155,7 +148,7 @@ ID fitur netral vendor dengan format `<area>.<nama>`. Daftar awal v1:
 
 `power.profile`, `battery.charge_start_threshold`, `battery.charge_end_threshold`, `battery.charge_mode`, `battery.charge_behaviour`, `fan.mode`, `fan.boost`, `keyboard.backlight`, `keyboard.fn_lock`, `keyboard.fn_win_swap`, `camera.power`, `usb.always_on`, `input.touchpad`, `audio.mic_mute`, `gpu.mode`, `gpu.telemetry`, `firmware.updates`, `sensors.temperature`, `sensors.fan_speed`.
 
-Fase 0 HARUS memetakan setiap fitur lenovo-control yang ada ke ID ini di `docs/AUDIT.md`. Fitur yang tidak cocok mendapat ID baru dengan pola yang sama.
+Fase 0 HARUS memetakan setiap fitur yang sudah ada ke ID ini di `docs/AUDIT.md`. Fitur yang tidak cocok mendapat ID baru dengan pola yang sama.
 
 Setiap definisi fitur memuat: `id`, tipe nilai (`enum`, `bool`, `int` dengan rentang, `readonly`), label dan deskripsi yang bisa diterjemahkan, `persistent` (dipulihkan saat boot dan resume), `needs_root`, dan `tier`.
 
@@ -196,7 +189,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 - **Diagnostik:** daftar driver yang terdeteksi, DMI tanpa nomor seri, backend yang terpilih untuk setiap fitur, dan alasan backend lain tidak tersedia.
 
 ### 11.2 Lenovo
-- Semua fitur lenovo-control saat ini (Conservation mode, Rapid Charge, threshold dan charge behaviour ThinkPad, mode daya termasuk mode tambahan Legion, Fn Lock, Always-on USB, power kamera, mode kipas, backlight keyboard, touchpad, mic mute, GPU) HARUS tetap berfungsi lewat arsitektur baru. Daftar persisnya diambil dari `docs/AUDIT.md`.
+- Semua fitur Lenovo yang sudah ada (Conservation mode, Rapid Charge, threshold dan charge behaviour ThinkPad, mode daya termasuk mode tambahan Legion, Fn Lock, Always-on USB, power kamera, mode kipas, backlight keyboard, touchpad, mic mute, GPU) HARUS tetap berfungsi lewat arsitektur baru. Daftar persisnya diambil dari `docs/AUDIT.md`.
 - Driver: `ideapad_laptop`, `thinkpad_acpi`, `lenovo-wmi-gamezone`, dengan aturan yang sama seperti sekarang (tanpa modul tambahan, tanpa `acpi_call`, tanpa path ACPI yang di-hardcode).
 
 ### 11.3 MSI
@@ -282,7 +275,6 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 
 ## 16. Keputusan arsitektur
 
-- **Rename repo, bukan membuat repo baru.** Alasan: cukup satu repo yang dipelihara, riwayat dan issue ikut pindah, dan GitHub mengalihkan URL lama secara otomatis. Ditolak: menyalin ke repo baru, karena ada dua repo yang harus dipelihara.
 - **Tetap Python + GTK 4/libadwaita.** Alasan: pemelihara menguasai Python dan kodenya sudah ada. Ditolak: menulis ulang di Rust seperti asusctl, karena biayanya besar dan tidak memberi fitur baru.
 - **Helper pkexec + unit restore, tanpa daemon sistem di v1.** Alasan: permukaan serangan dan proses latar tetap kecil. Ditolak: daemon root permanen. Keputusan ini ditinjau ulang bila fan curve software masuk roadmap (PK-X03).
 - **Disusun per kemampuan: backend generic + plugin vendor.** Ditolak: aplikasi terpisah per merek, karena kode duplikat dan perawatan berlipat.
@@ -340,19 +332,19 @@ Aturan paket vendor tanpa hardware:
 ## 19. Alur git
 
 - `main` selalu siap rilis.
-- Satu branch dan satu PR per fase v1: `chore/agent-kit`, `chore/f0-followups`, `refactor/f1-rename`, `refactor/f2-core`, `refactor/f3-lenovo-plugin`, `feat/f4-msi`, `docs/f5-roadmap`.
+- Satu branch dan satu PR per fase v1, misalnya `refactor/f2-core`, `refactor/f3-lenovo-plugin`, `feat/f4-msi`, `docs/f5-roadmap`.
 - Commit memakai Conventional Commits dalam bahasa Inggris. Commit kecil, dan setiap commit lulus test.
 - Agent push branch dan membuka PR lewat `gh`. Setelah semua check CI di commit head PR lulus, agent BOLEH merge PR-nya sendiri ke `main` dengan rebase merge (`gh pr merge --rebase --delete-branch --match-head-commit <sha>`). Ini izin tetap dari pemelihara sejak 3 Desember 2026.
-- Checkpoint yang butuh pemelihara tetap berlaku: pilihan ikon, jawaban "ya" untuk rename repo, dan persetujuan sebelum fase v1 berikutnya.
+- Checkpoint yang butuh pemelihara tetap berlaku, misalnya persetujuan sebelum fase v1 berikutnya.
 - Agent TIDAK BOLEH force-push ke `main` atau menghapus branch orang lain.
-- Rename repo GitHub (`gh repo rename laptux`) HANYA dilakukan setelah pemelihara menjawab "ya" secara eksplisit di sesi itu. Setelah itu: `git remote set-url origin https://github.com/aangandhika/laptux.git`.
+- Mengganti nama atau menghapus repo GitHub HANYA dilakukan setelah pemelihara menjawab "ya" secara eksplisit di sesi itu.
 - Git for Windows dengan `core.autocrlf=false` di repo ini. File executable baru ditandai dengan `git add --chmod=+x`.
 - Tag rilis dibuat oleh pemelihara.
 
 ## 20. Deliverable
 
 1. `docs/AUDIT.md`.
-2. Rename lengkap sesuai §7, termasuk packaging (`Provides`, `Replaces`, `Conflicts`), CHANGELOG, README, README.id.md, deskripsi repo, dan topics repo.
+2. Identitas lengkap sesuai §7 di kode, packaging, CHANGELOG, README, README.id.md, deskripsi repo, dan topics repo.
 3. Inti baru (`core`, `backends/generic`, `helper`, `cli`) beserta test.
 4. Plugin Lenovo dengan paritas penuh dan fixture-nya.
 5. Plugin MSI, fixture-nya, dan `docs/vendors/msi.md`.
@@ -366,8 +358,7 @@ Aturan paket vendor tanpa hardware:
 
 ## 21. Kriteria selesai v1
 
-- [ ] `git ls-remote https://github.com/aangandhika/lenovo-control.git` masih berhasil setelah rename (redirect GitHub berfungsi).
-- [ ] Pengecekan `grep` di §7 hanya menemukan pengecualian yang diizinkan.
+- [x] Kode, paket, metadata, dan dokumentasi memakai identitas §7.
 - [ ] Setiap fitur Lenovo di `docs/AUDIT.md` punya test yang lulus pada fixture.
 - [ ] Fixture generic-only menampilkan `power.profile`, `battery.charge_end_threshold`, dan `keyboard.backlight` tanpa plugin vendor.
 - [ ] Fixture MSI mainline hanya menampilkan threshold. Fixture MSI DKMS menampilkan fitur tambahan hanya bila `experimental_features = true`.
@@ -381,7 +372,7 @@ Aturan paket vendor tanpa hardware:
 
 ## 22. Asumsi dan pertanyaan terbuka
 
-- **Asumsi:** belum ada pengguna lenovo-control, sehingga tidak perlu migrasi konfigurasi.
+- **Asumsi:** belum ada pengguna, sehingga tidak ada konfigurasi lama yang perlu dimigrasi.
 - **Terverifikasi di Fase 0:** semua distro target memakai Python ≥ 3.11. Yang paling tua 3.12.3 (Ubuntu 24.04 dan turunannya). Lihat `docs/AUDIT.md` §9.
 - **Asumsi:** Windows PowerShell 5.1 bawaan Windows cukup untuk `tools/wsl.ps1`, tanpa PowerShell 7.
 - **Asumsi:** test di `/mnt/c` lebih lambat daripada di filesystem WSL, tetapi masih wajar untuk ukuran proyek ini. Bila suite test melebihi 60 detik, agent melaporkannya ke pemelihara.
@@ -404,7 +395,7 @@ Fase 0 BOLEH mengubah tooling pengembangan (`.gitattributes`, `tools/wsl.ps1`, t
 5. Catat model dan versi BIOS laptop MSI lewat PowerShell (tanpa nomor seri). Cocokkan dengan sumber dukungan msi-ec, dengan catatan bahwa kecocokan pasti ditentukan oleh firmware EC.
 6. Cek ketersediaan nama `laptux` di AUR, Debian/Ubuntu, Fedora, dan PyPI. Cek juga app ID `io.github.aangandhika.Laptux` di Flathub.
 7. Verifikasi versi Python bawaan setiap distro target (§4).
-8. Tulis `docs/AUDIT.md`: semua identitas yang mengandung "lenovo" beserta lokasinya, daftar fitur dan pemetaannya ke ID fitur (§9), backend dan driver setiap fitur, target `make`, versi minimum dependensi, struktur test, workflow CI, versi sekarang, dan risiko.
+8. Tulis `docs/AUDIT.md`: identitas aplikasi beserta lokasinya, daftar fitur dan pemetaannya ke ID fitur (§9), backend dan driver setiap fitur, target `make`, versi minimum dependensi, struktur test, workflow CI, versi sekarang, dan risiko.
 9. **Checkpoint:** laporkan ringkasan, lalu tunggu persetujuan.
 
 **Tindak lanjut Fase 0 (`chore/f0-followups`)**
@@ -413,12 +404,12 @@ Fase 0 BOLEH mengubah tooling pengembangan (`.gitattributes`, `tools/wsl.ps1`, t
 3. Terapkan gerbang terjemahan §14.
 4. Naikkan minimum Python ke 3.11 dengan matrix CI 3.11–3.15.
 
-**Fase 1 — Rename (`refactor/f1-rename`)**
-1. Ganti semua identitas sesuai §7 dalam satu PR, beserta packaging, CHANGELOG, README, README.id.md, dan kenaikan versi.
+**Fase 1 — Identitas Laptux (selesai)**
+1. Terapkan identitas §7 dalam satu PR, beserta packaging, CHANGELOG, README, README.id.md, dan kenaikan versi.
 2. Ikon baru: buat 3 opsi SVG orisinal (§7), tunjukkan ke pemelihara, tunggu pilihannya, lalu pakai opsi yang dipilih.
 3. Perbaiki direktori root paket `.deb` yang ber-mode 0700 (`build-deb.sh` membuat staging dengan `mktemp -d`).
-4. Pastikan test baseline tetap lulus dan pengecekan `grep` di §7 bersih.
-5. **Checkpoint:** minta jawaban "ya" dari pemelihara untuk `gh repo rename laptux`. Setelah dijawab, rename, perbarui remote, verifikasi redirect, dan perbarui deskripsi serta topics repo.
+4. Pastikan test baseline tetap lulus.
+5. Repo GitHub `aangandhika/laptux`: remote lokal, deskripsi, dan topics (§7).
 
 **Fase 2 — Inti dan backend generic (`refactor/f2-core`)**
 1. `SysfsRoot`, model fitur, registry (vendor lalu generic), `write_manifest`, dan helper baru sesuai §10.

@@ -1,6 +1,6 @@
 # CLAUDE.md — Laptux
 
-Laptux — laptop control center for Linux. Open source (GPL-3.0-or-later), any laptop brand. Formerly `lenovo-control`.
+Laptux — laptop control center for Linux. Open source (GPL-3.0-or-later), any laptop brand.
 
 ## Read first
 - `SPEC.md` is the source of truth and wins every conflict. Then the active package file in `docs/roadmap/packages/`, then `docs/AUDIT.md`, then `docs/HANDOFF.md`.
@@ -55,8 +55,8 @@ On Windows prefix each with `powershell -NoProfile -ExecutionPolicy Bypass -File
 ## Git
 - One branch per phase or package. Conventional Commits. Small commits, each with passing tests.
 - Push and open PRs with `gh`. Once every check on the PR's head commit has passed, merge your own PR: `gh pr merge <n> --rebase --delete-branch --match-head-commit <sha>` (the maintainer's standing permission, SPEC §19). Never force-push `main`.
-- Still stop for the maintainer at the icon choice, before `gh repo rename` (explicit "yes"), and before starting the next v1 phase.
-- Never rename or delete a GitHub repository without the user's explicit "yes" in the current session. Never create a repository named `lenovo-control`.
+- Still stop for the maintainer before starting the next v1 phase.
+- Never rename or delete a GitHub repository without the user's explicit "yes" in the current session.
 
 ## Done means
 Lint, typecheck and tests pass; docs updated; the package file's checklist and Log updated; `docs/HANDOFF.md` updated; branch pushed.
