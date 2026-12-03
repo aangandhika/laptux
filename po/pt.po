@@ -305,10 +305,6 @@ msgstr "Remova estas configurações do TLP ou deixe apenas uma ferramenta geren
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr "“Preserve Battery Health” do GNOME está ativado"
 
-#: laptux/doctor.py:130
-msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
-msgstr "O UPower aplica isso na inicialização. Tudo bem com o modo de conservação, mas se você escolher Padrão ou Carga rápida aqui, desative-o em Configurações → Energia."
-
 #: laptux/doctor.py:134
 msgid "Battery extensions may fight over the same setting"
 msgstr "Extensões de bateria podem disputar a mesma configuração"
@@ -340,18 +336,6 @@ msgstr "acpi_call está carregado"
 #: laptux/doctor.py:144
 msgid "It is not needed: everything here uses official kernel interfaces."
 msgstr "Ele não é necessário: tudo aqui usa interfaces oficiais do kernel."
-
-#: laptux/doctor.py:74
-msgid "Lenovo laptop detected"
-msgstr "Notebook Lenovo detectado"
-
-#: laptux/doctor.py:76
-msgid "This is not a Lenovo laptop"
-msgstr "Este não é um notebook Lenovo"
-
-#: laptux/doctor.py:77
-msgid "Generic Linux interfaces will still be used where available."
-msgstr "As interfaces padrão do Linux ainda serão usadas quando disponíveis."
 
 #: laptux/doctor.py:80
 msgid "Kernel {version}"

@@ -10,6 +10,7 @@ from ...core.i18n import N_
 from ...core.manifest import BOOL, ENUM, WriteRule
 from ...core.plugins import Vendor
 from .ideapad import AlwaysOnUsb, CameraPower, FanMode, FnLock, IdeapadConservationLegacy, TouchpadEC
+from .support import DEVICES, MODULES, checks, describe_device
 
 VENDOR = Vendor(
     id="lenovo",
@@ -17,6 +18,8 @@ VENDOR = Vendor(
     sys_vendors=("LENOVO",),
     modules=("ideapad_laptop", "thinkpad_acpi", "lenovo_wmi_gamezone"),
 )
+
+__all__ = ["BACKENDS", "DEVICES", "LABELS", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks", "describe_device"]
 
 BACKENDS: dict[str, list] = {
     "battery.charge_mode": [IdeapadConservationLegacy],

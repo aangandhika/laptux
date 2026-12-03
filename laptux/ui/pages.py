@@ -485,7 +485,7 @@ def check_firmware():
 
 
 BACKEND_STATUS = {"used": N_("Used"), "available, not used": N_("Available, not used"),
-                  "not available": N_("Not available")}
+                  "not available": N_("Not available"), "disabled for this model": N_("Turned off for this model")}
 
 
 class SystemPage(Page):

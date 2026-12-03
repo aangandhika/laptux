@@ -37,7 +37,8 @@ SLEEPDIR      ?= $(PREFIX)/lib/systemd/system-sleep
 RULESDIR      ?= /etc/polkit-1/rules.d
 
 APP_ID   = io.github.aangandhika.Laptux
-PY_FILES = $(shell find laptux -name '*.py' -not -path '*/__pycache__/*')
+# Python modules plus the data files of the package (vendors/*/devices.toml).
+PY_FILES = $(shell find laptux \( -name '*.py' -o -name '*.toml' \) -not -path '*/__pycache__/*')
 LANGS    = $(basename $(notdir $(wildcard po/*.po)))
 MSGFMT  := $(shell command -v msgfmt 2>/dev/null)
 

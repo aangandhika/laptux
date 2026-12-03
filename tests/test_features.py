@@ -167,7 +167,7 @@ class Generic(FakeMachineTest):
 
     def test_end_only_threshold(self):
         info = device_info()
-        self.assertFalse(info.is_lenovo)
+        self.assertEqual(info.vendor_id, "")
         self.assertIsNone(registry.resolve(START_THRESHOLD))
         self.assertEqual(parse_thresholds("60", False, None), {END_THRESHOLD: 60})
         self.assertEqual(parse_thresholds("50-60", False, None), {END_THRESHOLD: 60})

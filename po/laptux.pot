@@ -18,7 +18,7 @@ msgstr ""
 msgid "The stop threshold must be between 1 and 100."
 msgstr ""
 
-#: laptux/backends/generic/battery.py:192 laptux/core/registry.py:116
+#: laptux/backends/generic/battery.py:192 laptux/core/registry.py:137
 msgid "The start threshold must be lower than the stop threshold."
 msgstr ""
 
@@ -86,7 +86,7 @@ msgstr ""
 msgid "Fast charging"
 msgstr ""
 
-#: laptux/backends/generic/battery.py:29 laptux/vendors/lenovo/__init__.py:39
+#: laptux/backends/generic/battery.py:29 laptux/vendors/lenovo/__init__.py:42
 msgid "Charges faster with higher power. More heat; use it only when you need it."
 msgstr ""
 
@@ -466,7 +466,7 @@ msgstr ""
 msgid "other settings"
 msgstr ""
 
-#: laptux/cli/main.py:44 laptux/vendors/lenovo/__init__.py:34
+#: laptux/cli/main.py:44 laptux/vendors/lenovo/__init__.py:37
 msgid "Conservation mode"
 msgstr ""
 
@@ -482,7 +482,7 @@ msgstr ""
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
 msgstr ""
 
-#: laptux/cli/main.py:45 laptux/vendors/lenovo/__init__.py:39
+#: laptux/cli/main.py:45 laptux/vendors/lenovo/__init__.py:42
 msgid "Rapid Charge"
 msgstr ""
 
@@ -610,144 +610,104 @@ msgstr ""
 msgid "Devices"
 msgstr ""
 
-#: laptux/core/device.py:68
+#: laptux/core/device.py:73
 msgid "Unknown device"
 msgstr ""
 
-#: laptux/core/doctor.py:100
-msgid "The ideapad_laptop driver is not loaded"
-msgstr ""
-
-#: laptux/core/doctor.py:101
-msgid "Try: sudo modprobe ideapad_laptop"
-msgstr ""
-
-#: laptux/core/doctor.py:103 laptux/core/doctor.py:109
-msgid "No battery charge control found"
-msgstr ""
-
-#: laptux/core/doctor.py:104
-msgid "Your firmware may not offer Conservation mode to Linux."
-msgstr ""
-
-#: laptux/core/doctor.py:106
-msgid "The thinkpad_acpi driver is not loaded"
-msgstr ""
-
-#: laptux/core/doctor.py:107
-msgid "Try: sudo modprobe thinkpad_acpi"
-msgstr ""
-
-#: laptux/core/doctor.py:111
-msgid "No battery found"
+#: laptux/core/doctor.py:109
+msgid "About the {model}"
 msgstr ""
 
 #: laptux/core/doctor.py:114
-msgid "Power modes are supported"
-msgstr ""
-
-#: laptux/core/doctor.py:116
-msgid "No power mode interface found"
-msgstr ""
-
-#: laptux/core/doctor.py:117
-msgid "Install power-profiles-daemon or check the platform_profile driver."
-msgstr ""
-
-#: laptux/core/doctor.py:120
-msgid "Custom fan curves are not managed here"
-msgstr ""
-
-#: laptux/core/doctor.py:121
-msgid "For fan curves on Legion/LOQ see the LenovoLegionLinux project."
-msgstr ""
-
-#: laptux/core/doctor.py:126
 msgid "TLP also controls battery charging"
 msgstr ""
 
-#: laptux/core/doctor.py:127
+#: laptux/core/doctor.py:115
 msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
 msgstr ""
 
-#: laptux/core/doctor.py:130
+#: laptux/core/doctor.py:118
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr ""
 
-#: laptux/core/doctor.py:131
-msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
+#: laptux/core/doctor.py:119
+msgid "UPower applies it at startup. That is fine with a charge limit, but if you want full or fast charging here, turn it off in Settings → Power."
 msgstr ""
 
-#: laptux/core/doctor.py:135
+#: laptux/core/doctor.py:123
 msgid "Battery extensions may fight over the same setting"
 msgstr ""
 
-#: laptux/core/doctor.py:137
+#: laptux/core/doctor.py:125
 msgid "TLP and power-profiles-daemon are both running"
 msgstr ""
 
-#: laptux/core/doctor.py:138
+#: laptux/core/doctor.py:126
 msgid "They override each other. Keep only one of them enabled."
 msgstr ""
 
-#: laptux/core/doctor.py:140
+#: laptux/core/doctor.py:128
 msgid "pkexec is missing"
 msgstr ""
 
-#: laptux/core/doctor.py:140
+#: laptux/core/doctor.py:128
 msgid "Install the pkexec / polkit package."
 msgstr ""
 
-#: laptux/core/doctor.py:142
+#: laptux/core/doctor.py:130
 msgid "Helper not found"
 msgstr ""
 
-#: laptux/core/doctor.py:144
+#: laptux/core/doctor.py:132
 msgid "acpi_call is loaded"
 msgstr ""
 
-#: laptux/core/doctor.py:145
+#: laptux/core/doctor.py:133
 msgid "It is not needed: everything here uses official kernel interfaces."
 msgstr ""
 
-#: laptux/core/doctor.py:75
-msgid "Lenovo laptop detected"
-msgstr ""
-
-#: laptux/core/doctor.py:77
-msgid "This is not a Lenovo laptop"
-msgstr ""
-
 #: laptux/core/doctor.py:78
-msgid "Generic Linux interfaces will still be used where available."
+msgid "Vendor support: {name}"
+msgstr ""
+
+#: laptux/core/doctor.py:80
+msgid "No vendor plugin for this laptop"
 msgstr ""
 
 #: laptux/core/doctor.py:81
+msgid "Standard Linux interfaces are used where available."
+msgstr ""
+
+#: laptux/core/doctor.py:83
 msgid "Kernel {version}"
 msgstr ""
 
-#: laptux/core/doctor.py:86
+#: laptux/core/doctor.py:87
 msgid "Battery charging mode is supported"
 msgstr ""
 
 #: laptux/core/doctor.py:89
-msgid "Rapid Charge needs Linux 6.19 or newer"
+msgid "Battery charge thresholds are supported"
 msgstr ""
 
 #: laptux/core/doctor.py:91
-msgid "This model does not report Rapid Charge support"
+msgid "No battery charge control found"
 msgstr ""
 
 #: laptux/core/doctor.py:93
-msgid "Using the legacy conservation_mode interface"
-msgstr ""
-
-#: laptux/core/doctor.py:94
-msgid "Linux 6.17 and newer use the standard charge_types interface instead."
+msgid "No battery found"
 msgstr ""
 
 #: laptux/core/doctor.py:96
-msgid "Battery charge thresholds are supported"
+msgid "Power modes are supported"
+msgstr ""
+
+#: laptux/core/doctor.py:98
+msgid "No power mode interface found"
+msgstr ""
+
+#: laptux/core/doctor.py:99
+msgid "Install power-profiles-daemon or check the platform_profile driver."
 msgstr ""
 
 #: laptux/core/features.py:115
@@ -1066,6 +1026,10 @@ msgstr ""
 msgid "Not available"
 msgstr ""
 
+#: laptux/ui/pages.py:488
+msgid "Turned off for this model"
+msgstr ""
+
 #: laptux/ui/pages.py:492 laptux/ui/themes.py:30
 msgid "System"
 msgstr ""
@@ -1342,16 +1306,20 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#: laptux/vendors/lenovo/__init__.py:35
+#: laptux/vendors/lenovo/__init__.py:38
 msgid "Stops charging at about 60–80% (depends on the model) while plugged in. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
 msgstr ""
 
-#: laptux/vendors/lenovo/__init__.py:41
+#: laptux/vendors/lenovo/__init__.py:44
 msgid "Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models."
 msgstr ""
 
-#: laptux/vendors/lenovo/__init__.py:42
+#: laptux/vendors/lenovo/__init__.py:45
 msgid "Fn+Space changes it from the keyboard."
+msgstr ""
+
+#: laptux/vendors/lenovo/devices.toml
+msgid "No MUX switch: the built-in screen always runs on the integrated GPU. The GPU mode only decides when the NVIDIA GPU may start."
 msgstr ""
 
 #: laptux/vendors/lenovo/ideapad.py:105
@@ -1400,4 +1368,48 @@ msgstr ""
 
 #: laptux/vendors/lenovo/ideapad.py:96
 msgid "Higher fan speed for better cooling."
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:47
+msgid "Rapid Charge needs Linux 6.19 or newer"
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:49
+msgid "This model does not report Rapid Charge support"
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:51
+msgid "Using the legacy conservation_mode interface"
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:52
+msgid "Linux 6.17 and newer use the standard charge_types interface instead."
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:56
+msgid "The ideapad_laptop driver is not loaded"
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:57
+msgid "Try: sudo modprobe ideapad_laptop"
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:59
+msgid "Your firmware may not offer Conservation mode to Linux."
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:61
+msgid "The thinkpad_acpi driver is not loaded"
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:62
+msgid "Try: sudo modprobe thinkpad_acpi"
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:64
+msgid "Custom fan curves are not managed here"
+msgstr ""
+
+#: laptux/vendors/lenovo/support.py:65
+msgid "For fan curves on Legion/LOQ see the LenovoLegionLinux project."
 msgstr ""

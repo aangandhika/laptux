@@ -10,27 +10,10 @@ from . import sysfs
 from .i18n import _
 
 _DMI = "/sys/class/dmi/id"
-_PLACEHOLDERS = {"", "lenovo", "none", "default string", "not applicable", "to be filled by o.e.m.", "system product name"}
+PLACEHOLDERS = {"", "none", "default string", "not applicable", "to be filled by o.e.m.", "system product name"}
 
-SERIES_LABELS = {
-    "ideapad": "IdeaPad",
-    "legion": "Legion",
-    "loq": "LOQ",
-    "yoga": "Yoga",
-    "thinkpad": "ThinkPad",
-    "thinkbook": "ThinkBook",
-    "lenovo": "Lenovo",
-    "other": "",
-}
-
-# Kernel modules worth reporting, with a short human description.
-KNOWN_MODULES = {
-    "ideapad_laptop": "IdeaPad / Legion / Yoga / LOQ / ThinkBook ACPI driver",
-    "thinkpad_acpi": "ThinkPad ACPI driver",
-    "legion_laptop": "LenovoLegionLinux (out-of-tree)",
-    "lenovo_wmi_gamezone": "Lenovo WMI Gamezone (power modes)",
-    "lenovo_wmi_other": "Lenovo WMI Other (power limits)",
-    "lenovo_ymc": "Lenovo Yoga mode control",
+# Kernel modules worth reporting, with a short description. Vendor plugins add their own (MODULES).
+GENERIC_MODULES = {
     "amd_pmf": "AMD Platform Management Framework",
     "nvidia": "NVIDIA proprietary driver",
     "nouveau": "Nouveau (open NVIDIA driver)",
@@ -39,6 +22,16 @@ KNOWN_MODULES = {
     "xe": "Intel Xe GPU driver",
     "acpi_call": "acpi_call (raw ACPI access, not needed)",
 }
+
+
+def known_modules() -> dict[str, str]:
+    from . import plugins
+
+    found: dict[str, str] = {}
+    for plugin in plugins.vendor_plugins():
+        found.update(getattr(plugin, "MODULES", {}))
+    found.update(GENERIC_MODULES)
+    return found
 
 
 @dataclass
@@ -52,42 +45,44 @@ class DeviceInfo:
     ec_version: str = ""
     board_name: str = ""
 
+    def _described(self) -> dict:
+        """What the matching vendor plugin says about this laptop (model name, machine type, series)."""
+        from . import plugins
+
+        for plugin in plugins.matching(self.vendor):
+            describe = getattr(plugin, "describe_device", None)
+            if describe is not None:
+                return describe(self) or {}
+        return {}
+
     @property
-    def is_lenovo(self) -> bool:
-        return self.vendor.strip().upper().startswith("LENOVO")
+    def vendor_id(self) -> str:
+        from . import plugins
+
+        found = plugins.matching(self.vendor)
+        return found[0].VENDOR.id if found else ""
 
     @property
     def model(self) -> str:
-        if self.is_lenovo:
-            for candidate in (self.product_version, self.product_family):
-                if candidate.strip().lower() not in _PLACEHOLDERS:
-                    return candidate.strip()
+        described = self._described().get("model")
+        if described:
+            return described
         for candidate in (self.product_name, self.product_version):
-            if candidate.strip().lower() not in _PLACEHOLDERS:
+            if candidate.strip().lower() not in PLACEHOLDERS:
                 return candidate.strip()
         return _("Unknown device")
 
     @property
     def machine_type(self) -> str:
-        """Lenovo stores the machine type (e.g. 82K2) in product_name."""
-        return self.product_name.strip() if self.is_lenovo else ""
+        return self._described().get("machine_type", "")
 
     @property
     def series(self) -> str:
-        if not self.is_lenovo:
-            return "other"
-        text = f"{self.product_version} {self.product_family}".lower()
-        for key in ("legion", "loq", "thinkbook", "thinkpad", "yoga", "ideapad"):
-            if key in text:
-                return key
-        return "lenovo"
+        return self._described().get("series", "")
 
     @property
     def display_name(self) -> str:
-        model = self.model
-        if self.is_lenovo and not model.lower().startswith("lenovo"):
-            return f"Lenovo {model}"
-        return model
+        return self._described().get("display_name") or self.model
 
 
 def device_info() -> DeviceInfo:
@@ -127,7 +122,7 @@ class SystemInfo:
 
 
 def loaded_modules() -> dict[str, str]:
-    return {name: desc for name, desc in KNOWN_MODULES.items() if os.path.isdir(sysfs.path(f"/sys/module/{name}"))}
+    return {name: desc for name, desc in known_modules().items() if os.path.isdir(sysfs.path(f"/sys/module/{name}"))}
 
 
 def system_info() -> SystemInfo:

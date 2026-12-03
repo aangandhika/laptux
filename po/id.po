@@ -305,10 +305,6 @@ msgstr "Hapus pengaturan TLP ini atau biarkan satu aplikasi saja yang mengatur p
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr "“Preserve Battery Health” di GNOME sedang aktif"
 
-#: laptux/doctor.py:130
-msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
-msgstr "UPower menerapkannya saat startup. Itu aman untuk Mode Konservasi, tapi kalau kamu memilih Standar atau Pengisian Cepat di sini, matikan opsi itu di Settings → Power."
-
 #: laptux/doctor.py:134
 msgid "Battery extensions may fight over the same setting"
 msgstr "Ekstensi baterai lain bisa berebut pengaturan yang sama"
@@ -340,18 +336,6 @@ msgstr "acpi_call sedang dimuat"
 #: laptux/doctor.py:144
 msgid "It is not needed: everything here uses official kernel interfaces."
 msgstr "Modul ini tidak diperlukan: semua fitur di sini memakai antarmuka resmi kernel."
-
-#: laptux/doctor.py:74
-msgid "Lenovo laptop detected"
-msgstr "Laptop Lenovo terdeteksi"
-
-#: laptux/doctor.py:76
-msgid "This is not a Lenovo laptop"
-msgstr "Ini bukan laptop Lenovo"
-
-#: laptux/doctor.py:77
-msgid "Generic Linux interfaces will still be used where available."
-msgstr "Antarmuka Linux standar tetap dipakai jika tersedia."
 
 #: laptux/doctor.py:80
 msgid "Kernel {version}"
@@ -1364,3 +1348,24 @@ msgstr "Sebagian besar firmware tetap mengingatnya; ini hanya pengaman tambahan.
 
 msgid "Stop charging below 100% while plugged in. Recommended if the charger is connected all day."
 msgstr "Berhenti mengisi sebelum 100% selama tercolok. Disarankan kalau charger tersambung seharian."
+
+msgid "No vendor plugin for this laptop"
+msgstr "Belum ada plugin vendor untuk laptop ini"
+
+msgid "Standard Linux interfaces are used where available."
+msgstr "Antarmuka standar Linux dipakai sejauh tersedia."
+
+msgid "UPower applies it at startup. That is fine with a charge limit, but if you want full or fast charging here, turn it off in Settings → Power."
+msgstr "UPower menerapkannya saat startup. Itu tidak masalah dengan batas pengisian, tapi kalau kamu mau pengisian penuh atau cepat di sini, matikan di Pengaturan → Daya."
+
+msgid "Vendor support: {name}"
+msgstr "Dukungan vendor: {name}"
+
+msgid "About the {model}"
+msgstr "Tentang {model}"
+
+msgid "Turned off for this model"
+msgstr "Dimatikan untuk model ini"
+
+msgid "No MUX switch: the built-in screen always runs on the integrated GPU. The GPU mode only decides when the NVIDIA GPU may start."
+msgstr "Tanpa MUX switch: layar bawaan selalu memakai GPU terintegrasi. Mode GPU hanya menentukan kapan GPU NVIDIA boleh menyala."

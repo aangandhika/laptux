@@ -1,0 +1,44 @@
+# Lenovo model data for Laptux. The format is described in laptux/core/devices.py.
+#
+# Lenovo puts the marketing name in DMI product_version ("IdeaPad Gaming 3 15ACH6") and the
+# machine type in product_name ("82K2"). Add a [[device]] only with what you verified on the
+# laptop itself, and mention the source in your pull request.
+
+# Product lines, checked in this order against product_version and product_family.
+[[series]]
+id = "legion"
+label = "Legion"
+keywords = ["legion"]
+
+[[series]]
+id = "loq"
+label = "LOQ"
+keywords = ["loq"]
+
+[[series]]
+id = "thinkbook"
+label = "ThinkBook"
+keywords = ["thinkbook"]
+
+[[series]]
+id = "thinkpad"
+label = "ThinkPad"
+keywords = ["thinkpad"]
+
+[[series]]
+id = "yoga"
+label = "Yoga"
+keywords = ["yoga"]
+
+[[series]]
+id = "ideapad"
+label = "IdeaPad"
+keywords = ["ideapad"]
+
+# Models.
+[[device]]
+name = "IdeaPad Gaming 3 15ACH6"
+match = { product_version = "IdeaPad Gaming 3 15ACH6" }
+notes = [
+  "No MUX switch: the built-in screen always runs on the integrated GPU. The GPU mode only decides when the NVIDIA GPU may start.",
+]

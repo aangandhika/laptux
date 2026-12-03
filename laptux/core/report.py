@@ -19,7 +19,7 @@ import tarfile
 from .. import ISSUES, __version__
 from ..backends.generic.sensors import read_sensors
 from . import doctor, fixtures, plugins, registry, sysfs
-from .device import KNOWN_MODULES, device_info, system_info
+from .device import device_info, known_modules, system_info
 
 # -- capture allow-list ----------------------------------------------------------------------------
 DMI_FIELDS = ("sys_vendor", "product_name", "product_version", "product_family", "product_sku", "board_vendor",
@@ -87,7 +87,7 @@ def collect() -> tuple[dict, list, dict]:
     names = [line for line in devices.splitlines() if line.startswith("N: Name=")]
     if names:
         files["/proc/bus/input/devices"] = "\n\n".join(names)
-    dirs = [f"/sys/module/{module}" for module in sorted(set(KNOWN_MODULES) | {"msi_ec"})
+    dirs = [f"/sys/module/{module}" for module in sorted(set(known_modules()) | {"msi_ec"})
             if os.path.isdir(sysfs.path(f"/sys/module/{module}"))]
     links = {}
     for device in sysfs.glob("/sys/bus/pci/devices/*"):
@@ -151,6 +151,8 @@ def as_dict() -> dict:
                    "cpu": info.cpu, "threads": info.cpu_threads, "memory_gib": round(info.memory_gib, 1)},
         "drivers": info.modules,
         "vendor_plugins": [plugin.VENDOR.id for plugin in plugins.matching(dev.vendor)],
+        "model_notes": [note for plugin in plugins.matching(dev.vendor) if getattr(plugin, "DEVICES", None)
+                        for device in plugin.DEVICES.devices_for(dev) for note in device.notes],
         "features": features,
         "sensors": [{"id": r.id, "label": r.label, "value": r.value, "unit": r.unit} for r in read_sensors()],
         "checks": [{"level": c.level, "title": c.title, "detail": c.detail} for c in doctor.run_checks()],
@@ -168,6 +170,7 @@ def text() -> str:
         f"CPU: {system['cpu']} | RAM: {system['memory_gib']:.1f} GiB",
         "Drivers: " + (", ".join(data["drivers"]) or "-"),
         "Vendor plugins: " + (", ".join(data["vendor_plugins"]) or "none (generic only)"),
+        *[f"Note: {note}" for note in data["model_notes"]],
         "",
         "Features:",
     ]

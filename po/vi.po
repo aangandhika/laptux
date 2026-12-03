@@ -305,10 +305,6 @@ msgstr "Hãy xóa các thiết lập TLP này hoặc để chỉ một công c�
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr "“Preserve Battery Health” của GNOME đang bật"
 
-#: laptux/doctor.py:130
-msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
-msgstr "UPower áp dụng nó khi khởi động. Điều đó không sao với chế độ bảo vệ pin, nhưng nếu bạn chọn Tiêu chuẩn hoặc Sạc nhanh ở đây, hãy tắt nó trong Cài đặt → Nguồn."
-
 #: laptux/doctor.py:134
 msgid "Battery extensions may fight over the same setting"
 msgstr "Các tiện ích pin có thể tranh nhau cùng một thiết lập"
@@ -340,18 +336,6 @@ msgstr "acpi_call đang được nạp"
 #: laptux/doctor.py:144
 msgid "It is not needed: everything here uses official kernel interfaces."
 msgstr "Không cần đến nó: mọi thứ ở đây đều dùng giao diện chính thức của nhân."
-
-#: laptux/doctor.py:74
-msgid "Lenovo laptop detected"
-msgstr "Đã phát hiện laptop Lenovo"
-
-#: laptux/doctor.py:76
-msgid "This is not a Lenovo laptop"
-msgstr "Đây không phải laptop Lenovo"
-
-#: laptux/doctor.py:77
-msgid "Generic Linux interfaces will still be used where available."
-msgstr "Các giao diện Linux tiêu chuẩn vẫn sẽ được dùng nếu có."
 
 #: laptux/doctor.py:80
 msgid "Kernel {version}"
