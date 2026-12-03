@@ -24,7 +24,7 @@ Architecture: all
 Maintainer: A. Andhika <44998582+aangandhika@users.noreply.github.com>
 Homepage: https://github.com/aangandhika/lenovo-control
 Installed-Size: $SIZE
-Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.4), pkexec | policykit-1
+Depends: python3 (>= 3.11), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.4), pkexec | policykit-1
 Recommends: power-profiles-daemon | tuned-ppd, fwupd, fonts-noto-core, fonts-noto-cjk, gnome-shell-extension-appindicator | gnome-shell-extension-ubuntu-appindicators
 Suggests: nvidia-prime
 Description: Battery, power and device settings for Lenovo laptops

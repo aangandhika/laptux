@@ -9,7 +9,7 @@ A community-made, open-source alternative to the Windows-only Lenovo Vantage.
 
 [![CI](https://github.com/aangandhika/lenovo-control/actions/workflows/ci.yml/badge.svg)](https://github.com/aangandhika/lenovo-control/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB.svg?logo=python&logoColor=white)](#requirements)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](#requirements)
 [![GTK 4 + libadwaita](https://img.shields.io/badge/GTK%204-libadwaita-4A86CF.svg?logo=gnome&logoColor=white)](#requirements)
 [![Languages: 17](https://img.shields.io/badge/languages-17-success.svg)](#translations)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -212,8 +212,8 @@ Everything in the app is also available from `lenovoctl`, with JSON output for s
 ### Requirements
 
 - Linux with systemd and polkit
-- Python 3.9 or newer
-- For the GUI: GTK 4 and libadwaita 1.4 or newer, with PyGObject. That means Ubuntu 24.04+, Debian 13+, Fedora 39+, openSUSE Tumbleweed or current Arch. The command-line tool needs only Python.
+- Python 3.11 or newer
+- For the GUI: GTK 4 and libadwaita 1.4 or newer, with PyGObject. That means Ubuntu 24.04+, Debian 13+, a supported Fedora release, openSUSE Tumbleweed or current Arch. The command-line tool needs only Python.
 - Optional: power-profiles-daemon or tuned-ppd, fwupd, `nvidia-prime` or `envycontrol`, Noto fonts for all scripts, and the AppIndicator extension on GNOME for the tray icon
 
 ### Quick install (any supported distribution)

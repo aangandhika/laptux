@@ -67,7 +67,7 @@ def _hex(rgb) -> str:
 
 def mix(color: str, other: str, amount: float) -> str:
     a, b = _rgb(color), _rgb(other)
-    return _hex(tuple(x + (y - x) * amount for x, y in zip(a, b)))
+    return _hex(tuple(x + (y - x) * amount for x, y in zip(a, b, strict=False)))
 
 
 def readable_on(color: str) -> str:

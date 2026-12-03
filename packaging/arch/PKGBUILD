@@ -7,7 +7,7 @@ pkgdesc="Battery conservation, power modes and device settings for Lenovo laptop
 arch=('any')
 url="https://github.com/aangandhika/lenovo-control"
 license=('GPL-3.0-or-later')
-depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit')
+depends=('python>=3.11' 'python-gobject' 'gtk4' 'libadwaita' 'polkit')
 makedepends=('make' 'gettext')
 optdepends=('power-profiles-daemon: power modes without root'
             'fwupd: firmware update check'

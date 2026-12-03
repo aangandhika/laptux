@@ -315,7 +315,7 @@ class BatteryPage(Page):
 
     def update_extra(self) -> None:
         c = self.controller
-        for bat, rows in zip(c.batteries, self.health_rows):
+        for bat, rows in zip(c.batteries, self.health_rows, strict=False):
             def put(key, text, rows=rows):
                 rows[key][1].set_label(text)
 
