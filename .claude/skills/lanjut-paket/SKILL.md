@@ -23,4 +23,5 @@ Kerjakan paket roadmap: $ARGUMENTS
    - Jalankan lint, typecheck, dan test.
    - Perbarui `docs/vendors/<vendor>.md`, tabel dukungan di README dan README.id.md, file paket (status `done` dan entri Log), serta `docs/HANDOFF.md`.
    - Push branch dan buka draft PR dengan `gh pr create --draft`.
+   - Setelah semua check CI di commit head lulus, tandai PR ready (`gh pr ready`) lalu merge dengan `gh pr merge --rebase --delete-branch --match-head-commit <sha>` (SPEC §19).
 8. Laporkan ke pemelihara dalam bahasa Indonesia: apa yang selesai, apa yang belum, cara verifikasi, dan tautan PR.

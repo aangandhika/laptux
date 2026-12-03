@@ -2,6 +2,30 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-03: Phase 0 follow-ups (`chore/f0-followups`)
+
+PR #4 (agent kit + Phase 0) was merged into `main`. The maintainer answered the Phase 0 questions, and SPEC.md now records the answers:
+
+- **Tier:** the tier follows the interface, not the driver (§9, §11.3).
+- **Katana GF66 12UE:** needs msi-ec DKMS (§11.3).
+- **Translation gates:** Indonesian must be complete to merge; every language must be complete to release (§14).
+- **Python:** minimum 3.11, CI tests 3.11 to 3.15 (§6). "Fedora 39+" is now "Fedora versi yang masih didukung" (§4).
+- **Icon:** 3 original SVG options in Phase 1 for the maintainer to choose from (§7, §23).
+- **Screenshots:** retaken in Phase 5 (§7).
+- **`.deb`:** the root directory mode fix happens in Phase 1.
+- **Merging:** the agent may merge its own PR once every check passes. Rebase-merge it with `--match-head-commit` (§19).
+
+**Done in this branch**
+
+- The 8 mypy errors are fixed; normal paths behave the same, and a write to a vanished attribute now raises `SysfsError` instead of `TypeError`. 2 tests added.
+- mypy runs in the CI lint job with the pinned tools.
+- `tools/extract_strings.py --check` blocks only on `po/id.po`. `--check --all` (`make check-release`, release workflow) blocks on every catalog. 1 test added.
+- Python 3.11 minimum: CI matrix 3.11–3.15, Ruff `py311` without the 3.9 ignores, `zip(..., strict=False)` in two GUI spots, and package dependencies `python3 >= 3.11`.
+
+**Checks:** `make lint typecheck check deb` pass, the GUI smoke test passes 19/19, and `make test` passes 47 tests.
+
+**Next: Phase 1** (`refactor/f1-rename`, from `main` after this PR is merged). Follow SPEC §23 Phase 1 and the rename table in `docs/AUDIT.md` §4.1. Stop to show the maintainer 3 icon options, and again before `gh repo rename`.
+
 ## 2026-12-03: Phase 0 (preparation and audit) finished, waiting for approval
 
 **Branch:** `chore/agent-kit`. It holds the agent kit plus Phase 0. The next phase starts only after the maintainer approves (SPEC §23).
