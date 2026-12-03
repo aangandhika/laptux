@@ -1,0 +1,5 @@
+# Development tools, installed into the virtualenv by `make venv`.
+# The application itself has no PyPI dependencies (PyGObject comes from the
+# distribution, which is why the virtualenv uses --system-site-packages).
+ruff==0.17.6
+mypy==2.4.1

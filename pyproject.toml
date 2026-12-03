@@ -19,3 +19,12 @@ ignore = [
 
 [tool.ruff.lint.isort]
 known-first-party = ["lenovo_control"]
+
+# `make typecheck`. For now this covers all non-GUI code; once the new layout
+# exists it covers core, backends, vendors, helper and cli (SPEC.md §6). The
+# GTK UI is excluded because the PyGObject stubs are limited.
+[tool.mypy]
+python_version = "3.11"
+files = ["lenovo_control"]
+exclude = ["^lenovo_control/gui/"]
+warn_unused_configs = true
