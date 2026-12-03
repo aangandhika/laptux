@@ -163,19 +163,22 @@ class KbdBacklightSysfs(_KbdBacklightBase):
         leds = sysfs.glob("/sys/class/leds/*::kbd_backlight")
         return leds[0] if leds else None
 
-    def available(self) -> bool:
+    def _attr(self, name: str) -> str | None:
         led = self._led()
-        return bool(led) and (sysfs.read_int(os.path.join(led, "max_brightness"), 0) or 0) > 0
+        return os.path.join(led, name) if led else None
+
+    def available(self) -> bool:
+        return (sysfs.read_int(self._attr("max_brightness"), 0) or 0) > 0
 
     def get(self):
-        value = sysfs.read_int(os.path.join(self._led(), "brightness"))
+        value = sysfs.read_int(self._attr("brightness"))
         return None if value is None else str(value)
 
     def choices(self):
-        return level_choices(sysfs.read_int(os.path.join(self._led(), "max_brightness"), 1) or 1)
+        return level_choices(sysfs.read_int(self._attr("max_brightness"), 1) or 1)
 
     def set(self, value) -> None:
-        sysfs.write(os.path.join(self._led(), "brightness"), value)
+        sysfs.write(self._attr("brightness"), value)
 
 
 # --------------------------------------------------------------------------

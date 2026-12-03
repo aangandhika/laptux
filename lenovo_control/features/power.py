@@ -59,10 +59,9 @@ class _ProfileBase(Feature):
         lowest = next((v for v in ("power-saver", "low-power", "quiet") if v in values), None)
         result = {}
         for alias, target in _ALIASES.items():
-            if target == "low-power":
-                target = lowest
-            if target in values:
-                result[alias] = target
+            resolved = lowest if target == "low-power" else target
+            if resolved is not None and resolved in values:
+                result[alias] = resolved
         return result
 
 
