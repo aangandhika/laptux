@@ -2,6 +2,38 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-03: Phase 1 (rename) in progress, waiting for the icon choice
+
+PR #5 (Phase 0 follow-ups) was merged. Branch `refactor/f1-rename` holds the rename.
+
+**Done**
+
+- Every identity in `docs/AUDIT.md` §4.1 is renamed. The deb, RPM and Arch packages provide and replace `lenovo-control` and conflict with it, and the metainfo has `<replaces>` for the old App ID.
+- Texts are now brand-neutral, and the SPEC §14 disclaimer appears in the About dialog, the Settings page and both READMEs.
+- `po/id.po` is complete. The other 15 catalogs keep their translations and only miss the disclaimer, which the new gate reports without blocking.
+- Version 0.2.0, with a CHANGELOG entry.
+- The `.deb` root directory is now mode 0755.
+- CI checks CRLF line endings, `100755` modes and `.deb` removal.
+- SPEC §7 lists the exceptions of the `grep` check.
+
+**Checks:** `make check lint typecheck deb` pass, the GUI smoke test passes 19/19, and the `grep` check finds only the allowed exceptions.
+
+**Waiting on the maintainer:** a choice between three original icon drafts. They are kept outside the repo, under `%TEMP%\laptux-icons` on the maintainer's PC:
+
+- A: three sliders on a laptop
+- B: a penguin peeking over the laptop lid
+- C: a penguin whose belly is the battery gauge
+
+**Next**
+
+1. Replace `data/icons/hicolor/scalable/apps/io.github.aangandhika.Laptux.svg` with the chosen icon (it still holds the old icon under the new name), and commit it.
+2. Mark the PR ready and merge it once CI passes.
+3. Phase 1 checkpoint: ask for an explicit "ya" before `gh repo rename laptux`. After the rename:
+   - `git remote set-url origin https://github.com/aangandhika/laptux.git`
+   - set the pushurl to `git@github.com:aangandhika/laptux.git`
+   - check that `git ls-remote https://github.com/aangandhika/lenovo-control.git` still works
+   - update the repo description and topics
+
 ## 2026-12-03: Phase 0 follow-ups (`chore/f0-followups`)
 
 PR #4 (agent kit + Phase 0) was merged into `main`. The maintainer answered the Phase 0 questions, and SPEC.md now records the answers:
