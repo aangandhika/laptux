@@ -112,6 +112,7 @@ docs/                    architecture, hardware interfaces, translating, releasi
 | `make typecheck` | `mypy` on everything outside the GUI |
 | `xvfb-run -a dbus-run-session python3 tests/gui_smoke.py` | Starts the real GUI headlessly, clicks through every page, drives the tray menu, closes to tray and quits |
 | `make deb` | Builds the Debian package into `dist/` |
+| `make screenshots` | Retakes every image in `docs/screenshots/` from demo mode. Needs Xvfb, the fonts Adwaita Sans and Noto (CJK, Devanagari, Arabic, Thai), and Pillow (`make venv`). |
 
 CI runs all of these on every push and pull request. Please run `make check lint typecheck` locally before pushing.
 
