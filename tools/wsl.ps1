@@ -26,12 +26,14 @@
   Override the distro with the LAPTUX_WSL_DISTRO environment variable.
   The distro is always named explicitly because the machine may also have a
   "docker-desktop" distro.
+
+  The script deliberately has no param() block: with one, PowerShell treats
+  Linux flags such as -c, -e, -o, -p or -v as (abbreviated) PowerShell
+  parameters, so `python3 -c ...` fails and `pytest -v` loses its flag.
+  $args passes every argument through verbatim.
 #>
-[CmdletBinding()]
-param(
-    [Parameter(ValueFromRemainingArguments = $true)]
-    [string[]] $Command
-)
+
+$Command = @($args)
 
 $Distro = if ($env:LAPTUX_WSL_DISTRO) { $env:LAPTUX_WSL_DISTRO } else { 'Ubuntu-26.04' }
 
