@@ -11,8 +11,6 @@ BuildArch:      noarch
 BuildRequires:  make gettext systemd-rpm-macros
 Requires:       python3 >= 3.11 python3-gobject gtk4 libadwaita >= 1.4 polkit
 Recommends:     tuned-ppd fwupd
-Provides:       lenovo-control = %{version}-%{release}
-Obsoletes:      lenovo-control < 0.2.0
 
 %description
 A community-made control center for laptops on Linux. It reads and changes

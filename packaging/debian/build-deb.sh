@@ -29,9 +29,6 @@ Installed-Size: $SIZE
 Depends: python3 (>= 3.11), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.4), pkexec | policykit-1
 Recommends: power-profiles-daemon | tuned-ppd, fwupd, fonts-noto-core, fonts-noto-cjk, gnome-shell-extension-appindicator | gnome-shell-extension-ubuntu-appindicators
 Suggests: nvidia-prime
-Provides: lenovo-control
-Replaces: lenovo-control
-Conflicts: lenovo-control
 Description: Laptop control center for Linux
  A community-made control center for laptops on Linux. It reads and changes
  battery charge limits (Conservation mode, Rapid Charge, start/stop thresholds),
