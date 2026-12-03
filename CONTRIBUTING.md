@@ -117,7 +117,7 @@ CI runs all of these on every push and pull request. Please run `make check lint
 
 ## Coding guidelines
 
-- **Python 3.9+.** Use `from __future__ import annotations` in new modules.
+- **Python 3.11+.** CI tests 3.11 to 3.15. Use `from __future__ import annotations` in new modules.
 - **Keep the core GTK-free.** Everything outside `lenovo_control/gui/` must work with only the standard library, so the CLI and the helper run without a desktop.
 - **All file access goes through `sysfs.path()` / `sysfs.read()` / `sysfs.write()`**, and external programs go through `commands.run()`. This keeps demo mode and the tests working.
 - **Never block the GTK main loop.** Hardware reads and writes go through `Controller` / `run_in_thread`.

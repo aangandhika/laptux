@@ -9,7 +9,7 @@ URL:            https://github.com/aangandhika/lenovo-control
 Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  make gettext systemd-rpm-macros
-Requires:       python3 python3-gobject gtk4 libadwaita >= 1.4 polkit
+Requires:       python3 >= 3.11 python3-gobject gtk4 libadwaita >= 1.4 polkit
 Recommends:     tuned-ppd fwupd
 
 %description
