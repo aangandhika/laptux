@@ -15,19 +15,21 @@ concurrency:
 
 jobs:
   lint:
-    name: Lint
+    name: Lint and type check
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
-      - name: Install linters
+          python-version: "3.14"
+      - name: Install linters (pinned in requirements-dev.txt)
         run: |
-          pip install ruff
+          pip install -r requirements-dev.txt
           sudo apt-get update && sudo apt-get install -y shellcheck
       - name: Ruff
         run: ruff check .
+      - name: mypy
+        run: mypy
       - name: ShellCheck
         run: shellcheck install.sh packaging/debian/build-deb.sh
 
