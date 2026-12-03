@@ -102,7 +102,7 @@ Aturan identitas:
 - Kode yang memang khusus Lenovo (backend `ideapad_laptop`, `thinkpad_acpi`, `lenovo-wmi-gamezone`, label "Conservation mode") tetap memakai nama Lenovo. Kode itu dipindah ke `laptux/vendors/lenovo/`.
 - Ikon dan logo tidak boleh memakai unsur merek vendor, dan logo vendor tidak boleh dipakai di aplikasi.
 - Ikon adalah desain orisinal pilihan pemelihara di Fase 1: laptop cerah yang layarnya menampilkan kepala pinguin dari samping di atas sebuah slider. Ikon tidak menyalin gambar Tux.
-- Screenshot di README, README.id.md, dan metainfo dibuat ulang di Fase 5, karena UI masih berubah di Fase 2–4.
+- Screenshot di README, README.id.md, dan metainfo dibuat otomatis dengan `make screenshots` (`tools/screenshots.py`: GUI mode demo di Xvfb). Semuanya diambil ulang setelah Fase 1 (keputusan pemelihara 3 Desember 2026), lalu sekali lagi di Fase 5 setelah UI Fase 2–4 selesai.
 - Topics repo dan keyword aplikasi menyebut merek laptop dan aplikasi vendor yang digantikan Laptux, seperti Lenovo Vantage, MSI Center, Armoury Crate, OMEN Gaming Hub, dan PredatorSense. GitHub membatasi topics maksimal 20.
 - Per 3 Desember 2026 belum ada repo GitHub bernama persis `laptux`, dan nama `laptux` masih kosong di PyPI. Fase 0 HARUS mengecek AUR, Debian/Ubuntu, dan Fedora. Bila ada paket distro bernama `laptux`, agent berhenti dan bertanya ke pemelihara.
 

@@ -55,7 +55,7 @@ The identity (names, paths, App ID, polkit, systemd units, gettext domain) is de
 ### 4.2 Brand assets
 
 - **Icon:** an original design chosen in Phase 1. It shows a bright laptop whose screen has a penguin head in profile above a slider.
-- **Screenshots:** `docs/screenshots/*.png` (14 files) and `tour.gif` are used by README, README.id.md and the metainfo. They are retaken in Phase 5 (SPEC §7).
+- **Screenshots:** `docs/screenshots/*.png` (14 files) and `tour.gif` are used by README, README.id.md and the metainfo. They are made by `make screenshots`, were retaken after Phase 1, and are retaken again in Phase 5 (SPEC §7).
 
 ## 5. Features and their SPEC §9 IDs
 
