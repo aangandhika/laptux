@@ -29,10 +29,6 @@ msgstr "yeniden başlatma gerekir"
 msgid "value"
 msgstr "değer"
 
-#: laptux/cli.py:151
-msgid "STOP or START-STOP, for example 80 or 75-80"
-msgstr "DURDUR veya BAŞLAT-DURDUR, örneğin 80 veya 75-80"
-
 #: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "değerler"

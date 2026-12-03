@@ -6,6 +6,7 @@ ThinkPad thresholds, charge behaviour and power modes, and the extra Legion powe
 
 from __future__ import annotations
 
+from ...core.manifest import BOOL, ENUM, WriteRule
 from ...core.plugins import Vendor
 from .ideapad import AlwaysOnUsb, CameraPower, FanMode, FnLock, IdeapadConservationLegacy, TouchpadEC
 
@@ -24,3 +25,14 @@ BACKENDS: dict[str, list] = {
     "camera.power": [CameraPower],
     "fan.mode": [FanMode],
 }
+
+VPC = "/sys/bus/platform/devices/VPC2004:*/"
+
+WRITE_MANIFEST: tuple[WriteRule, ...] = (
+    WriteRule("battery.charge_mode", (VPC + "conservation_mode",), ENUM),
+    WriteRule("keyboard.fn_lock", (VPC + "fn_lock",), BOOL),
+    WriteRule("input.touchpad", (VPC + "touchpad",), BOOL),
+    WriteRule("usb.always_on", (VPC + "usb_charging",), BOOL),
+    WriteRule("camera.power", (VPC + "camera_power",), BOOL),
+    WriteRule("fan.mode", (VPC + "fan_mode",), ENUM),
+)

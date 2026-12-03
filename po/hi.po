@@ -29,10 +29,6 @@ msgstr "रीस्टार्ट ज़रूरी"
 msgid "value"
 msgstr "मान"
 
-#: laptux/cli.py:151
-msgid "STOP or START-STOP, for example 80 or 75-80"
-msgstr "रुकें या शुरू-रुकें, जैसे 80 या 75-80"
-
 #: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "मान"

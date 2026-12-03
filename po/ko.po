@@ -29,10 +29,6 @@ msgstr "재부팅 필요"
 msgid "value"
 msgstr "값"
 
-#: laptux/cli.py:151
-msgid "STOP or START-STOP, for example 80 or 75-80"
-msgstr "중지 또는 시작-중지 (예: 80 또는 75-80)"
-
 #: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "가능한 값"
