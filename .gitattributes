@@ -1,6 +1,23 @@
-# Keep LF line endings in the repository and in checkouts on every OS, so that
-# shell scripts, Makefile and .po files work when a Windows checkout is used.
+# Keep LF line endings in the repository and in checkouts on every OS. Shell
+# scripts, the Makefile, systemd units, polkit rules, .desktop and .po files
+# break with CRLF, and the maintainer edits from Windows (see SPEC.md §5).
 * text=auto eol=lf
+*.svg text eol=lf
+
+# Binary files: never convert line endings, never diff as text.
 *.png binary
 *.jpg binary
-*.svg text eol=lf
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.mo binary
+*.gz binary
+*.tgz binary
+*.xz binary
+*.bz2 binary
+*.zst binary
+*.zip binary
+*.tar binary
+*.deb binary
+*.rpm binary
