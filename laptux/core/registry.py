@@ -41,7 +41,23 @@ def apply_labels(feature: Feature, labels: dict) -> Feature:
     return feature
 
 
+def _models(feature_id: str):
+    """devices.toml entries of the matching vendors for this laptop."""
+    info = device_info()
+    for plugin in plugins.matching(info.vendor):
+        data = getattr(plugin, "DEVICES", None)
+        if data is not None:
+            yield from data.devices_for(info)
+
+
+def disabled(feature_id: str) -> bool:
+    """devices.toml can hide a feature on models where it is known not to work."""
+    return any(feature_id in entry.disable for entry in _models(feature_id))
+
+
 def resolve(feature_id: str, experimental: bool = True) -> Feature | None:
+    if disabled(feature_id):
+        return None
     for backend in candidates(feature_id):
         feature = backend()
         if feature.tier == EXPERIMENTAL and not experimental:
@@ -55,6 +71,9 @@ def resolve(feature_id: str, experimental: bool = True) -> Feature | None:
             labels = getattr(plugin, "LABELS", {}).get(feature_id)
             if labels:
                 apply_labels(feature, labels)
+        for entry in _models(feature_id):
+            if feature_id in entry.labels:
+                apply_labels(feature, entry.labels[feature_id])
         return feature
     return None
 
@@ -82,6 +101,8 @@ def explain(feature_id: str) -> list[tuple[str, str]]:
     """(backend, status) for every candidate: for the Diagnostics page and `laptux report`."""
     rows = []
     chosen = False
+    if disabled(feature_id):
+        return [(backend().backend, "disabled for this model") for backend in candidates(feature_id)]
     for backend in candidates(feature_id):
         feature = backend()
         try:

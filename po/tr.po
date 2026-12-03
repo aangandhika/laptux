@@ -305,10 +305,6 @@ msgstr "Bu TLP ayarlarını kaldırın veya şarjı yalnızca tek bir araç yön
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr "GNOME'un “Preserve Battery Health” ayarı açık"
 
-#: laptux/doctor.py:130
-msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
-msgstr "UPower bunu başlangıçta uygular. Koruma moduyla sorun olmaz, ancak burada Standart veya Hızlı Şarj'ı seçerseniz Ayarlar → Güç bölümünden kapatın."
-
 #: laptux/doctor.py:134
 msgid "Battery extensions may fight over the same setting"
 msgstr "Pil eklentileri aynı ayar için çakışabilir"
@@ -340,18 +336,6 @@ msgstr "acpi_call yüklü"
 #: laptux/doctor.py:144
 msgid "It is not needed: everything here uses official kernel interfaces."
 msgstr "Buna gerek yok: buradaki her şey resmi çekirdek arayüzlerini kullanır."
-
-#: laptux/doctor.py:74
-msgid "Lenovo laptop detected"
-msgstr "Lenovo dizüstü bilgisayar algılandı"
-
-#: laptux/doctor.py:76
-msgid "This is not a Lenovo laptop"
-msgstr "Bu bir Lenovo dizüstü bilgisayar değil"
-
-#: laptux/doctor.py:77
-msgid "Generic Linux interfaces will still be used where available."
-msgstr "Mevcut olduğunda standart Linux arayüzleri yine kullanılır."
 
 #: laptux/doctor.py:80
 msgid "Kernel {version}"

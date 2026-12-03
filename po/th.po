@@ -305,10 +305,6 @@ msgstr "ลบการตั้งค่า TLP เหล่านี้ หร
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr "“Preserve Battery Health” ของ GNOME เปิดอยู่"
 
-#: laptux/doctor.py:130
-msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
-msgstr "UPower จะใช้การตั้งค่านี้ตอนเริ่มระบบ ซึ่งไม่มีปัญหากับโหมดถนอมแบตเตอรี่ แต่ถ้าคุณเลือกมาตรฐานหรือชาร์จเร็วที่นี่ ให้ปิดใน การตั้งค่า → พลังงาน"
-
 #: laptux/doctor.py:134
 msgid "Battery extensions may fight over the same setting"
 msgstr "ส่วนขยายแบตเตอรี่หลายตัวอาจแย่งกันใช้การตั้งค่าเดียวกัน"
@@ -340,18 +336,6 @@ msgstr "โหลด acpi_call อยู่"
 #: laptux/doctor.py:144
 msgid "It is not needed: everything here uses official kernel interfaces."
 msgstr "ไม่จำเป็นต้องใช้ เพราะทุกอย่างที่นี่ใช้อินเทอร์เฟซทางการของเคอร์เนล"
-
-#: laptux/doctor.py:74
-msgid "Lenovo laptop detected"
-msgstr "ตรวจพบโน้ตบุ๊ก Lenovo"
-
-#: laptux/doctor.py:76
-msgid "This is not a Lenovo laptop"
-msgstr "เครื่องนี้ไม่ใช่โน้ตบุ๊ก Lenovo"
-
-#: laptux/doctor.py:77
-msgid "Generic Linux interfaces will still be used where available."
-msgstr "จะยังคงใช้อินเทอร์เฟซมาตรฐานของ Linux เมื่อมี"
 
 #: laptux/doctor.py:80
 msgid "Kernel {version}"

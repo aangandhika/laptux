@@ -25,9 +25,17 @@ def extract() -> dict[str, list[str]]:
     package = os.path.join(ROOT, "laptux")
     for directory, _dirs, files in sorted(os.walk(package)):
         for name in sorted(files):
+            path = os.path.join(directory, name)
+            if name == "devices.toml":  # model notes of vendor plugins (laptux/core/devices.py)
+                import tomllib
+
+                with open(path, "rb") as handle:
+                    for device in tomllib.load(handle).get("device", []):
+                        for note in device.get("notes", []):
+                            found.setdefault(note, []).append(os.path.relpath(path, ROOT))
+                continue
             if not name.endswith(".py"):
                 continue
-            path = os.path.join(directory, name)
             tree = ast.parse(open(path, encoding="utf-8").read(), path)
             for node in ast.walk(tree):
                 if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("_", "N_")
