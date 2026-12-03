@@ -71,6 +71,14 @@
     <keyword>ideapad</keyword>
     <keyword>legion</keyword>
     <keyword>thinkpad</keyword>
+    <keyword>lenovo</keyword>
+    <keyword>msi</keyword>
+    <keyword>asus</keyword>
+    <keyword>hp</keyword>
+    <keyword>dell</keyword>
+    <keyword>acer</keyword>
+    <keyword>samsung</keyword>
+    <keyword>framework</keyword>
   </keywords>
   <requires>
     <display_length compare="ge">360</display_length>
