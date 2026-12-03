@@ -30,9 +30,7 @@ Notes for the next agent session. Newest entry first. The order of authority is 
 - `origin` fetches from `https://github.com/aangandhika/laptux.git` and pushes over SSH to `git@github.com:aangandhika/laptux.git`. Both settings, `remote.origin.pushurl` and `core.sshCommand` (Windows OpenSSH), are repo-local.
 - The agent merges its own PR with `--rebase` once every check passes (SPEC §19).
 
-**Open questions for the maintainer**
-
-- The screenshots in README, README.id.md and the metainfo still show the earlier window title. Should they be hidden until Phase 5, or retaken now?
+**Screenshots:** every image in `docs/screenshots/` was retaken with `make screenshots` (`tools/screenshots.py`). In WSL it needs the fonts Adwaita Sans and Noto; on the maintainer's PC they were extracted without sudo into `~/.local/share/fonts/laptux-screens`. Retake them again in Phase 5.
 
 **Next: Phase 2** (`refactor/f2-core`), after the maintainer approves (SPEC §23).
 
