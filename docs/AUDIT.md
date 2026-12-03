@@ -1,14 +1,13 @@
 # Phase 0 audit
 
-Audit of `aangandhika/lenovo-control` at commit `8fe3faa` before it becomes Laptux. Written on 2026-12-03 for [SPEC.md](../SPEC.md) §23, Phase 0. Phase 0 changed development tooling only, not application code.
+Phase 0 audit of the Laptux code base at commit `8fe3faa`, before the core refactor. Written on 2026-12-03 for [SPEC.md](../SPEC.md) §23. Phase 0 changed development tooling only, not application code. File and command names below use the current names.
 
 ## 1. Summary
 
 - **Version:** 0.1.0, released 2026-11-30. `CHANGELOG.md` already has an *Unreleased* section. Proposed next version: **0.2.0** (one minor step, SPEC §22).
-- **Code:** about 6,100 lines of Python in `lenovo_control/`: 22 non-GUI files and 8 GUI files. Plus a Makefile, `install.sh`, and deb, RPM and Arch packaging.
+- **Code:** about 6,100 lines of Python in `laptux/`: 22 non-GUI files and 8 GUI files. Plus a Makefile, `install.sh`, and deb, RPM and Arch packaging.
 - **Features:** 12 setting IDs served by 17 backend classes. All of them map onto SPEC §9 IDs (§5 below). The app has no hwmon sensors yet.
 - **Tests:** 44 unit tests pass in about 1 s on Python 3.14.4 in WSL2. Ruff passes. mypy (new in Phase 0) reports **8 errors** in existing code. The translation check passes (17 languages × 329 strings).
-- **Identity:** "lenovo" appears in about 75 tracked files. Most hits are source references in the `.po` files. §4 lists every identity and where it lives.
 - **Helper:** it already follows the core of SPEC §10. Missing: the `realpath` check, absolute tool paths and a clean environment (§6).
 - **Name:** `laptux` is free in AUR, Arch, Debian, Ubuntu, Fedora, PyPI, Flathub, Snap and GitHub (§12). Every target distribution ships Python ≥ 3.12 (§9).
 - **MSI test laptop:** Katana GF66 12UE (board MS-1583). The mainline `msi-ec` driver most likely does **not** support its EC firmware; only the DKMS driver does (§13).
@@ -34,45 +33,17 @@ The apt candidates on Ubuntu 26.04 are GTK 4.22.4 and libadwaita 1.9.1.
 | `.gitattributes` | Explicit `binary` rules for images (`gif`, `jpeg`, `webp`, `ico`), `.mo` files and archives. `git add --renormalize .` changed no other file, and no file in the index or work tree has CRLF. |
 | `Makefile` | `VENV ?= $(HOME)/.venvs/laptux`. `PYTHON`, `RUFF` and `MYPY` come from the venv when it exists, otherwise from `PATH`, so CI is unaffected. New targets `venv`, `typecheck` and `demo`. `deb` now copies the tree to `BUILD_DIR ?= $(HOME)/.cache/laptux-build` before building. |
 | `requirements-dev.txt` | New: `ruff==0.17.6`, `mypy==2.4.1`. Both were released more than 7 days ago. |
-| `pyproject.toml` | `[tool.mypy]`: Python 3.11, all of `lenovo_control/` except `gui/`. |
+| `pyproject.toml` | `[tool.mypy]`: Python 3.11, all of `laptux/` except `gui/`. |
 | `tools/wsl.ps1` | Bug fix. The kit version had a `param()` block, so PowerShell read Linux flags as its own (abbreviated) parameters: `-c` failed (`python3 -c`, `bash -c`), `-e` and `-o` were "ambiguous", and `-v` and `-p` were silently swallowed. The script now passes `$args` through verbatim. Checked with `python3 -c`, `bash -c`, `-v`, `-p`, `--` and exit-code propagation. |
 | `CLAUDE.md` | Filled in the *Commands* section. |
 
 The `make demo` target name is now fixed (SPEC §5).
 
-## 4. Identities containing "lenovo"
+## 4. Identity and Lenovo-specific code
 
-### 4.1 Names to rename in Phase 1 (SPEC §7)
+The identity (names, paths, App ID, polkit, systemd units, gettext domain) is defined in SPEC.md §7 and applied in Phase 1.
 
-| Identity | Current value | Where it appears | New value |
-|---|---|---|---|
-| Display name | `Lenovo Control` | `lenovo_control/__init__.py` (`APP_NAME`), `doctor.py` report header, GUI about/tray/settings strings, `.desktop` `Name`, metainfo `<name>`, polkit `<vendor>`, packaging descriptions, release title in `release.yml`, README, docs, issue templates, all `.po` files | `Laptux` |
-| Repository URL | `github.com/aangandhika/lenovo-control` | `__init__.py` `HOMEPAGE`/`ISSUES`, metainfo `<url>` ×5, PKGBUILD, RPM spec, `build-deb.sh` `Homepage`, issue template `config.yml` ×2, `bug_report.yml`, README, CONTRIBUTING, SECURITY, SUPPORT | `github.com/aangandhika/laptux` |
-| Python package | `lenovo_control` | the directory itself, every import, `pyproject.toml` (`known-first-party`), Makefile `PY_FILES` and `_installed.py`, `bin/*`, tests, `tools/extract_strings.py`, `release.yml`, `build-deb.sh` (version regex) | `laptux` |
-| GUI command | `lenovo-control` | `bin/lenovo-control`, Makefile, `.desktop` `Exec`, `gui/app.py` (argparse `prog`, `--version`, autostart `Exec`), metainfo `<binary>`, RPM `%files`, `make demo` | `laptux-gui` |
-| CLI | `lenovoctl` | `bin/lenovoctl`, Makefile, `cli.py` (`prog`, usage, examples, help text, error hints), `gui/app.py` message, metainfo `<binary>`, RPM `%files`, `ci.yml` smoke test, README, docs, issue templates, `install.sh` hints | `laptux` |
-| App ID (also the GApplication D-Bus name, icon name and tray icon) | `io.github.lenovocontrol.LenovoControl` | `__init__.py` `APP_ID`, `data/*.desktop` and `*.metainfo.xml` (file names and `<id>`/`<launchable>`), icon file name, Makefile `APP_ID`, polkit `<icon_name>`, RPM `%files`, `tests/gui_smoke.py` (`.Test` suffix) | `io.github.aangandhika.Laptux` |
-| Autostart entry | `~/.config/autostart/io.github.lenovocontrol.LenovoControl.desktop` | `gui/app.py` (`AUTOSTART_FILE`) | derived from the new App ID |
-| Polkit action | `io.github.lenovocontrol.helper` | `data/polkit/io.github.lenovocontrol.policy.in` (file name and action), `50-lenovo-control.rules` | `io.github.aangandhika.Laptux.helper` (prefix from SPEC §7; the suffix is a proposal) |
-| Polkit policy file | `/usr/share/polkit-1/actions/io.github.lenovocontrol.policy` | Makefile, RPM `%files` | `io.github.aangandhika.Laptux.policy` (proposal) |
-| Polkit rule | `/etc/polkit-1/rules.d/50-lenovo-control.rules` | `data/polkit/`, Makefile, `install.sh`, `build-deb.sh` and PKGBUILD (`doc/examples`), Arch `.install` hint, RPM `%doc` | `50-laptux.rules` |
-| Helper | `/usr/libexec/lenovo-control/lenovo-control-helper` | `bin/lenovo-control-helper`, Makefile `LIBEXECDIR`, `paths.py` `HELPER`, polkit `exec.path`, systemd unit, sleep hook, RPM `%files` | `/usr/libexec/laptux/laptux-helper` |
-| Helper log prefix | `lenovo-control-helper: ` | `helper.py` `_log()`; **`privileged.explain_exit()` strips this exact prefix**, and `tests/test_helper.py` checks it | `laptux-helper: ` (change all three together) |
-| Library dir | `/usr/lib/lenovo-control` | Makefile `LIBDIR`, RPM `%files` | `/usr/lib/laptux` |
-| Data dir | `/usr/share/lenovo-control` (`po/` fallback) | Makefile `APPDATADIR`, RPM `%files` | `/usr/share/laptux` |
-| UI config | `~/.config/lenovo-control/ui.json` | `prefs.py` | `~/.config/laptux/ui.json` |
-| State | `/var/lib/lenovo-control/state.json` | `state.py`, `tests/test_helper.py`, systemd unit `ConditionPathExists`, sleep hook, `install.sh --purge`, deb `postrm` | `/var/lib/laptux/state.json` |
-| Demo cache | `~/.cache/lenovo-control/demo/<profile>` | `demo.py` `cache_dir()` | `~/.cache/laptux/demo/<profile>` |
-| systemd unit | `lenovo-control-restore.service` | `data/systemd/*.service.in`, Makefile, `install.sh`, deb `postinst`/`prerm`, Arch `.install`, RPM scriptlets, `bug_report.yml` (`journalctl -u`) | `laptux-restore.service` |
-| Sleep hook | `/usr/lib/systemd/system-sleep/lenovo-control` | `data/systemd/lenovo-control.sleep.in`, Makefile, RPM `%files` | `.../system-sleep/laptux` |
-| gettext domain | `lenovo-control` | `i18n.py` `DOMAIN`, Makefile (`.mo` names), `po/lenovo-control.pot`, `tools/extract_strings.py`, RPM `%files`, `docs/TRANSLATING.md` | `laptux` |
-| Environment variables | none use a `LENOVO_CONTROL_` prefix. Demo mode is chosen with `--demo`, `--demo-profile` and `--demo-reset`. | — | `LAPTUX_SYSFS_ROOT` is new (SPEC §13) |
-| Distribution package | `lenovo-control` | `build-deb.sh` (`Package`, file name), PKGBUILD (`pkgname`, `install=`), `packaging/arch/lenovo-control.install`, `packaging/rpm/lenovo-control.spec`, `ci.yml` (install step, artifact name), `release.yml` (tarball prefix) | `laptux` with `Provides`/`Replaces`/`Conflicts: lenovo-control` |
-| GitHub repo metadata | description "...for Lenovo laptops on Linux. A community alternative to Lenovo Vantage."; 13 topics incl. `lenovo`, `lenovo-vantage`, `ideapad`, `legion`, `thinkpad`, `conservation-mode` | GitHub settings | updated after `gh repo rename` (Phase 1 checkpoint) |
-
-Generated `.po` and `.pot` files contain about 330 hits each, nearly all of them `#: lenovo_control/...` source references. They are regenerated, not edited by hand.
-
-### 4.2 Lenovo-specific code that keeps its name (moves to `laptux/vendors/lenovo/`)
+### 4.1 Lenovo-specific code that keeps its name (moves to `laptux/vendors/lenovo/`)
 
 - `device.py`: `DeviceInfo.is_lenovo`, `machine_type`, `series` (IdeaPad/Legion/LOQ/Yoga/ThinkPad/ThinkBook), `SERIES_LABELS`, and the Lenovo modules in `KNOWN_MODULES` (`ideapad_laptop`, `thinkpad_acpi`, `legion_laptop`, `lenovo_wmi_gamezone`, `lenovo_wmi_other`, `lenovo_ymc`).
 - `features/battery.py`: `IdeapadConservationLegacy`, the `VPC2004:*` lookup `ideapad_attr()`, and the "Conservation mode" / "Rapid Charge" wording.
@@ -81,10 +52,10 @@ Generated `.po` and `.pot` files contain about 330 hits each, nearly all of them
 - `demo.py`: IdeaPad, Legion and ThinkPad profiles with `LENOVO` DMI strings.
 - `docs/HARDWARE.md`: the Lenovo token table, which becomes `docs/vendors/lenovo.md`.
 
-### 4.3 Brand assets
+### 4.2 Brand assets
 
-- **Icon** `data/icons/hicolor/scalable/apps/io.github.lenovocontrol.LenovoControl.svg`: a laptop with a red screen and a battery with a charge-limit marker. There is no Lenovo logo or wordmark, but SPEC §7 asks for a new original icon (the penguin theme is optional) under the new App ID.
-- **Screenshots** `docs/screenshots/*.png` (14 files) and `tour.gif` show "Lenovo Control" and Lenovo models. They are used by README, README.id.md and the metainfo, and need to be retaken after the rename.
+- **Icon:** an original design chosen in Phase 1. It shows a bright laptop whose screen has a penguin head in profile above a slider.
+- **Screenshots:** `docs/screenshots/*.png` (14 files) and `tour.gif` are used by README, README.id.md and the metainfo. They are retaken in Phase 5 (SPEC §7).
 
 ## 5. Features and their SPEC §9 IDs
 
@@ -118,7 +89,7 @@ Read-only functions that are not settings today:
 
 Not present today: `keyboard.fn_win_swap`, `fan.boost` (both MSI, Phase 4).
 
-### CLI (`lenovoctl`)
+### CLI (`laptux`)
 
 - **Commands:** `status [--json]`, `battery [--json]`, `info`, `list [--json]`, `get ID`, `set ID VALUE`, `doctor [--report]`.
 - **Shortcuts:** `conservation`, `rapid`, `threshold`, `profile`/`mode`, `fnlock`, `usb`, `kbd`, `touchpad`, `camera`, `mic`, `fan`, `gpu`. Each prints the current value when given no argument. `conservation off` and `rapid off` only leave their own mode.
@@ -126,7 +97,7 @@ Not present today: `keyboard.fn_win_swap`, `fan.boost` (both MSI, Phase 4).
 - **Exit codes:** 0 OK, 1 nothing supported or a doctor warning, 2 usage error or doctor error, 3 invalid value, 4 not supported, 5 apply failed.
 - The CLI imports no GTK, so it already meets SPEC §11.4 on that point. Missing for §11.4: a `report` command (today `doctor --report`, text only), `--json` for the report, and `report --capture`.
 
-### GUI (`lenovo-control`)
+### GUI (`laptux-gui`)
 
 - **Pages:** Dashboard, Battery, Performance (power mode and GPU mode with live GPU state and telemetry), Devices (keyboard, touchpad, power and ports, privacy, cooling), System (device and OS info, firmware updates), Settings.
 - **Settings:** 9 themes (system, crimson, ocean, forest, sunset, midnight, nord, dracula, latte), a light/dark/system colour scheme, and 17 languages (en, id, zh_CN, hi, es, fr, ar, bn, pt, ru, ur, de, ja, tr, vi, ko, th; RTL for ar and ur), each with a complete translation. Also close to tray, start at login (XDG autostart, hidden in the tray) and a toggle for restoring settings at boot.
@@ -149,27 +120,27 @@ The helper accepts `set <id> <value>`, `restore [--wait SECONDS]` and `set-resto
 | Ignore all environment variables, including `LAPTUX_SYSFS_ROOT` | The sysfs root cannot be set from the environment today. However, `commands.run()` copies `os.environ` into child processes, and `which()` searches `$PATH` first (`pkexec` and systemd do sanitise the environment). | Phase 2: absolute tool paths and a clean environment for children |
 | No `shell=True` | Yes, none. | — |
 | No EC writes, `acpi_call`, MSR/undervolt, or kernel module loading/building | Yes. `doctor` even reports `acpi_call` as unnecessary. | — |
-| Polkit no looser than today | Action `io.github.lenovocontrol.helper`: `auth_admin` (any), `auth_admin` (inactive), `auth_admin_keep` (active), with an `exec.path` annotation. The optional rule returns YES only for local, active members of `sudo`, `wheel` or `admin`. | Keep these exact semantics under the new names. |
+| Polkit no looser than today | Action `io.github.aangandhika.Laptux.helper`: `auth_admin` (any), `auth_admin` (inactive), `auth_admin_keep` (active), with an `exec.path` annotation. The optional rule returns YES only for local, active members of `sudo`, `wheel` or `admin`. | Keep these exact semantics under the new names. |
 | A test for every rejection | Tests exist for: unknown or path-like ID, shell-like value, value not offered by the hardware, unsupported feature, user-level features refused (power-profiles-daemon, gsettings), and usage errors. | Missing: start ≥ end and out-of-range values through the helper, `realpath`, environment ignored. |
 
 The helper refuses features that do not need root, so power-profiles-daemon and gsettings are never changed as root.
 
-**Restore:** `lenovo-control-restore.service` runs `restore --wait 20` at boot when `state.json` exists. The system-sleep hook runs `restore --wait 5` in the background after resume. Only features that are both privileged and persistent are restored: `battery.charge_mode`, `battery.thresholds` and `device.usb_charging`. Features that are missing are skipped and logged, and one failure does not stop the others. `power.profile` through `platform_profile` is not restored, while power-profiles-daemon persists the profile itself.
+**Restore:** `laptux-restore.service` runs `restore --wait 20` at boot when `state.json` exists. The system-sleep hook runs `restore --wait 5` in the background after resume. Only features that are both privileged and persistent are restored: `battery.charge_mode`, `battery.thresholds` and `device.usb_charging`. Features that are missing are skipped and logged, and one failure does not stop the others. `power.profile` through `platform_profile` is not restored, while power-profiles-daemon persists the profile itself.
 
 ## 7. Make targets
 
 | Target | Before Phase 0 | After Phase 0 |
 |---|---|---|
-| `all` / `build` | compile `.po` → `build/locale/*/lenovo-control.mo` (skipped without `msgfmt`) | unchanged |
+| `all` / `build` | compile `.po` → `build/locale/*/laptux.mo` (skipped without `msgfmt`) | unchanged |
 | `install`, `install-passwordless`, `uninstall` | install to `PREFIX`/`DESTDIR` | unchanged |
 | `test` | `python3 -m unittest discover -s tests -t . -v` | uses the venv Python when present |
 | `check` | `test` + `tools/extract_strings.py --check` | unchanged |
 | `lint` | `ruff check .` + `shellcheck install.sh packaging/debian/build-deb.sh` | Ruff from the venv when present |
 | `typecheck` | — | new: `mypy` (config in `pyproject.toml`) |
-| `pot` | regenerate `po/lenovo-control.pot` | unchanged |
-| `deb` | `packaging/debian/build-deb.sh` → `dist/lenovo-control_<ver>_all.deb` | builds from a copy in `~/.cache/laptux-build/src`, copies the `.deb` to `dist/` |
+| `pot` | regenerate `po/laptux.pot` | unchanged |
+| `deb` | `packaging/debian/build-deb.sh` → `dist/laptux_<ver>_all.deb` | builds from a copy in `~/.cache/laptux-build/src`, copies the `.deb` to `dist/` |
 | `venv` | — | new: creates `~/.venvs/laptux` and installs `requirements-dev.txt` |
-| `demo` | — (`./bin/lenovo-control --demo`) | new: `$(PYTHON) bin/lenovo-control --demo $(DEMO_ARGS)` |
+| `demo` | — (`./bin/laptux-gui --demo`) | new: `$(PYTHON) bin/laptux-gui --demo $(DEMO_ARGS)` |
 | `clean` | remove `build`, `dist`, `__pycache__` | unchanged |
 
 The old `make deb` also worked from `/mnt/c`, because `build-deb.sh` stages in `mktemp -d` under `/tmp`. The copy step is still required by SPEC §5, and it keeps `build/` out of the Windows checkout.
@@ -230,7 +201,7 @@ Baseline from Windows through `tools/wsl.ps1`, Python 3.14.4, source on `/mnt/c`
 
 ## 11. CI and release workflows
 
-- **`ci.yml`** runs on pushes to `main`, on pull requests and on manual dispatch, on `ubuntu-24.04`. Jobs: Ruff + ShellCheck; unit tests and the translation check on Python 3.9/3.11/3.12/3.13; the GUI and tray smoke test under Xvfb with the distribution's GTK; and `make deb`, installed with `apt`, followed by `lenovoctl --version` and `lenovoctl --demo status`, with the `.deb` uploaded as an artifact.
+- **`ci.yml`** runs on pushes to `main`, on pull requests and on manual dispatch, on `ubuntu-24.04`. Jobs: Ruff + ShellCheck; unit tests and the translation check on Python 3.9/3.11/3.12/3.13; the GUI and tray smoke test under Xvfb with the distribution's GTK; and `make deb`, installed with `apt`, followed by `laptux --version` and `laptux --demo status`, with the `.deb` uploaded as an artifact.
 - **`release.yml`** runs on `v*.*.*` tags. It checks that the tag matches `__version__`, runs the tests, builds the `.deb`, a `git archive` tarball and `SHA256SUMS`, extracts the notes from `CHANGELOG.md`, and runs `gh release create`.
 - **`dependabot.yml`** updates GitHub Actions weekly.
 
@@ -239,7 +210,7 @@ Gaps against SPEC §15:
 | Missing | Proposed phase |
 |---|---|
 | mypy job | Phase 1, after the 8 errors are fixed |
-| CRLF check and a `100755` mode check for `bin/` and the helper | Phase 1 (the rename edits `ci.yml` anyway) |
+| CRLF check and a `100755` mode check for `bin/` and the helper | Phase 1 (done) |
 | Build, install **and uninstall** the `.deb` in an Ubuntu 26.04 container (today: `ubuntu-24.04` runner, install only) | Phase 1 or 2 |
 | Python 3.11 as the lowest version (drop 3.9, add 3.14) | Phase 1, together with the minimum bump |
 
@@ -293,11 +264,9 @@ Details go to `docs/hardware/msi.md` in Phase 4.
 3. **Raising Python to 3.11** touches CI, Ruff, mypy and every package's dependencies. The distribution check in §9 found nothing below 3.12, so the bump itself is safe.
 4. **mypy baseline:** 8 errors must be fixed before "typecheck passes" can be required (§23). The fixes are small `None` guards in application code.
 5. **Translation gate against SPEC §14.** `make check`, `test_i18n` and CI fail when any of the 16 non-English catalogs misses a string. SPEC §14 requires only Indonesian and lets other languages fall back to English, so every new string in Phases 2–5 would break CI. The check must be relaxed to "`id` complete, others may be partial".
-6. **The rename has coupled pieces.** These must change together: the helper log prefix and `explain_exit`; the polkit action ID, the `exec.path` and the rules file; the state path in `state.py`, the unit `ConditionPathExists`, the sleep hook, `install.sh --purge` and deb `postrm`; and the unit name in Makefile, `install.sh`, deb scripts, the Arch `.install` file and RPM scriptlets.
-7. **The old App ID is not ours.** `io.github.lenovocontrol` points at a GitHub account the maintainer does not own, so Flathub-style verification would never work. The new `io.github.aangandhika.Laptux` fixes this.
-8. **The `.deb` root directory is mode `0700`.** `build-deb.sh` stages in `mktemp -d` and never runs `chmod 755` on it. dpkg tolerates this, but lint tools flag it. Fix while packaging is edited in Phase 1.
-9. **Threshold split:** one combined feature (`START-STOP` syntax, ordered writes) becomes two IDs (SPEC §9). The CLI `threshold 75-80` shortcut and the ordering logic must survive.
-10. **Fixed enum lists** (`fan_mode`, `gpu.mode`) conflict with "enum values validated against hardware choices" (§10). The manifests need a rule for drivers that publish no choice list.
-11. **The WSL environment is incomplete until the maintainer runs `sudo apt install`.** Without it there is no GUI demo, GUI smoke test, ShellCheck or `.mo` build locally.
-12. **No formatter:** adopting `ruff format` would reformat 24 files. Doing it inside the rename PR would bury real changes.
-13. **The SPEC links `BeardOverflow/msi-ec`,** which now redirects to `MControlSuite/msi-ec`. PR #773 (prefix matching) is marked untested upstream, and `fan_mode=silent` can turn the fan off. Phase 4 should keep `fan.mode` experimental and warn about `silent`.
+6. **The `.deb` root directory is mode `0700`.** `build-deb.sh` stages in `mktemp -d` and never runs `chmod 755` on it. dpkg tolerates this, but lint tools flag it. Fixed in Phase 1.
+7. **Threshold split:** one combined feature (`START-STOP` syntax, ordered writes) becomes two IDs (SPEC §9). The CLI `threshold 75-80` shortcut and the ordering logic must survive.
+8. **Fixed enum lists** (`fan_mode`, `gpu.mode`) conflict with "enum values validated against hardware choices" (§10). The manifests need a rule for drivers that publish no choice list.
+9. **The WSL environment is incomplete until the maintainer runs `sudo apt install`.** Without it there is no GUI demo, GUI smoke test, ShellCheck or `.mo` build locally.
+10. **No formatter:** adopting `ruff format` would reformat 24 files. Doing it inside a large refactor PR would bury real changes.
+11. **The SPEC links `BeardOverflow/msi-ec`,** which now redirects to `MControlSuite/msi-ec`. PR #773 (prefix matching) is marked untested upstream, and `fan_mode=silent` can turn the fan off. Phase 4 should keep `fan.mode` experimental and warn about `silent`.

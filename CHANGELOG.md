@@ -8,12 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **The project is renamed to Laptux, the laptop control center for Linux** (formerly lenovo-control). Lenovo stays fully supported, and more brands follow. Every name changed, and old settings are not migrated:
-  - package `lenovo-control` → `laptux` (it provides, replaces and conflicts with `lenovo-control`)
-  - CLI `lenovoctl` → `laptux`, GUI `lenovo-control` → `laptux-gui`, Python package `lenovo_control` → `laptux`
-  - App ID `io.github.lenovocontrol.LenovoControl` → `io.github.aangandhika.Laptux`
-  - helper `/usr/libexec/laptux/laptux-helper`, polkit action `io.github.aangandhika.Laptux.helper`, optional rule `50-laptux.rules`
-  - `laptux-restore.service`, `~/.config/laptux/ui.json`, `/var/lib/laptux/state.json`, gettext domain `laptux`
+- **Laptux is a laptop control center for Linux.** Lenovo is supported today, and the code is being prepared for more brands.
 - The About dialog, the Settings page and the README carry a disclaimer: Laptux is not affiliated with any laptop manufacturer.
 - Python 3.11 or newer is required (was 3.9). CI tests Python 3.11 to 3.15 and runs mypy.
 - Translations: Indonesian must be complete for a change to be merged. Other languages may lag behind and fall back to English until a release (`make check-release`).
@@ -25,13 +20,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- `lenovoctl --help` is now a full command reference: every command, every setting with its values, other settings, examples and a note on model-specific values. `lenovoctl COMMAND --help` explains one command. Both are translated.
+- `laptux --help` is now a full command reference: every command, every setting with its values, other settings, examples and a note on model-specific values. `laptux COMMAND --help` explains one command. Both are translated.
 - README and README.id.md: tables of every CLI command and setting, with values, setting IDs, notes and exit codes.
 
 ### Changed
 
-- `lenovoctl conservation off` and `lenovoctl rapid off` only leave their own mode. Before, `rapid off` while Conservation mode was on switched the laptop to Standard charging.
-- `lenovoctl rapid on` on a laptop without Rapid Charge says it is not supported (exit code 4) instead of listing the accepted values.
+- `laptux conservation off` and `laptux rapid off` only leave their own mode. Before, `rapid off` while Conservation mode was on switched the laptop to Standard charging.
+- `laptux rapid on` on a laptop without Rapid Charge says it is not supported (exit code 4) instead of listing the accepted values.
 - `conservation` and `rapid` also accept `1`/`0`, `true`/`false`, `yes`/`no` and `enable`/`disable`.
 - README: animated tour, light/dark comparison, a screenshot of every page, Legion/ThinkPad/older IdeaPad examples, theme and language galleries and a command-line example.
 - AppStream metadata lists the Performance and Devices pages as extra screenshots.
@@ -58,7 +53,7 @@ First public version.
 - **Desktop app**: GTK 4 and libadwaita interface with 6 pages, 9 themes, light/dark mode and a responsive layout.
 - **Tray icon** (StatusNotifierItem + DBusMenu). Closing the window keeps the app running; the tray menu has quick toggles and Quit. Optional start at login.
 - **Languages**: 17, with English as the default. Switching is live, and Arabic and Urdu are laid out right-to-left.
-- **`lenovoctl`** command-line tool with shortcuts and JSON output.
+- **`laptux`** command-line tool with shortcuts and JSON output.
 - **Privileged helper** started through pkexec, with strict validation, an optional password-less polkit rule, and restore at boot and after resume.
 - **Demo mode** with five simulated laptops, unit tests and a headless GUI and tray smoke test.
 - **Packaging**: cross-distribution `install.sh`, Makefile, `.deb` build script, Arch PKGBUILD and RPM spec.

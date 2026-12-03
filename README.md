@@ -5,8 +5,7 @@
 # Laptux
 
 **Laptux — laptop control center for Linux.**<br>
-Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo laptops are supported today, and more brands are on the way.<br>
-<sub>Laptux was formerly named lenovo-control.</sub>
+Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo laptops are supported today, and more brands are on the way.
 
 [![CI](https://github.com/aangandhika/laptux/actions/workflows/ci.yml/badge.svg)](https://github.com/aangandhika/laptux/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
