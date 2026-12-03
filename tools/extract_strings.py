@@ -62,6 +62,8 @@ def check(found, require_all: bool = False, po_dir: str | None = None) -> int:
     status = 0
     po_dir = po_dir or os.path.join(ROOT, "po")
     catalogs = sorted(name for name in os.listdir(po_dir) if name.endswith(".po"))
+    # English is the default language and the language of the source code, so it is always complete.
+    print(f"en (source and default language): {len(found)}/{len(found)} strings (100%)")
     for code in REQUIRED_LANGUAGES:
         if f"{code}.po" not in catalogs:
             print(f"{code}.po: missing, but this language is required")
