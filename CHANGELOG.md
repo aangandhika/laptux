@@ -9,6 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - **Laptux is a laptop control center for Linux.** Lenovo is supported today, and the code is being prepared for more brands.
+- **New architecture:** a hardware-independent core, generic backends for standard kernel interfaces, and vendor plugins (Lenovo first). For each setting the matching vendor plugin is tried first, then the standard interface.
+- **Setting IDs are vendor-neutral:** `keyboard.fn_lock`, `keyboard.backlight`, `usb.always_on`, `camera.power`, `fan.mode`.
+- **Charge thresholds:** the start and stop thresholds are separate settings (`battery.charge_start_threshold`, `battery.charge_end_threshold`). `laptux threshold 75-80` still sets both, in an order the kernel accepts.
+- **Helper:** it writes only what the write manifests allow, only inside `/sys`, and ignores the environment. One password prompt covers several settings.
+- **Diagnostics:** `laptux doctor --report` is now `laptux report`.
 - The About dialog, the Settings page and the README carry a disclaimer: Laptux is not affiliated with any laptop manufacturer.
 - Python 3.11 or newer is required (was 3.9). CI tests Python 3.11 to 3.15 and runs mypy.
 - Translations: Indonesian must be complete for a change to be merged. Other languages may lag behind and fall back to English until a release (`make check-release`).
@@ -20,6 +25,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Temperatures and fan speeds** from the hardware monitors (hwmon): on the Performance page (refreshed every 2 seconds while the window is open) and in `laptux status`.
+- **`laptux report`** with `--json`: the device without serial numbers, the drivers, which backend serves each setting and why the others do not, sensors and checks.
+- **`laptux report --capture DIR`**: an archive of the relevant sysfs files, without serial numbers, UUIDs or MAC addresses, ready to become a test fixture for your model.
+- **Backends on the System page:** which backend serves each setting, and the status of the others.
+- **Laptops without a vendor plugin:** standard interfaces (power mode, stop threshold, keyboard backlight, sensors) work on laptops of any brand.
+- Recorded test fixtures replace the built-in simulated laptops, with a new generic laptop.
 - `laptux --help` is now a full command reference: every command, every setting with its values, other settings, examples and a note on model-specific values. `laptux COMMAND --help` explains one command. Both are translated.
 - README and README.id.md: tables of every CLI command and setting, with values, setting IDs, notes and exit codes.
 
