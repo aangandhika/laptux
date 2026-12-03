@@ -100,7 +100,13 @@ Versi minimum yang dipakai repo saat ini HARUS dicatat di `docs/AUDIT.md` pada F
 
 Aturan rename:
 - Kode yang memang khusus Lenovo (backend `ideapad_laptop`, `thinkpad_acpi`, `lenovo-wmi-gamezone`, label "Conservation mode") TIDAK diganti namanya. Kode itu dipindah ke `laptux/vendors/lenovo/`.
-- Setelah Fase 1, `grep -rniE "lenovo[-_ ]?control|lenovoctl" .` hanya boleh menemukan CHANGELOG, kalimat "sebelumnya bernama lenovo-control" di README dan README.id.md, serta baris `Provides`/`Replaces`/`Conflicts` di file packaging.
+- Setelah Fase 1, `grep -rniE "lenovo[-_ ]?control|lenovoctl" .` hanya boleh menemukan:
+  - CHANGELOG;
+  - kalimat "sebelumnya bernama lenovo-control" di README dan README.id.md;
+  - baris `Provides`/`Replaces`/`Conflicts` di file packaging, termasuk padanannya: `Obsoletes` di spec RPM dan `<replaces>` (App ID lama) di metainfo AppStream;
+  - dokumen yang mencatat sejarah proyek: `SPEC.md`, `CLAUDE.md`, `docs/AUDIT.md`, `docs/HANDOFF.md`.
+
+  Direktori `.git` tidak ikut dicek.
 - Ikon atau logo yang memakai unsur merek Lenovo HARUS diganti dengan ikon netral. Logo vendor tidak boleh dipakai di aplikasi.
 - Repo baru bernama `lenovo-control` TIDAK BOLEH dibuat di akun ini, karena redirect dari nama lama akan berhenti bekerja.
 - Ikon baru HARUS desain orisinal. Boleh bertema pinguin, tetapi tidak menyalin gambar Tux maupun logo vendor. Di Fase 1 agent membuat 3 opsi SVG, menunjukkannya ke pemelihara, lalu memakai opsi yang dipilih.
