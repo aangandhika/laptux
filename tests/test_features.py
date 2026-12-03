@@ -171,7 +171,7 @@ class Legion(FakeMachineTest):
         # Gamezone lists "custom" in platform_profile_choices, but the kernel refuses to write it
         # there (drivers/acpi/platform_profile.c): it is only ever reported.
         feature = registry.resolve("power.profile")
-        self.assertEqual([c.value for c in feature.choices()], ["quiet", "balanced", "balanced-performance", "performance"])
+        self.assertEqual([c.value for c in feature.choices()], ["low-power", "balanced", "performance", "max-power"])
         with self.assertRaises(ValueError):
             feature.parse("custom")
         self.assertEqual(helper.main(["set", "power.profile", "custom"]), EXIT_INVALID)

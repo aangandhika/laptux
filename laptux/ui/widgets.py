@@ -261,7 +261,7 @@ class ModeButtonsBinding(Binding):
             self.box.add_css_class("linked")
             add = self.box.append
         else:
-            # Many modes (e.g. Legion: quiet/balanced/balanced-performance/performance/custom): wrap them.
+            # Four or more modes (e.g. Legion with max-power): wrap them.
             self.box = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True,
                                    max_children_per_line=3, min_children_per_line=1,
                                    column_spacing=6, row_spacing=6)
