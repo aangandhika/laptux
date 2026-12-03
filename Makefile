@@ -4,14 +4,25 @@
 #   sudo make install          install to /usr (PREFIX=/usr/local also works)
 #   sudo make install-passwordless   optional polkit rule (no password for admins)
 #   sudo make uninstall
+#   make venv                  create $(VENV) with the pinned development tools
 #   make test                  unit tests (no hardware needed)
 #   make check / make lint     translations complete / ruff + shellcheck
+#   make typecheck             mypy on the non-GUI code
+#   make deb                   build the .deb in $(BUILD_DIR), copy it to dist/
+#   make demo                  GUI on a simulated laptop (DEMO_ARGS="--demo-profile legion-5")
+#
+# Development tools come from the virtualenv $(VENV) when it exists, otherwise
+# from PATH. On Windows run every target inside WSL2 through tools/wsl.ps1.
 #
 # Packagers: use DESTDIR=... and the *DIR variables below.
 
 PREFIX        ?= /usr
 DESTDIR       ?=
-PYTHON        ?= python3
+VENV          ?= $(HOME)/.venvs/laptux
+BUILD_DIR     ?= $(HOME)/.cache/laptux-build
+PYTHON        ?= $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python3)
+RUFF          ?= $(if $(wildcard $(VENV)/bin/ruff),$(VENV)/bin/ruff,ruff)
+MYPY          ?= $(if $(wildcard $(VENV)/bin/mypy),$(VENV)/bin/mypy,mypy)
 BINDIR        ?= $(PREFIX)/bin
 LIBDIR        ?= $(PREFIX)/lib/lenovo-control
 LIBEXECDIR    ?= $(PREFIX)/libexec/lenovo-control
@@ -28,7 +39,7 @@ PY_FILES = $(shell find lenovo_control -name '*.py' -not -path '*/__pycache__/*'
 LANGS    = $(basename $(notdir $(wildcard po/*.po)))
 MSGFMT  := $(shell command -v msgfmt 2>/dev/null)
 
-.PHONY: all build install install-passwordless uninstall test check lint pot deb clean
+.PHONY: all build install install-passwordless uninstall venv test check lint typecheck pot deb demo clean
 
 all: build
 
@@ -85,6 +96,13 @@ uninstall:
 	rm -f $(DESTDIR)$(UNITDIR)/lenovo-control-restore.service $(DESTDIR)$(SLEEPDIR)/lenovo-control
 	@for lang in $(LANGS); do rm -f $(DESTDIR)$(LOCALEDIR)/$$lang/LC_MESSAGES/lenovo-control.mo; done
 
+# --system-site-packages keeps PyGObject from the distribution visible.
+$(VENV)/bin/python:
+	python3 -m venv --system-site-packages $(VENV)
+
+venv: $(VENV)/bin/python
+	$(VENV)/bin/python -m pip install --disable-pip-version-check -r requirements-dev.txt
+
 test:
 	$(PYTHON) -m unittest discover -s tests -t . -v
 
@@ -92,14 +110,28 @@ check: test
 	$(PYTHON) tools/extract_strings.py --check
 
 lint:
-	ruff check .
+	$(RUFF) check .
 	shellcheck install.sh packaging/debian/build-deb.sh
+
+typecheck:
+	$(MYPY)
 
 pot:
 	$(PYTHON) tools/extract_strings.py
 
+# Build from a copy on a Linux filesystem: on WSL2 every file under /mnt/c is
+# mode 777 and chmod has no effect there.
 deb:
-	packaging/debian/build-deb.sh
+	@test -n "$(strip $(BUILD_DIR))" || { echo "BUILD_DIR is empty" >&2; exit 1; }
+	rm -rf $(BUILD_DIR)/src
+	mkdir -p $(BUILD_DIR)/src dist
+	tar -cf - --exclude=./.git --exclude=./build --exclude=./dist --exclude=__pycache__ \
+		--exclude=./.mypy_cache --exclude=./.ruff_cache . | tar -xf - -C $(BUILD_DIR)/src
+	cd $(BUILD_DIR)/src && packaging/debian/build-deb.sh
+	cp $(BUILD_DIR)/src/dist/*.deb dist/
+
+demo:
+	$(PYTHON) bin/lenovo-control --demo $(DEMO_ARGS)
 
 clean:
 	rm -rf build dist
