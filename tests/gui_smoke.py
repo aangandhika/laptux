@@ -70,6 +70,9 @@ def step1():
 
 def step2(window):
     check("rapid charge written to sysfs", "[Fast]" in open(charge_types).read())
+    performance = window.pages["performance"]
+    check("temperatures shown on the performance page",
+          performance.sensor_group.get_visible() and "CPU · Tctl" in performance.sensor_rows)
     dashboard = window.pages["dashboard"]
     switches = [b for b in dashboard.bindings if isinstance(b, SwitchBinding) and b.feature_id == "battery.charge_mode"]
     conservation = next(b for b in switches if b.on_value == "conservation")

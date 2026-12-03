@@ -1320,3 +1320,12 @@ msgstr "Menolak menulis {path}: tidak ada di manifest tulis."
 
 msgid "Refused to write {path}: it leads outside /sys."
 msgstr "Menolak menulis {path}: lokasinya mengarah ke luar /sys."
+
+msgid "Sensors"
+msgstr "Sensor"
+
+msgid "Temperatures and fans"
+msgstr "Suhu dan kipas"
+
+msgid "Read from the hardware monitors (hwmon) every 2 seconds while this window is open."
+msgstr "Dibaca dari pemantau perangkat keras (hwmon) setiap 2 detik selama jendela ini terbuka."

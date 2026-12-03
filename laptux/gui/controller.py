@@ -12,6 +12,7 @@ from gi.repository import Gio, GLib, GObject
 
 from ..backends.generic.gpu import list_gpus, nvidia_telemetry
 from ..backends.generic.power_supply import ac_online, batteries
+from ..backends.generic.sensors import read_sensors
 from ..core import privileged, registry, state, sysfs
 from ..core.commands import CommandError
 from ..core.device import device_info, system_info
@@ -35,6 +36,7 @@ class Controller(GObject.Object):
     __gsignals__ = {
         "detected": (GObject.SignalFlags.RUN_FIRST, None, ()),
         "refreshed": (GObject.SignalFlags.RUN_FIRST, None, ()),
+        "sensors": (GObject.SignalFlags.RUN_FIRST, None, ()),
     }
 
     def __init__(self):
@@ -52,6 +54,8 @@ class Controller(GObject.Object):
         self.busy: set[str] = set()
         self.want_telemetry = False  # nvidia-smi keeps the GPU awake: only while its page is shown
         self._refreshing = False
+        self.sensors: list = []
+        self._reading_sensors = False
 
     # -- detection & refresh ----------------------------------------------
     def detect(self) -> None:
@@ -99,6 +103,20 @@ class Controller(GObject.Object):
         self.gpus = data["gpus"]
         self.telemetry = data["telemetry"]
         self.restore_enabled = data["restore"]
+
+    def refresh_sensors(self) -> None:
+        """Read hwmon in a thread; the window calls this every 2 seconds while it is visible."""
+        if self._reading_sensors:
+            return
+        self._reading_sensors = True
+
+        def done(result, _error):
+            self._reading_sensors = False
+            if result is not None:
+                self.sensors = result
+                self.emit("sensors")
+
+        run_in_thread(read_sensors, done)
 
     def refresh(self, full: bool = False) -> None:
         if self._refreshing or not self.features and self.device is None:

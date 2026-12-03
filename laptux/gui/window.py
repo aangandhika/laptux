@@ -12,6 +12,7 @@ from .controller import Controller
 from .pages import PAGES
 
 REFRESH_SECONDS = 3
+SENSOR_SECONDS = 2  # SPEC.md §11.1: sensors every 2 s while the window is visible
 HIDDEN_REFRESH_EVERY = 10  # ticks: every 30 s while only the tray icon is shown
 
 
@@ -77,10 +78,13 @@ class MainWindow(Adw.ApplicationWindow):
         self.connect("notify::visible", lambda *_a: self.is_visible() and self.pages and self._on_refreshed(self.controller))
         self.controller.connect("detected", self._on_detected)
         self.controller.connect("refreshed", self._on_refreshed)
+        self.controller.connect("sensors", self._on_sensors)
         self.controller.detect()
         self._ticks = 0
         self._closed = False
         self._timer = GLib.timeout_add_seconds(REFRESH_SECONDS, self._tick)
+        self._sensor_timer = GLib.timeout_add_seconds(SENSOR_SECONDS, self._sensor_tick)
+        self.controller.refresh_sensors()
         self.connect("close-request", self._on_close)
 
     # -- lifecycle -----------------------------------------------------------
@@ -126,6 +130,21 @@ class MainWindow(Adw.ApplicationWindow):
             self.controller.refresh()  # keep the tray menu reasonably fresh, but rarely
         return True
 
+    def _sensor_tick(self) -> bool:
+        if self._closed:
+            return False
+        if self.is_visible():  # stops while the window is hidden in the tray
+            self.controller.refresh_sensors()
+        return True
+
+    def _on_sensors(self, _controller) -> None:
+        if self._closed or not self.is_visible():
+            return
+        for page in self.pages.values():
+            update = getattr(page, "update_sensors", None)
+            if update is not None:
+                update()
+
     def _on_refreshed(self, _controller) -> None:
         if self._closed:
             return
@@ -148,6 +167,9 @@ class MainWindow(Adw.ApplicationWindow):
         if self._timer:
             GLib.source_remove(self._timer)
             self._timer = 0
+        if self._sensor_timer:
+            GLib.source_remove(self._sensor_timer)
+            self._sensor_timer = 0
 
     # -- used by pages ------------------------------------------------------
     def toast(self, message: str) -> None:
