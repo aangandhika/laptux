@@ -1,0 +1,6 @@
+name = "ideapad-gaming-3"
+description = "IdeaPad Gaming 3 15ACH6, Ryzen 5 5600H + RTX 3050, Linux 7.0 (charge_types with Rapid Charge)"
+vendor = "lenovo"
+synthetic = true
+source = "Hand-made from public information about this model; not recorded on the laptop."
+kernel = "7.0.0-14-generic"

@@ -26,7 +26,7 @@ laptux/vendors/<id>/      vendor plugins (+ devices.toml); _template/ for new ve
 laptux/helper/            privileged helper run via pkexec
 laptux/cli/               CLI `laptux` (stdlib only, no GTK); GUI entry point is `laptux-gui`
 laptux/ui/                GTK 4 + libadwaita
-tests/fixtures/sysfs/<vendor>/    recorded sysfs trees + manifest.toml
+tests/fixtures/sysfs/<vendor>/<name>/  manifest.toml + tree.toml (recorded tree as text; core/fixtures.py builds it)
 docs/roadmap/packages/<ID>.md     work packages with status and session log
 ```
 

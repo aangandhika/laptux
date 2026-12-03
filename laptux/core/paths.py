@@ -22,3 +22,5 @@ except ImportError:
 HELPER = os.path.join(LIBEXECDIR, "laptux-helper")
 PO_DIR = os.path.join(DATADIR, "po") if INSTALLED else os.path.join(_SOURCE_ROOT, "po")
 ICON_DIR = os.path.join(DATADIR, "icons")
+FIXTURE_DIR = (os.path.join(DATADIR, "fixtures") if INSTALLED
+               else os.path.join(_SOURCE_ROOT, "tests", "fixtures", "sysfs"))

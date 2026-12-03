@@ -1,0 +1,6 @@
+name = "generic-only"
+description = "A laptop without a vendor plugin: only platform_profile, a stop threshold and a keyboard backlight"
+vendor = "generic"
+synthetic = true
+source = "Hand-made from public information about this model; not recorded on the laptop."
+kernel = "6.17.9-arch1-1"

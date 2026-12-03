@@ -1,3 +1,4 @@
+import shutil
 import unittest
 
 from laptux.backends.generic.battery import ChargeTypes, parse_thresholds
@@ -162,7 +163,7 @@ class ThinkPad(FakeMachineTest):
 
 
 class Generic(FakeMachineTest):
-    profile = "generic"
+    profile = "generic-only"
 
     def test_end_only_threshold(self):
         info = device_info()
@@ -172,6 +173,17 @@ class Generic(FakeMachineTest):
         self.assertEqual(parse_thresholds("50-60", False, None), {END_THRESHOLD: 60})
         privileged.apply_many([(registry.resolve(END_THRESHOLD), 60)])
         self.assertEqual(self.read(BAT + "charge_control_end_threshold"), "60")
+
+    def test_standard_interfaces_without_a_vendor_plugin(self):
+        # SPEC.md §21: power mode, stop threshold and keyboard backlight work on any brand.
+        from laptux.core import plugins
+
+        self.assertEqual(plugins.matching(device_info().vendor), [])
+        found = {f.id: f for f in registry.detect()}
+        self.assertEqual(found["power.profile"].backend, "ACPI platform_profile")
+        self.assertIn(END_THRESHOLD, found)
+        self.assertEqual(found["keyboard.backlight"].backend, "LED class: *::kbd_backlight")
+        self.assertNotIn("battery.charge_mode", found)
 
     def test_zero_cycle_count_is_unknown(self):
         (bat,) = batteries()
@@ -188,7 +200,7 @@ class PeripheralBatteries(FakeMachineTest):
 class VanishedAttributes(FakeMachineTest):
     """A feature whose driver went away fails cleanly instead of crashing."""
 
-    profile = "generic"
+    profile = "generic-only"
 
     def test_write_without_attribute_is_a_sysfs_error(self):
         self.assertFalse(sysfs.exists(None))
@@ -196,6 +208,7 @@ class VanishedAttributes(FakeMachineTest):
             sysfs.write(None, "1")
 
     def test_keyboard_backlight_without_led(self):
+        shutil.rmtree(self.path("/sys/class/leds"))
         feature = KbdBacklightSysfs()
         self.assertFalse(feature.available())
         self.assertIsNone(feature.get())

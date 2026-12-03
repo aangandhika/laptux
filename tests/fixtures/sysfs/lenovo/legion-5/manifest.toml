@@ -1,0 +1,6 @@
+name = "legion-5"
+description = "Legion 5 15ACH6H with Gamezone WMI power modes (incl. custom)"
+vendor = "lenovo"
+synthetic = true
+source = "Hand-made from public information about this model; not recorded on the laptop."
+kernel = "6.19.4-200.fc43.x86_64"

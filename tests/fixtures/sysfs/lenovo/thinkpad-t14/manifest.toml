@@ -1,0 +1,6 @@
+name = "thinkpad-t14"
+description = "ThinkPad T14 Gen 4 (start/stop thresholds, charge behaviour)"
+vendor = "lenovo"
+synthetic = true
+source = "Hand-made from public information about this model; not recorded on the laptop."
+kernel = "6.12.48+deb13-amd64"
