@@ -9,9 +9,6 @@ url="https://github.com/aangandhika/laptux"
 license=('GPL-3.0-or-later')
 depends=('python>=3.11' 'python-gobject' 'gtk4' 'libadwaita' 'polkit')
 makedepends=('make' 'gettext')
-provides=('lenovo-control')
-replaces=('lenovo-control')
-conflicts=('lenovo-control')
 optdepends=('power-profiles-daemon: power modes without root'
             'fwupd: firmware update check'
             'envycontrol: switch hybrid GPU mode'
