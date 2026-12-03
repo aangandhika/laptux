@@ -6,6 +6,8 @@ cd "$(dirname "$(readlink -f "$0")")/../.."
 
 VERSION=$(python3 -c 'import re;print(re.search(r"__version__ = \"(.+?)\"", open("laptux/__init__.py").read()).group(1))')
 STAGE=$(mktemp -d)
+# mktemp creates 0700; the root of the package must be 0755.
+chmod 755 "$STAGE"
 trap 'rm -rf "$STAGE"' EXIT
 
 make --no-print-directory install DESTDIR="$STAGE" PREFIX=/usr >/dev/null
