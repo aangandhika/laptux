@@ -75,6 +75,9 @@ install: build
 				$(DESTDIR)$(LOCALEDIR)/$$lang/LC_MESSAGES/laptux.mo; \
 		fi; \
 	done
+	@cd tests/fixtures/sysfs && for f in $$(find . -name '*.toml'); do \
+		install -Dm644 $$f $(DESTDIR)$(APPDATADIR)/fixtures/$${f#./}; \
+	done
 	install -d $(DESTDIR)$(POLKITDIR) $(DESTDIR)$(UNITDIR) $(DESTDIR)$(SLEEPDIR)
 	sed 's|@LIBEXECDIR@|$(LIBEXECDIR)|' data/polkit/io.github.aangandhika.Laptux.policy.in \
 		> $(DESTDIR)$(POLKITDIR)/io.github.aangandhika.Laptux.policy

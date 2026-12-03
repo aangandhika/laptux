@@ -1,0 +1,6 @@
+name = "ideapad-legacy"
+description = "IdeaPad 5 14ALC05 on an older kernel (conservation_mode only, fan_mode, camera_power)"
+vendor = "lenovo"
+synthetic = true
+source = "Hand-made from public information about this model; not recorded on the laptop."
+kernel = "6.8.0-52-generic"
