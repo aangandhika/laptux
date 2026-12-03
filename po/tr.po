@@ -221,10 +221,6 @@ msgstr "bir ayarı değiştir"
 msgid "check drivers and conflicts"
 msgstr "sürücüleri ve çakışmaları denetle"
 
-#: laptux/cli.py:316
-msgid "print a full report for bug reports"
-msgstr "hata bildirimi için tam rapor yazdır"
-
 #: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "bilinmeyen demo profili: {name}"

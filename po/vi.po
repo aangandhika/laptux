@@ -221,10 +221,6 @@ msgstr "thay đổi một thiết lập"
 msgid "check drivers and conflicts"
 msgstr "kiểm tra driver và xung đột"
 
-#: laptux/cli.py:316
-msgid "print a full report for bug reports"
-msgstr "in báo cáo đầy đủ để báo lỗi"
-
 #: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "hồ sơ demo không xác định: {name}"

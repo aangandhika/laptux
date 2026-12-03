@@ -13,7 +13,7 @@ from .backends.generic.battery import CHARGE_MODE_TEXT, describe_thresholds, par
 from .backends.generic.gpu import list_gpus
 from .backends.generic.power_supply import ac_online, batteries
 from .backends.generic.sensors import read_sensors
-from .core import demo, doctor, i18n, prefs, privileged, registry, sysfs
+from .core import demo, doctor, i18n, prefs, privileged, registry, report, sysfs
 from .core.commands import CommandError
 from .core.device import device_info, system_info
 from .core.features import RANGE
@@ -349,9 +349,23 @@ def cmd_shortcut(args, style: Style) -> int:
     return apply_value(feature, raw, style)
 
 
+def cmd_report(args, style: Style) -> int:
+    if args.capture:
+        path = report.capture(args.capture)
+        print(_("Saved {path}").format(path=path))
+        print(style.yellow(_("Check what it contains before you attach it to an issue: tar -tzvf {path}")
+                           .format(path=path)))
+        return 0
+    if args.json:
+        print(json.dumps(report.as_dict(), indent=2, ensure_ascii=False))
+        return 0
+    print(report.text())
+    return 0
+
+
 def cmd_doctor(args, style: Style) -> int:
     if args.report:
-        print(doctor.report_text())
+        print(report.text())
         return 0
     marks = {"ok": style.green("✔"), "info": style.cyan("ℹ"), "warn": style.yellow("⚠"), "error": style.red("✖")}
     worst = 0
@@ -407,7 +421,8 @@ def help_text() -> str:
         ("list [--json]", _("list settings with their ids and accepted values")),
         ("get ID", _("print one setting")),
         ("set ID VALUE", _("change one setting")),
-        ("doctor [--report]", _("check drivers and conflicts")),
+        ("report [--json] [--capture DIR]", _("everything Laptux sees, for bug and hardware reports")),
+        ("doctor", _("check drivers and conflicts")),
     ]
     settings = [(f"{name} {values}", _shortcut_line(title, note)) for name, values, title, note in SHORTCUT_HELP]
     others = [(f"set {fid} VALUE", f"{_(title)}: {values}") for fid, values, title in OTHER_SETTINGS_HELP]
@@ -462,8 +477,13 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("set", _("change one setting"), "ID VALUE")
     p.add_argument("id", metavar="ID")
     p.add_argument("value", metavar="VALUE")
-    p = add("doctor", _("check drivers and conflicts"), "[--report]")
-    p.add_argument("--report", action="store_true", help=_("print a full report for bug reports"))
+    p = add("report", _("everything Laptux sees, for bug and hardware reports"), "[--json] [--capture DIR]")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--capture", metavar="DIR",
+                   help=_("save the allowed sysfs files as an archive in DIR, without serial numbers, UUIDs or "
+                          "MAC addresses"))
+    p = add("doctor", _("check drivers and conflicts"))
+    p.add_argument("--report", action="store_true", help=argparse.SUPPRESS)  # same as `laptux report`
     shortcut_help = {name: (values, title, note) for name, values, title, note in SHORTCUT_HELP}
     shortcut_help["mode"] = shortcut_help["profile"]
     for name, (fid, _mapping) in SHORTCUTS.items():
@@ -492,7 +512,7 @@ def main(argv: list[str] | None = None) -> int:
     if command == "status" and not hasattr(args, "json"):
         args.json = False
     handlers = {"status": cmd_status, "list": cmd_list, "battery": cmd_battery, "info": cmd_info,
-                "get": cmd_get, "set": cmd_set, "doctor": cmd_doctor}
+                "get": cmd_get, "set": cmd_set, "report": cmd_report, "doctor": cmd_doctor}
     try:
         if command in SHORTCUTS:
             return cmd_shortcut(args, style)

@@ -362,76 +362,80 @@ msgstr ""
 msgid "{name} is already off."
 msgstr ""
 
-#: laptux/cli.py:369 laptux/gui/pages.py:493
+#: laptux/cli.py:355
+msgid "Saved {path}"
+msgstr ""
+
+#: laptux/cli.py:356
+msgid "Check what it contains before you attach it to an issue: tar -tzvf {path}"
+msgstr ""
+
+#: laptux/cli.py:383 laptux/gui/pages.py:493
 msgid "Model"
 msgstr ""
 
-#: laptux/cli.py:369 laptux/gui/pages.py:493
+#: laptux/cli.py:383 laptux/gui/pages.py:493
 msgid "Machine type"
 msgstr ""
 
-#: laptux/cli.py:370
+#: laptux/cli.py:384
 msgid "BIOS"
 msgstr ""
 
-#: laptux/cli.py:370 laptux/gui/pages.py:496
+#: laptux/cli.py:384 laptux/gui/pages.py:496
 msgid "EC firmware"
 msgstr ""
 
-#: laptux/cli.py:371 laptux/gui/pages.py:504
+#: laptux/cli.py:385 laptux/gui/pages.py:504
 msgid "Operating system"
 msgstr ""
 
-#: laptux/cli.py:371 laptux/gui/pages.py:504
+#: laptux/cli.py:385 laptux/gui/pages.py:504
 msgid "Kernel"
 msgstr ""
 
-#: laptux/cli.py:372 laptux/gui/pages.py:505
+#: laptux/cli.py:386 laptux/gui/pages.py:505
 msgid "Processor"
 msgstr ""
 
-#: laptux/cli.py:372 laptux/gui/pages.py:506
+#: laptux/cli.py:386 laptux/gui/pages.py:506
 msgid "Memory"
 msgstr ""
 
-#: laptux/cli.py:375
+#: laptux/cli.py:389
 msgid "sleeping"
 msgstr ""
 
-#: laptux/cli.py:375
+#: laptux/cli.py:389
 msgid "active"
 msgstr ""
 
-#: laptux/cli.py:414
+#: laptux/cli.py:429
 msgid "Control laptop hardware features on Linux."
 msgstr ""
 
-#: laptux/cli.py:415
+#: laptux/cli.py:430
 msgid "commands"
 msgstr ""
 
-#: laptux/cli.py:416
+#: laptux/cli.py:431
 msgid "settings"
 msgstr ""
 
-#: laptux/cli.py:417 laptux/cli.py:471
+#: laptux/cli.py:432 laptux/cli.py:491
 msgid "Without a value, prints the current setting."
 msgstr ""
 
-#: laptux/cli.py:418
+#: laptux/cli.py:433
 msgid "other settings"
 msgstr ""
 
-#: laptux/cli.py:423
+#: laptux/cli.py:438
 msgid "examples"
 msgstr ""
 
-#: laptux/cli.py:424
+#: laptux/cli.py:439
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
-msgstr ""
-
-#: laptux/cli.py:438
-msgid "use a simulated laptop instead of the real hardware"
 msgstr ""
 
 #: laptux/cli.py:44 laptux/backends/generic/battery.py:25 laptux/gui/pages.py:177
@@ -442,22 +446,6 @@ msgstr ""
 msgid "holds the battery at about 60–80% while plugged in"
 msgstr ""
 
-#: laptux/cli.py:440
-msgid "simulated laptop to use: {names}"
-msgstr ""
-
-#: laptux/cli.py:441
-msgid "rebuild the simulated laptop"
-msgstr ""
-
-#: laptux/cli.py:443
-msgid "interface language: {codes} (default: the one chosen in the app, otherwise English)"
-msgstr ""
-
-#: laptux/cli.py:445
-msgid "disable colors"
-msgstr ""
-
 #: laptux/cli.py:45 laptux/backends/generic/battery.py:30 laptux/gui/pages.py:184
 msgid "Rapid Charge"
 msgstr ""
@@ -466,20 +454,20 @@ msgstr ""
 msgid "faster charging; turns Conservation mode off"
 msgstr ""
 
-#: laptux/cli.py:453 laptux/cli.py:404
-msgid "overview of the battery and all settings"
+#: laptux/cli.py:453
+msgid "use a simulated laptop instead of the real hardware"
 msgstr ""
 
-#: laptux/cli.py:455 laptux/cli.py:407
-msgid "list settings with their ids and accepted values"
+#: laptux/cli.py:455
+msgid "simulated laptop to use: {names}"
 msgstr ""
 
-#: laptux/cli.py:457 laptux/cli.py:405
-msgid "detailed battery health"
+#: laptux/cli.py:456
+msgid "rebuild the simulated laptop"
 msgstr ""
 
-#: laptux/cli.py:459 laptux/cli.py:406
-msgid "device and system information"
+#: laptux/cli.py:458
+msgid "interface language: {codes} (default: the one chosen in the app, otherwise English)"
 msgstr ""
 
 #: laptux/cli.py:46 laptux/cli.py:308 laptux/gui/pages.py:254
@@ -490,20 +478,12 @@ msgstr ""
 msgid "for example 80 or 75-80"
 msgstr ""
 
-#: laptux/cli.py:460 laptux/cli.py:408
-msgid "print one setting"
+#: laptux/cli.py:460
+msgid "disable colors"
 msgstr ""
 
-#: laptux/cli.py:462 laptux/cli.py:409
-msgid "change one setting"
-msgstr ""
-
-#: laptux/cli.py:465 laptux/cli.py:410
-msgid "check drivers and conflicts"
-msgstr ""
-
-#: laptux/cli.py:466
-msgid "print a full report for bug reports"
+#: laptux/cli.py:468 laptux/cli.py:418
+msgid "overview of the battery and all settings"
 msgstr ""
 
 #: laptux/cli.py:47 laptux/backends/generic/power.py:53 laptux/gui/pages.py:148
@@ -514,12 +494,40 @@ msgstr ""
 msgid "same as Fn+Q (alias: mode)"
 msgstr ""
 
+#: laptux/cli.py:470 laptux/cli.py:421
+msgid "list settings with their ids and accepted values"
+msgstr ""
+
+#: laptux/cli.py:472 laptux/cli.py:419
+msgid "detailed battery health"
+msgstr ""
+
+#: laptux/cli.py:474 laptux/cli.py:420
+msgid "device and system information"
+msgstr ""
+
+#: laptux/cli.py:475 laptux/cli.py:422
+msgid "print one setting"
+msgstr ""
+
+#: laptux/cli.py:477 laptux/cli.py:423
+msgid "change one setting"
+msgstr ""
+
 #: laptux/cli.py:48 laptux/vendors/lenovo/ideapad.py:53
 msgid "Fn Lock"
 msgstr ""
 
-#: laptux/cli.py:489
-msgid "unknown demo profile {name}"
+#: laptux/cli.py:480 laptux/cli.py:424
+msgid "everything Laptux sees, for bug and hardware reports"
+msgstr ""
+
+#: laptux/cli.py:483
+msgid "save the allowed sysfs files as an archive in DIR, without serial numbers, UUIDs or MAC addresses"
+msgstr ""
+
+#: laptux/cli.py:485 laptux/cli.py:425
+msgid "check drivers and conflicts"
 msgstr ""
 
 #: laptux/cli.py:49 laptux/vendors/lenovo/ideapad.py:64
@@ -528,6 +536,10 @@ msgstr ""
 
 #: laptux/cli.py:50 laptux/backends/generic/devices.py:33
 msgid "Keyboard backlight"
+msgstr ""
+
+#: laptux/cli.py:509
+msgid "unknown demo profile {name}"
 msgstr ""
 
 #: laptux/cli.py:51 laptux/backends/generic/devices.py:119 laptux/gui/pages.py:440
@@ -578,7 +590,7 @@ msgstr ""
 msgid "Performance"
 msgstr ""
 
-#: laptux/cli.py:75 laptux/cli.py:376 laptux/gui/pages.py:370
+#: laptux/cli.py:75 laptux/cli.py:390 laptux/gui/pages.py:370
 msgid "Graphics"
 msgstr ""
 
@@ -594,139 +606,139 @@ msgstr ""
 msgid "Unknown device"
 msgstr ""
 
-#: laptux/core/doctor.py:101
+#: laptux/core/doctor.py:100
 msgid "The ideapad_laptop driver is not loaded"
 msgstr ""
 
-#: laptux/core/doctor.py:102
+#: laptux/core/doctor.py:101
 msgid "Try: sudo modprobe ideapad_laptop"
 msgstr ""
 
-#: laptux/core/doctor.py:104 laptux/core/doctor.py:110
+#: laptux/core/doctor.py:103 laptux/core/doctor.py:109
 msgid "No battery charge control found"
 msgstr ""
 
-#: laptux/core/doctor.py:105
+#: laptux/core/doctor.py:104
 msgid "Your firmware may not offer Conservation mode to Linux."
 msgstr ""
 
-#: laptux/core/doctor.py:107
+#: laptux/core/doctor.py:106
 msgid "The thinkpad_acpi driver is not loaded"
 msgstr ""
 
-#: laptux/core/doctor.py:108
+#: laptux/core/doctor.py:107
 msgid "Try: sudo modprobe thinkpad_acpi"
 msgstr ""
 
-#: laptux/core/doctor.py:112
+#: laptux/core/doctor.py:111
 msgid "No battery found"
 msgstr ""
 
-#: laptux/core/doctor.py:115
+#: laptux/core/doctor.py:114
 msgid "Power modes are supported"
 msgstr ""
 
-#: laptux/core/doctor.py:117
+#: laptux/core/doctor.py:116
 msgid "No power mode interface found"
 msgstr ""
 
-#: laptux/core/doctor.py:118
+#: laptux/core/doctor.py:117
 msgid "Install power-profiles-daemon or check the platform_profile driver."
 msgstr ""
 
-#: laptux/core/doctor.py:121
+#: laptux/core/doctor.py:120
 msgid "Custom fan curves are not managed here"
 msgstr ""
 
-#: laptux/core/doctor.py:122
+#: laptux/core/doctor.py:121
 msgid "For fan curves on Legion/LOQ see the LenovoLegionLinux project."
 msgstr ""
 
-#: laptux/core/doctor.py:127
+#: laptux/core/doctor.py:126
 msgid "TLP also controls battery charging"
 msgstr ""
 
-#: laptux/core/doctor.py:128
+#: laptux/core/doctor.py:127
 msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
 msgstr ""
 
-#: laptux/core/doctor.py:131
+#: laptux/core/doctor.py:130
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr ""
 
-#: laptux/core/doctor.py:132
+#: laptux/core/doctor.py:131
 msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
 msgstr ""
 
-#: laptux/core/doctor.py:136
+#: laptux/core/doctor.py:135
 msgid "Battery extensions may fight over the same setting"
 msgstr ""
 
-#: laptux/core/doctor.py:138
+#: laptux/core/doctor.py:137
 msgid "TLP and power-profiles-daemon are both running"
 msgstr ""
 
-#: laptux/core/doctor.py:139
+#: laptux/core/doctor.py:138
 msgid "They override each other. Keep only one of them enabled."
 msgstr ""
 
-#: laptux/core/doctor.py:141
+#: laptux/core/doctor.py:140
 msgid "pkexec is missing"
 msgstr ""
 
-#: laptux/core/doctor.py:141
+#: laptux/core/doctor.py:140
 msgid "Install the pkexec / polkit package."
 msgstr ""
 
-#: laptux/core/doctor.py:143
+#: laptux/core/doctor.py:142
 msgid "Helper not found"
 msgstr ""
 
-#: laptux/core/doctor.py:145
+#: laptux/core/doctor.py:144
 msgid "acpi_call is loaded"
 msgstr ""
 
-#: laptux/core/doctor.py:146
+#: laptux/core/doctor.py:145
 msgid "It is not needed: everything here uses official kernel interfaces."
 msgstr ""
 
-#: laptux/core/doctor.py:76
+#: laptux/core/doctor.py:75
 msgid "Lenovo laptop detected"
 msgstr ""
 
-#: laptux/core/doctor.py:78
+#: laptux/core/doctor.py:77
 msgid "This is not a Lenovo laptop"
 msgstr ""
 
-#: laptux/core/doctor.py:79
+#: laptux/core/doctor.py:78
 msgid "Generic Linux interfaces will still be used where available."
 msgstr ""
 
-#: laptux/core/doctor.py:82
+#: laptux/core/doctor.py:81
 msgid "Kernel {version}"
 msgstr ""
 
-#: laptux/core/doctor.py:87
+#: laptux/core/doctor.py:86
 msgid "Battery charging mode is supported"
 msgstr ""
 
-#: laptux/core/doctor.py:90
+#: laptux/core/doctor.py:89
 msgid "Rapid Charge needs Linux 6.19 or newer"
 msgstr ""
 
-#: laptux/core/doctor.py:92
+#: laptux/core/doctor.py:91
 msgid "This model does not report Rapid Charge support"
 msgstr ""
 
-#: laptux/core/doctor.py:94
+#: laptux/core/doctor.py:93
 msgid "Using the legacy conservation_mode interface"
 msgstr ""
 
-#: laptux/core/doctor.py:95
+#: laptux/core/doctor.py:94
 msgid "Linux 6.17 and newer use the standard charge_types interface instead."
 msgstr ""
 
-#: laptux/core/doctor.py:97
+#: laptux/core/doctor.py:96
 msgid "Battery charge thresholds are supported"
 msgstr ""
 

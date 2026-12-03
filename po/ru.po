@@ -221,10 +221,6 @@ msgstr "изменить один параметр"
 msgid "check drivers and conflicts"
 msgstr "проверить драйверы и конфликты"
 
-#: laptux/cli.py:316
-msgid "print a full report for bug reports"
-msgstr "вывести полный отчёт для сообщения об ошибке"
-
 #: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "неизвестный демо-профиль: {name}"

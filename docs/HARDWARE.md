@@ -70,7 +70,7 @@ GPU mode uses `prime-select` (Ubuntu's `nvidia-prime`) or `envycontrol`. Laptops
 ## Checking a new machine
 
 ```bash
-laptux doctor --report
+laptux report
 ls /sys/bus/platform/devices/VPC2004:*/
 cat /sys/class/power_supply/BAT*/charge_types
 cat /sys/firmware/acpi/platform_profile_choices

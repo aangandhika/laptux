@@ -26,7 +26,7 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: Output of `laptux doctor --report`
+      label: Output of `laptux report`
       description: Contains model, BIOS, kernel, drivers and setting values. No personal data.
       render: text
     validations:

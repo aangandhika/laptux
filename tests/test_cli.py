@@ -53,7 +53,7 @@ class CliTest(FakeMachineTest):
         from laptux import cli
 
         text = cli.build_parser().format_help()
-        for name in ("status", "battery", "info", "list", "get", "set", "doctor", *cli.SHORTCUTS):
+        for name in ("status", "battery", "info", "list", "get", "set", "report", "doctor", *cli.SHORTCUTS):
             if name == "mode":  # listed as an alias of `profile`
                 self.assertIn("(alias: mode)", text)
             else:

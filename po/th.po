@@ -221,10 +221,6 @@ msgstr "เปลี่ยนการตั้งค่าหนึ่งรา
 msgid "check drivers and conflicts"
 msgstr "ตรวจสอบไดรเวอร์และความขัดแย้ง"
 
-#: laptux/cli.py:316
-msgid "print a full report for bug reports"
-msgstr "พิมพ์รายงานฉบับเต็มสำหรับแจ้งปัญหา"
-
 #: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "ไม่รู้จักโปรไฟล์เดโม: {name}"

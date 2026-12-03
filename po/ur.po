@@ -221,10 +221,6 @@ msgstr "ایک ترتیب بدلیں"
 msgid "check drivers and conflicts"
 msgstr "ڈرائیور اور ٹکراؤ جانچیں"
 
-#: laptux/cli.py:316
-msgid "print a full report for bug reports"
-msgstr "بگ رپورٹ کے لیے مکمل رپورٹ دکھائیں"
-
 #: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "نامعلوم ڈیمو پروفائل: {name}"

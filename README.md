@@ -313,7 +313,9 @@ Keyboard shortcuts: <kbd>F5</kbd> or <kbd>Ctrl</kbd>+<kbd>R</kbd> refreshes and 
 | `laptux list [--json]` | Every setting your laptop supports, with its ID, current value and accepted values |
 | `laptux get ID` | Print one setting, for example `laptux get battery.charge_mode` |
 | `laptux set ID VALUE` | Change one setting, for example `laptux set usb.always_on on` |
-| `laptux doctor [--report]` | Check drivers, kernel support and conflicts. `--report` prints a full report for bug reports |
+| `laptux report [--json]` | Everything Laptux sees: device (without serial numbers), drivers, the backend of every setting and why others are not used, sensors and checks. Paste it into bug and hardware reports |
+| `laptux report --capture DIR` | Saves the relevant sysfs files as an archive, without serial numbers, UUIDs or MAC addresses. Check it before you attach it to an issue; it becomes a test fixture for your model |
+| `laptux doctor` | Check drivers, kernel support and conflicts |
 
 **Settings**
 

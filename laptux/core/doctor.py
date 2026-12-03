@@ -7,7 +7,6 @@ import os
 import re
 from dataclasses import dataclass
 
-from .. import ISSUES, __version__
 from ..backends.generic.power_supply import battery_dirs
 from . import paths, registry, sysfs
 from .commands import output, which
@@ -145,28 +144,3 @@ def run_checks() -> list[Check]:
             checks.append(Check(INFO, _("acpi_call is loaded"),
                                 _("It is not needed: everything here uses official kernel interfaces.")))
     return checks
-
-
-def report_text() -> str:
-    """Plain-text report suitable for bug reports."""
-    dev = device_info()
-    sysinfo = system_info()
-    lines = [
-        f"Laptux {__version__}  ({ISSUES})",
-        f"Device: {dev.vendor} | {dev.product_version} | {dev.product_name} | BIOS {dev.bios_version} ({dev.bios_date})",
-        f"OS: {sysinfo.os_name} | Kernel: {sysinfo.kernel} | Desktop: {sysinfo.desktop} ({sysinfo.session_type})",
-        f"CPU: {sysinfo.cpu} | RAM: {sysinfo.memory_gib:.1f} GiB",
-        "Modules: " + (", ".join(sysinfo.modules) or "-"),
-        "",
-        "Features:",
-    ]
-    for feature in registry.detect(experimental=True):
-        try:
-            value = feature.to_str(feature.get())
-        except Exception as exc:  # noqa: BLE001
-            value = f"error: {exc}"
-        lines.append(f"  {feature.id} = {value}  [{feature.backend}]")
-    lines += ["", "Checks:"]
-    for check in run_checks():
-        lines.append(f"  [{check.level}] {check.title}" + (f" — {check.detail}" if check.detail else ""))
-    return "\n".join(lines)
