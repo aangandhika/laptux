@@ -45,7 +45,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Unit tests (no hardware needed)
         run: python -m unittest discover -s tests -t . -v
-      - name: Translations are complete
+      - name: Translations (Indonesian complete, other languages reported)
         run: python tools/extract_strings.py --check
 
   gui:

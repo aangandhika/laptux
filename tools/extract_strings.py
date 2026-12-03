@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Extract translatable strings (_("...") and N_("...")) into po/lenovo-control.pot.
 
-Usage: python3 tools/extract_strings.py            # write the .pot
-       python3 tools/extract_strings.py --check    # exit 1 if a .po misses strings
+Usage: python3 tools/extract_strings.py                # write the .pot
+       python3 tools/extract_strings.py --check        # merge gate (CI): Indonesian must be complete,
+                                                       # other languages only get a coverage report
+       python3 tools/extract_strings.py --check --all  # release gate: every language must be complete
+
+English is the source language (the msgids), so it is complete by definition.
 """
 
 import ast
@@ -11,6 +15,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+
+# Catalogs that must be complete before a pull request can be merged (SPEC.md §14).
+REQUIRED_LANGUAGES = ("id",)
 
 
 def extract() -> dict[str, list[str]]:
@@ -48,29 +55,39 @@ def write_pot(found) -> str:
     return path
 
 
-def check(found) -> int:
+def check(found, require_all: bool = False, po_dir: str | None = None) -> int:
+    """Report translation coverage. Fails when a required catalog misses strings."""
     from lenovo_control.i18n import parse_po
 
     status = 0
-    po_dir = os.path.join(ROOT, "po")
-    for name in sorted(os.listdir(po_dir)):
-        if not name.endswith(".po"):
-            continue
+    po_dir = po_dir or os.path.join(ROOT, "po")
+    catalogs = sorted(name for name in os.listdir(po_dir) if name.endswith(".po"))
+    for code in REQUIRED_LANGUAGES:
+        if f"{code}.po" not in catalogs:
+            print(f"{code}.po: missing, but this language is required")
+            status = 1
+    for name in catalogs:
+        code = name[:-3]
+        required = require_all or code in REQUIRED_LANGUAGES
         translated = parse_po(os.path.join(po_dir, name))
         missing = [m for m in found if m not in translated]
         unused = [m for m in translated if m not in found]
-        print(f"{name}: {len(found) - len(missing)}/{len(found)} translated, {len(unused)} unused")
-        for message in missing:
-            print(f"  missing: {message!r}")
+        done = len(found) - len(missing)
+        percent = 100 * done // len(found) if found else 100
+        note = "" if required else "  (report only)"
+        print(f"{name}: {done}/{len(found)} translated ({percent}%), {len(unused)} unused{note}")
+        if required:
+            for message in missing:
+                print(f"  missing: {message!r}")
+            if missing:
+                status = 1
         for message in unused:
             print(f"  unused:  {message!r}")
-        if missing:
-            status = 1
     return status
 
 
 if __name__ == "__main__":
     strings = extract()
     if "--check" in sys.argv:
-        sys.exit(check(strings))
+        sys.exit(check(strings, require_all="--all" in sys.argv))
     print(write_pot(strings), len(strings), "strings")

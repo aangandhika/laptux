@@ -22,8 +22,8 @@ Fixes #
 
 <!-- Commands you ran, demo profiles used, and real hardware if any (model, distro, kernel). -->
 
-- [ ] `make check` (unit tests + translation completeness)
-- [ ] `make lint`
+- [ ] `make check` (unit tests + translations: Indonesian complete, others reported)
+- [ ] `make lint` and `make typecheck`
 - [ ] GUI checked with `./bin/lenovo-control --demo` (and `--lang ar` for layout changes)
 - [ ] Tested on real hardware: <!-- model, distro, kernel version -->
 
