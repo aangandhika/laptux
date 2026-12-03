@@ -6,7 +6,8 @@
 #   sudo make uninstall
 #   make venv                  create $(VENV) with the pinned development tools
 #   make test                  unit tests (no hardware needed)
-#   make check / make lint     translations complete / ruff + shellcheck
+#   make check / make lint     tests + translations (Indonesian complete) / ruff + shellcheck
+#   make check-release         every translation complete (release gate)
 #   make typecheck             mypy on the non-GUI code
 #   make deb                   build the .deb in $(BUILD_DIR), copy it to dist/
 #   make demo                  GUI on a simulated laptop (DEMO_ARGS="--demo-profile legion-5")
@@ -39,7 +40,7 @@ PY_FILES = $(shell find lenovo_control -name '*.py' -not -path '*/__pycache__/*'
 LANGS    = $(basename $(notdir $(wildcard po/*.po)))
 MSGFMT  := $(shell command -v msgfmt 2>/dev/null)
 
-.PHONY: all build install install-passwordless uninstall venv test check lint typecheck pot deb demo clean
+.PHONY: all build install install-passwordless uninstall venv test check check-release lint typecheck pot deb demo clean
 
 all: build
 
@@ -108,6 +109,9 @@ test:
 
 check: test
 	$(PYTHON) tools/extract_strings.py --check
+
+check-release: test
+	$(PYTHON) tools/extract_strings.py --check --all
 
 lint:
 	$(RUFF) check .

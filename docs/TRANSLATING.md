@@ -35,7 +35,7 @@ The project keeps **one variant per language**. For example, there is no Malay n
    ./bin/lenovoctl --demo --lang <code> status
    ```
 
-3. Run `make check`. It fails if a string is missing or a placeholder was changed.
+3. Run `make check`. It reports how complete every language is, and fails if a placeholder was changed or an Indonesian string is missing. `make check-release` also fails if any language is incomplete.
 4. Open a pull request titled `i18n(<code>): …`.
 
 ## Rules for translators
@@ -59,4 +59,6 @@ The project keeps **one variant per language**. For example, there is no Malay n
 
 - Wrap user-facing text in `_()`, or `N_()` for constants that are translated later.
 - Use named placeholders with `.format()`, never string concatenation, so translators can reorder the words.
-- Run `make pot` to update the template. CI will then list the strings that are still missing in each language.
+- Run `make pot` to update the template.
+- Translate every new string into Indonesian (`po/id.po`) in the same pull request. CI fails if one is missing.
+- Other languages may stay incomplete until a release, falling back to English. CI only reports their coverage. Before a release they must be complete (`make check-release`).

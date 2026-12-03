@@ -4,7 +4,7 @@ Releases follow [Semantic Versioning](https://semver.org/). While the version is
 
 ## Checklist
 
-1. **Make sure `main` is green in CI** and `make check lint` passes locally.
+1. **Make sure `main` is green in CI** and `make check-release lint typecheck` passes locally. `check-release` is the release gate for translations: every language must be complete, not only Indonesian. The release workflow checks this again.
 2. **Bump the version** everywhere it appears:
    - `lenovo_control/__init__.py` → `__version__`
    - `data/io.github.lenovocontrol.LenovoControl.metainfo.xml` → add a `<release version="X.Y.Z" date="YYYY-MM-DD">` entry at the top

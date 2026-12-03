@@ -18,6 +18,8 @@ jobs:
           test "v$version" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} != v$version"; exit 1; }
       - name: Unit tests
         run: python3 -m unittest discover -s tests -t .
+      - name: Every translation is complete (release gate)
+        run: python3 tools/extract_strings.py --check --all
       - name: Build .deb and source tarball
         run: |
           sudo apt-get update && sudo apt-get install -y gettext

@@ -26,6 +26,34 @@ class TranslationTest(unittest.TestCase):
             os.unlink(handle.name)
         self.assertEqual(messages, {"Hello": "Halo", "Long text": 'Teks panjang "kutip"'})
 
+    def test_translation_gates(self):
+        """Merge gate: Indonesian must be complete. Release gate (--all): every catalog."""
+        import contextlib
+        import io
+
+        from tools import extract_strings
+
+        found = {"Hello": [], "Bye": []}
+        both = 'msgid "Hello"\nmsgstr "x"\n\nmsgid "Bye"\nmsgstr "y"\n'
+        hello_only = 'msgid "Hello"\nmsgstr "x"\n'
+        with tempfile.TemporaryDirectory() as po_dir:
+            def write(name, text):
+                with open(os.path.join(po_dir, name), "w", encoding="utf-8") as handle:
+                    handle.write(text)
+
+            def gate(**kwargs):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    return extract_strings.check(found, po_dir=po_dir, **kwargs)
+
+            write("id.po", both)
+            write("de.po", hello_only)
+            self.assertEqual(gate(), 0)  # German is incomplete: reported, not blocking
+            self.assertEqual(gate(require_all=True), 1)
+            write("id.po", hello_only)
+            self.assertEqual(gate(), 1)  # Indonesian is incomplete: blocking
+            os.unlink(os.path.join(po_dir, "id.po"))
+            self.assertEqual(gate(), 1)  # Indonesian missing entirely
+
     def test_indonesian_loads(self):
         self.assertEqual(i18n.setup("id"), "id")
         self.assertEqual(i18n._("Conservation mode"), "Mode Konservasi")

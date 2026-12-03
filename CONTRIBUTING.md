@@ -107,12 +107,13 @@ docs/                    architecture, hardware interfaces, translating, releasi
 | Command | What it does |
 |---|---|
 | `make test` | Unit tests against all demo profiles. No hardware or display needed. |
-| `make check` | Unit tests, plus a check that every translation is complete. |
+| `make check` | Unit tests, plus translation coverage. Fails if Indonesian misses a string; other languages are reported only. |
 | `make lint` | `ruff` on the Python code and `shellcheck` on the shell scripts |
+| `make typecheck` | `mypy` on everything outside the GUI |
 | `xvfb-run -a dbus-run-session python3 tests/gui_smoke.py` | Starts the real GUI headlessly, clicks through every page, drives the tray menu, closes to tray and quits |
 | `make deb` | Builds the Debian package into `dist/` |
 
-CI runs all of these on every push and pull request. Please run `make check lint` locally before pushing.
+CI runs all of these on every push and pull request. Please run `make check lint typecheck` locally before pushing.
 
 ## Coding guidelines
 
@@ -153,12 +154,12 @@ Examples: `feat(battery): support charge_types on Dell laptops`, `fix(tray): reb
 1. **Branch from `main`** with a descriptive name, such as `feat/legion-fan-curves`, `fix/tray-rtl` or `i18n/de-review`.
 2. **Keep pull requests focused.** One topic per PR is easier to review and to revert.
 3. **Fill in the pull request template.** Link the issue (`Fixes #123`), describe how you tested, and add screenshots for UI changes (light and dark if relevant).
-4. **Make CI green.** Unit tests, translation check, lint, GUI smoke test and the package build must pass.
+4. **Make CI green.** Unit tests, translation check, lint, type check, GUI smoke test and the package build must pass.
 5. **Update the docs.** Change the README, `docs/` and `CHANGELOG.md` (under *Unreleased*) when behaviour changes.
 6. **Review.** A maintainer will review, usually within a week. Please respond to the comments, and push follow-up commits rather than force-pushing during review.
 7. **Merge.** PRs are squash-merged, so the PR title should be a good Conventional Commit message.
 
-New user-visible strings don't need to be translated in the same PR. The translation check in CI will list them, and maintainers or translators will fill them in.
+New user-visible strings must be translated into Indonesian in the same PR; CI fails otherwise. Other languages don't need to be done in the same PR. CI reports their coverage, and maintainers or translators complete every language before a release.
 
 ## Adding hardware support
 
