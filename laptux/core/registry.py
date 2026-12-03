@@ -9,7 +9,7 @@ from __future__ import annotations
 from ..backends import generic
 from . import model, plugins
 from .device import device_info
-from .features import EXPERIMENTAL, Feature
+from .features import EXPERIMENTAL, Choice, Feature
 from .i18n import _
 
 FEATURE_IDS = model.FEATURE_IDS
@@ -24,17 +24,48 @@ def candidates(feature_id: str) -> list[type[Feature]]:
     return found
 
 
+def apply_labels(feature: Feature, labels: dict) -> Feature:
+    """Use a vendor's own wording for this feature (SPEC.md §9: label overrides)."""
+    if "title" in labels:
+        feature.title = labels["title"]
+    if "subtitle" in labels:
+        feature.subtitle = labels["subtitle"]
+    names = labels.get("choices")
+    if names:
+        base = feature.choices
+
+        def choices() -> list[Choice]:
+            return [Choice(c.value, *names[c.value]) if c.value in names else c for c in base()]
+
+        feature.choices = choices  # type: ignore[method-assign]
+    return feature
+
+
 def resolve(feature_id: str, experimental: bool = True) -> Feature | None:
     for backend in candidates(feature_id):
         feature = backend()
         if feature.tier == EXPERIMENTAL and not experimental:
             continue
         try:
-            if feature.available():
-                return feature
+            if not feature.available():
+                continue
         except Exception:  # noqa: BLE001 - a misbehaving backend must not break detection
             continue
+        for plugin in plugins.matching(device_info().vendor):
+            labels = getattr(plugin, "LABELS", {}).get(feature_id)
+            if labels:
+                apply_labels(feature, labels)
+        return feature
     return None
+
+
+def choice_label(feature: Feature | None, value: str, default: str) -> str:
+    """The label this laptop uses for one choice, e.g. "Conservation mode" or "Long life"."""
+    if feature is not None:
+        for choice in feature.choices():
+            if choice.value == value:
+                return choice.label
+    return default
 
 
 def detect(experimental: bool = False) -> list[Feature]:

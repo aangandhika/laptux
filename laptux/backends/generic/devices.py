@@ -31,7 +31,7 @@ class _KbdBacklightBase(Feature):
     category = "input"
     kind = CHOICE
     title = N_("Keyboard backlight")
-    subtitle = N_("Fn+Space changes it from the keyboard.")
+    subtitle = ""
 
     def aliases(self):
         result = {"off": "0"}

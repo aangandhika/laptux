@@ -6,6 +6,7 @@ ThinkPad thresholds, charge behaviour and power modes, and the extra Legion powe
 
 from __future__ import annotations
 
+from ...core.i18n import N_
 from ...core.manifest import BOOL, ENUM, WriteRule
 from ...core.plugins import Vendor
 from .ideapad import AlwaysOnUsb, CameraPower, FanMode, FnLock, IdeapadConservationLegacy, TouchpadEC
@@ -24,6 +25,21 @@ BACKENDS: dict[str, list] = {
     "usb.always_on": [AlwaysOnUsb],
     "camera.power": [CameraPower],
     "fan.mode": [FanMode],
+}
+
+# Lenovo's own wording (SPEC.md §9), as in Lenovo Vantage.
+LABELS: dict[str, dict] = {
+    "battery.charge_mode": {"choices": {
+        "conservation": (
+            N_("Conservation mode"),
+            N_("Stops charging at about 60–80% (depends on the model) while plugged in. "
+               "The laptop then runs straight from the adapter and the battery only rests. "
+               "Best if you keep the charger connected all day."),
+        ),
+        "rapid": (N_("Rapid Charge"), N_("Charges faster with higher power. More heat; use it only when you need it.")),
+    }},
+    "power.profile": {"subtitle": N_("Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models.")},
+    "keyboard.backlight": {"subtitle": N_("Fn+Space changes it from the keyboard.")},
 }
 
 VPC = "/sys/bus/platform/devices/VPC2004:*/"

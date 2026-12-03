@@ -172,16 +172,16 @@ class DashboardPage(Page):
         quick = Adw.PreferencesGroup(title=_("Quick settings"))
         rows = 0
         if self.has("battery.charge_mode"):
-            values = [ch.value for ch in c.choices.get("battery.charge_mode", [])]
-            if "conservation" in values:
-                b = self.keep(SwitchBinding(self, "battery.charge_mode", _("Conservation mode"),
-                                            _("Keep the battery at about 60–80% while plugged in. Recommended "
+            labels = {ch.value: _(ch.label) for ch in c.choices.get("battery.charge_mode", [])}
+            if "conservation" in labels:
+                b = self.keep(SwitchBinding(self, "battery.charge_mode", labels["conservation"],
+                                            _("Stop charging below 100% while plugged in. Recommended "
                                               "if the charger is connected all day."),
                                             on_value="conservation", off_value="standard"))
                 quick.add(b.row)
                 rows += 1
-            if "rapid" in values:
-                b = self.keep(SwitchBinding(self, "battery.charge_mode", _("Rapid Charge"),
+            if "rapid" in labels:
+                b = self.keep(SwitchBinding(self, "battery.charge_mode", labels["rapid"],
                                             _("Charge faster when you are in a hurry."),
                                             on_value="rapid", off_value="standard"))
                 quick.add(b.row)
@@ -197,7 +197,8 @@ class DashboardPage(Page):
         c = self.controller
         bat = c.batteries[0] if c.batteries else None
         mode = c.values.get("battery.charge_mode")
-        headline, detail = battery_state(bat, c.ac, mode)
+        headline, detail = battery_state(bat, c.ac, mode, registry.choice_label(
+            c.features.get("battery.charge_mode"), mode, "") if mode else None)
         self.headline.set_label(headline)
         self.detail.set_label(detail)
         self.detail.set_visible(bool(detail))
@@ -290,7 +291,7 @@ class BatteryPage(Page):
             group = Adw.PreferencesGroup(title=_("Startup"))
             self.restore_row = Adw.ActionRow(
                 title=_("Re-apply battery settings after restart"),
-                subtitle=_("Most Lenovo firmware remembers them anyway; this is a safety net."))
+                subtitle=_("Most firmware remembers them anyway; this is a safety net."))
             self.restore_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
             self.restore_row.add_suffix(self.restore_switch)
             self.restore_row.set_activatable_widget(self.restore_switch)

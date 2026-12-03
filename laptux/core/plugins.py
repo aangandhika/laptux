@@ -5,7 +5,11 @@ Every package `laptux/vendors/<id>/` (except names starting with `_`) is a plugi
 * `VENDOR`: a `Vendor` with the DMI `sys_vendor` values it matches, its kernel modules and the
   minimum kernel;
 * `BACKENDS`: feature ID -> list of backend classes, tried before the generic ones;
-* `WRITE_MANIFEST`: what the privileged helper may write for this vendor (`laptux.core.manifest`).
+* `WRITE_MANIFEST`: what the privileged helper may write for this vendor (`laptux.core.manifest`);
+* optionally `LABELS`: feature ID -> {"title": ..., "subtitle": ..., "choices": {value: (label, description)}},
+  the vendor's own wording, which replaces the generic one (for example "Conservation mode");
+* optionally `DEVICES` (`laptux.core.devices`), `MODULES` (kernel module -> description),
+  `describe_device(info)` and `checks(device, system, detected)`.
 
 Plugins import only from `laptux.core` and `laptux.backends.generic`, never from another vendor.
 Plugins are only loaded from the installed package directory, which the helper relies on.

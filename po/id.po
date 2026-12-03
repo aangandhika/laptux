@@ -749,10 +749,6 @@ msgstr "Tidak tersedia di perangkat ini."
 msgid "Quick settings"
 msgstr "Pengaturan cepat"
 
-#: laptux/gui/pages.py:178
-msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
-msgstr "Jaga baterai di sekitar 60–80% selama adaptor tercolok. Direkomendasikan kalau charger terpasang seharian."
-
 #: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "Mengisi lebih cepat saat kamu sedang buru-buru."
@@ -796,10 +792,6 @@ msgstr "Saat startup"
 #: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "Terapkan ulang pengaturan baterai setelah restart"
-
-#: laptux/gui/pages.py:293
-msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
-msgstr "Kebanyakan firmware Lenovo sudah mengingatnya; ini hanya pengaman tambahan."
 
 #: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
@@ -1165,10 +1157,6 @@ msgstr "Tanpa baterai"
 msgid "Running from the adapter."
 msgstr "Memakai daya dari adaptor."
 
-#: laptux/summary.py:26
-msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
-msgstr "Mode Konservasi menahan baterai di batasnya. Laptop memakai daya langsung dari adaptor dan baterai sedang beristirahat."
-
 #: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "Tercolok, tidak mengisi"
@@ -1180,14 +1168,6 @@ msgstr "Baterai sudah mencapai batas pengisian. Laptop memakai daya langsung dar
 #: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "Sekitar {time} lagi hingga penuh."
-
-#: laptux/summary.py:36
-msgid "Rapid Charge is on."
-msgstr "Pengisian Cepat aktif."
-
-#: laptux/summary.py:38
-msgid "Charging will stop at the conservation limit."
-msgstr "Pengisian akan berhenti di batas konservasi."
 
 #: laptux/summary.py:41
 msgid "Fully charged"
@@ -1252,26 +1232,17 @@ msgstr "Firmware menolak nilai ini. Mungkin tidak didukung di model ini."
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
 msgstr "Hanya pengaturan yang didukung perangkat keras dan kernel laptopmu yang tersedia, dan beberapa model menerima nilai tambahan (misalnya mode daya Legion). Jalankan “laptux list” untuk melihat persis nilai apa saja yang diterima laptopmu."
 
-msgid "holds the battery at about 60–80% while plugged in"
-msgstr "menahan baterai di sekitar 60–80% selama dicolok"
-
 msgid "faster charging; turns Conservation mode off"
 msgstr "pengisian lebih cepat; mematikan Mode Konservasi"
 
 msgid "for example 80 or 75-80"
 msgstr "misalnya 80 atau 75-80"
 
-msgid "same as Fn+Q (alias: mode)"
-msgstr "sama dengan Fn+Q (alias: mode)"
-
 msgid "auto = off while a mouse is connected"
 msgstr "auto = mati selama mouse tersambung"
 
 msgid "on = muted"
 msgstr "on = dibisukan"
-
-msgid "older IdeaPad models"
-msgstr "model IdeaPad lama"
 
 msgid "applies after a restart"
 msgstr "berlaku setelah restart"
@@ -1357,3 +1328,39 @@ msgstr "tingkat"
 
 msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from your laptop maker's support website."
 msgstr "Dicek lewat fwupd dan LVFS. Kalau modelmu tidak terdaftar di sana, ambil pembaruan BIOS dari situs dukungan produsen laptopmu."
+
+msgid "Long life"
+msgstr "Umur panjang"
+
+msgid "Stops charging below 100% while plugged in; the firmware picks the level. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
+msgstr "Berhenti mengisi sebelum 100% selama tercolok; levelnya ditentukan firmware. Laptop lalu mengambil daya langsung dari adaptor dan baterai hanya beristirahat. Paling cocok kalau charger tersambung seharian."
+
+msgid "Fast charging"
+msgstr "Pengisian cepat"
+
+msgid "Power limits and fan behaviour set by the firmware."
+msgstr "Batas daya dan perilaku kipas yang diatur firmware."
+
+msgid "stops charging below 100% while plugged in"
+msgstr "berhenti mengisi sebelum 100% selama tercolok"
+
+msgid "alias: mode"
+msgstr "alias: mode"
+
+msgid "depends on the laptop"
+msgstr "tergantung laptopnya"
+
+msgid "{mode} is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
+msgstr "{mode} menahan baterai di batasnya. Laptop mengambil daya langsung dari adaptor dan baterai sedang beristirahat."
+
+msgid "{mode} is on."
+msgstr "{mode} aktif."
+
+msgid "Charging will stop at the limit of {mode}."
+msgstr "Pengisian akan berhenti di batas {mode}."
+
+msgid "Most firmware remembers them anyway; this is a safety net."
+msgstr "Sebagian besar firmware tetap mengingatnya; ini hanya pengaman tambahan."
+
+msgid "Stop charging below 100% while plugged in. Recommended if the charger is connected all day."
+msgstr "Berhenti mengisi sebelum 100% selama tercolok. Disarankan kalau charger tersambung seharian."

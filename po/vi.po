@@ -749,10 +749,6 @@ msgstr "Không có trên thiết bị này."
 msgid "Quick settings"
 msgstr "Thiết lập nhanh"
 
-#: laptux/gui/pages.py:178
-msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
-msgstr "Giữ pin ở khoảng 60–80% khi đang cắm điện. Khuyên dùng nếu bạn cắm sạc cả ngày."
-
 #: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "Sạc nhanh hơn khi bạn vội."
@@ -796,10 +792,6 @@ msgstr "Khởi động"
 #: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "Áp dụng lại thiết lập pin sau khi khởi động lại"
-
-#: laptux/gui/pages.py:293
-msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
-msgstr "Phần lớn firmware của Lenovo vẫn tự nhớ; đây chỉ là biện pháp dự phòng."
 
 #: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
@@ -1165,10 +1157,6 @@ msgstr "Không có pin"
 msgid "Running from the adapter."
 msgstr "Đang chạy bằng bộ sạc."
 
-#: laptux/summary.py:26
-msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
-msgstr "Chế độ bảo vệ pin đang giữ pin ở giới hạn. Laptop chạy thẳng bằng bộ sạc và pin đang nghỉ."
-
 #: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "Đang cắm sạc, không sạc"
@@ -1180,14 +1168,6 @@ msgstr "Pin đã đạt giới hạn sạc. Laptop đang chạy thẳng bằng b
 #: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "Khoảng {time} nữa là đầy."
-
-#: laptux/summary.py:36
-msgid "Rapid Charge is on."
-msgstr "Sạc nhanh đang bật."
-
-#: laptux/summary.py:38
-msgid "Charging will stop at the conservation limit."
-msgstr "Việc sạc sẽ dừng ở giới hạn bảo vệ pin."
 
 #: laptux/summary.py:41
 msgid "Fully charged"
@@ -1252,26 +1232,17 @@ msgstr "Firmware đã từ chối giá trị này. Có thể mẫu máy này kh�
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
 msgstr "Chỉ những thiết lập mà phần cứng và kernel của bạn hỗ trợ mới khả dụng, và một số mẫu máy chấp nhận thêm giá trị khác (ví dụ các chế độ nguồn của Legion). Chạy “laptux list” để xem chính xác máy của bạn chấp nhận những gì."
 
-msgid "holds the battery at about 60–80% while plugged in"
-msgstr "giữ pin ở khoảng 60–80% khi cắm sạc"
-
 msgid "faster charging; turns Conservation mode off"
 msgstr "sạc nhanh hơn; tắt Chế độ bảo vệ pin"
 
 msgid "for example 80 or 75-80"
 msgstr "ví dụ 80 hoặc 75-80"
 
-msgid "same as Fn+Q (alias: mode)"
-msgstr "giống Fn+Q (tên khác: mode)"
-
 msgid "auto = off while a mouse is connected"
 msgstr "auto = tắt khi có chuột kết nối"
 
 msgid "on = muted"
 msgstr "on = tắt tiếng"
-
-msgid "older IdeaPad models"
-msgstr "các mẫu IdeaPad cũ"
 
 msgid "applies after a restart"
 msgstr "có hiệu lực sau khi khởi động lại"

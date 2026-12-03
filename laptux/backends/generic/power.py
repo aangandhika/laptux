@@ -1,4 +1,4 @@
-"""Power mode (Fn+Q on IdeaPad/Legion, Vantage's "Intelligent Cooling").
+"""Power mode (the vendor apps' "performance mode" or "intelligent cooling").
 
 Preferred backend is power-profiles-daemon / tuned-ppd over D-Bus: it needs no
 root, persists across reboots by itself and keeps GNOME/KDE in sync. Without
@@ -51,7 +51,7 @@ class _ProfileBase(Feature):
     category = "power"
     kind = CHOICE
     title = N_("Power mode")
-    subtitle = N_("Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models.")
+    subtitle = N_("Power limits and fan behaviour set by the firmware.")
 
     def aliases(self) -> dict[str, str]:
         # Map friendly names onto whatever this backend calls its modes.

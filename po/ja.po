@@ -749,10 +749,6 @@ msgstr "このデバイスでは利用できません。"
 msgid "Quick settings"
 msgstr "クイック設定"
 
-#: laptux/gui/pages.py:178
-msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
-msgstr "電源接続中はバッテリーを約 60～80% に保ちます。一日中充電器をつないでいるならおすすめです。"
-
 #: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "急いでいるときに速く充電します。"
@@ -796,10 +792,6 @@ msgstr "起動時"
 #: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "再起動後にバッテリー設定を再適用"
-
-#: laptux/gui/pages.py:293
-msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
-msgstr "多くの Lenovo ファームウェアは設定を覚えています。これは念のための保険です。"
 
 #: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
@@ -1165,10 +1157,6 @@ msgstr "バッテリーなし"
 msgid "Running from the adapter."
 msgstr "AC アダプターで動作中。"
 
-#: laptux/summary.py:26
-msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
-msgstr "保護モードがバッテリーを上限で保っています。ノート PC は AC アダプターから直接給電され、バッテリーは休んでいます。"
-
 #: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "電源接続中、充電していません"
@@ -1180,14 +1168,6 @@ msgstr "バッテリーが充電上限に達しました。ノート PC は AC �
 #: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "満充電まで約 {time}。"
-
-#: laptux/summary.py:36
-msgid "Rapid Charge is on."
-msgstr "急速充電がオンです。"
-
-#: laptux/summary.py:38
-msgid "Charging will stop at the conservation limit."
-msgstr "保護モードの上限で充電が止まります。"
 
 #: laptux/summary.py:41
 msgid "Fully charged"
@@ -1252,26 +1232,17 @@ msgstr "ファームウェアがこの値を拒否しました。このモデル
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
 msgstr "使えるのは、お使いのハードウェアとカーネルが対応している設定だけです。一部の機種では追加の値も指定できます（例：Legion の電源モード）。お使いの PC で指定できる値は「laptux list」で確認できます。"
 
-msgid "holds the battery at about 60–80% while plugged in"
-msgstr "電源接続中はバッテリーを約 60–80% に保ちます"
-
 msgid "faster charging; turns Conservation mode off"
 msgstr "より速く充電します。保護モードはオフになります"
 
 msgid "for example 80 or 75-80"
 msgstr "80 や 75-80 など"
 
-msgid "same as Fn+Q (alias: mode)"
-msgstr "Fn+Q と同じ（別名：mode）"
-
 msgid "auto = off while a mouse is connected"
 msgstr "auto = マウス接続中はオフ"
 
 msgid "on = muted"
 msgstr "on = ミュート"
-
-msgid "older IdeaPad models"
-msgstr "古い IdeaPad の機種"
 
 msgid "applies after a restart"
 msgstr "再起動後に反映されます"

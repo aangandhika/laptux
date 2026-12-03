@@ -55,7 +55,7 @@ class CliTest(FakeMachineTest):
         text = cli.build_parser().format_help()
         for name in ("status", "battery", "info", "list", "get", "set", "report", "doctor", *cli.SHORTCUTS):
             if name == "mode":  # listed as an alias of `profile`
-                self.assertIn("(alias: mode)", text)
+                self.assertIn("Power mode: alias: mode", text)
             else:
                 self.assertIn(f"\n  {name} ", text)
         self.assertIn("rapid on|off", text)

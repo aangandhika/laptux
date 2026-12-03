@@ -22,12 +22,11 @@ from .power_supply import battery_dirs
 CHARGE_MODE_TEXT = {
     "standard": (N_("Standard"), N_("Charges the battery to 100%.")),
     "conservation": (
-        N_("Conservation mode"),
-        N_("Stops charging at about 60–80% (depends on the model) while plugged in. "
-           "The laptop then runs straight from the adapter and the battery only rests. "
-           "Best if you keep the charger connected all day."),
+        N_("Long life"),
+        N_("Stops charging below 100% while plugged in; the firmware picks the level. The laptop then runs "
+           "straight from the adapter and the battery only rests. Best if you keep the charger connected all day."),
     ),
-    "rapid": (N_("Rapid Charge"), N_("Charges faster with higher power. More heat; use it only when you need it.")),
+    "rapid": (N_("Fast charging"), N_("Charges faster with higher power. More heat; use it only when you need it.")),
     "adaptive": (N_("Adaptive"), N_("Firmware decides how to charge based on your usage.")),
     "custom": (N_("Custom"), N_("Uses the start/stop thresholds below.")),
     "trickle": (N_("Trickle"), N_("Very slow charging.")),

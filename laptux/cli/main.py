@@ -41,17 +41,17 @@ SHORTCUTS = {
 # What `laptux --help` shows for each shortcut: (command, values, title, note).
 # Values are the common ones; some models accept more (`laptux list` shows them).
 SHORTCUT_HELP = [
-    ("conservation", "on|off", N_("Conservation mode"), N_("holds the battery at about 60–80% while plugged in")),
+    ("conservation", "on|off", N_("Conservation mode"), N_("stops charging below 100% while plugged in")),
     ("rapid", "on|off", N_("Rapid Charge"), N_("faster charging; turns Conservation mode off")),
     ("threshold", "STOP|START-STOP", N_("Charge thresholds"), N_("for example 80 or 75-80")),
-    ("profile", "quiet|balanced|performance", N_("Power mode"), N_("same as Fn+Q (alias: mode)")),
+    ("profile", "quiet|balanced|performance", N_("Power mode"), N_("alias: mode")),
     ("fnlock", "on|off", N_("Fn Lock"), None),
     ("usb", "on|off", N_("Always-on USB"), None),
     ("kbd", "off|low|high|0-N", N_("Keyboard backlight"), None),
     ("touchpad", "on|off|auto", N_("Touchpad"), N_("auto = off while a mouse is connected")),
     ("camera", "on|off", N_("Camera"), None),
     ("mic", "on|off", N_("Mute microphone"), N_("on = muted")),
-    ("fan", "silent|standard|dust|cooling", N_("Fan mode"), N_("older IdeaPad models")),
+    ("fan", "silent|standard|dust|cooling", N_("Fan mode"), N_("depends on the laptop")),
     ("gpu", "hybrid|nvidia|integrated", N_("GPU mode"), N_("applies after a restart")),
 ]
 # Settings without a shortcut, changed with `laptux set ID VALUE`.
@@ -149,7 +149,8 @@ def cmd_status(args, style: Style) -> int:
     charge = next((f for f in detected if f.id == "battery.charge_mode"), None)
     mode = _value(charge) if charge else None
     for bat in batteries():
-        headline, detail = battery_state(bat, ac_online(), mode)
+        headline, detail = battery_state(bat, ac_online(), mode,
+                                         registry.choice_label(charge, mode, "") if mode else None)
         parts = [style.bold(f"{bat.capacity}%") if bat.capacity is not None else "?", headline]
         if bat.health_percent is not None:
             parts.append(_("health {pct:.0f}% ({rating})").format(pct=bat.health_percent, rating=health_label(bat)))
@@ -337,7 +338,7 @@ def cmd_shortcut(args, style: Style) -> int:
             print(style.red(_("Expected on or off, got “{value}”.").format(value=raw)), file=sys.stderr)
             return 3
         mode = mapping["on"]
-        name = _(CHARGE_MODE_TEXT[mode][0])
+        name = _(registry.choice_label(feature, mode, CHARGE_MODE_TEXT[mode][0]))
         if word == "off" and _value(feature) != mode:
             # Only leave this mode; never switch off the *other* one
             # (`rapid off` must not turn Conservation mode off).

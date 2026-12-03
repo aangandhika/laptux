@@ -749,10 +749,6 @@ msgstr "এই ডিভাইসে উপলব্ধ নয়।"
 msgid "Quick settings"
 msgstr "দ্রুত সেটিংস"
 
-#: laptux/gui/pages.py:178
-msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
-msgstr "প্লাগ লাগানো থাকলে ব্যাটারি প্রায় 60–80%-এ রাখে। সারাদিন চার্জার লাগানো থাকলে প্রস্তাবিত।"
-
 #: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "তাড়া থাকলে দ্রুত চার্জ করুন।"
@@ -796,10 +792,6 @@ msgstr "স্টার্টআপ"
 #: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "রিস্টার্টের পর ব্যাটারি সেটিংস আবার প্রয়োগ করুন"
-
-#: laptux/gui/pages.py:293
-msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
-msgstr "বেশিরভাগ Lenovo ফার্মওয়্যার এগুলো এমনিতেই মনে রাখে; এটি শুধু বাড়তি সুরক্ষা।"
 
 #: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
@@ -1165,10 +1157,6 @@ msgstr "ব্যাটারি নেই"
 msgid "Running from the adapter."
 msgstr "অ্যাডাপ্টার থেকে চলছে।"
 
-#: laptux/summary.py:26
-msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
-msgstr "সংরক্ষণ মোড ব্যাটারিকে সীমায় ধরে রেখেছে। ল্যাপটপ সরাসরি অ্যাডাপ্টার থেকে চলছে আর ব্যাটারি বিশ্রাম নিচ্ছে।"
-
 #: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "প্লাগ লাগানো, চার্জ হচ্ছে না"
@@ -1180,14 +1168,6 @@ msgstr "ব্যাটারি চার্জের সীমায় পৌ
 #: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "প্রায় {time}-এ পূর্ণ হবে।"
-
-#: laptux/summary.py:36
-msgid "Rapid Charge is on."
-msgstr "র‍্যাপিড চার্জ চালু আছে।"
-
-#: laptux/summary.py:38
-msgid "Charging will stop at the conservation limit."
-msgstr "সংরক্ষণ সীমায় চার্জিং থেমে যাবে।"
 
 #: laptux/summary.py:41
 msgid "Fully charged"
@@ -1252,26 +1232,17 @@ msgstr "ফার্মওয়্যার এই মান প্রত্য
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
 msgstr "শুধু সেই সেটিংগুলোই পাওয়া যায় যেগুলো আপনার হার্ডওয়্যার ও কার্নেল সমর্থন করে, আর কিছু মডেল বাড়তি মানও গ্রহণ করে (যেমন Legion-এর পাওয়ার মোড)। আপনার ল্যাপটপ ঠিক কী গ্রহণ করে তা দেখতে “laptux list” চালান।"
 
-msgid "holds the battery at about 60–80% while plugged in"
-msgstr "প্লাগ লাগানো থাকলে ব্যাটারি প্রায় 60–80%-এ ধরে রাখে"
-
 msgid "faster charging; turns Conservation mode off"
 msgstr "দ্রুত চার্জিং; সংরক্ষণ মোড বন্ধ করে দেয়"
 
 msgid "for example 80 or 75-80"
 msgstr "যেমন 80 বা 75-80"
 
-msgid "same as Fn+Q (alias: mode)"
-msgstr "Fn+Q-এর মতোই (বিকল্প নাম: mode)"
-
 msgid "auto = off while a mouse is connected"
 msgstr "auto = মাউস যুক্ত থাকলে বন্ধ"
 
 msgid "on = muted"
 msgstr "on = মিউট"
-
-msgid "older IdeaPad models"
-msgstr "পুরোনো IdeaPad মডেল"
 
 msgid "applies after a restart"
 msgstr "রিস্টার্টের পরে কার্যকর হয়"

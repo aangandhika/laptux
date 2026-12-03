@@ -749,10 +749,6 @@ msgstr "이 장치에서는 사용할 수 없습니다."
 msgid "Quick settings"
 msgstr "빠른 설정"
 
-#: laptux/gui/pages.py:178
-msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
-msgstr "전원이 연결된 동안 배터리를 약 60–80%로 유지합니다. 하루 종일 충전기를 꽂아 둔다면 권장합니다."
-
 #: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "급할 때 더 빨리 충전합니다."
@@ -796,10 +792,6 @@ msgstr "시작"
 #: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "재시작 후 배터리 설정 다시 적용"
-
-#: laptux/gui/pages.py:293
-msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
-msgstr "대부분의 Lenovo 펌웨어는 설정을 기억하지만, 만일을 위한 안전장치입니다."
 
 #: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
@@ -1165,10 +1157,6 @@ msgstr "배터리 없음"
 msgid "Running from the adapter."
 msgstr "어댑터 전원으로 작동 중."
 
-#: laptux/summary.py:26
-msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
-msgstr "배터리 보호 모드가 배터리를 한도에서 유지하고 있습니다. 노트북은 어댑터에서 바로 전원을 받고 배터리는 쉬고 있습니다."
-
 #: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "전원 연결됨, 충전 안 함"
@@ -1180,14 +1168,6 @@ msgstr "배터리가 충전 한도에 도달했습니다. 노트북은 어댑터
 #: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "약 {time} 후 완충."
-
-#: laptux/summary.py:36
-msgid "Rapid Charge is on."
-msgstr "고속 충전이 켜져 있습니다."
-
-#: laptux/summary.py:38
-msgid "Charging will stop at the conservation limit."
-msgstr "보호 모드 한도에서 충전이 멈춥니다."
 
 #: laptux/summary.py:41
 msgid "Fully charged"
@@ -1252,26 +1232,17 @@ msgstr "펌웨어가 이 값을 거부했습니다. 이 모델에서 지원하�
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
 msgstr "하드웨어와 커널이 지원하는 설정만 사용할 수 있으며, 일부 모델은 추가 값도 받습니다(예: Legion의 전원 모드). 사용 중인 노트북에서 정확히 어떤 값을 쓸 수 있는지 보려면 “laptux list”를 실행하세요."
 
-msgid "holds the battery at about 60–80% while plugged in"
-msgstr "전원이 연결된 동안 배터리를 약 60–80%로 유지합니다"
-
 msgid "faster charging; turns Conservation mode off"
 msgstr "더 빠른 충전; 배터리 보호 모드를 끕니다"
 
 msgid "for example 80 or 75-80"
 msgstr "예: 80 또는 75-80"
 
-msgid "same as Fn+Q (alias: mode)"
-msgstr "Fn+Q와 같음(별칭: mode)"
-
 msgid "auto = off while a mouse is connected"
 msgstr "auto = 마우스가 연결된 동안 꺼짐"
 
 msgid "on = muted"
 msgstr "on = 음소거"
-
-msgid "older IdeaPad models"
-msgstr "구형 IdeaPad 모델"
 
 msgid "applies after a restart"
 msgstr "다시 시작한 후 적용됨"
