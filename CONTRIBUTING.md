@@ -157,7 +157,7 @@ Examples: `feat(battery): support charge_types on Dell laptops`, `fix(tray): reb
 4. **Make CI green.** Unit tests, translation check, lint, type check, GUI smoke test and the package build must pass.
 5. **Update the docs.** Change the README, `docs/` and `CHANGELOG.md` (under *Unreleased*) when behaviour changes.
 6. **Review.** A maintainer will review, usually within a week. Please respond to the comments, and push follow-up commits rather than force-pushing during review.
-7. **Merge.** PRs are squash-merged, so the PR title should be a good Conventional Commit message.
+7. **Merge.** PRs are squash-merged, so the PR title should be a good Conventional Commit message. Maintainer PRs made of small Conventional Commits that each pass the tests are rebase-merged instead.
 
 New user-visible strings must be translated into Indonesian in the same PR; CI fails otherwise. Other languages don't need to be done in the same PR. CI reports their coverage, and maintainers or translators complete every language before a release.
 

@@ -1,6 +1,6 @@
 # Laptux — Spesifikasi Proyek
 
-Disusun: 3 Desember 2026 · Pemelihara: aangandhika (GitHub) · Dokumen ini adalah sumber kebenaran tertinggi untuk proyek.
+Disusun: 3 Desember 2026, diperbarui 3 Desember 2026 setelah Fase 0 · Pemelihara: aangandhika (GitHub) · Dokumen ini adalah sumber kebenaran tertinggi untuk proyek.
 
 Kata kunci mengikuti gaya RFC 2119: **HARUS** = wajib, **SEBAIKNYA** = dianjurkan, **BOLEH** = opsional.
 
@@ -33,7 +33,7 @@ Laptux adalah control center open source (GPL-3.0-or-later) untuk laptop di Linu
 ## 4. Profil proyek
 
 - **Platform target:** Linux desktop x86_64 dengan systemd dan polkit.
-- **Distro yang didukung:** sama seperti repo saat ini (Ubuntu 24.04+, Debian 13+, Fedora 39+, openSUSE Tumbleweed, Arch, dan turunannya seperti Linux Mint, Pop!_OS, AnduinOS, CachyOS, EndeavourOS, Manjaro).
+- **Distro yang didukung:** sama seperti repo saat ini (Ubuntu 24.04+, Debian 13+, Fedora versi yang masih didukung, openSUSE Tumbleweed, Arch, dan turunannya seperti Linux Mint, Pop!_OS, AnduinOS, CachyOS, EndeavourOS, Manjaro).
 - **Hardware uji milik pemelihara:** laptop MSI (tipe persis dicatat di Fase 0) dan Lenovo IdeaPad Gaming 3. Keduanya akan dipasangi AnduinOS 2.0 LTS (basis Ubuntu 26.04 LTS, kernel 7.0, GNOME 50).
 - **Pemelihara:** satu orang, menguasai Python. Kontributor komunitas diharapkan.
 - **Umur proyek:** jangka panjang. Jumlah vendor bertambah bertahap.
@@ -62,7 +62,7 @@ Proyek ini aplikasi Linux, tetapi pemelihara bekerja dari Windows. Pembagiannya:
 
 | Lapisan | Pilihan | Versi | Alasan singkat |
 |---|---|---|---|
-| Bahasa | Python | minimum **3.11**, diverifikasi di Fase 0 | Dikuasai pemelihara dan kodenya sudah ada; 3.11 menyediakan `tomllib` untuk data perangkat |
+| Bahasa | Python | minimum **3.11** (Fase 0: distro target paling tua memakai 3.12); CI menguji 3.11 sampai 3.15 | Dikuasai pemelihara dan kodenya sudah ada; 3.11 menyediakan `tomllib` untuk data perangkat |
 | GUI | GTK 4 + libadwaita via PyGObject | minimum mengikuti repo saat ini (libadwaita ≥ 1.4) | Native GNOME/AnduinOS, sudah dipakai |
 | CLI | `laptux`, hanya stdlib Python | — | Bisa dipakai tanpa GUI dan di server tanpa layar |
 | Hak akses | pkexec + polkit + helper root | — | Pola yang sudah ada, tanpa daemon root |
@@ -103,7 +103,8 @@ Aturan rename:
 - Setelah Fase 1, `grep -rniE "lenovo[-_ ]?control|lenovoctl" .` hanya boleh menemukan CHANGELOG, kalimat "sebelumnya bernama lenovo-control" di README dan README.id.md, serta baris `Provides`/`Replaces`/`Conflicts` di file packaging.
 - Ikon atau logo yang memakai unsur merek Lenovo HARUS diganti dengan ikon netral. Logo vendor tidak boleh dipakai di aplikasi.
 - Repo baru bernama `lenovo-control` TIDAK BOLEH dibuat di akun ini, karena redirect dari nama lama akan berhenti bekerja.
-- Ikon baru HARUS desain orisinal. Boleh bertema pinguin, tetapi tidak menyalin gambar Tux maupun logo vendor.
+- Ikon baru HARUS desain orisinal. Boleh bertema pinguin, tetapi tidak menyalin gambar Tux maupun logo vendor. Di Fase 1 agent membuat 3 opsi SVG, menunjukkannya ke pemelihara, lalu memakai opsi yang dipilih.
+- Screenshot di README, README.id.md, dan metainfo dibuat ulang di Fase 5, bukan di Fase 1, karena UI masih berubah di Fase 2–4. Sampai saat itu screenshot lama tetap dipakai.
 - Per 3 Desember 2026 belum ada repo GitHub bernama persis `laptux`, dan nama `laptux` masih kosong di PyPI. Fase 0 HARUS mengecek AUR, Debian/Ubuntu, dan Fedora. Bila ada paket distro bernama `laptux`, agent berhenti dan bertanya ke pemelihara.
 
 ## 8. Arsitektur dan struktur repo
@@ -154,7 +155,8 @@ Setiap definisi fitur memuat: `id`, tipe nilai (`enum`, `bool`, `int` dengan ren
 
 ### Tier dan tingkat dukungan
 - `tier = "stable"`: memakai interface kernel mainline. Tampil secara default.
-- `tier = "experimental"`: memakai modul out-of-tree. Hanya tampil bila pengguna menyalakan "Fitur eksperimental" di Preferensi.
+- `tier = "experimental"`: memakai atribut khusus modul out-of-tree. Hanya tampil bila pengguna menyalakan "Fitur eksperimental" di Preferensi.
+- Tier ditentukan oleh interface yang dipakai aplikasi, bukan oleh asal driver-nya. Atribut standar kernel (misalnya `charge_control_*_threshold` di `power_supply`) tetap `stable` walaupun yang menyediakannya modul out-of-tree. Atribut yang hanya ada di modul out-of-tree (misalnya `/sys/devices/platform/msi-ec/*`) selalu `experimental`.
 - `support = "verified"`: sudah diuji di hardware asli dan tercatat di `docs/hardware/`. Selain itu `support = "unverified"`. Vendor atau model TIDAK BOLEH ditandai `verified` hanya berdasarkan fixture.
 
 ### Kontrak plugin vendor
@@ -193,8 +195,8 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 
 ### 11.3 MSI
 - Pencocokan DMI: `sys_vendor` = `Micro-Star International Co., Ltd.` (string ini diverifikasi di Fase 0).
-- Driver msi-ec **tidak** mengenali model lewat DMI, melainkan lewat versi firmware embedded controller (EC). Daftar firmware yang didukung ada di discussion #277 repo BeardOverflow/msi-ec dan di file `msi-ec.c`.
-- **Stable:** batas pengisian baterai lewat backend generic `power_supply`. Kernel mainline ≥ 6.4 sudah memuat bagian msi-ec ini.
+- Driver msi-ec **tidak** mengenali model lewat DMI, melainkan lewat versi firmware embedded controller (EC). Daftar firmware yang didukung ada di discussion #277 repo BeardOverflow/msi-ec (kini dialihkan ke MControlSuite/msi-ec) dan di file `msi-ec.c`.
+- **Stable:** batas pengisian baterai lewat backend generic `power_supply`. Kernel mainline ≥ 6.4 sudah memuat bagian msi-ec ini. Fitur ini tetap `stable` walaupun atributnya disediakan msi-ec versi DKMS (§9).
 - **Experimental:** hanya bila atributnya ada di `/sys/devices/platform/msi-ec/` (yang menandakan versi DKMS) **dan** fitur eksperimental dinyalakan:
   - `shift_mode` → `power.profile`
   - `fan_mode` → `fan.mode`
@@ -205,6 +207,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
   - Pilihan nilai HARUS dibaca dari atribut daftar pilihan bila driver menyediakannya. Bila tidak, pakai daftar di dokumentasi msi-ec yang diverifikasi saat implementasi.
 - Bila laptop terdeteksi MSI tetapi `/sys/devices/platform/msi-ec` tidak ada, tampilkan kartu info: driver belum dimuat atau firmware EC belum didukung, dengan tautan ke `docs/vendors/msi.md`. Dokumen itu menjelaskan beda mainline dan DKMS, cara mengecek firmware EC, dan tautan daftar dukungan. Aplikasi TIDAK memasang DKMS.
 - Bila MControlCenter terpasang, tampilkan peringatan bahwa kedua aplikasi menulis atribut yang sama.
+- **Katana GF66 12UE** (laptop uji pemelihara, board MS-1583) kemungkinan memakai EC `1583EMS1.111`, yang tidak dikenali msi-ec mainline. Model ini butuh msi-ec versi DKMS, bahkan untuk batas pengisian baterai. `docs/vendors/msi.md` dan `docs/hardware/msi.md` HARUS mencatat ini, beserta tautan upstream dan cara mengecek `fw_version`. Status model ini `unverified` sampai dites di AnduinOS. Aplikasi tetap tidak memasang DKMS.
 
 ### 11.4 CLI `laptux`
 - `laptux --help` dan `laptux --version` HARUS berjalan tanpa memuat GTK, karena CLI dipakai juga di sistem tanpa layar. GUI dijalankan lewat perintah terpisah `laptux-gui`.
@@ -249,6 +252,10 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 - **Pendekatan layout:** desktop-first adaptif dengan breakpoint libadwaita, karena aplikasi dipakai di laptop. Lebar jendela minimum 360 px tetap bisa dipakai.
 - **Gaya:** GNOME HIG dan widget libadwaita. Tidak ada komponen buatan sendiri bila libadwaita punya padanannya.
 - **Bahasa:** string sumber dalam bahasa Inggris. Terjemahan bahasa Indonesia HARUS ada untuk setiap string baru. Bahasa lain yang sudah ada memakai fallback bahasa Inggris sampai diterjemahkan.
+- **Gerbang terjemahan:**
+  - Gerbang merge (CI): bahasa Inggris (bahasa sumber) dan Indonesia HARUS lengkap. CI gagal bila ada string Indonesia yang kurang.
+  - 15 bahasa lain hanya mendapat laporan coverage yang tidak memblokir CI.
+  - Gerbang rilis: semua bahasa dilengkapi sekaligus menjelang rilis (`make check-release`, dicek lagi oleh workflow rilis).
 - **Contoh pesan error:** "Couldn't change Power mode: the driver rejected 'performance' (Invalid argument)." / "Gagal mengubah Mode daya: driver menolak 'performance' (Invalid argument)."
 - **Peringatan eksperimental:** "These features use a driver that isn't part of the official kernel. They may be unstable on some models. Turn them on only if you understand the risk."
 - **Disclaimer wajib** (dialog About dan README): "Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their respective owners."
@@ -265,7 +272,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 - Fixture v1: Lenovo IdeaPad, Lenovo ThinkPad, Lenovo Legion (dari data mode demo yang ada), MSI mainline, MSI DKMS, dan satu laptop "generic-only" (hanya `platform_profile`, `charge_control_end_threshold`, `kbd_backlight`).
 - Fixture sintetis HARUS ditandai `synthetic = true` di `manifest.toml`. Setelah AnduinOS terpasang, fixture asli dari kedua laptop pemelihara ditambahkan lewat `laptux report --capture`.
 - Checklist uji manual di `docs/testing/manual-checklist.md` untuk kedua laptop di AnduinOS 2.0.
-- CI pada setiap push dan PR: lint, mypy, test, build `.deb` di container Ubuntu 26.04, tes install dan uninstall `.deb` di container yang sama, cek bahwa tidak ada file teks ber-line-ending CRLF, dan cek bahwa file di `bin/` serta helper ber-mode `100755` di git.
+- CI pada setiap push dan PR: lint, mypy, test di Python 3.11 sampai 3.15, cek terjemahan sesuai §14, build `.deb` di container Ubuntu 26.04, tes install dan uninstall `.deb` di container yang sama, cek bahwa tidak ada file teks ber-line-ending CRLF, dan cek bahwa file di `bin/` serta helper ber-mode `100755` di git.
 
 ## 16. Keputusan arsitektur
 
@@ -274,7 +281,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 - **Helper pkexec + unit restore, tanpa daemon sistem di v1.** Alasan: permukaan serangan dan proses latar tetap kecil. Ditolak: daemon root permanen. Keputusan ini ditinjau ulang bila fan curve software masuk roadmap (PK-X03).
 - **Disusun per kemampuan: backend generic + plugin vendor.** Ditolak: aplikasi terpisah per merek, karena kode duplikat dan perawatan berlipat.
 - **Data perangkat TOML per vendor.** Ditolak: hardcode di Python, karena kontributor harus menulis kode. Ditolak juga satu file global, karena memicu konflik saat worktree paralel.
-- **Fitur dari modul out-of-tree hanya tier eksperimental, dan aplikasi tidak memasang modul kernel.** Ditolak: installer DKMS bawaan, karena berisiko dengan Secure Boot dan pembaruan kernel, dan menambah beban dukungan.
+- **Fitur yang memakai atribut khusus modul out-of-tree hanya tier eksperimental, dan aplikasi tidak memasang modul kernel.** Atribut standar kernel tetap stable walaupun disediakan modul out-of-tree (§9). Ditolak: installer DKMS bawaan, karena berisiko dengan Secure Boot dan pembaruan kernel, dan menambah beban dukungan.
 - **Tanpa Flatpak di v1.** Alasan: helper root, polkit, dan unit systemd harus dipasang di host.
 - **ASUS (roadmap): backend D-Bus ke asusd dan supergfxd bila terpasang.** Ditolak: menulis sysfs ASUS sendiri ketika asusd aktif, karena dua program akan berebut menulis atribut yang sama.
 
@@ -284,7 +291,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 1. Menjelang reset kuota mingguan, pemelihara mengecek sisa kuota (perintah `/usage` di Claude Code atau tampilan usage di Orca).
 2. Pemelihara memilih paket sesuai sisa kuota. Ukuran: **S** ≈ satu sesi, **M** ≈ 2–3 sesi, **L** > 3 sesi.
 3. Satu paket = satu worktree Orca = satu branch `pk/<id-huruf-kecil>-<slug>`. Pemelihara menjalankan `/lanjut-paket <ID>`. Paket vendor yang berbeda BOLEH berjalan paralel di worktree terpisah, karena plugin vendor terisolasi (§8). Saat paralel, ID paket HARUS ditulis eksplisit.
-4. Agent membuat commit kecil setiap kali sebuah langkah lulus test, mencentang langkah di file paket, push, dan membuka draft PR.
+4. Agent membuat commit kecil setiap kali sebuah langkah lulus test, mencentang langkah di file paket, push, dan membuka draft PR. Setelah paket selesai dan semua check CI lulus, agent menandai PR ready lalu merge sendiri (§19).
 5. Bila kuota hampir habis, pemelihara menjalankan `/simpan-progres`. Agent mencatat status, langkah berikutnya, dan cara verifikasi, lalu commit dan push.
 6. Sesi berikutnya, kapan pun itu, melanjutkan dari bagian Log di file paket.
 
@@ -327,9 +334,11 @@ Aturan paket vendor tanpa hardware:
 ## 19. Alur git
 
 - `main` selalu siap rilis.
-- Satu branch dan satu PR per fase v1: `chore/agent-kit`, `refactor/f1-rename`, `refactor/f2-core`, `refactor/f3-lenovo-plugin`, `feat/f4-msi`, `docs/f5-roadmap`.
+- Satu branch dan satu PR per fase v1: `chore/agent-kit`, `chore/f0-followups`, `refactor/f1-rename`, `refactor/f2-core`, `refactor/f3-lenovo-plugin`, `feat/f4-msi`, `docs/f5-roadmap`.
 - Commit memakai Conventional Commits dalam bahasa Inggris. Commit kecil, dan setiap commit lulus test.
-- Agent push branch dan membuka PR lewat `gh`. Pemelihara yang mereview dan merge. Agent TIDAK BOLEH merge ke `main`, force-push ke `main`, atau menghapus branch orang lain.
+- Agent push branch dan membuka PR lewat `gh`. Setelah semua check CI di commit head PR lulus, agent BOLEH merge PR-nya sendiri ke `main` dengan rebase merge (`gh pr merge --rebase --delete-branch --match-head-commit <sha>`). Ini izin tetap dari pemelihara sejak 3 Desember 2026.
+- Checkpoint yang butuh pemelihara tetap berlaku: pilihan ikon, jawaban "ya" untuk rename repo, dan persetujuan sebelum fase v1 berikutnya.
+- Agent TIDAK BOLEH force-push ke `main` atau menghapus branch orang lain.
 - Rename repo GitHub (`gh repo rename laptux`) HANYA dilakukan setelah pemelihara menjawab "ya" secara eksplisit di sesi itu. Setelah itu: `git remote set-url origin https://github.com/aangandhika/laptux.git`.
 - Git for Windows dengan `core.autocrlf=false` di repo ini. File executable baru ditandai dengan `git add --chmod=+x`.
 - Tag rilis dibuat oleh pemelihara.
@@ -367,16 +376,16 @@ Aturan paket vendor tanpa hardware:
 ## 22. Asumsi dan pertanyaan terbuka
 
 - **Asumsi:** belum ada pengguna lenovo-control, sehingga tidak perlu migrasi konfigurasi.
-- **Asumsi:** semua distro target sudah memakai Python ≥ 3.11. Fase 0 memverifikasi ini. Bila ada yang di bawah 3.11, agent berhenti dan bertanya.
+- **Terverifikasi di Fase 0:** semua distro target memakai Python ≥ 3.11. Yang paling tua 3.12.3 (Ubuntu 24.04 dan turunannya). Lihat `docs/AUDIT.md` §9.
 - **Asumsi:** Windows PowerShell 5.1 bawaan Windows cukup untuk `tools/wsl.ps1`, tanpa PowerShell 7.
 - **Asumsi:** test di `/mnt/c` lebih lambat daripada di filesystem WSL, tetapi masih wajar untuk ukuran proyek ini. Bila suite test melebihi 60 detik, agent melaporkannya ke pemelihara.
-- **Terbuka:** tipe persis laptop MSI dan apakah firmware EC-nya didukung msi-ec. Fase 0 mencatat model dari Windows; versi firmware EC baru bisa dicek setelah AnduinOS terpasang.
-- **Terbuka:** apakah `laptux` bentrok dengan paket di AUR atau repo distro (dicek di Fase 0).
+- **Sebagian terjawab di Fase 0:** laptop MSI adalah Katana GF66 12UE (lihat §11.3). Versi firmware EC baru bisa dipastikan setelah AnduinOS terpasang.
+- **Terjawab di Fase 0:** tidak ada paket `laptux` di AUR, Arch, Debian, Ubuntu, Fedora, PyPI, Flathub, maupun Snap (`docs/AUDIT.md` §12).
 - **Terbuka:** nomor versi rilis berikutnya. Fase 0 membaca versi sekarang; usulan default: naik satu versi minor.
 
 ## 23. Cara kerja
 
-Laporkan ke pemelihara dalam bahasa Indonesia. Sebelum menulis kode di setiap fase, jelaskan rencana singkat dan asumsinya. Setelah setiap fase: lint, typecheck, dan test HARUS lulus; perbarui `docs/HANDOFF.md`; push branch; buka PR; ringkas apa yang selesai dan apa yang belum; lalu **berhenti dan tunggu persetujuan** sebelum fase berikutnya.
+Laporkan ke pemelihara dalam bahasa Indonesia. Sebelum menulis kode di setiap fase, jelaskan rencana singkat dan asumsinya. Setelah setiap fase: lint, typecheck, dan test HARUS lulus; perbarui `docs/HANDOFF.md`; push branch; buka PR; merge setelah CI lulus (§19); ringkas apa yang selesai dan apa yang belum; lalu **berhenti dan tunggu persetujuan** sebelum fase berikutnya.
 
 **Fase 0 — Persiapan dan audit (tidak mengubah kode aplikasi)**
 
@@ -392,10 +401,18 @@ Fase 0 BOLEH mengubah tooling pengembangan (`.gitattributes`, `tools/wsl.ps1`, t
 8. Tulis `docs/AUDIT.md`: semua identitas yang mengandung "lenovo" beserta lokasinya, daftar fitur dan pemetaannya ke ID fitur (§9), backend dan driver setiap fitur, target `make`, versi minimum dependensi, struktur test, workflow CI, versi sekarang, dan risiko.
 9. **Checkpoint:** laporkan ringkasan, lalu tunggu persetujuan.
 
+**Tindak lanjut Fase 0 (`chore/f0-followups`)**
+1. Catat keputusan pemelihara 3 Desember 2026 di SPEC: tier menurut interface, gerbang terjemahan, Python 3.11, ikon, screenshot, dan izin merge.
+2. Perbaiki 8 error mypy tanpa mengubah perilaku, lalu jadikan mypy wajib di CI.
+3. Terapkan gerbang terjemahan §14.
+4. Naikkan minimum Python ke 3.11 dengan matrix CI 3.11–3.15.
+
 **Fase 1 — Rename (`refactor/f1-rename`)**
 1. Ganti semua identitas sesuai §7 dalam satu PR, beserta packaging, CHANGELOG, README, README.id.md, dan kenaikan versi.
-2. Pastikan test baseline tetap lulus dan pengecekan `grep` di §7 bersih.
-3. **Checkpoint:** minta jawaban "ya" dari pemelihara untuk `gh repo rename laptux`. Setelah dijawab, rename, perbarui remote, verifikasi redirect, dan perbarui deskripsi serta topics repo.
+2. Ikon baru: buat 3 opsi SVG orisinal (§7), tunjukkan ke pemelihara, tunggu pilihannya, lalu pakai opsi yang dipilih.
+3. Perbaiki direktori root paket `.deb` yang ber-mode 0700 (`build-deb.sh` membuat staging dengan `mktemp -d`).
+4. Pastikan test baseline tetap lulus dan pengecekan `grep` di §7 bersih.
+5. **Checkpoint:** minta jawaban "ya" dari pemelihara untuk `gh repo rename laptux`. Setelah dijawab, rename, perbarui remote, verifikasi redirect, dan perbarui deskripsi serta topics repo.
 
 **Fase 2 — Inti dan backend generic (`refactor/f2-core`)**
 1. `SysfsRoot`, model fitur, registry (vendor lalu generic), `write_manifest`, dan helper baru sesuai §10.
@@ -414,4 +431,5 @@ Fase 0 BOLEH mengubah tooling pengembangan (`.gitattributes`, `tools/wsl.ps1`, t
 1. `vendors/_template/`, CONTRIBUTING "Adding a vendor", tabel dukungan di README, issue form, dan `docs/testing/manual-checklist.md`.
 2. `docs/roadmap/README.md` dan semua file paket di §17.
 3. Uji `/lanjut-paket` tanpa argumen.
-4. Ringkasan akhir v1 dan daftar yang perlu diuji pemelihara di hardware asli.
+4. Buat ulang screenshot README, README.id.md, dan metainfo (§7).
+5. Ringkasan akhir v1 dan daftar yang perlu diuji pemelihara di hardware asli.

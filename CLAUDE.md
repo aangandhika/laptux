@@ -47,14 +47,15 @@ On Windows prefix each with `powershell -NoProfile -ExecutionPolicy Bypass -File
 - All sysfs access goes through `SysfsRoot`.
 - Privileged helper: the caller passes a feature ID and a value only, never a path. The helper resolves paths from manifests, keeps them inside `/sys`, validates values against hardware-reported choices, runs Python with `-I`, ignores environment variables and never uses `shell=True`.
 - Never: raw EC writes, `acpi_call`, MSR/undervolt, loading or building kernel modules, telemetry.
-- Features from out-of-tree drivers are `tier = "experimental"` and stay hidden until the user enables experimental features.
+- Tier follows the interface, not the driver. Attributes that exist only in an out-of-tree driver (e.g. `/sys/devices/platform/msi-ec/*`) are `tier = "experimental"` and stay hidden until the user enables experimental features. Standard attributes such as `power_supply` thresholds stay `stable` even when an out-of-tree module provides them.
 - Never mark a vendor or model `verified` without a real-hardware report in `docs/hardware/`. Synthetic fixtures carry `synthetic = true`.
 - Fixtures and reports must never contain serial numbers, UUIDs or MAC addresses.
 - Check PyGObject, GTK 4, libadwaita and kernel interface details with Context7 or the kernel docs before relying on them. Do not write APIs from memory.
 
 ## Git
 - One branch per phase or package. Conventional Commits. Small commits, each with passing tests.
-- Push and open PRs with `gh`. Never merge to `main`, never force-push `main`.
+- Push and open PRs with `gh`. Once every check on the PR's head commit has passed, merge your own PR: `gh pr merge <n> --rebase --delete-branch --match-head-commit <sha>` (the maintainer's standing permission, SPEC §19). Never force-push `main`.
+- Still stop for the maintainer at the icon choice, before `gh repo rename` (explicit "yes"), and before starting the next v1 phase.
 - Never rename or delete a GitHub repository without the user's explicit "yes" in the current session. Never create a repository named `lenovo-control`.
 
 ## Done means
