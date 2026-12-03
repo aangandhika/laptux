@@ -46,7 +46,9 @@ def glob(pattern: str) -> list[str]:
 
 
 def exists(real_path: str | None) -> bool:
-    return bool(real_path) and os.path.exists(real_path)
+    if not real_path:
+        return False
+    return os.path.exists(real_path)
 
 
 def read(real_path: str | None, default: str | None = None) -> str | None:
@@ -106,7 +108,14 @@ def _emulate_write(real_path: str, value: str) -> str:
     return value
 
 
-def write(real_path: str, value) -> None:
+def _gone() -> SysfsError:
+    return SysfsError(_("This setting is no longer available (driver unloaded?)."))
+
+
+def write(real_path: str | None, value) -> None:
+    # Features look their attribute up again on every write; None means it vanished.
+    if not real_path:
+        raise _gone()
     text = str(value)
     if is_fake():
         text = _emulate_write(real_path, text)
@@ -119,5 +128,5 @@ def write(real_path: str, value) -> None:
         if exc.errno in (errno.EINVAL, errno.EOPNOTSUPP, errno.ENOTSUP):
             raise _rejected() from exc
         if exc.errno == errno.ENOENT:
-            raise SysfsError(_("This setting is no longer available (driver unloaded?).")) from exc
+            raise _gone() from exc
         raise SysfsError(f"{os.path.basename(real_path)}: {exc.strerror}") from exc

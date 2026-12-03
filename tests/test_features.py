@@ -174,5 +174,23 @@ class PeripheralBatteries(FakeMachineTest):
         self.assertEqual([b.name for b in batteries()], ["BAT0"])
 
 
+class VanishedAttributes(FakeMachineTest):
+    """A feature whose driver went away fails cleanly instead of crashing."""
+
+    profile = "generic"
+
+    def test_write_without_attribute_is_a_sysfs_error(self):
+        self.assertFalse(sysfs.exists(None))
+        with self.assertRaises(sysfs.SysfsError):
+            sysfs.write(None, "1")
+
+    def test_keyboard_backlight_without_led(self):
+        feature = features.KbdBacklightSysfs()
+        self.assertFalse(feature.available())
+        self.assertIsNone(feature.get())
+        with self.assertRaises(sysfs.SysfsError):
+            feature.set("1")
+
+
 if __name__ == "__main__":
     unittest.main()
