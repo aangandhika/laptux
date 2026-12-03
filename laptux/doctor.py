@@ -150,7 +150,7 @@ def report_text() -> str:
     dev = device_info()
     sysinfo = system_info()
     lines = [
-        f"Lenovo Control {__version__}  ({ISSUES})",
+        f"Laptux {__version__}  ({ISSUES})",
         f"Device: {dev.vendor} | {dev.product_version} | {dev.product_name} | BIOS {dev.bios_version} ({dev.bios_date})",
         f"OS: {sysinfo.os_name} | Kernel: {sysinfo.kernel} | Desktop: {sysinfo.desktop} ({sysinfo.session_type})",
         f"CPU: {sysinfo.cpu} | RAM: {sysinfo.memory_gib:.1f} GiB",

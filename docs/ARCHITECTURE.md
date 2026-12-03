@@ -1,6 +1,6 @@
 # Architecture
 
-This document explains how Lenovo Control is put together, so you can find your way around the code quickly.
+This document explains how Laptux is put together, so you can find your way around the code quickly.
 
 ## Overview
 
@@ -9,7 +9,7 @@ flowchart LR
     subgraph User session
         GUI["GUI<br/>GTK 4 + libadwaita"]
         Tray["Tray<br/>StatusNotifierItem + DBusMenu"]
-        CLI["lenovoctl"]
+        CLI["laptux"]
     end
 
     GUI --> Controller["gui/controller.py<br/>threads + async pkexec"]
@@ -24,9 +24,9 @@ flowchart LR
 
     Controller -->|privileged write| Pkexec["pkexec"]
     CLI -->|privileged write| Pkexec
-    Pkexec --> Helper["lenovo-control-helper<br/>(root, validated)"]
+    Pkexec --> Helper["laptux-helper<br/>(root, validated)"]
     Helper --> Backends
-    Helper --> State["/var/lib/lenovo-control/state.json"]
+    Helper --> State["/var/lib/laptux/state.json"]
     Service["systemd restore service<br/>+ system-sleep hook"] --> Helper
 ```
 
@@ -67,7 +67,7 @@ Every backend declares a few attributes:
 
 ### sysfs access and demo mode
 
-All file access goes through `lenovo_control/sysfs.py`. Paths are written as real absolute paths (`/sys/class/power_supply/...`) and resolved with `sysfs.path()`. When the root is moved to a fake tree:
+All file access goes through `laptux/sysfs.py`. Paths are written as real absolute paths (`/sys/class/power_supply/...`) and resolved with `sysfs.path()`. When the root is moved to a fake tree:
 
 - `demo.py` builds realistic `/sys`, `/proc` and `/etc` trees for five laptops;
 - writes are emulated, so bracketed lists like `Fast [Standard] Long_Life` behave like the real kernel attributes and invalid values are rejected;
@@ -80,7 +80,7 @@ This is how the unit tests and `--demo` run without hardware or root.
 `privileged.needs_helper(feature)` decides how a value is applied:
 
 - Unprivileged features are applied directly as the user. For example, power-profiles-daemon must be called as the user so that GNOME and KDE stay in sync, and gsettings must change the user's own settings.
-- Privileged features run `pkexec lenovo-control-helper set <id> <value>`. In the GUI this is asynchronous (`Gio.Subprocess`), so the window never freezes while polkit asks for a password.
+- Privileged features run `pkexec laptux-helper set <id> <value>`. In the GUI this is asynchronous (`Gio.Subprocess`), so the window never freezes while polkit asks for a password.
 - When already root, or in demo mode, the logic runs in-process.
 
 The helper (`helper.py`):
@@ -94,7 +94,7 @@ The helper (`helper.py`):
 
 ### Restore
 
-`lenovo-control-restore.service` runs `lenovo-control-helper restore --wait 20` at boot, and `/usr/lib/systemd/system-sleep/lenovo-control` runs it after resume. The helper re-applies only persistent, privileged settings whose current value differs. It waits for drivers that load late.
+`laptux-restore.service` runs `laptux-helper restore --wait 20` at boot, and `/usr/lib/systemd/system-sleep/laptux` runs it after resume. The helper re-applies only persistent, privileged settings whose current value differs. It waits for drivers that load late.
 
 ## The GUI
 
@@ -116,7 +116,7 @@ GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, w
 
 ## Internationalisation
 
-`i18n.py` loads compiled `.mo` catalogs and falls back to parsing the `.po` files directly. That way a source checkout, or a system without `msgfmt`, still shows translations. The language comes from the app's settings (English by default), never implicitly from the system locale. `tools/extract_strings.py` extracts `_()` and `N_()` strings into `po/lenovo-control.pot` and checks that every catalog is complete. See [TRANSLATING.md](TRANSLATING.md).
+`i18n.py` loads compiled `.mo` catalogs and falls back to parsing the `.po` files directly. That way a source checkout, or a system without `msgfmt`, still shows translations. The language comes from the app's settings (English by default), never implicitly from the system locale. `tools/extract_strings.py` extracts `_()` and `N_()` strings into `po/laptux.pot` and checks that every catalog is complete. See [TRANSLATING.md](TRANSLATING.md).
 
 ## Testing
 

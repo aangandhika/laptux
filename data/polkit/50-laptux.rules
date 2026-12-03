@@ -1,9 +1,9 @@
-// Optional: let administrators of this computer change Lenovo Control settings
+// Optional: let administrators of this computer change Laptux settings
 // without typing a password while they are logged in at the machine itself,
-// like Lenovo Vantage on Windows. Installed by `./install.sh --passwordless`.
+// like vendor apps on Windows. Installed by `./install.sh --passwordless`.
 // The helper only accepts a fixed list of settings and validated values.
 polkit.addRule(function (action, subject) {
-    if (action.id == "io.github.lenovocontrol.helper" &&
+    if (action.id == "io.github.aangandhika.Laptux.helper" &&
         subject.local && subject.active &&
         (subject.isInGroup("sudo") || subject.isInGroup("wheel") || subject.isInGroup("admin"))) {
         return polkit.Result.YES;

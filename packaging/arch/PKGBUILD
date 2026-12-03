@@ -1,26 +1,29 @@
 # Maintainer: A. Andhika <44998582+aangandhika@users.noreply.github.com>
 # Build from a local checkout:  cd packaging/arch && makepkg -si
-pkgname=lenovo-control
-pkgver=0.1.0
+pkgname=laptux
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Battery conservation, power modes and device settings for Lenovo laptops (Vantage alternative)"
+pkgdesc="Laptop control center for Linux: battery charge limits, power modes and device settings"
 arch=('any')
-url="https://github.com/aangandhika/lenovo-control"
+url="https://github.com/aangandhika/laptux"
 license=('GPL-3.0-or-later')
 depends=('python>=3.11' 'python-gobject' 'gtk4' 'libadwaita' 'polkit')
 makedepends=('make' 'gettext')
+provides=('lenovo-control')
+replaces=('lenovo-control')
+conflicts=('lenovo-control')
 optdepends=('power-profiles-daemon: power modes without root'
             'fwupd: firmware update check'
             'envycontrol: switch hybrid GPU mode'
             'noto-fonts: scripts for all 17 languages'
             'noto-fonts-cjk: Chinese, Japanese and Korean'
             'gnome-shell-extension-appindicator: tray icon on GNOME')
-install=lenovo-control.install
+install=laptux.install
 source=()
 
 package() {
     cd "$startdir/../.."
     make DESTDIR="$pkgdir" PREFIX=/usr install
-    install -Dm644 data/polkit/50-lenovo-control.rules \
-        "$pkgdir/usr/share/doc/$pkgname/examples/50-lenovo-control.rules"
+    install -Dm644 data/polkit/50-laptux.rules \
+        "$pkgdir/usr/share/doc/$pkgname/examples/50-laptux.rules"
 }

@@ -1,1272 +1,1268 @@
-# Vietnamese translation for Lenovo Control.
-# This file is distributed under the same license as the Lenovo Control package.
+# Vietnamese translation for Laptux.
+# This file is distributed under the same license as the Laptux package.
 msgid ""
 msgstr ""
-"Project-Id-Version: lenovo-control\n"
+"Project-Id-Version: laptux\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: lenovo_control/cli.py:117
+#: laptux/cli.py:117
 msgid "health {pct:.0f}% ({rating})"
 msgstr "tình trạng {pct:.0f}% ({rating})"
 
-#: lenovo_control/cli.py:119
+#: laptux/cli.py:119
 msgid "{count} cycles"
 msgstr "{count} chu kỳ"
 
-#: lenovo_control/cli.py:126
-msgid "No supported hardware controls were found. Run `lenovoctl doctor` for details."
-msgstr "Không tìm thấy điều khiển phần cứng nào được hỗ trợ. Chạy `lenovoctl doctor` để xem chi tiết."
+#: laptux/cli.py:126
+msgid "No supported hardware controls were found. Run `laptux doctor` for details."
+msgstr "Không tìm thấy điều khiển phần cứng nào được hỗ trợ. Chạy `laptux doctor` để xem chi tiết."
 
-#: lenovo_control/cli.py:137
+#: laptux/cli.py:137
 msgid "needs reboot"
 msgstr "cần khởi động lại"
 
-#: lenovo_control/cli.py:149
+#: laptux/cli.py:149
 msgid "value"
 msgstr "giá trị"
 
-#: lenovo_control/cli.py:151
+#: laptux/cli.py:151
 msgid "STOP or START-STOP, for example 80 or 75-80"
 msgstr "DỪNG hoặc BẮT ĐẦU-DỪNG, ví dụ 80 hoặc 75-80"
 
-#: lenovo_control/cli.py:151 lenovo_control/cli.py:155 lenovo_control/cli.py:153
+#: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "các giá trị"
 
-#: lenovo_control/cli.py:156
+#: laptux/cli.py:156
 msgid "backend"
 msgstr "backend"
 
-#: lenovo_control/cli.py:156
+#: laptux/cli.py:156
 msgid "(no root needed)"
 msgstr "(không cần root)"
 
-#: lenovo_control/cli.py:166
+#: laptux/cli.py:166
 msgid "No battery found."
 msgstr "Không tìm thấy pin."
 
-#: lenovo_control/cli.py:169
+#: laptux/cli.py:169
 msgid "connected"
 msgstr "đã kết nối"
 
-#: lenovo_control/cli.py:169 lenovo_control/gui/pages.py:282
+#: laptux/cli.py:169 laptux/gui/pages.py:282
 msgid "Adapter"
 msgstr "Bộ sạc"
 
-#: lenovo_control/cli.py:169
+#: laptux/cli.py:169
 msgid "not connected"
 msgstr "chưa kết nối"
 
-#: lenovo_control/cli.py:169
+#: laptux/cli.py:169
 msgid "unknown"
 msgstr "không rõ"
 
-#: lenovo_control/cli.py:174 lenovo_control/gui/pages.py:240
+#: laptux/cli.py:174 laptux/gui/pages.py:240
 msgid "Charge"
 msgstr "Mức pin"
 
-#: lenovo_control/cli.py:175 lenovo_control/gui/pages.py:240
+#: laptux/cli.py:175 laptux/gui/pages.py:240
 msgid "Status"
 msgstr "Trạng thái"
 
-#: lenovo_control/cli.py:176 lenovo_control/gui/pages.py:137 lenovo_control/gui/pages.py:240
+#: laptux/cli.py:176 laptux/gui/pages.py:137 laptux/gui/pages.py:240
 msgid "Health"
 msgstr "Tình trạng pin"
 
-#: lenovo_control/cli.py:177 lenovo_control/gui/pages.py:241
+#: laptux/cli.py:177 laptux/gui/pages.py:241
 msgid "Full charge capacity"
 msgstr "Dung lượng khi sạc đầy"
 
-#: lenovo_control/cli.py:178 lenovo_control/gui/pages.py:241
+#: laptux/cli.py:178 laptux/gui/pages.py:241
 msgid "Design capacity"
 msgstr "Dung lượng thiết kế"
 
-#: lenovo_control/cli.py:179 lenovo_control/gui/pages.py:241
+#: laptux/cli.py:179 laptux/gui/pages.py:241
 msgid "Cycle count"
 msgstr "Số chu kỳ sạc"
 
-#: lenovo_control/cli.py:179
+#: laptux/cli.py:179
 msgid "not reported"
 msgstr "không được báo cáo"
 
-#: lenovo_control/cli.py:180 lenovo_control/gui/pages.py:141 lenovo_control/gui/pages.py:242
+#: laptux/cli.py:180 laptux/gui/pages.py:141 laptux/gui/pages.py:242
 msgid "Power"
 msgstr "Công suất"
 
-#: lenovo_control/cli.py:181 lenovo_control/gui/pages.py:242
+#: laptux/cli.py:181 laptux/gui/pages.py:242
 msgid "Voltage"
 msgstr "Điện áp"
 
-#: lenovo_control/cli.py:182 lenovo_control/gui/pages.py:243
+#: laptux/cli.py:182 laptux/gui/pages.py:243
 msgid "Technology"
 msgstr "Công nghệ"
 
-#: lenovo_control/cli.py:186
+#: laptux/cli.py:186
 msgid "Time to full"
 msgstr "Thời gian đến khi đầy"
 
-#: lenovo_control/cli.py:186
+#: laptux/cli.py:186
 msgid "Time remaining"
 msgstr "Thời gian còn lại"
 
-#: lenovo_control/cli.py:195
+#: laptux/cli.py:195
 msgid "Unknown setting: {id}"
 msgstr "Thiết lập không xác định: {id}"
 
-#: lenovo_control/cli.py:196
+#: laptux/cli.py:196
 msgid "Known settings: {ids}"
 msgstr "Các thiết lập có sẵn: {ids}"
 
-#: lenovo_control/cli.py:200
+#: laptux/cli.py:200
 msgid "{id} is not supported on this machine."
 msgstr "Máy này không hỗ trợ {id}."
 
-#: lenovo_control/cli.py:226
+#: laptux/cli.py:226
 msgid "Restart the computer to apply this change."
 msgstr "Hãy khởi động lại máy tính để áp dụng thay đổi này."
 
-#: lenovo_control/cli.py:253 lenovo_control/features/base.py:87
+#: laptux/cli.py:253 laptux/features/base.py:87
 msgid "Expected on or off, got “{value}”."
 msgstr "Cần on hoặc off, nhưng nhận được “{value}”."
 
-#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:470
+#: laptux/cli.py:276 laptux/gui/pages.py:470
 msgid "Model"
 msgstr "Mẫu máy"
 
-#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:470
+#: laptux/cli.py:276 laptux/gui/pages.py:470
 msgid "Machine type"
 msgstr "Loại máy"
 
-#: lenovo_control/cli.py:277
+#: laptux/cli.py:277
 msgid "BIOS"
 msgstr "BIOS"
 
-#: lenovo_control/cli.py:277 lenovo_control/gui/pages.py:473
+#: laptux/cli.py:277 laptux/gui/pages.py:473
 msgid "EC firmware"
 msgstr "Firmware EC"
 
-#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:481
+#: laptux/cli.py:278 laptux/gui/pages.py:481
 msgid "Operating system"
 msgstr "Hệ điều hành"
 
-#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:481
+#: laptux/cli.py:278 laptux/gui/pages.py:481
 msgid "Kernel"
 msgstr "Nhân (kernel)"
 
-#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:482
+#: laptux/cli.py:279 laptux/gui/pages.py:482
 msgid "Processor"
 msgstr "Bộ xử lý"
 
-#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:483
+#: laptux/cli.py:279 laptux/gui/pages.py:483
 msgid "Memory"
 msgstr "Bộ nhớ"
 
-#: lenovo_control/cli.py:282
+#: laptux/cli.py:282
 msgid "sleeping"
 msgstr "đang ngủ"
 
-#: lenovo_control/cli.py:282
+#: laptux/cli.py:282
 msgid "active"
 msgstr "đang hoạt động"
 
-#: lenovo_control/cli.py:291
-msgid "Control Lenovo laptop hardware features on Linux."
-msgstr "Điều khiển các tính năng phần cứng của laptop Lenovo trên Linux."
+#: laptux/cli.py:291
+msgid "Control laptop hardware features on Linux."
+msgstr "Điều khiển các tính năng phần cứng của laptop trên Linux."
 
-#: lenovo_control/cli.py:293
+#: laptux/cli.py:293
 msgid "use a simulated laptop instead of the real hardware"
 msgstr "dùng laptop mô phỏng thay cho phần cứng thật"
 
-#: lenovo_control/cli.py:295
+#: laptux/cli.py:295
 msgid "simulated laptop to use: {names}"
 msgstr "laptop mô phỏng cần dùng: {names}"
 
-#: lenovo_control/cli.py:296
+#: laptux/cli.py:296
 msgid "rebuild the simulated laptop"
 msgstr "tạo lại laptop mô phỏng"
 
-#: lenovo_control/cli.py:298
+#: laptux/cli.py:298
 msgid "interface language: {codes} (default: the one chosen in the app, otherwise English)"
 msgstr "ngôn ngữ giao diện: {codes} (mặc định: ngôn ngữ đã chọn trong ứng dụng, nếu không thì tiếng Anh)"
 
-#: lenovo_control/cli.py:300
+#: laptux/cli.py:300
 msgid "disable colors"
 msgstr "tắt màu"
 
-#: lenovo_control/cli.py:303
+#: laptux/cli.py:303
 msgid "overview of the battery and all settings"
 msgstr "tổng quan về pin và mọi thiết lập"
 
-#: lenovo_control/cli.py:305
+#: laptux/cli.py:305
 msgid "list settings with their ids and accepted values"
 msgstr "liệt kê thiết lập cùng id và giá trị được chấp nhận"
 
-#: lenovo_control/cli.py:307
+#: laptux/cli.py:307
 msgid "detailed battery health"
 msgstr "tình trạng pin chi tiết"
 
-#: lenovo_control/cli.py:309
+#: laptux/cli.py:309
 msgid "device and system information"
 msgstr "thông tin thiết bị và hệ thống"
 
-#: lenovo_control/cli.py:310
+#: laptux/cli.py:310
 msgid "print one setting"
 msgstr "hiển thị một thiết lập"
 
-#: lenovo_control/cli.py:312
+#: laptux/cli.py:312
 msgid "change one setting"
 msgstr "thay đổi một thiết lập"
 
-#: lenovo_control/cli.py:315
+#: laptux/cli.py:315
 msgid "check drivers and conflicts"
 msgstr "kiểm tra driver và xung đột"
 
-#: lenovo_control/cli.py:316
+#: laptux/cli.py:316
 msgid "print a full report for bug reports"
 msgstr "in báo cáo đầy đủ để báo lỗi"
 
-#: lenovo_control/cli.py:335
+#: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "hồ sơ demo không xác định: {name}"
 
-#: lenovo_control/cli.py:37 lenovo_control/cli.py:120 lenovo_control/cli.py:172
+#: laptux/cli.py:37 laptux/cli.py:120 laptux/cli.py:172
 msgid "Battery"
 msgstr "Pin"
 
-#: lenovo_control/cli.py:38 lenovo_control/features/power.py:24 lenovo_control/gui/pages.py:356
+#: laptux/cli.py:38 laptux/features/power.py:24 laptux/gui/pages.py:356
 msgid "Performance"
 msgstr "Hiệu năng"
 
-#: lenovo_control/cli.py:39 lenovo_control/cli.py:283 lenovo_control/gui/pages.py:370
+#: laptux/cli.py:39 laptux/cli.py:283 laptux/gui/pages.py:370
 msgid "Graphics"
 msgstr "Đồ họa"
 
-#: lenovo_control/cli.py:40
+#: laptux/cli.py:40
 msgid "Keyboard & touchpad"
 msgstr "Bàn phím và touchpad"
 
-#: lenovo_control/cli.py:41 lenovo_control/gui/pages.py:413 lenovo_control/gui/pages.py:435
+#: laptux/cli.py:41 laptux/gui/pages.py:413 laptux/gui/pages.py:435
 msgid "Devices"
 msgstr "Thiết bị"
 
-#: lenovo_control/device.py:68
+#: laptux/device.py:68
 msgid "Unknown device"
 msgstr "Thiết bị không xác định"
 
-#: lenovo_control/doctor.py:100
+#: laptux/doctor.py:100
 msgid "Try: sudo modprobe ideapad_laptop"
 msgstr "Thử: sudo modprobe ideapad_laptop"
 
-#: lenovo_control/doctor.py:102 lenovo_control/doctor.py:108
+#: laptux/doctor.py:102 laptux/doctor.py:108
 msgid "No battery charge control found"
 msgstr "Không tìm thấy điều khiển sạc pin"
 
-#: lenovo_control/doctor.py:103
+#: laptux/doctor.py:103
 msgid "Your firmware may not offer Conservation mode to Linux."
 msgstr "Có thể firmware không cung cấp chế độ bảo vệ pin cho Linux."
 
-#: lenovo_control/doctor.py:105
+#: laptux/doctor.py:105
 msgid "The thinkpad_acpi driver is not loaded"
 msgstr "Driver thinkpad_acpi chưa được nạp"
 
-#: lenovo_control/doctor.py:106
+#: laptux/doctor.py:106
 msgid "Try: sudo modprobe thinkpad_acpi"
 msgstr "Thử: sudo modprobe thinkpad_acpi"
 
-#: lenovo_control/doctor.py:110
+#: laptux/doctor.py:110
 msgid "No battery found"
 msgstr "Không tìm thấy pin"
 
-#: lenovo_control/doctor.py:113
+#: laptux/doctor.py:113
 msgid "Power modes are supported"
 msgstr "Hỗ trợ các chế độ nguồn"
 
-#: lenovo_control/doctor.py:115
+#: laptux/doctor.py:115
 msgid "No power mode interface found"
 msgstr "Không tìm thấy giao diện chế độ nguồn"
 
-#: lenovo_control/doctor.py:116
+#: laptux/doctor.py:116
 msgid "Install power-profiles-daemon or check the platform_profile driver."
 msgstr "Hãy cài power-profiles-daemon hoặc kiểm tra driver platform_profile."
 
-#: lenovo_control/doctor.py:119
+#: laptux/doctor.py:119
 msgid "Custom fan curves are not managed here"
 msgstr "Đường cong quạt tùy chỉnh không được quản lý ở đây"
 
-#: lenovo_control/doctor.py:120
+#: laptux/doctor.py:120
 msgid "For fan curves on Legion/LOQ see the LenovoLegionLinux project."
 msgstr "Với đường cong quạt trên Legion/LOQ, hãy xem dự án LenovoLegionLinux."
 
-#: lenovo_control/doctor.py:125
+#: laptux/doctor.py:125
 msgid "TLP also controls battery charging"
 msgstr "TLP cũng đang điều khiển việc sạc pin"
 
-#: lenovo_control/doctor.py:126
+#: laptux/doctor.py:126
 msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
 msgstr "Hãy xóa các thiết lập TLP này hoặc để chỉ một công cụ quản lý việc sạc: {lines}"
 
-#: lenovo_control/doctor.py:129
+#: laptux/doctor.py:129
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr "“Preserve Battery Health” của GNOME đang bật"
 
-#: lenovo_control/doctor.py:130
+#: laptux/doctor.py:130
 msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
 msgstr "UPower áp dụng nó khi khởi động. Điều đó không sao với chế độ bảo vệ pin, nhưng nếu bạn chọn Tiêu chuẩn hoặc Sạc nhanh ở đây, hãy tắt nó trong Cài đặt → Nguồn."
 
-#: lenovo_control/doctor.py:134
+#: laptux/doctor.py:134
 msgid "Battery extensions may fight over the same setting"
 msgstr "Các tiện ích pin có thể tranh nhau cùng một thiết lập"
 
-#: lenovo_control/doctor.py:136
+#: laptux/doctor.py:136
 msgid "TLP and power-profiles-daemon are both running"
 msgstr "TLP và power-profiles-daemon đang chạy cùng lúc"
 
-#: lenovo_control/doctor.py:137
+#: laptux/doctor.py:137
 msgid "They override each other. Keep only one of them enabled."
 msgstr "Chúng ghi đè lẫn nhau. Chỉ giữ một trong hai."
 
-#: lenovo_control/doctor.py:139
+#: laptux/doctor.py:139
 msgid "pkexec is missing"
 msgstr "Thiếu pkexec"
 
-#: lenovo_control/doctor.py:139
+#: laptux/doctor.py:139
 msgid "Install the pkexec / polkit package."
 msgstr "Hãy cài gói pkexec / polkit."
 
-#: lenovo_control/doctor.py:141
+#: laptux/doctor.py:141
 msgid "Helper not found"
 msgstr "Không tìm thấy trình trợ giúp"
 
-#: lenovo_control/doctor.py:143
+#: laptux/doctor.py:143
 msgid "acpi_call is loaded"
 msgstr "acpi_call đang được nạp"
 
-#: lenovo_control/doctor.py:144
+#: laptux/doctor.py:144
 msgid "It is not needed: everything here uses official kernel interfaces."
 msgstr "Không cần đến nó: mọi thứ ở đây đều dùng giao diện chính thức của nhân."
 
-#: lenovo_control/doctor.py:74
+#: laptux/doctor.py:74
 msgid "Lenovo laptop detected"
 msgstr "Đã phát hiện laptop Lenovo"
 
-#: lenovo_control/doctor.py:76
+#: laptux/doctor.py:76
 msgid "This is not a Lenovo laptop"
 msgstr "Đây không phải laptop Lenovo"
 
-#: lenovo_control/doctor.py:77
+#: laptux/doctor.py:77
 msgid "Generic Linux interfaces will still be used where available."
 msgstr "Các giao diện Linux tiêu chuẩn vẫn sẽ được dùng nếu có."
 
-#: lenovo_control/doctor.py:80
+#: laptux/doctor.py:80
 msgid "Kernel {version}"
 msgstr "Nhân {version}"
 
-#: lenovo_control/doctor.py:85
+#: laptux/doctor.py:85
 msgid "Battery charging mode is supported"
 msgstr "Hỗ trợ chế độ sạc pin"
 
-#: lenovo_control/doctor.py:88
+#: laptux/doctor.py:88
 msgid "Rapid Charge needs Linux 6.19 or newer"
 msgstr "Sạc nhanh cần Linux 6.19 trở lên"
 
-#: lenovo_control/doctor.py:90
+#: laptux/doctor.py:90
 msgid "This model does not report Rapid Charge support"
 msgstr "Mẫu máy này không báo cáo hỗ trợ sạc nhanh"
 
-#: lenovo_control/doctor.py:92
+#: laptux/doctor.py:92
 msgid "Using the legacy conservation_mode interface"
 msgstr "Đang dùng giao diện cũ conservation_mode"
 
-#: lenovo_control/doctor.py:93
+#: laptux/doctor.py:93
 msgid "Linux 6.17 and newer use the standard charge_types interface instead."
 msgstr "Linux 6.17 trở lên dùng giao diện tiêu chuẩn charge_types thay thế."
 
-#: lenovo_control/doctor.py:95
+#: laptux/doctor.py:95
 msgid "Battery charge thresholds are supported"
 msgstr "Hỗ trợ ngưỡng sạc pin"
 
-#: lenovo_control/doctor.py:99
+#: laptux/doctor.py:99
 msgid "The ideapad_laptop driver is not loaded"
 msgstr "Driver ideapad_laptop chưa được nạp"
 
-#: lenovo_control/features/base.py:102
+#: laptux/features/base.py:102
 msgid "Expected a whole number."
 msgstr "Cần một số nguyên."
 
-#: lenovo_control/features/base.py:105
+#: laptux/features/base.py:105
 msgid "Expected a number between {low} and {high}."
 msgstr "Cần một số từ {low} đến {high}."
 
-#: lenovo_control/features/base.py:118 lenovo_control/features/devices.py:185 lenovo_control/features/devices.py:104
+#: laptux/features/base.py:118 laptux/features/devices.py:185 laptux/features/devices.py:104
 msgid "On"
 msgstr "Bật"
 
-#: lenovo_control/features/base.py:118 lenovo_control/features/devices.py:186 lenovo_control/features/devices.py:104
+#: laptux/features/base.py:118 laptux/features/devices.py:186 laptux/features/devices.py:104
 msgid "Off"
 msgstr "Tắt"
 
-#: lenovo_control/features/base.py:97
+#: laptux/features/base.py:97
 msgid "Expected one of: {values}."
 msgstr "Cần một trong các giá trị: {values}."
 
-#: lenovo_control/features/battery.py:142
+#: laptux/features/battery.py:142
 msgid "Charge thresholds"
 msgstr "Ngưỡng sạc"
 
-#: lenovo_control/features/battery.py:143
+#: laptux/features/battery.py:143
 msgid "Start charging below the first value and stop at the second."
 msgstr "Bắt đầu sạc khi dưới giá trị thứ nhất và dừng ở giá trị thứ hai."
 
-#: lenovo_control/features/battery.py:192 lenovo_control/features/battery.py:187
+#: laptux/features/battery.py:192 laptux/features/battery.py:187
 msgid "Expected STOP or START-STOP, for example 80 or 75-80."
 msgstr "Cần DỪNG hoặc BẮT ĐẦU-DỪNG, ví dụ 80 hoặc 75-80."
 
-#: lenovo_control/features/battery.py:194
+#: laptux/features/battery.py:194
 msgid "The stop threshold must be between 1 and 100."
 msgstr "Ngưỡng dừng phải từ 1 đến 100."
 
-#: lenovo_control/features/battery.py:197
+#: laptux/features/battery.py:197
 msgid "The start threshold must be lower than the stop threshold."
 msgstr "Ngưỡng bắt đầu phải thấp hơn ngưỡng dừng."
 
-#: lenovo_control/features/battery.py:215
+#: laptux/features/battery.py:215
 msgid "Stop at {end}%"
 msgstr "Dừng ở {end}%"
 
-#: lenovo_control/features/battery.py:216
+#: laptux/features/battery.py:216
 msgid "Start at {start}%, stop at {end}%"
 msgstr "Bắt đầu ở {start}%, dừng ở {end}%"
 
-#: lenovo_control/features/battery.py:235
+#: laptux/features/battery.py:235
 msgid "Automatic"
 msgstr "Tự động"
 
-#: lenovo_control/features/battery.py:235
+#: laptux/features/battery.py:235
 msgid "Normal charging."
 msgstr "Sạc bình thường."
 
-#: lenovo_control/features/battery.py:236
+#: laptux/features/battery.py:236
 msgid "Pause charging"
 msgstr "Tạm dừng sạc"
 
-#: lenovo_control/features/battery.py:236
+#: laptux/features/battery.py:236
 msgid "Do not charge even when plugged in."
 msgstr "Không sạc ngay cả khi đang cắm điện."
 
-#: lenovo_control/features/battery.py:237
+#: laptux/features/battery.py:237
 msgid "Discharge on adapter"
 msgstr "Xả pin khi cắm sạc"
 
-#: lenovo_control/features/battery.py:237
+#: laptux/features/battery.py:237
 msgid "Run from the battery even when plugged in (for calibration)."
 msgstr "Dùng pin ngay cả khi đang cắm điện (để hiệu chỉnh)."
 
-#: lenovo_control/features/battery.py:245
+#: laptux/features/battery.py:245
 msgid "Charge behaviour"
 msgstr "Cách sạc"
 
-#: lenovo_control/features/battery.py:246
+#: laptux/features/battery.py:246
 msgid "Temporary override. Resets to automatic after a reboot."
 msgstr "Thiết lập tạm thời. Trở về tự động sau khi khởi động lại."
 
-#: lenovo_control/features/battery.py:32 lenovo_control/features/devices.py:65
+#: laptux/features/battery.py:32 laptux/features/devices.py:65
 msgid "Standard"
 msgstr "Tiêu chuẩn"
 
-#: lenovo_control/features/battery.py:32
+#: laptux/features/battery.py:32
 msgid "Charges the battery to 100%."
 msgstr "Sạc pin đến 100%."
 
-#: lenovo_control/features/battery.py:34 lenovo_control/gui/pages.py:177 lenovo_control/gui/tray.py:239
+#: laptux/features/battery.py:34 laptux/gui/pages.py:177 laptux/gui/tray.py:239
 msgid "Conservation mode"
 msgstr "Chế độ bảo vệ pin"
 
-#: lenovo_control/features/battery.py:35
+#: laptux/features/battery.py:35
 msgid "Stops charging at about 60–80% (depends on the model) while plugged in. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
 msgstr "Ngừng sạc ở khoảng 60–80% (tùy mẫu máy) khi đang cắm điện. Sau đó laptop chạy thẳng bằng bộ sạc và pin chỉ nghỉ. Phù hợp nhất nếu bạn cắm sạc cả ngày."
 
-#: lenovo_control/features/battery.py:39 lenovo_control/gui/pages.py:184 lenovo_control/gui/tray.py:243
+#: laptux/features/battery.py:39 laptux/gui/pages.py:184 laptux/gui/tray.py:243
 msgid "Rapid Charge"
 msgstr "Sạc nhanh"
 
-#: lenovo_control/features/battery.py:39
+#: laptux/features/battery.py:39
 msgid "Charges faster with higher power. More heat; use it only when you need it."
 msgstr "Sạc nhanh hơn với công suất cao hơn. Nóng hơn; chỉ dùng khi cần."
 
-#: lenovo_control/features/battery.py:40
+#: laptux/features/battery.py:40
 msgid "Adaptive"
 msgstr "Thích ứng"
 
-#: lenovo_control/features/battery.py:40
+#: laptux/features/battery.py:40
 msgid "Firmware decides how to charge based on your usage."
 msgstr "Firmware tự quyết định cách sạc dựa trên thói quen sử dụng của bạn."
 
-#: lenovo_control/features/battery.py:41 lenovo_control/features/power.py:26
+#: laptux/features/battery.py:41 laptux/features/power.py:26
 msgid "Custom"
 msgstr "Tùy chỉnh"
 
-#: lenovo_control/features/battery.py:41
+#: laptux/features/battery.py:41
 msgid "Uses the start/stop thresholds below."
 msgstr "Dùng các ngưỡng bắt đầu/dừng bên dưới."
 
-#: lenovo_control/features/battery.py:42
+#: laptux/features/battery.py:42
 msgid "Trickle"
 msgstr "Sạc nhỏ giọt"
 
-#: lenovo_control/features/battery.py:42
+#: laptux/features/battery.py:42
 msgid "Very slow charging."
 msgstr "Sạc rất chậm."
 
-#: lenovo_control/features/battery.py:43
+#: laptux/features/battery.py:43
 msgid "Bypass"
 msgstr "Bỏ qua pin"
 
-#: lenovo_control/features/battery.py:43
+#: laptux/features/battery.py:43
 msgid "The adapter powers the laptop directly."
 msgstr "Bộ sạc cấp điện trực tiếp cho laptop."
 
-#: lenovo_control/features/battery.py:68
+#: laptux/features/battery.py:68
 msgid "Charging mode"
 msgstr "Chế độ sạc"
 
-#: lenovo_control/features/battery.py:69
+#: laptux/features/battery.py:69
 msgid "How the battery charges while the adapter is connected."
 msgstr "Cách pin được sạc khi bộ sạc đang cắm."
 
-#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+#: laptux/features/devices.py:106 laptux/features/devices.py:108
 msgid "Low"
 msgstr "Thấp"
 
-#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+#: laptux/features/devices.py:106 laptux/features/devices.py:108
 msgid "High"
 msgstr "Cao"
 
-#: lenovo_control/features/devices.py:108
+#: laptux/features/devices.py:108
 msgid "Medium"
 msgstr "Vừa"
 
-#: lenovo_control/features/devices.py:118
+#: laptux/features/devices.py:118
 msgid "Keyboard backlight"
 msgstr "Đèn nền bàn phím"
 
-#: lenovo_control/features/devices.py:119
+#: laptux/features/devices.py:119
 msgid "Fn+Space changes it from the keyboard."
 msgstr "Cũng có thể đổi bằng Fn+Space."
 
-#: lenovo_control/features/devices.py:187
+#: laptux/features/devices.py:187
 msgid "Off when a mouse is connected"
 msgstr "Tắt khi có chuột kết nối"
 
-#: lenovo_control/features/devices.py:201
+#: laptux/features/devices.py:201
 msgid "Applies to your GNOME session."
 msgstr "Áp dụng cho phiên GNOME của bạn."
 
-#: lenovo_control/features/devices.py:21
+#: laptux/features/devices.py:21
 msgid "Fn Lock"
 msgstr "Khóa Fn"
 
-#: lenovo_control/features/devices.py:22
+#: laptux/features/devices.py:22
 msgid "Same as Fn+Esc: swaps the F1–F12 row between hotkeys and standard function keys."
 msgstr "Giống Fn+Esc: chuyển hàng F1–F12 giữa phím tắt và phím chức năng tiêu chuẩn."
 
-#: lenovo_control/features/devices.py:234
+#: laptux/features/devices.py:234
 msgid "Mute microphone"
 msgstr "Tắt tiếng micro"
 
-#: lenovo_control/features/devices.py:235
+#: laptux/features/devices.py:235
 msgid "Mutes the default input device (PipeWire or PulseAudio)."
 msgstr "Tắt tiếng thiết bị nhập mặc định (PipeWire hoặc PulseAudio)."
 
-#: lenovo_control/features/devices.py:32
+#: laptux/features/devices.py:32
 msgid "Always-on USB"
 msgstr "USB luôn cấp điện"
 
-#: lenovo_control/features/devices.py:33
+#: laptux/features/devices.py:33
 msgid "Keep charging phones and other gadgets from the USB port while the laptop sleeps or is off."
 msgstr "Tiếp tục sạc điện thoại và thiết bị khác qua USB khi laptop đang ngủ hoặc đã tắt."
 
-#: lenovo_control/features/devices.py:44
+#: laptux/features/devices.py:44
 msgid "Camera"
 msgstr "Camera"
 
-#: lenovo_control/features/devices.py:45
+#: laptux/features/devices.py:45
 msgid "Switch the built-in webcam on or off at the hardware level."
 msgstr "Bật hoặc tắt webcam tích hợp ở cấp phần cứng."
 
-#: lenovo_control/features/devices.py:55 lenovo_control/features/devices.py:200 lenovo_control/gui/pages.py:417
+#: laptux/features/devices.py:55 laptux/features/devices.py:200 laptux/gui/pages.py:417
 msgid "Touchpad"
 msgstr "Touchpad"
 
-#: lenovo_control/features/devices.py:56
+#: laptux/features/devices.py:56
 msgid "Enable or disable the touchpad in the embedded controller."
 msgstr "Bật hoặc tắt touchpad qua bộ điều khiển nhúng."
 
-#: lenovo_control/features/devices.py:64
+#: laptux/features/devices.py:64
 msgid "Super silent"
 msgstr "Siêu yên tĩnh"
 
-#: lenovo_control/features/devices.py:64
+#: laptux/features/devices.py:64
 msgid "Lowest fan speed."
 msgstr "Tốc độ quạt thấp nhất."
 
-#: lenovo_control/features/devices.py:65
+#: laptux/features/devices.py:65
 msgid "Default fan behaviour."
 msgstr "Quạt hoạt động mặc định."
 
-#: lenovo_control/features/devices.py:66
+#: laptux/features/devices.py:66
 msgid "Dust cleaning"
 msgstr "Làm sạch bụi"
 
-#: lenovo_control/features/devices.py:66
+#: laptux/features/devices.py:66
 msgid "Spins the fans up briefly to blow out dust."
 msgstr "Cho quạt quay nhanh trong chốc lát để thổi bụi ra."
 
-#: lenovo_control/features/devices.py:67
+#: laptux/features/devices.py:67
 msgid "Efficient thermal dissipation"
 msgstr "Tản nhiệt hiệu quả"
 
-#: lenovo_control/features/devices.py:67
+#: laptux/features/devices.py:67
 msgid "Higher fan speed for better cooling."
 msgstr "Quạt quay nhanh hơn để làm mát tốt hơn."
 
-#: lenovo_control/features/devices.py:75
+#: laptux/features/devices.py:75
 msgid "Fan mode"
 msgstr "Chế độ quạt"
 
-#: lenovo_control/features/devices.py:76
+#: laptux/features/devices.py:76
 msgid "Available on older IdeaPad models. Newer ones use the power mode instead."
 msgstr "Có trên các mẫu IdeaPad cũ. Các mẫu mới dùng chế độ nguồn thay thế."
 
-#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+#: laptux/features/graphics.py:18 laptux/features/graphics.py:19
 msgid "Hybrid (on demand)"
 msgstr "Lai (khi cần)"
 
-#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+#: laptux/features/graphics.py:18 laptux/features/graphics.py:19
 msgid "Integrated GPU drives the desktop; the NVIDIA GPU wakes up only for apps that ask for it. Recommended."
 msgstr "GPU tích hợp lo phần màn hình; GPU NVIDIA chỉ thức dậy cho ứng dụng nào yêu cầu. Khuyên dùng."
 
-#: lenovo_control/features/graphics.py:20
+#: laptux/features/graphics.py:20
 msgid "NVIDIA always on"
 msgstr "NVIDIA luôn bật"
 
-#: lenovo_control/features/graphics.py:20
+#: laptux/features/graphics.py:20
 msgid "Everything renders on the NVIDIA GPU. Fastest, shortest battery life."
 msgstr "Mọi thứ được dựng bằng GPU NVIDIA. Nhanh nhất nhưng pin nhanh hết nhất."
 
-#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+#: laptux/features/graphics.py:21 laptux/features/graphics.py:22
 msgid "Integrated only"
 msgstr "Chỉ GPU tích hợp"
 
-#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+#: laptux/features/graphics.py:21 laptux/features/graphics.py:22
 msgid "The NVIDIA driver is not loaded at all. Longest battery life."
 msgstr "Hoàn toàn không nạp driver NVIDIA. Pin dùng lâu nhất."
 
-#: lenovo_control/features/graphics.py:35
+#: laptux/features/graphics.py:35
 msgid "GPU mode"
 msgstr "Chế độ GPU"
 
-#: lenovo_control/features/graphics.py:36
+#: laptux/features/graphics.py:36
 msgid "Takes effect after you restart the computer."
 msgstr "Có hiệu lực sau khi bạn khởi động lại máy tính."
 
-#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+#: laptux/features/power.py:18 laptux/features/power.py:19 laptux/features/power.py:20
 msgid "Quiet"
 msgstr "Yên tĩnh"
 
-#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+#: laptux/features/power.py:18 laptux/features/power.py:19 laptux/features/power.py:20
 msgid "Lowest fan noise and power draw. Best on battery."
 msgstr "Quạt êm nhất và tiêu thụ điện ít nhất. Tốt nhất khi dùng pin."
 
-#: lenovo_control/features/power.py:21
+#: laptux/features/power.py:21
 msgid "Cool"
 msgstr "Mát"
 
-#: lenovo_control/features/power.py:21
+#: laptux/features/power.py:21
 msgid "Keeps the surface temperature low."
 msgstr "Giữ nhiệt độ bề mặt máy thấp."
 
-#: lenovo_control/features/power.py:22 lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+#: laptux/features/power.py:22 laptux/gui/widgets.py:176 laptux/gui/widgets.py:178
 msgid "Balanced"
 msgstr "Cân bằng"
 
-#: lenovo_control/features/power.py:22
+#: laptux/features/power.py:22
 msgid "Intelligent cooling: adapts performance and fan speed to what you are doing."
 msgstr "Làm mát thông minh: điều chỉnh hiệu năng và tốc độ quạt theo việc bạn đang làm."
 
-#: lenovo_control/features/power.py:23
+#: laptux/features/power.py:23
 msgid "Balanced performance"
 msgstr "Cân bằng thiên hiệu năng"
 
-#: lenovo_control/features/power.py:23
+#: laptux/features/power.py:23
 msgid "Leans towards performance while staying reasonably quiet."
 msgstr "Ưu tiên hiệu năng nhưng vẫn khá yên tĩnh."
 
-#: lenovo_control/features/power.py:24
+#: laptux/features/power.py:24
 msgid "Maximum CPU and GPU power with faster fans. Best when plugged in."
 msgstr "Công suất CPU và GPU tối đa, quạt quay nhanh hơn. Tốt nhất khi cắm sạc."
 
-#: lenovo_control/features/power.py:25
+#: laptux/features/power.py:25
 msgid "Maximum power"
 msgstr "Công suất tối đa"
 
-#: lenovo_control/features/power.py:25
+#: laptux/features/power.py:25
 msgid "Highest power limits. Can be very loud."
 msgstr "Giới hạn công suất cao nhất. Có thể rất ồn."
 
-#: lenovo_control/features/power.py:26
+#: laptux/features/power.py:26
 msgid "Uses limits configured by firmware or another tool."
 msgstr "Dùng giới hạn do firmware hoặc công cụ khác đặt."
 
-#: lenovo_control/features/power.py:53 lenovo_control/gui/pages.py:148 lenovo_control/gui/pages.py:364
+#: laptux/features/power.py:53 laptux/gui/pages.py:148 laptux/gui/pages.py:364
 msgid "Power mode"
 msgstr "Chế độ nguồn"
 
-#: lenovo_control/features/power.py:54
+#: laptux/features/power.py:54
 msgid "Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models."
 msgstr "Trên nhiều mẫu IdeaPad, Legion và LOQ cũng có thể đổi bằng Fn+Q."
 
-#: lenovo_control/gui/app.py:180
-msgid "Lenovo Control contributors"
-msgstr "Những người đóng góp cho Lenovo Control"
+#: laptux/gui/app.py:180
+msgid "Laptux contributors"
+msgstr "Những người đóng góp cho Laptux"
 
-#: lenovo_control/gui/app.py:181
-msgid "Battery, power and device settings for Lenovo laptops on Linux. Not affiliated with Lenovo."
-msgstr "Thiết lập pin, nguồn và thiết bị cho laptop Lenovo trên Linux. Không liên kết với Lenovo."
+#: laptux/gui/app.py:181
+msgid "Battery, power and device settings for laptops on Linux."
+msgstr "Thiết lập pin, nguồn và thiết bị cho laptop trên Linux."
 
-#: lenovo_control/gui/controller.py:144
+#: laptux/gui/controller.py:144
 msgid "Unexpected error: {error}"
 msgstr "Lỗi không mong muốn: {error}"
 
-#: lenovo_control/gui/controller.py:168
+#: laptux/gui/controller.py:168
 msgid "Could not start pkexec: {error}"
 msgstr "Không thể chạy pkexec: {error}"
 
-#: lenovo_control/gui/pages.py:139
+#: laptux/gui/pages.py:139
 msgid "Cycles"
 msgstr "Chu kỳ"
 
-#: lenovo_control/gui/pages.py:157
+#: laptux/gui/pages.py:157
 msgid "Not available on this device."
 msgstr "Không có trên thiết bị này."
 
-#: lenovo_control/gui/pages.py:172
+#: laptux/gui/pages.py:172
 msgid "Quick settings"
 msgstr "Thiết lập nhanh"
 
-#: lenovo_control/gui/pages.py:178
+#: laptux/gui/pages.py:178
 msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
 msgstr "Giữ pin ở khoảng 60–80% khi đang cắm điện. Khuyên dùng nếu bạn cắm sạc cả ngày."
 
-#: lenovo_control/gui/pages.py:185
+#: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "Sạc nhanh hơn khi bạn vội."
 
-#: lenovo_control/gui/pages.py:220
+#: laptux/gui/pages.py:220
 msgid "Limit {end}%"
 msgstr "Giới hạn {end}%"
 
-#: lenovo_control/gui/pages.py:230 lenovo_control/gui/pages.py:406
+#: laptux/gui/pages.py:230 laptux/gui/pages.py:406
 msgid "Sleeping"
 msgstr "Đang ngủ"
 
-#: lenovo_control/gui/pages.py:232 lenovo_control/gui/pages.py:408
+#: laptux/gui/pages.py:232 laptux/gui/pages.py:408
 msgid "Active"
 msgstr "Đang hoạt động"
 
-#: lenovo_control/gui/pages.py:242
+#: laptux/gui/pages.py:242
 msgid "Time estimate"
 msgstr "Thời gian ước tính"
 
-#: lenovo_control/gui/pages.py:243
+#: laptux/gui/pages.py:243
 msgid "Manufacturer and model"
 msgstr "Nhà sản xuất và mẫu"
 
-#: lenovo_control/gui/pages.py:265
+#: laptux/gui/pages.py:265
 msgid "No charge control was found. See System → Diagnostics."
 msgstr "Không tìm thấy điều khiển sạc. Xem Hệ thống → Chẩn đoán."
 
-#: lenovo_control/gui/pages.py:269
+#: laptux/gui/pages.py:269
 msgid "Battery health"
 msgstr "Tình trạng pin"
 
-#: lenovo_control/gui/pages.py:283
+#: laptux/gui/pages.py:283
 msgid "Power adapter"
 msgstr "Bộ đổi nguồn"
 
-#: lenovo_control/gui/pages.py:290
+#: laptux/gui/pages.py:290
 msgid "Startup"
 msgstr "Khởi động"
 
-#: lenovo_control/gui/pages.py:292
+#: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "Áp dụng lại thiết lập pin sau khi khởi động lại"
 
-#: lenovo_control/gui/pages.py:293
+#: laptux/gui/pages.py:293
 msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
 msgstr "Phần lớn firmware của Lenovo vẫn tự nhớ; đây chỉ là biện pháp dự phòng."
 
-#: lenovo_control/gui/pages.py:328 lenovo_control/gui/pages.py:334
+#: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
 msgstr "Không được báo cáo"
 
-#: lenovo_control/gui/pages.py:339
+#: laptux/gui/pages.py:339
 msgid "{time} until full"
 msgstr "{time} nữa là đầy"
 
-#: lenovo_control/gui/pages.py:339
+#: laptux/gui/pages.py:339
 msgid "{time} remaining"
 msgstr "còn {time}"
 
-#: lenovo_control/gui/pages.py:347
+#: laptux/gui/pages.py:347
 msgid "Connected"
 msgstr "Đã kết nối"
 
-#: lenovo_control/gui/pages.py:347
+#: laptux/gui/pages.py:347
 msgid "Not connected"
 msgstr "Chưa kết nối"
 
-#: lenovo_control/gui/pages.py:364
+#: laptux/gui/pages.py:364
 msgid "No power mode interface was found."
 msgstr "Không tìm thấy giao diện chế độ nguồn."
 
-#: lenovo_control/gui/pages.py:371
+#: laptux/gui/pages.py:371
 msgid "A sleeping discrete GPU uses almost no power. In GNOME, right-click an app and choose “Launch using Discrete Graphics Card” to run it on the dedicated GPU."
 msgstr "GPU rời đang ngủ hầu như không tốn điện. Trong GNOME, nhấp chuột phải vào ứng dụng và chọn “Launch using Discrete Graphics Card” để chạy nó bằng GPU rời."
 
-#: lenovo_control/gui/pages.py:392
+#: laptux/gui/pages.py:392
 msgid "Integrated"
 msgstr "Tích hợp"
 
-#: lenovo_control/gui/pages.py:392
+#: laptux/gui/pages.py:392
 msgid "Discrete"
 msgstr "Rời"
 
-#: lenovo_control/gui/pages.py:393
+#: laptux/gui/pages.py:393
 msgid "no driver"
 msgstr "không có driver"
 
-#: lenovo_control/gui/pages.py:401
+#: laptux/gui/pages.py:401
 msgid "{pct:.0f}% busy"
 msgstr "{pct:.0f}% đang dùng"
 
-#: lenovo_control/gui/pages.py:416
+#: laptux/gui/pages.py:416
 msgid "Keyboard"
 msgstr "Bàn phím"
 
-#: lenovo_control/gui/pages.py:418
+#: laptux/gui/pages.py:418
 msgid "Power and ports"
 msgstr "Nguồn và cổng"
 
-#: lenovo_control/gui/pages.py:419
+#: laptux/gui/pages.py:419
 msgid "Privacy"
 msgstr "Quyền riêng tư"
 
-#: lenovo_control/gui/pages.py:420
+#: laptux/gui/pages.py:420
 msgid "Cooling"
 msgstr "Làm mát"
 
-#: lenovo_control/gui/pages.py:435
+#: laptux/gui/pages.py:435
 msgid "No device controls were found on this laptop."
 msgstr "Không tìm thấy điều khiển thiết bị nào trên laptop này."
 
-#: lenovo_control/gui/pages.py:464 lenovo_control/gui/themes.py:30
+#: laptux/gui/pages.py:464 laptux/gui/themes.py:30
 msgid "System"
 msgstr "Hệ thống"
 
-#: lenovo_control/gui/pages.py:468
+#: laptux/gui/pages.py:468
 msgid "This device"
 msgstr "Thiết bị này"
 
-#: lenovo_control/gui/pages.py:471
+#: laptux/gui/pages.py:471
 msgid "Manufacturer"
 msgstr "Nhà sản xuất"
 
-#: lenovo_control/gui/pages.py:472
+#: laptux/gui/pages.py:472
 msgid "BIOS version"
 msgstr "Phiên bản BIOS"
 
-#: lenovo_control/gui/pages.py:472
+#: laptux/gui/pages.py:472
 msgid "BIOS date"
 msgstr "Ngày BIOS"
 
-#: lenovo_control/gui/pages.py:478
+#: laptux/gui/pages.py:478
 msgid "Software"
 msgstr "Phần mềm"
 
-#: lenovo_control/gui/pages.py:481
+#: laptux/gui/pages.py:481
 msgid "Desktop"
 msgstr "Môi trường desktop"
 
-#: lenovo_control/gui/pages.py:482
+#: laptux/gui/pages.py:482
 msgid "{cpu} ({threads} threads)"
 msgstr "{cpu} ({threads} luồng)"
 
-#: lenovo_control/gui/pages.py:486
+#: laptux/gui/pages.py:486
 msgid "Drivers in use"
 msgstr "Driver đang dùng"
 
-#: lenovo_control/gui/pages.py:486
+#: laptux/gui/pages.py:486
 msgid "None of the known drivers"
 msgstr "Không có driver nào đã biết"
 
-#: lenovo_control/gui/pages.py:493
+#: laptux/gui/pages.py:493
 msgid "Firmware updates"
 msgstr "Cập nhật firmware"
 
-#: lenovo_control/gui/pages.py:494
+#: laptux/gui/pages.py:494
 msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
 msgstr "Kiểm tra qua fwupd và LVFS. Nếu mẫu máy của bạn không có ở đó, hãy tải bản cập nhật BIOS từ trang hỗ trợ của Lenovo."
 
-#: lenovo_control/gui/pages.py:496 lenovo_control/gui/pages.py:527
+#: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "Kiểm tra ngay"
 
-#: lenovo_control/gui/pages.py:502
+#: laptux/gui/pages.py:502
 msgid "Diagnostics"
 msgstr "Chẩn đoán"
 
-#: lenovo_control/gui/pages.py:504
+#: laptux/gui/pages.py:504
 msgid "Run again"
 msgstr "Chạy lại"
 
-#: lenovo_control/gui/pages.py:507
+#: laptux/gui/pages.py:507
 msgid "Copy report"
 msgstr "Sao chép báo cáo"
 
-#: lenovo_control/gui/pages.py:523
+#: laptux/gui/pages.py:523
 msgid "Checking…"
 msgstr "Đang kiểm tra…"
 
-#: lenovo_control/gui/pages.py:531
+#: laptux/gui/pages.py:531
 msgid "fwupd is not installed"
 msgstr "Chưa cài fwupd"
 
-#: lenovo_control/gui/pages.py:531
+#: laptux/gui/pages.py:531
 msgid "Install the fwupd package to check for updates."
 msgstr "Hãy cài gói fwupd để kiểm tra bản cập nhật."
 
-#: lenovo_control/gui/pages.py:533
+#: laptux/gui/pages.py:533
 msgid "No firmware updates available"
 msgstr "Không có bản cập nhật firmware nào"
 
-#: lenovo_control/gui/pages.py:538
+#: laptux/gui/pages.py:538
 msgid "{current} → {new}"
 msgstr "{current} → {new}"
 
-#: lenovo_control/gui/pages.py:543
+#: laptux/gui/pages.py:543
 msgid "Install with GNOME Software, GNOME Firmware or: sudo fwupdmgr update"
 msgstr "Cài bằng GNOME Software, GNOME Firmware hoặc: sudo fwupdmgr update"
 
-#: lenovo_control/gui/pages.py:572
+#: laptux/gui/pages.py:572
 msgid "Report copied to the clipboard."
 msgstr "Đã sao chép báo cáo vào bộ nhớ tạm."
 
-#: lenovo_control/gui/pages.py:579
+#: laptux/gui/pages.py:579
 msgid "Settings"
 msgstr "Cài đặt"
 
-#: lenovo_control/gui/pages.py:581
+#: laptux/gui/pages.py:581
 msgid "Follow system"
 msgstr "Theo hệ thống"
 
-#: lenovo_control/gui/pages.py:581
+#: laptux/gui/pages.py:581
 msgid "Light"
 msgstr "Sáng"
 
-#: lenovo_control/gui/pages.py:581
+#: laptux/gui/pages.py:581
 msgid "Dark"
 msgstr "Tối"
 
-#: lenovo_control/gui/pages.py:586
+#: laptux/gui/pages.py:586
 msgid "Theme"
 msgstr "Chủ đề"
 
-#: lenovo_control/gui/pages.py:586
+#: laptux/gui/pages.py:586
 msgid "Pick a look. Full themes also set light or dark."
 msgstr "Chọn giao diện. Chủ đề đầy đủ cũng cố định chế độ sáng hoặc tối."
 
-#: lenovo_control/gui/pages.py:605
+#: laptux/gui/pages.py:605
 msgid "Appearance"
 msgstr "Giao diện"
 
-#: lenovo_control/gui/pages.py:606
+#: laptux/gui/pages.py:606
 msgid "Style"
 msgstr "Kiểu"
 
-#: lenovo_control/gui/pages.py:612
+#: laptux/gui/pages.py:612
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: lenovo_control/gui/pages.py:614
+#: laptux/gui/pages.py:614
 msgid "Interface language"
 msgstr "Ngôn ngữ giao diện"
 
-#: lenovo_control/gui/pages.py:614
+#: laptux/gui/pages.py:614
 msgid "English is the default."
 msgstr "Mặc định là tiếng Anh."
 
-#: lenovo_control/gui/pages.py:624
+#: laptux/gui/pages.py:624
 msgid "Run in the background"
 msgstr "Chạy nền"
 
-#: lenovo_control/gui/pages.py:627
+#: laptux/gui/pages.py:627
 msgid "Close to tray"
 msgstr "Đóng vào khay hệ thống"
 
-#: lenovo_control/gui/pages.py:628
+#: laptux/gui/pages.py:628
 msgid "Closing the window keeps the app in the tray. Right-click the tray icon and choose Quit to exit."
 msgstr "Đóng cửa sổ thì ứng dụng vẫn ở khay hệ thống. Để thoát, nhấp chuột phải vào biểu tượng ở khay và chọn Thoát."
 
-#: lenovo_control/gui/pages.py:629
+#: laptux/gui/pages.py:629
 msgid "No tray found. On GNOME, turn on the AppIndicator extension; until then closing the window quits the app."
 msgstr "Không tìm thấy khay hệ thống. Trên GNOME, hãy bật tiện ích AppIndicator; trước đó, đóng cửa sổ sẽ thoát ứng dụng."
 
-#: lenovo_control/gui/pages.py:636
+#: laptux/gui/pages.py:636
 msgid "Start at login"
 msgstr "Chạy khi đăng nhập"
 
-#: lenovo_control/gui/pages.py:637
+#: laptux/gui/pages.py:637
 msgid "Starts hidden in the tray when you log in."
 msgstr "Khởi động ẩn trong khay hệ thống khi bạn đăng nhập."
 
-#: lenovo_control/gui/pages.py:646
+#: laptux/gui/pages.py:646
 msgid "About"
 msgstr "Giới thiệu"
 
-#: lenovo_control/gui/pages.py:647
-msgid "Lenovo Control is a community project"
-msgstr "Lenovo Control là một dự án cộng đồng"
+#: laptux/gui/pages.py:647
+msgid "Laptux is a community project"
+msgstr "Laptux là một dự án cộng đồng"
 
-#: lenovo_control/gui/pages.py:648
-msgid "Not affiliated with or endorsed by Lenovo. It only uses standard Linux kernel interfaces; nothing is installed in your firmware."
-msgstr "Không liên kết với Lenovo và không được Lenovo bảo trợ. Ứng dụng chỉ dùng giao diện tiêu chuẩn của nhân Linux; không cài gì vào firmware của bạn."
-
-#: lenovo_control/gui/pages.py:663
+#: laptux/gui/pages.py:663
 msgid "Set by the selected theme"
 msgstr "Do chủ đề đã chọn quyết định"
 
-#: lenovo_control/gui/pages.py:81
+#: laptux/gui/pages.py:81
 msgid "My device"
 msgstr "Thiết bị của tôi"
 
-#: lenovo_control/gui/pages.py:98
+#: laptux/gui/pages.py:98
 msgid "Machine type {mt}"
 msgstr "Loại máy {mt}"
 
-#: lenovo_control/gui/themes.py:31
+#: laptux/gui/themes.py:31
 msgid "Crimson"
 msgstr "Đỏ thẫm"
 
-#: lenovo_control/gui/themes.py:32
+#: laptux/gui/themes.py:32
 msgid "Ocean"
 msgstr "Đại dương"
 
-#: lenovo_control/gui/themes.py:33
+#: laptux/gui/themes.py:33
 msgid "Forest"
 msgstr "Rừng"
 
-#: lenovo_control/gui/themes.py:34
+#: laptux/gui/themes.py:34
 msgid "Sunset"
 msgstr "Hoàng hôn"
 
-#: lenovo_control/gui/themes.py:35
+#: laptux/gui/themes.py:35
 msgid "Midnight"
 msgstr "Nửa đêm"
 
-#: lenovo_control/gui/themes.py:44
+#: laptux/gui/themes.py:44
 msgid "Latte"
 msgstr "Latte"
 
-#: lenovo_control/gui/tray.py:231
-msgid "Open Lenovo Control"
-msgstr "Mở Lenovo Control"
+#: laptux/gui/tray.py:231
+msgid "Open Laptux"
+msgstr "Mở Laptux"
 
-#: lenovo_control/gui/tray.py:261
+#: laptux/gui/tray.py:261
 msgid "Quit"
 msgstr "Thoát"
 
-#: lenovo_control/gui/widgets.py:166
+#: laptux/gui/widgets.py:166
 msgid "Start charging below"
 msgstr "Bắt đầu sạc khi dưới"
 
-#: lenovo_control/gui/widgets.py:170
+#: laptux/gui/widgets.py:170
 msgid "Stop charging at"
 msgstr "Dừng sạc ở"
 
-#: lenovo_control/gui/widgets.py:171 lenovo_control/gui/widgets.py:167
+#: laptux/gui/widgets.py:171 laptux/gui/widgets.py:167
 msgid "Percent"
 msgstr "Phần trăm"
 
-#: lenovo_control/gui/widgets.py:174
+#: laptux/gui/widgets.py:174
 msgid "Presets"
 msgstr "Thiết lập sẵn"
 
-#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+#: laptux/gui/widgets.py:176 laptux/gui/widgets.py:178
 msgid "Longest lifespan"
 msgstr "Tuổi thọ dài nhất"
 
-#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+#: laptux/gui/widgets.py:176 laptux/gui/widgets.py:178
 msgid "Full capacity"
 msgstr "Dung lượng đầy đủ"
 
-#: lenovo_control/gui/widgets.py:186
+#: laptux/gui/widgets.py:186
 msgid "Apply thresholds"
 msgstr "Áp dụng ngưỡng"
 
-#: lenovo_control/gui/widgets.py:187
+#: laptux/gui/widgets.py:187
 msgid "Apply"
 msgstr "Áp dụng"
 
-#: lenovo_control/gui/widgets.py:52
+#: laptux/gui/widgets.py:52
 msgid "Could not change this setting."
 msgstr "Không thể thay đổi thiết lập này."
 
-#: lenovo_control/gui/widgets.py:54
+#: laptux/gui/widgets.py:54
 msgid "Saved. Restart the computer to apply it."
 msgstr "Đã lưu. Hãy khởi động lại máy tính để áp dụng."
 
-#: lenovo_control/gui/window.py:50 lenovo_control/gui/window.py:46
+#: laptux/gui/window.py:50 laptux/gui/window.py:46
 msgid "Refresh"
 msgstr "Làm mới"
 
-#: lenovo_control/gui/window.py:51
-msgid "About Lenovo Control"
-msgstr "Giới thiệu Lenovo Control"
+#: laptux/gui/window.py:51
+msgid "About Laptux"
+msgstr "Giới thiệu Laptux"
 
-#: lenovo_control/gui/window.py:53
+#: laptux/gui/window.py:53
 msgid "Main menu"
 msgstr "Menu chính"
 
-#: lenovo_control/gui/window.py:57
+#: laptux/gui/window.py:57
 msgid "Demo mode: a simulated laptop. Nothing on this computer is changed."
 msgstr "Chế độ demo: một laptop mô phỏng. Không có gì trên máy tính này bị thay đổi."
 
-#: lenovo_control/gui/window.py:61
+#: laptux/gui/window.py:61
 msgid "Loading…"
 msgstr "Đang tải…"
 
-#: lenovo_control/privileged.py:58
+#: laptux/privileged.py:58
 msgid "Authorization was cancelled."
 msgstr "Đã hủy xác thực."
 
-#: lenovo_control/privileged.py:60
+#: laptux/privileged.py:60
 msgid "Not authorized to change hardware settings."
 msgstr "Không có quyền thay đổi thiết lập phần cứng."
 
-#: lenovo_control/privileged.py:63
+#: laptux/privileged.py:63
 msgid "The helper failed with exit code {code}."
 msgstr "Trình trợ giúp thất bại với mã thoát {code}."
 
-#: lenovo_control/privileged.py:74
+#: laptux/privileged.py:74
 msgid "The helper is not installed: {path}"
 msgstr "Trình trợ giúp chưa được cài: {path}"
 
-#: lenovo_control/summary.py:14
+#: laptux/summary.py:14
 msgid "{minutes} min"
 msgstr "{minutes} phút"
 
-#: lenovo_control/summary.py:15
+#: laptux/summary.py:15
 msgid "{hours} h {minutes} min"
 msgstr "{hours} giờ {minutes} phút"
 
-#: lenovo_control/summary.py:21
+#: laptux/summary.py:21
 msgid "No battery"
 msgstr "Không có pin"
 
-#: lenovo_control/summary.py:21
+#: laptux/summary.py:21
 msgid "Running from the adapter."
 msgstr "Đang chạy bằng bộ sạc."
 
-#: lenovo_control/summary.py:26
+#: laptux/summary.py:26
 msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
 msgstr "Chế độ bảo vệ pin đang giữ pin ở giới hạn. Laptop chạy thẳng bằng bộ sạc và pin đang nghỉ."
 
-#: lenovo_control/summary.py:28 lenovo_control/summary.py:25
+#: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "Đang cắm sạc, không sạc"
 
-#: lenovo_control/summary.py:29
+#: laptux/summary.py:29
 msgid "The battery reached its charge limit. The laptop is running directly from the adapter."
 msgstr "Pin đã đạt giới hạn sạc. Laptop đang chạy thẳng bằng bộ sạc."
 
-#: lenovo_control/summary.py:34
+#: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "Khoảng {time} nữa là đầy."
 
-#: lenovo_control/summary.py:36
+#: laptux/summary.py:36
 msgid "Rapid Charge is on."
 msgstr "Sạc nhanh đang bật."
 
-#: lenovo_control/summary.py:38
+#: laptux/summary.py:38
 msgid "Charging will stop at the conservation limit."
 msgstr "Việc sạc sẽ dừng ở giới hạn bảo vệ pin."
 
-#: lenovo_control/summary.py:41
+#: laptux/summary.py:41
 msgid "Fully charged"
 msgstr "Đã sạc đầy"
 
-#: lenovo_control/summary.py:41
+#: laptux/summary.py:41
 msgid "Running directly from the adapter."
 msgstr "Đang chạy thẳng bằng bộ sạc."
 
-#: lenovo_control/summary.py:44
+#: laptux/summary.py:44
 msgid "On battery"
 msgstr "Đang dùng pin"
 
-#: lenovo_control/summary.py:44
+#: laptux/summary.py:44
 msgid "About {time} remaining."
 msgstr "Còn khoảng {time}."
 
-#: lenovo_control/summary.py:49 lenovo_control/summary.py:39 lenovo_control/gui/pages.py:265
+#: laptux/summary.py:49 laptux/summary.py:39 laptux/gui/pages.py:265
 msgid "Charging"
 msgstr "Đang sạc"
 
-#: lenovo_control/summary.py:49
+#: laptux/summary.py:49
 msgid "Discharging"
 msgstr "Đang xả"
 
-#: lenovo_control/summary.py:49
+#: laptux/summary.py:49
 msgid "Not charging"
 msgstr "Không sạc"
 
-#: lenovo_control/summary.py:49
+#: laptux/summary.py:49
 msgid "Full"
 msgstr "Đầy"
 
-#: lenovo_control/summary.py:49 lenovo_control/summary.py:55 lenovo_control/features/base.py:116
+#: laptux/summary.py:49 laptux/summary.py:55 laptux/features/base.py:116
 msgid "Unknown"
 msgstr "Không rõ"
 
-#: lenovo_control/summary.py:52
+#: laptux/summary.py:52
 msgid "Good"
 msgstr "Tốt"
 
-#: lenovo_control/summary.py:53
+#: laptux/summary.py:53
 msgid "Fair"
 msgstr "Khá"
 
-#: lenovo_control/summary.py:54
+#: laptux/summary.py:54
 msgid "Worn"
 msgstr "Đã chai"
 
-#: lenovo_control/sysfs.py:117
+#: laptux/sysfs.py:117
 msgid "Permission denied. Administrator rights are required."
 msgstr "Bị từ chối quyền truy cập. Cần quyền quản trị viên."
 
-#: lenovo_control/sysfs.py:122
+#: laptux/sysfs.py:122
 msgid "This setting is no longer available (driver unloaded?)."
 msgstr "Thiết lập này không còn khả dụng (driver đã bị gỡ?)."
 
-#: lenovo_control/sysfs.py:85
+#: laptux/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "Firmware đã từ chối giá trị này. Có thể mẫu máy này không hỗ trợ."
 
-msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
-msgstr "Chỉ những thiết lập mà phần cứng và kernel của bạn hỗ trợ mới khả dụng, và một số mẫu máy chấp nhận thêm giá trị khác (ví dụ các chế độ nguồn của Legion). Chạy “lenovoctl list” để xem chính xác máy của bạn chấp nhận những gì."
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
+msgstr "Chỉ những thiết lập mà phần cứng và kernel của bạn hỗ trợ mới khả dụng, và một số mẫu máy chấp nhận thêm giá trị khác (ví dụ các chế độ nguồn của Legion). Chạy “laptux list” để xem chính xác máy của bạn chấp nhận những gì."
 
 msgid "holds the battery at about 60–80% while plugged in"
 msgstr "giữ pin ở khoảng 60–80% khi cắm sạc"

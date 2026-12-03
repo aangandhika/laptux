@@ -19,6 +19,6 @@ except ImportError:
     DATADIR = os.path.join(_SOURCE_ROOT, "data")
     LOCALEDIR = os.path.join(_SOURCE_ROOT, "build", "locale")
 
-HELPER = os.path.join(LIBEXECDIR, "lenovo-control-helper")
+HELPER = os.path.join(LIBEXECDIR, "laptux-helper")
 PO_DIR = os.path.join(DATADIR, "po") if INSTALLED else os.path.join(_SOURCE_ROOT, "po")
 ICON_DIR = os.path.join(DATADIR, "icons")

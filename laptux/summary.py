@@ -5,6 +5,12 @@ from __future__ import annotations
 from .battery import BatteryInfo
 from .i18n import N_, _
 
+# Required in the About dialog and the README (SPEC.md §14).
+DISCLAIMER = N_("Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, "
+                "Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their "
+                "respective owners.")
+DESCRIPTION = N_("Battery, power and device settings for laptops on Linux.")
+
 
 def format_duration(hours: float | None) -> str:
     if hours is None:

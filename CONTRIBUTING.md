@@ -1,4 +1,4 @@
-# Contributing to Lenovo Control
+# Contributing to Laptux
 
 Thank you for helping! Contributions of every size are welcome, and you don't need a Lenovo laptop: the whole app, GUI included, runs against simulated machines.
 
@@ -21,19 +21,19 @@ This guide explains how to set up a development environment, the conventions we 
 
 ## Ways to contribute
 
-- **Test on real hardware** and file a [hardware report](https://github.com/aangandhika/lenovo-control/issues/new?template=hardware_report.yml). This is the most valuable contribution right now.
-- **Report bugs** or **suggest features** through the [issue forms](https://github.com/aangandhika/lenovo-control/issues/new/choose).
+- **Test on real hardware** and file a [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml). This is the most valuable contribution right now.
+- **Report bugs** or **suggest features** through the [issue forms](https://github.com/aangandhika/laptux/issues/new/choose).
 - **Improve translations**, especially as a native speaker. See [docs/TRANSLATING.md](docs/TRANSLATING.md).
 - **Improve the documentation**: typos, clearer explanations, distro-specific notes.
-- **Write code**: fix an issue labelled [`good first issue`](https://github.com/aangandhika/lenovo-control/labels/good%20first%20issue) or [`help wanted`](https://github.com/aangandhika/lenovo-control/labels/help%20wanted), or add a hardware backend.
+- **Write code**: fix an issue labelled [`good first issue`](https://github.com/aangandhika/laptux/labels/good%20first%20issue) or [`help wanted`](https://github.com/aangandhika/laptux/labels/help%20wanted), or add a hardware backend.
 - **Package it** for your distribution.
 
 Before you start on a large change, please open an issue first so we can agree on the approach. That avoids wasted work.
 
 ## Reporting bugs and hardware results
 
-1. Search the [existing issues](https://github.com/aangandhika/lenovo-control/issues) first.
-2. Run `lenovoctl doctor --report` and paste its output into the issue. It contains the model, BIOS, kernel, drivers and the values of every setting, and nothing personal such as serial numbers.
+1. Search the [existing issues](https://github.com/aangandhika/laptux/issues) first.
+2. Run `laptux doctor --report` and paste its output into the issue. It contains the model, BIOS, kernel, drivers and the values of every setting, and nothing personal such as serial numbers.
 3. Describe what you expected and what happened. If relevant, also say what Lenovo Vantage does on Windows.
 
 ## Development setup
@@ -43,9 +43,9 @@ Before you start on a large change, please open an issue first so we can agree o
 Fork the repository on GitHub, then:
 
 ```bash
-git clone https://github.com/<your-user>/lenovo-control.git
-cd lenovo-control
-git remote add upstream https://github.com/aangandhika/lenovo-control.git
+git clone https://github.com/<your-user>/laptux.git
+cd laptux
+git remote add upstream https://github.com/aangandhika/laptux.git
 ```
 
 ### 2. Install the dependencies
@@ -64,20 +64,20 @@ For linting and the headless GUI test you also need `ruff`, `shellcheck`, `xvfb`
 Nothing has to be installed:
 
 ```bash
-./bin/lenovo-control --demo                        # GUI, simulated IdeaPad Gaming 3
-./bin/lenovo-control --demo-profile thinkpad-t14   # other profiles: ideapad-legacy, legion-5, generic
-./bin/lenovoctl --demo status                      # CLI on the same simulated laptop
-./bin/lenovo-control --demo --lang ar              # any language, e.g. right-to-left Arabic
+./bin/laptux-gui --demo                        # GUI, simulated IdeaPad Gaming 3
+./bin/laptux-gui --demo-profile thinkpad-t14   # other profiles: ideapad-legacy, legion-5, generic
+./bin/laptux --demo status                      # CLI on the same simulated laptop
+./bin/laptux-gui --demo --lang ar              # any language, e.g. right-to-left Arabic
 ```
 
-Demo profiles live in `lenovo_control/demo.py`. They build a fake `/sys`, `/proc` and `/etc` tree under `~/.cache/lenovo-control/demo/`; add `--demo-reset` to start fresh.
+Demo profiles live in `laptux/demo.py`. They build a fake `/sys`, `/proc` and `/etc` tree under `~/.cache/laptux/demo/`; add `--demo-reset` to start fresh.
 
-Without `--demo`, the source checkout talks to your real hardware. Privileged changes then go through `pkexec ./bin/lenovo-control-helper`. Polkit will ask for your password every time, because the installed policy only covers the installed helper path.
+Without `--demo`, the source checkout talks to your real hardware. Privileged changes then go through `pkexec ./bin/laptux-helper`. Polkit will ask for your password every time, because the installed policy only covers the installed helper path.
 
 ## Project layout
 
 ```
-lenovo_control/          Python package (core has no GTK dependency)
+laptux/          Python package (core has no GTK dependency)
 ├── sysfs.py             all file access, resolved against a fake root in demo/tests
 ├── commands.py          external tools (busctl, gsettings, wpctl, prime-select, …)
 ├── device.py            DMI and system information
@@ -89,11 +89,11 @@ lenovo_control/          Python package (core has no GTK dependency)
 ├── state.py             settings re-applied at boot and resume
 ├── doctor.py            diagnostics
 ├── i18n.py              translations (gettext, with a .po fallback)
-├── cli.py               lenovoctl
+├── cli.py               laptux
 └── gui/                 GTK 4 + libadwaita app, tray (StatusNotifierItem)
-bin/                     launchers (lenovo-control, lenovoctl, lenovo-control-helper)
+bin/                     launchers (laptux-gui, laptux, laptux-helper)
 data/                    desktop file, AppStream, icon, polkit, systemd units
-po/                      translations (*.po) and the template (lenovo-control.pot)
+po/                      translations (*.po) and the template (laptux.pot)
 packaging/               .deb build script, Arch PKGBUILD, RPM spec
 tests/                   unit tests, GUI smoke test, fake tray host
 tools/                   developer scripts (string extraction)
@@ -118,7 +118,7 @@ CI runs all of these on every push and pull request. Please run `make check lint
 ## Coding guidelines
 
 - **Python 3.11+.** CI tests 3.11 to 3.15. Use `from __future__ import annotations` in new modules.
-- **Keep the core GTK-free.** Everything outside `lenovo_control/gui/` must work with only the standard library, so the CLI and the helper run without a desktop.
+- **Keep the core GTK-free.** Everything outside `laptux/gui/` must work with only the standard library, so the CLI and the helper run without a desktop.
 - **All file access goes through `sysfs.path()` / `sysfs.read()` / `sysfs.write()`**, and external programs go through `commands.run()`. This keeps demo mode and the tests working.
 - **Never block the GTK main loop.** Hardware reads and writes go through `Controller` / `run_in_thread`.
 - **Style** is enforced by `ruff`, configured in `pyproject.toml`. Lines may be up to 120 characters.
@@ -164,12 +164,12 @@ New user-visible strings must be translated into Indonesian in the same PR; CI f
 ## Adding hardware support
 
 1. **Find the kernel interface.** Prefer mainline sysfs attributes and standard D-Bus services over raw ACPI calls. [docs/HARDWARE.md](docs/HARDWARE.md) lists what is already used.
-2. **Write a backend** in `lenovo_control/features/`.
+2. **Write a backend** in `laptux/features/`.
    - Subclass `Feature` for sysfs, or `CommandFeature` for an external tool or D-Bus service.
    - Implement `available()`, `get()` and `set()`, plus `choices()` for choice settings.
    - Set `privileged`, `persist`, `needs_reboot` and `volatile` correctly.
 3. **Register it** in `CANDIDATES` in `features/__init__.py`. Order matters: the first available backend wins.
-4. **Simulate the hardware** by adding or extending a profile in `lenovo_control/demo.py`.
+4. **Simulate the hardware** by adding or extending a profile in `laptux/demo.py`.
 5. **Test it** in `tests/` for detection, reading, writing and validation, including rejected values.
 6. **Update the docs**: `docs/HARDWARE.md` and the hardware table in the README.
 
@@ -181,7 +181,7 @@ Rules for privileged code:
 
 ## Translations
 
-See [docs/TRANSLATING.md](docs/TRANSLATING.md). In short: `make pot`, edit `po/<lang>.po`, then check the result with `./bin/lenovo-control --demo --lang <lang>` and `make check`.
+See [docs/TRANSLATING.md](docs/TRANSLATING.md). In short: `make pot`, edit `po/<lang>.po`, then check the result with `./bin/laptux-gui --demo --lang <lang>` and `make check`.
 
 ## Security issues
 
@@ -189,4 +189,4 @@ Please **don't** open public issues for security problems. Follow [SECURITY.md](
 
 ## Licensing of contributions
 
-Lenovo Control is licensed under the [GPL-3.0-or-later](LICENSE). By submitting a contribution you agree that it is licensed under the same terms, and that you have the right to submit it.
+Laptux is licensed under the [GPL-3.0-or-later](LICENSE). By submitting a contribution you agree that it is licensed under the same terms, and that you have the right to submit it.

@@ -1,1272 +1,1268 @@
-# Bengali translation for Lenovo Control.
-# This file is distributed under the same license as the Lenovo Control package.
+# Bengali translation for Laptux.
+# This file is distributed under the same license as the Laptux package.
 msgid ""
 msgstr ""
-"Project-Id-Version: lenovo-control\n"
+"Project-Id-Version: laptux\n"
 "Language: bn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lenovo_control/cli.py:117
+#: laptux/cli.py:117
 msgid "health {pct:.0f}% ({rating})"
 msgstr "স্বাস্থ্য {pct:.0f}% ({rating})"
 
-#: lenovo_control/cli.py:119
+#: laptux/cli.py:119
 msgid "{count} cycles"
 msgstr "{count}টি চক্র"
 
-#: lenovo_control/cli.py:126
-msgid "No supported hardware controls were found. Run `lenovoctl doctor` for details."
-msgstr "সমর্থিত কোনো হার্ডওয়্যার নিয়ন্ত্রণ পাওয়া যায়নি। বিস্তারিত জানতে `lenovoctl doctor` চালান।"
+#: laptux/cli.py:126
+msgid "No supported hardware controls were found. Run `laptux doctor` for details."
+msgstr "সমর্থিত কোনো হার্ডওয়্যার নিয়ন্ত্রণ পাওয়া যায়নি। বিস্তারিত জানতে `laptux doctor` চালান।"
 
-#: lenovo_control/cli.py:137
+#: laptux/cli.py:137
 msgid "needs reboot"
 msgstr "রিস্টার্ট প্রয়োজন"
 
-#: lenovo_control/cli.py:149
+#: laptux/cli.py:149
 msgid "value"
 msgstr "মান"
 
-#: lenovo_control/cli.py:151
+#: laptux/cli.py:151
 msgid "STOP or START-STOP, for example 80 or 75-80"
 msgstr "থামুন অথবা শুরু-থামুন, যেমন 80 বা 75-80"
 
-#: lenovo_control/cli.py:151 lenovo_control/cli.py:155 lenovo_control/cli.py:153
+#: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "মানসমূহ"
 
-#: lenovo_control/cli.py:156
+#: laptux/cli.py:156
 msgid "backend"
 msgstr "ব্যাকএন্ড"
 
-#: lenovo_control/cli.py:156
+#: laptux/cli.py:156
 msgid "(no root needed)"
 msgstr "(রুট লাগবে না)"
 
-#: lenovo_control/cli.py:166
+#: laptux/cli.py:166
 msgid "No battery found."
 msgstr "কোনো ব্যাটারি পাওয়া যায়নি।"
 
-#: lenovo_control/cli.py:169
+#: laptux/cli.py:169
 msgid "connected"
 msgstr "সংযুক্ত"
 
-#: lenovo_control/cli.py:169 lenovo_control/gui/pages.py:282
+#: laptux/cli.py:169 laptux/gui/pages.py:282
 msgid "Adapter"
 msgstr "অ্যাডাপ্টার"
 
-#: lenovo_control/cli.py:169
+#: laptux/cli.py:169
 msgid "not connected"
 msgstr "সংযুক্ত নয়"
 
-#: lenovo_control/cli.py:169
+#: laptux/cli.py:169
 msgid "unknown"
 msgstr "অজানা"
 
-#: lenovo_control/cli.py:174 lenovo_control/gui/pages.py:240
+#: laptux/cli.py:174 laptux/gui/pages.py:240
 msgid "Charge"
 msgstr "চার্জ"
 
-#: lenovo_control/cli.py:175 lenovo_control/gui/pages.py:240
+#: laptux/cli.py:175 laptux/gui/pages.py:240
 msgid "Status"
 msgstr "অবস্থা"
 
-#: lenovo_control/cli.py:176 lenovo_control/gui/pages.py:137 lenovo_control/gui/pages.py:240
+#: laptux/cli.py:176 laptux/gui/pages.py:137 laptux/gui/pages.py:240
 msgid "Health"
 msgstr "স্বাস্থ্য"
 
-#: lenovo_control/cli.py:177 lenovo_control/gui/pages.py:241
+#: laptux/cli.py:177 laptux/gui/pages.py:241
 msgid "Full charge capacity"
 msgstr "পূর্ণ চার্জে ক্ষমতা"
 
-#: lenovo_control/cli.py:178 lenovo_control/gui/pages.py:241
+#: laptux/cli.py:178 laptux/gui/pages.py:241
 msgid "Design capacity"
 msgstr "নকশাকৃত ক্ষমতা"
 
-#: lenovo_control/cli.py:179 lenovo_control/gui/pages.py:241
+#: laptux/cli.py:179 laptux/gui/pages.py:241
 msgid "Cycle count"
 msgstr "চার্জ চক্রের সংখ্যা"
 
-#: lenovo_control/cli.py:179
+#: laptux/cli.py:179
 msgid "not reported"
 msgstr "জানানো হয়নি"
 
-#: lenovo_control/cli.py:180 lenovo_control/gui/pages.py:141 lenovo_control/gui/pages.py:242
+#: laptux/cli.py:180 laptux/gui/pages.py:141 laptux/gui/pages.py:242
 msgid "Power"
 msgstr "পাওয়ার"
 
-#: lenovo_control/cli.py:181 lenovo_control/gui/pages.py:242
+#: laptux/cli.py:181 laptux/gui/pages.py:242
 msgid "Voltage"
 msgstr "ভোল্টেজ"
 
-#: lenovo_control/cli.py:182 lenovo_control/gui/pages.py:243
+#: laptux/cli.py:182 laptux/gui/pages.py:243
 msgid "Technology"
 msgstr "প্রযুক্তি"
 
-#: lenovo_control/cli.py:186
+#: laptux/cli.py:186
 msgid "Time to full"
 msgstr "পূর্ণ হতে বাকি সময়"
 
-#: lenovo_control/cli.py:186
+#: laptux/cli.py:186
 msgid "Time remaining"
 msgstr "বাকি সময়"
 
-#: lenovo_control/cli.py:195
+#: laptux/cli.py:195
 msgid "Unknown setting: {id}"
 msgstr "অজানা সেটিং: {id}"
 
-#: lenovo_control/cli.py:196
+#: laptux/cli.py:196
 msgid "Known settings: {ids}"
 msgstr "উপলব্ধ সেটিং: {ids}"
 
-#: lenovo_control/cli.py:200
+#: laptux/cli.py:200
 msgid "{id} is not supported on this machine."
 msgstr "এই কম্পিউটারে {id} সমর্থিত নয়।"
 
-#: lenovo_control/cli.py:226
+#: laptux/cli.py:226
 msgid "Restart the computer to apply this change."
 msgstr "এই পরিবর্তন প্রয়োগ করতে কম্পিউটার রিস্টার্ট করুন।"
 
-#: lenovo_control/cli.py:253 lenovo_control/features/base.py:87
+#: laptux/cli.py:253 laptux/features/base.py:87
 msgid "Expected on or off, got “{value}”."
 msgstr "on বা off প্রত্যাশিত, পাওয়া গেছে “{value}”।"
 
-#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:470
+#: laptux/cli.py:276 laptux/gui/pages.py:470
 msgid "Model"
 msgstr "মডেল"
 
-#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:470
+#: laptux/cli.py:276 laptux/gui/pages.py:470
 msgid "Machine type"
 msgstr "মেশিনের ধরন"
 
-#: lenovo_control/cli.py:277
+#: laptux/cli.py:277
 msgid "BIOS"
 msgstr "BIOS"
 
-#: lenovo_control/cli.py:277 lenovo_control/gui/pages.py:473
+#: laptux/cli.py:277 laptux/gui/pages.py:473
 msgid "EC firmware"
 msgstr "EC ফার্মওয়্যার"
 
-#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:481
+#: laptux/cli.py:278 laptux/gui/pages.py:481
 msgid "Operating system"
 msgstr "অপারেটিং সিস্টেম"
 
-#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:481
+#: laptux/cli.py:278 laptux/gui/pages.py:481
 msgid "Kernel"
 msgstr "কার্নেল"
 
-#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:482
+#: laptux/cli.py:279 laptux/gui/pages.py:482
 msgid "Processor"
 msgstr "প্রসেসর"
 
-#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:483
+#: laptux/cli.py:279 laptux/gui/pages.py:483
 msgid "Memory"
 msgstr "মেমরি"
 
-#: lenovo_control/cli.py:282
+#: laptux/cli.py:282
 msgid "sleeping"
 msgstr "ঘুমন্ত"
 
-#: lenovo_control/cli.py:282
+#: laptux/cli.py:282
 msgid "active"
 msgstr "সক্রিয়"
 
-#: lenovo_control/cli.py:291
-msgid "Control Lenovo laptop hardware features on Linux."
-msgstr "Linux-এ Lenovo ল্যাপটপের হার্ডওয়্যার বৈশিষ্ট্য নিয়ন্ত্রণ করুন।"
+#: laptux/cli.py:291
+msgid "Control laptop hardware features on Linux."
+msgstr "Linux-এ ল্যাপটপের হার্ডওয়্যার বৈশিষ্ট্য নিয়ন্ত্রণ করুন।"
 
-#: lenovo_control/cli.py:293
+#: laptux/cli.py:293
 msgid "use a simulated laptop instead of the real hardware"
 msgstr "আসল হার্ডওয়্যারের বদলে একটি অনুকরণকৃত ল্যাপটপ ব্যবহার করুন"
 
-#: lenovo_control/cli.py:295
+#: laptux/cli.py:295
 msgid "simulated laptop to use: {names}"
 msgstr "যে অনুকরণকৃত ল্যাপটপ ব্যবহার হবে: {names}"
 
-#: lenovo_control/cli.py:296
+#: laptux/cli.py:296
 msgid "rebuild the simulated laptop"
 msgstr "অনুকরণকৃত ল্যাপটপ আবার তৈরি করুন"
 
-#: lenovo_control/cli.py:298
+#: laptux/cli.py:298
 msgid "interface language: {codes} (default: the one chosen in the app, otherwise English)"
 msgstr "ইন্টারফেসের ভাষা: {codes} (ডিফল্ট: অ্যাপে বাছাই করা ভাষা, না হলে ইংরেজি)"
 
-#: lenovo_control/cli.py:300
+#: laptux/cli.py:300
 msgid "disable colors"
 msgstr "রং বন্ধ করুন"
 
-#: lenovo_control/cli.py:303
+#: laptux/cli.py:303
 msgid "overview of the battery and all settings"
 msgstr "ব্যাটারি ও সব সেটিংয়ের সারসংক্ষেপ"
 
-#: lenovo_control/cli.py:305
+#: laptux/cli.py:305
 msgid "list settings with their ids and accepted values"
 msgstr "সেটিংগুলোর id ও গ্রহণযোগ্য মানসহ তালিকা"
 
-#: lenovo_control/cli.py:307
+#: laptux/cli.py:307
 msgid "detailed battery health"
 msgstr "ব্যাটারির বিস্তারিত স্বাস্থ্য"
 
-#: lenovo_control/cli.py:309
+#: laptux/cli.py:309
 msgid "device and system information"
 msgstr "ডিভাইস ও সিস্টেমের তথ্য"
 
-#: lenovo_control/cli.py:310
+#: laptux/cli.py:310
 msgid "print one setting"
 msgstr "একটি সেটিং দেখান"
 
-#: lenovo_control/cli.py:312
+#: laptux/cli.py:312
 msgid "change one setting"
 msgstr "একটি সেটিং বদলান"
 
-#: lenovo_control/cli.py:315
+#: laptux/cli.py:315
 msgid "check drivers and conflicts"
 msgstr "ড্রাইভার ও দ্বন্দ্ব পরীক্ষা করুন"
 
-#: lenovo_control/cli.py:316
+#: laptux/cli.py:316
 msgid "print a full report for bug reports"
 msgstr "বাগ রিপোর্টের জন্য পূর্ণ রিপোর্ট দেখান"
 
-#: lenovo_control/cli.py:335
+#: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "অজানা ডেমো প্রোফাইল: {name}"
 
-#: lenovo_control/cli.py:37 lenovo_control/cli.py:120 lenovo_control/cli.py:172
+#: laptux/cli.py:37 laptux/cli.py:120 laptux/cli.py:172
 msgid "Battery"
 msgstr "ব্যাটারি"
 
-#: lenovo_control/cli.py:38 lenovo_control/features/power.py:24 lenovo_control/gui/pages.py:356
+#: laptux/cli.py:38 laptux/features/power.py:24 laptux/gui/pages.py:356
 msgid "Performance"
 msgstr "পারফরম্যান্স"
 
-#: lenovo_control/cli.py:39 lenovo_control/cli.py:283 lenovo_control/gui/pages.py:370
+#: laptux/cli.py:39 laptux/cli.py:283 laptux/gui/pages.py:370
 msgid "Graphics"
 msgstr "গ্রাফিক্স"
 
-#: lenovo_control/cli.py:40
+#: laptux/cli.py:40
 msgid "Keyboard & touchpad"
 msgstr "কিবোর্ড ও টাচপ্যাড"
 
-#: lenovo_control/cli.py:41 lenovo_control/gui/pages.py:413 lenovo_control/gui/pages.py:435
+#: laptux/cli.py:41 laptux/gui/pages.py:413 laptux/gui/pages.py:435
 msgid "Devices"
 msgstr "ডিভাইস"
 
-#: lenovo_control/device.py:68
+#: laptux/device.py:68
 msgid "Unknown device"
 msgstr "অজানা ডিভাইস"
 
-#: lenovo_control/doctor.py:100
+#: laptux/doctor.py:100
 msgid "Try: sudo modprobe ideapad_laptop"
 msgstr "চেষ্টা করুন: sudo modprobe ideapad_laptop"
 
-#: lenovo_control/doctor.py:102 lenovo_control/doctor.py:108
+#: laptux/doctor.py:102 laptux/doctor.py:108
 msgid "No battery charge control found"
 msgstr "ব্যাটারি চার্জ নিয়ন্ত্রণ পাওয়া যায়নি"
 
-#: lenovo_control/doctor.py:103
+#: laptux/doctor.py:103
 msgid "Your firmware may not offer Conservation mode to Linux."
 msgstr "ফার্মওয়্যার হয়তো Linux-কে সংরক্ষণ মোড দেয় না।"
 
-#: lenovo_control/doctor.py:105
+#: laptux/doctor.py:105
 msgid "The thinkpad_acpi driver is not loaded"
 msgstr "thinkpad_acpi ড্রাইভার লোড হয়নি"
 
-#: lenovo_control/doctor.py:106
+#: laptux/doctor.py:106
 msgid "Try: sudo modprobe thinkpad_acpi"
 msgstr "চেষ্টা করুন: sudo modprobe thinkpad_acpi"
 
-#: lenovo_control/doctor.py:110
+#: laptux/doctor.py:110
 msgid "No battery found"
 msgstr "কোনো ব্যাটারি পাওয়া যায়নি"
 
-#: lenovo_control/doctor.py:113
+#: laptux/doctor.py:113
 msgid "Power modes are supported"
 msgstr "পাওয়ার মোড সমর্থিত"
 
-#: lenovo_control/doctor.py:115
+#: laptux/doctor.py:115
 msgid "No power mode interface found"
 msgstr "পাওয়ার মোড ইন্টারফেস পাওয়া যায়নি"
 
-#: lenovo_control/doctor.py:116
+#: laptux/doctor.py:116
 msgid "Install power-profiles-daemon or check the platform_profile driver."
 msgstr "power-profiles-daemon ইনস্টল করুন অথবা platform_profile ড্রাইভার পরীক্ষা করুন।"
 
-#: lenovo_control/doctor.py:119
+#: laptux/doctor.py:119
 msgid "Custom fan curves are not managed here"
 msgstr "কাস্টম ফ্যান কার্ভ এখানে পরিচালনা করা হয় না"
 
-#: lenovo_control/doctor.py:120
+#: laptux/doctor.py:120
 msgid "For fan curves on Legion/LOQ see the LenovoLegionLinux project."
 msgstr "Legion/LOQ-এর ফ্যান কার্ভের জন্য LenovoLegionLinux প্রকল্প দেখুন।"
 
-#: lenovo_control/doctor.py:125
+#: laptux/doctor.py:125
 msgid "TLP also controls battery charging"
 msgstr "TLP-ও ব্যাটারি চার্জিং নিয়ন্ত্রণ করছে"
 
-#: lenovo_control/doctor.py:126
+#: laptux/doctor.py:126
 msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
 msgstr "এই TLP সেটিংগুলো মুছুন অথবা চার্জিং শুধু একটি টুলকে সামলাতে দিন: {lines}"
 
-#: lenovo_control/doctor.py:129
+#: laptux/doctor.py:129
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr "GNOME-এর “Preserve Battery Health” চালু আছে"
 
-#: lenovo_control/doctor.py:130
+#: laptux/doctor.py:130
 msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
 msgstr "UPower এটি স্টার্টআপে প্রয়োগ করে। সংরক্ষণ মোডের সাথে এতে সমস্যা নেই, তবে এখানে স্ট্যান্ডার্ড বা র‍্যাপিড চার্জ বাছলে সেটিংস → পাওয়ার থেকে এটি বন্ধ করুন।"
 
-#: lenovo_control/doctor.py:134
+#: laptux/doctor.py:134
 msgid "Battery extensions may fight over the same setting"
 msgstr "একাধিক ব্যাটারি এক্সটেনশন একই সেটিং নিয়ে দ্বন্দ্ব করতে পারে"
 
-#: lenovo_control/doctor.py:136
+#: laptux/doctor.py:136
 msgid "TLP and power-profiles-daemon are both running"
 msgstr "TLP ও power-profiles-daemon একসাথে চলছে"
 
-#: lenovo_control/doctor.py:137
+#: laptux/doctor.py:137
 msgid "They override each other. Keep only one of them enabled."
 msgstr "এরা একে অপরের সেটিং বদলে দেয়। শুধু একটি চালু রাখুন।"
 
-#: lenovo_control/doctor.py:139
+#: laptux/doctor.py:139
 msgid "pkexec is missing"
 msgstr "pkexec নেই"
 
-#: lenovo_control/doctor.py:139
+#: laptux/doctor.py:139
 msgid "Install the pkexec / polkit package."
 msgstr "pkexec / polkit প্যাকেজ ইনস্টল করুন।"
 
-#: lenovo_control/doctor.py:141
+#: laptux/doctor.py:141
 msgid "Helper not found"
 msgstr "হেল্পার পাওয়া যায়নি"
 
-#: lenovo_control/doctor.py:143
+#: laptux/doctor.py:143
 msgid "acpi_call is loaded"
 msgstr "acpi_call লোড করা আছে"
 
-#: lenovo_control/doctor.py:144
+#: laptux/doctor.py:144
 msgid "It is not needed: everything here uses official kernel interfaces."
 msgstr "এটির দরকার নেই: এখানে সবকিছু অফিসিয়াল কার্নেল ইন্টারফেস ব্যবহার করে।"
 
-#: lenovo_control/doctor.py:74
+#: laptux/doctor.py:74
 msgid "Lenovo laptop detected"
 msgstr "Lenovo ল্যাপটপ শনাক্ত হয়েছে"
 
-#: lenovo_control/doctor.py:76
+#: laptux/doctor.py:76
 msgid "This is not a Lenovo laptop"
 msgstr "এটি Lenovo ল্যাপটপ নয়"
 
-#: lenovo_control/doctor.py:77
+#: laptux/doctor.py:77
 msgid "Generic Linux interfaces will still be used where available."
 msgstr "যেখানে পাওয়া যায়, সেখানে Linux-এর মানক ইন্টারফেস তবুও ব্যবহার হবে।"
 
-#: lenovo_control/doctor.py:80
+#: laptux/doctor.py:80
 msgid "Kernel {version}"
 msgstr "কার্নেল {version}"
 
-#: lenovo_control/doctor.py:85
+#: laptux/doctor.py:85
 msgid "Battery charging mode is supported"
 msgstr "ব্যাটারি চার্জিং মোড সমর্থিত"
 
-#: lenovo_control/doctor.py:88
+#: laptux/doctor.py:88
 msgid "Rapid Charge needs Linux 6.19 or newer"
 msgstr "র‍্যাপিড চার্জের জন্য Linux 6.19 বা নতুন সংস্করণ লাগবে"
 
-#: lenovo_control/doctor.py:90
+#: laptux/doctor.py:90
 msgid "This model does not report Rapid Charge support"
 msgstr "এই মডেল র‍্যাপিড চার্জ সমর্থনের কথা জানায় না"
 
-#: lenovo_control/doctor.py:92
+#: laptux/doctor.py:92
 msgid "Using the legacy conservation_mode interface"
 msgstr "পুরোনো conservation_mode ইন্টারফেস ব্যবহার হচ্ছে"
 
-#: lenovo_control/doctor.py:93
+#: laptux/doctor.py:93
 msgid "Linux 6.17 and newer use the standard charge_types interface instead."
 msgstr "Linux 6.17 ও পরবর্তী সংস্করণে এর বদলে মানক charge_types ইন্টারফেস ব্যবহার হয়।"
 
-#: lenovo_control/doctor.py:95
+#: laptux/doctor.py:95
 msgid "Battery charge thresholds are supported"
 msgstr "ব্যাটারি চার্জের সীমা সমর্থিত"
 
-#: lenovo_control/doctor.py:99
+#: laptux/doctor.py:99
 msgid "The ideapad_laptop driver is not loaded"
 msgstr "ideapad_laptop ড্রাইভার লোড হয়নি"
 
-#: lenovo_control/features/base.py:102
+#: laptux/features/base.py:102
 msgid "Expected a whole number."
 msgstr "একটি পূর্ণসংখ্যা প্রত্যাশিত।"
 
-#: lenovo_control/features/base.py:105
+#: laptux/features/base.py:105
 msgid "Expected a number between {low} and {high}."
 msgstr "{low} থেকে {high}-এর মধ্যে একটি সংখ্যা প্রত্যাশিত।"
 
-#: lenovo_control/features/base.py:118 lenovo_control/features/devices.py:185 lenovo_control/features/devices.py:104
+#: laptux/features/base.py:118 laptux/features/devices.py:185 laptux/features/devices.py:104
 msgid "On"
 msgstr "চালু"
 
-#: lenovo_control/features/base.py:118 lenovo_control/features/devices.py:186 lenovo_control/features/devices.py:104
+#: laptux/features/base.py:118 laptux/features/devices.py:186 laptux/features/devices.py:104
 msgid "Off"
 msgstr "বন্ধ"
 
-#: lenovo_control/features/base.py:97
+#: laptux/features/base.py:97
 msgid "Expected one of: {values}."
 msgstr "এগুলোর একটি প্রত্যাশিত: {values}।"
 
-#: lenovo_control/features/battery.py:142
+#: laptux/features/battery.py:142
 msgid "Charge thresholds"
 msgstr "চার্জের সীমা"
 
-#: lenovo_control/features/battery.py:143
+#: laptux/features/battery.py:143
 msgid "Start charging below the first value and stop at the second."
 msgstr "প্রথম মানের নিচে চার্জ শুরু করে এবং দ্বিতীয় মানে থামে।"
 
-#: lenovo_control/features/battery.py:192 lenovo_control/features/battery.py:187
+#: laptux/features/battery.py:192 laptux/features/battery.py:187
 msgid "Expected STOP or START-STOP, for example 80 or 75-80."
 msgstr "থামুন অথবা শুরু-থামুন প্রত্যাশিত, যেমন 80 বা 75-80।"
 
-#: lenovo_control/features/battery.py:194
+#: laptux/features/battery.py:194
 msgid "The stop threshold must be between 1 and 100."
 msgstr "থামার সীমা 1 থেকে 100-এর মধ্যে হতে হবে।"
 
-#: lenovo_control/features/battery.py:197
+#: laptux/features/battery.py:197
 msgid "The start threshold must be lower than the stop threshold."
 msgstr "শুরুর সীমা থামার সীমার চেয়ে কম হতে হবে।"
 
-#: lenovo_control/features/battery.py:215
+#: laptux/features/battery.py:215
 msgid "Stop at {end}%"
 msgstr "{end}%-এ থামুন"
 
-#: lenovo_control/features/battery.py:216
+#: laptux/features/battery.py:216
 msgid "Start at {start}%, stop at {end}%"
 msgstr "{start}%-এ শুরু, {end}%-এ থামুন"
 
-#: lenovo_control/features/battery.py:235
+#: laptux/features/battery.py:235
 msgid "Automatic"
 msgstr "স্বয়ংক্রিয়"
 
-#: lenovo_control/features/battery.py:235
+#: laptux/features/battery.py:235
 msgid "Normal charging."
 msgstr "সাধারণ চার্জিং।"
 
-#: lenovo_control/features/battery.py:236
+#: laptux/features/battery.py:236
 msgid "Pause charging"
 msgstr "চার্জিং বিরতি দিন"
 
-#: lenovo_control/features/battery.py:236
+#: laptux/features/battery.py:236
 msgid "Do not charge even when plugged in."
 msgstr "প্লাগ লাগানো থাকলেও চার্জ করবে না।"
 
-#: lenovo_control/features/battery.py:237
+#: laptux/features/battery.py:237
 msgid "Discharge on adapter"
 msgstr "প্লাগে থাকা অবস্থায় ডিসচার্জ"
 
-#: lenovo_control/features/battery.py:237
+#: laptux/features/battery.py:237
 msgid "Run from the battery even when plugged in (for calibration)."
 msgstr "প্লাগ লাগানো থাকলেও ব্যাটারি থেকে চলবে (ক্যালিব্রেশনের জন্য)।"
 
-#: lenovo_control/features/battery.py:245
+#: laptux/features/battery.py:245
 msgid "Charge behaviour"
 msgstr "চার্জিংয়ের আচরণ"
 
-#: lenovo_control/features/battery.py:246
+#: laptux/features/battery.py:246
 msgid "Temporary override. Resets to automatic after a reboot."
 msgstr "অস্থায়ী সেটিং। রিস্টার্টের পর আবার স্বয়ংক্রিয় হয়ে যায়।"
 
-#: lenovo_control/features/battery.py:32 lenovo_control/features/devices.py:65
+#: laptux/features/battery.py:32 laptux/features/devices.py:65
 msgid "Standard"
 msgstr "স্ট্যান্ডার্ড"
 
-#: lenovo_control/features/battery.py:32
+#: laptux/features/battery.py:32
 msgid "Charges the battery to 100%."
 msgstr "ব্যাটারি 100% পর্যন্ত চার্জ করে।"
 
-#: lenovo_control/features/battery.py:34 lenovo_control/gui/pages.py:177 lenovo_control/gui/tray.py:239
+#: laptux/features/battery.py:34 laptux/gui/pages.py:177 laptux/gui/tray.py:239
 msgid "Conservation mode"
 msgstr "সংরক্ষণ মোড"
 
-#: lenovo_control/features/battery.py:35
+#: laptux/features/battery.py:35
 msgid "Stops charging at about 60–80% (depends on the model) while plugged in. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
 msgstr "প্লাগ লাগানো থাকলে প্রায় 60–80%-এ (মডেল অনুযায়ী) চার্জ থামিয়ে দেয়। এরপর ল্যাপটপ সরাসরি অ্যাডাপ্টার থেকে চলে আর ব্যাটারি শুধু বিশ্রাম নেয়। সারাদিন চার্জার লাগিয়ে রাখলে এটিই সবচেয়ে ভালো।"
 
-#: lenovo_control/features/battery.py:39 lenovo_control/gui/pages.py:184 lenovo_control/gui/tray.py:243
+#: laptux/features/battery.py:39 laptux/gui/pages.py:184 laptux/gui/tray.py:243
 msgid "Rapid Charge"
 msgstr "র‍্যাপিড চার্জ"
 
-#: lenovo_control/features/battery.py:39
+#: laptux/features/battery.py:39
 msgid "Charges faster with higher power. More heat; use it only when you need it."
 msgstr "বেশি পাওয়ারে দ্রুত চার্জ করে। গরম বেশি হয়; শুধু দরকার হলে ব্যবহার করুন।"
 
-#: lenovo_control/features/battery.py:40
+#: laptux/features/battery.py:40
 msgid "Adaptive"
 msgstr "অভিযোজিত"
 
-#: lenovo_control/features/battery.py:40
+#: laptux/features/battery.py:40
 msgid "Firmware decides how to charge based on your usage."
 msgstr "আপনার ব্যবহারের ধরন দেখে ফার্মওয়্যার ঠিক করে কীভাবে চার্জ হবে।"
 
-#: lenovo_control/features/battery.py:41 lenovo_control/features/power.py:26
+#: laptux/features/battery.py:41 laptux/features/power.py:26
 msgid "Custom"
 msgstr "কাস্টম"
 
-#: lenovo_control/features/battery.py:41
+#: laptux/features/battery.py:41
 msgid "Uses the start/stop thresholds below."
 msgstr "নিচের শুরু/থামার সীমা ব্যবহার করে।"
 
-#: lenovo_control/features/battery.py:42
+#: laptux/features/battery.py:42
 msgid "Trickle"
 msgstr "ট্রিকল"
 
-#: lenovo_control/features/battery.py:42
+#: laptux/features/battery.py:42
 msgid "Very slow charging."
 msgstr "খুব ধীরে চার্জিং।"
 
-#: lenovo_control/features/battery.py:43
+#: laptux/features/battery.py:43
 msgid "Bypass"
 msgstr "বাইপাস"
 
-#: lenovo_control/features/battery.py:43
+#: laptux/features/battery.py:43
 msgid "The adapter powers the laptop directly."
 msgstr "অ্যাডাপ্টার সরাসরি ল্যাপটপে বিদ্যুৎ দেয়।"
 
-#: lenovo_control/features/battery.py:68
+#: laptux/features/battery.py:68
 msgid "Charging mode"
 msgstr "চার্জিং মোড"
 
-#: lenovo_control/features/battery.py:69
+#: laptux/features/battery.py:69
 msgid "How the battery charges while the adapter is connected."
 msgstr "অ্যাডাপ্টার যুক্ত থাকলে ব্যাটারি কীভাবে চার্জ হয়।"
 
-#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+#: laptux/features/devices.py:106 laptux/features/devices.py:108
 msgid "Low"
 msgstr "কম"
 
-#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+#: laptux/features/devices.py:106 laptux/features/devices.py:108
 msgid "High"
 msgstr "বেশি"
 
-#: lenovo_control/features/devices.py:108
+#: laptux/features/devices.py:108
 msgid "Medium"
 msgstr "মাঝারি"
 
-#: lenovo_control/features/devices.py:118
+#: laptux/features/devices.py:118
 msgid "Keyboard backlight"
 msgstr "কিবোর্ড ব্যাকলাইট"
 
-#: lenovo_control/features/devices.py:119
+#: laptux/features/devices.py:119
 msgid "Fn+Space changes it from the keyboard."
 msgstr "Fn+Space দিয়েও বদলানো যায়।"
 
-#: lenovo_control/features/devices.py:187
+#: laptux/features/devices.py:187
 msgid "Off when a mouse is connected"
 msgstr "মাউস যুক্ত থাকলে বন্ধ"
 
-#: lenovo_control/features/devices.py:201
+#: laptux/features/devices.py:201
 msgid "Applies to your GNOME session."
 msgstr "আপনার GNOME সেশনে প্রযোজ্য।"
 
-#: lenovo_control/features/devices.py:21
+#: laptux/features/devices.py:21
 msgid "Fn Lock"
 msgstr "Fn লক"
 
-#: lenovo_control/features/devices.py:22
+#: laptux/features/devices.py:22
 msgid "Same as Fn+Esc: swaps the F1–F12 row between hotkeys and standard function keys."
 msgstr "Fn+Esc-এর মতোই: F1–F12 সারিটিকে হটকি ও সাধারণ ফাংশন কী-এর মধ্যে বদলায়।"
 
-#: lenovo_control/features/devices.py:234
+#: laptux/features/devices.py:234
 msgid "Mute microphone"
 msgstr "মাইক্রোফোন মিউট করুন"
 
-#: lenovo_control/features/devices.py:235
+#: laptux/features/devices.py:235
 msgid "Mutes the default input device (PipeWire or PulseAudio)."
 msgstr "ডিফল্ট ইনপুট ডিভাইস মিউট করে (PipeWire বা PulseAudio)।"
 
-#: lenovo_control/features/devices.py:32
+#: laptux/features/devices.py:32
 msgid "Always-on USB"
 msgstr "সর্বদা চালু USB"
 
-#: lenovo_control/features/devices.py:33
+#: laptux/features/devices.py:33
 msgid "Keep charging phones and other gadgets from the USB port while the laptop sleeps or is off."
 msgstr "ল্যাপটপ স্লিপে বা বন্ধ থাকলেও USB দিয়ে ফোন ও অন্যান্য গ্যাজেট চার্জ করতে থাকে।"
 
-#: lenovo_control/features/devices.py:44
+#: laptux/features/devices.py:44
 msgid "Camera"
 msgstr "ক্যামেরা"
 
-#: lenovo_control/features/devices.py:45
+#: laptux/features/devices.py:45
 msgid "Switch the built-in webcam on or off at the hardware level."
 msgstr "বিল্ট-ইন ওয়েবক্যাম হার্ডওয়্যার স্তরে চালু বা বন্ধ করুন।"
 
-#: lenovo_control/features/devices.py:55 lenovo_control/features/devices.py:200 lenovo_control/gui/pages.py:417
+#: laptux/features/devices.py:55 laptux/features/devices.py:200 laptux/gui/pages.py:417
 msgid "Touchpad"
 msgstr "টাচপ্যাড"
 
-#: lenovo_control/features/devices.py:56
+#: laptux/features/devices.py:56
 msgid "Enable or disable the touchpad in the embedded controller."
 msgstr "এমবেডেড কন্ট্রোলারের মাধ্যমে টাচপ্যাড চালু বা বন্ধ করুন।"
 
-#: lenovo_control/features/devices.py:64
+#: laptux/features/devices.py:64
 msgid "Super silent"
 msgstr "সুপার নীরব"
 
-#: lenovo_control/features/devices.py:64
+#: laptux/features/devices.py:64
 msgid "Lowest fan speed."
 msgstr "ফ্যানের সবচেয়ে কম গতি।"
 
-#: lenovo_control/features/devices.py:65
+#: laptux/features/devices.py:65
 msgid "Default fan behaviour."
 msgstr "ফ্যানের ডিফল্ট আচরণ।"
 
-#: lenovo_control/features/devices.py:66
+#: laptux/features/devices.py:66
 msgid "Dust cleaning"
 msgstr "ধুলো পরিষ্কার"
 
-#: lenovo_control/features/devices.py:66
+#: laptux/features/devices.py:66
 msgid "Spins the fans up briefly to blow out dust."
 msgstr "ধুলো বের করে দিতে ফ্যান অল্প সময়ের জন্য জোরে ঘোরায়।"
 
-#: lenovo_control/features/devices.py:67
+#: laptux/features/devices.py:67
 msgid "Efficient thermal dissipation"
 msgstr "দক্ষ তাপ নিষ্কাশন"
 
-#: lenovo_control/features/devices.py:67
+#: laptux/features/devices.py:67
 msgid "Higher fan speed for better cooling."
 msgstr "ভালো ঠান্ডা রাখতে দ্রুত ফ্যান।"
 
-#: lenovo_control/features/devices.py:75
+#: laptux/features/devices.py:75
 msgid "Fan mode"
 msgstr "ফ্যান মোড"
 
-#: lenovo_control/features/devices.py:76
+#: laptux/features/devices.py:76
 msgid "Available on older IdeaPad models. Newer ones use the power mode instead."
 msgstr "পুরোনো IdeaPad মডেলে পাওয়া যায়। নতুন মডেলে এর বদলে পাওয়ার মোড ব্যবহার হয়।"
 
-#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+#: laptux/features/graphics.py:18 laptux/features/graphics.py:19
 msgid "Hybrid (on demand)"
 msgstr "হাইব্রিড (প্রয়োজনমতো)"
 
-#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+#: laptux/features/graphics.py:18 laptux/features/graphics.py:19
 msgid "Integrated GPU drives the desktop; the NVIDIA GPU wakes up only for apps that ask for it. Recommended."
 msgstr "ইন্টিগ্রেটেড GPU ডেস্কটপ চালায়; NVIDIA GPU শুধু যে অ্যাপ চায় তার জন্য জাগে। প্রস্তাবিত।"
 
-#: lenovo_control/features/graphics.py:20
+#: laptux/features/graphics.py:20
 msgid "NVIDIA always on"
 msgstr "NVIDIA সবসময় চালু"
 
-#: lenovo_control/features/graphics.py:20
+#: laptux/features/graphics.py:20
 msgid "Everything renders on the NVIDIA GPU. Fastest, shortest battery life."
 msgstr "সবকিছু NVIDIA GPU-তে রেন্ডার হয়। সবচেয়ে দ্রুত, তবে ব্যাটারি সবচেয়ে কম চলে।"
 
-#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+#: laptux/features/graphics.py:21 laptux/features/graphics.py:22
 msgid "Integrated only"
 msgstr "শুধু ইন্টিগ্রেটেড"
 
-#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+#: laptux/features/graphics.py:21 laptux/features/graphics.py:22
 msgid "The NVIDIA driver is not loaded at all. Longest battery life."
 msgstr "NVIDIA ড্রাইভার একেবারেই লোড হয় না। ব্যাটারি সবচেয়ে বেশি চলে।"
 
-#: lenovo_control/features/graphics.py:35
+#: laptux/features/graphics.py:35
 msgid "GPU mode"
 msgstr "GPU মোড"
 
-#: lenovo_control/features/graphics.py:36
+#: laptux/features/graphics.py:36
 msgid "Takes effect after you restart the computer."
 msgstr "কম্পিউটার রিস্টার্ট করার পর কার্যকর হয়।"
 
-#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+#: laptux/features/power.py:18 laptux/features/power.py:19 laptux/features/power.py:20
 msgid "Quiet"
 msgstr "নীরব"
 
-#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+#: laptux/features/power.py:18 laptux/features/power.py:19 laptux/features/power.py:20
 msgid "Lowest fan noise and power draw. Best on battery."
 msgstr "ফ্যানের শব্দ ও বিদ্যুৎ খরচ সবচেয়ে কম। ব্যাটারিতে সবচেয়ে ভালো।"
 
-#: lenovo_control/features/power.py:21
+#: laptux/features/power.py:21
 msgid "Cool"
 msgstr "শীতল"
 
-#: lenovo_control/features/power.py:21
+#: laptux/features/power.py:21
 msgid "Keeps the surface temperature low."
 msgstr "ল্যাপটপের উপরিভাগের তাপমাত্রা কম রাখে।"
 
-#: lenovo_control/features/power.py:22 lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+#: laptux/features/power.py:22 laptux/gui/widgets.py:176 laptux/gui/widgets.py:178
 msgid "Balanced"
 msgstr "ভারসাম্যপূর্ণ"
 
-#: lenovo_control/features/power.py:22
+#: laptux/features/power.py:22
 msgid "Intelligent cooling: adapts performance and fan speed to what you are doing."
 msgstr "স্মার্ট কুলিং: আপনি যা করছেন সেই অনুযায়ী পারফরম্যান্স ও ফ্যানের গতি ঠিক করে।"
 
-#: lenovo_control/features/power.py:23
+#: laptux/features/power.py:23
 msgid "Balanced performance"
 msgstr "ভারসাম্যপূর্ণ পারফরম্যান্স"
 
-#: lenovo_control/features/power.py:23
+#: laptux/features/power.py:23
 msgid "Leans towards performance while staying reasonably quiet."
 msgstr "মোটামুটি নীরব থেকে পারফরম্যান্সের দিকে ঝোঁকে।"
 
-#: lenovo_control/features/power.py:24
+#: laptux/features/power.py:24
 msgid "Maximum CPU and GPU power with faster fans. Best when plugged in."
 msgstr "সর্বোচ্চ CPU ও GPU পাওয়ার, দ্রুত ফ্যানসহ। প্লাগ লাগানো থাকলে সবচেয়ে ভালো।"
 
-#: lenovo_control/features/power.py:25
+#: laptux/features/power.py:25
 msgid "Maximum power"
 msgstr "সর্বোচ্চ পাওয়ার"
 
-#: lenovo_control/features/power.py:25
+#: laptux/features/power.py:25
 msgid "Highest power limits. Can be very loud."
 msgstr "সবচেয়ে উঁচু পাওয়ার সীমা। খুব শব্দ হতে পারে।"
 
-#: lenovo_control/features/power.py:26
+#: laptux/features/power.py:26
 msgid "Uses limits configured by firmware or another tool."
 msgstr "ফার্মওয়্যার বা অন্য কোনো টুলের ঠিক করা সীমা ব্যবহার করে।"
 
-#: lenovo_control/features/power.py:53 lenovo_control/gui/pages.py:148 lenovo_control/gui/pages.py:364
+#: laptux/features/power.py:53 laptux/gui/pages.py:148 laptux/gui/pages.py:364
 msgid "Power mode"
 msgstr "পাওয়ার মোড"
 
-#: lenovo_control/features/power.py:54
+#: laptux/features/power.py:54
 msgid "Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models."
 msgstr "অনেক IdeaPad, Legion ও LOQ মডেলে Fn+Q দিয়েও বদলানো যায়।"
 
-#: lenovo_control/gui/app.py:180
-msgid "Lenovo Control contributors"
-msgstr "Lenovo Control-এর অবদানকারীরা"
+#: laptux/gui/app.py:180
+msgid "Laptux contributors"
+msgstr "Laptux-এর অবদানকারীরা"
 
-#: lenovo_control/gui/app.py:181
-msgid "Battery, power and device settings for Lenovo laptops on Linux. Not affiliated with Lenovo."
-msgstr "Linux-এ Lenovo ল্যাপটপের জন্য ব্যাটারি, পাওয়ার ও ডিভাইস সেটিংস। Lenovo-র সাথে সম্পর্কিত নয়।"
+#: laptux/gui/app.py:181
+msgid "Battery, power and device settings for laptops on Linux."
+msgstr "Linux-এ ল্যাপটপের জন্য ব্যাটারি, পাওয়ার ও ডিভাইস সেটিংস।"
 
-#: lenovo_control/gui/controller.py:144
+#: laptux/gui/controller.py:144
 msgid "Unexpected error: {error}"
 msgstr "অপ্রত্যাশিত ত্রুটি: {error}"
 
-#: lenovo_control/gui/controller.py:168
+#: laptux/gui/controller.py:168
 msgid "Could not start pkexec: {error}"
 msgstr "pkexec চালু করা যায়নি: {error}"
 
-#: lenovo_control/gui/pages.py:139
+#: laptux/gui/pages.py:139
 msgid "Cycles"
 msgstr "চক্র"
 
-#: lenovo_control/gui/pages.py:157
+#: laptux/gui/pages.py:157
 msgid "Not available on this device."
 msgstr "এই ডিভাইসে উপলব্ধ নয়।"
 
-#: lenovo_control/gui/pages.py:172
+#: laptux/gui/pages.py:172
 msgid "Quick settings"
 msgstr "দ্রুত সেটিংস"
 
-#: lenovo_control/gui/pages.py:178
+#: laptux/gui/pages.py:178
 msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
 msgstr "প্লাগ লাগানো থাকলে ব্যাটারি প্রায় 60–80%-এ রাখে। সারাদিন চার্জার লাগানো থাকলে প্রস্তাবিত।"
 
-#: lenovo_control/gui/pages.py:185
+#: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "তাড়া থাকলে দ্রুত চার্জ করুন।"
 
-#: lenovo_control/gui/pages.py:220
+#: laptux/gui/pages.py:220
 msgid "Limit {end}%"
 msgstr "সীমা {end}%"
 
-#: lenovo_control/gui/pages.py:230 lenovo_control/gui/pages.py:406
+#: laptux/gui/pages.py:230 laptux/gui/pages.py:406
 msgid "Sleeping"
 msgstr "ঘুমন্ত"
 
-#: lenovo_control/gui/pages.py:232 lenovo_control/gui/pages.py:408
+#: laptux/gui/pages.py:232 laptux/gui/pages.py:408
 msgid "Active"
 msgstr "সক্রিয়"
 
-#: lenovo_control/gui/pages.py:242
+#: laptux/gui/pages.py:242
 msgid "Time estimate"
 msgstr "আনুমানিক সময়"
 
-#: lenovo_control/gui/pages.py:243
+#: laptux/gui/pages.py:243
 msgid "Manufacturer and model"
 msgstr "নির্মাতা ও মডেল"
 
-#: lenovo_control/gui/pages.py:265
+#: laptux/gui/pages.py:265
 msgid "No charge control was found. See System → Diagnostics."
 msgstr "চার্জ নিয়ন্ত্রণ পাওয়া যায়নি। সিস্টেম → ডায়াগনস্টিকস দেখুন।"
 
-#: lenovo_control/gui/pages.py:269
+#: laptux/gui/pages.py:269
 msgid "Battery health"
 msgstr "ব্যাটারির স্বাস্থ্য"
 
-#: lenovo_control/gui/pages.py:283
+#: laptux/gui/pages.py:283
 msgid "Power adapter"
 msgstr "পাওয়ার অ্যাডাপ্টার"
 
-#: lenovo_control/gui/pages.py:290
+#: laptux/gui/pages.py:290
 msgid "Startup"
 msgstr "স্টার্টআপ"
 
-#: lenovo_control/gui/pages.py:292
+#: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "রিস্টার্টের পর ব্যাটারি সেটিংস আবার প্রয়োগ করুন"
 
-#: lenovo_control/gui/pages.py:293
+#: laptux/gui/pages.py:293
 msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
 msgstr "বেশিরভাগ Lenovo ফার্মওয়্যার এগুলো এমনিতেই মনে রাখে; এটি শুধু বাড়তি সুরক্ষা।"
 
-#: lenovo_control/gui/pages.py:328 lenovo_control/gui/pages.py:334
+#: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
 msgstr "জানানো হয়নি"
 
-#: lenovo_control/gui/pages.py:339
+#: laptux/gui/pages.py:339
 msgid "{time} until full"
 msgstr "পূর্ণ হতে {time}"
 
-#: lenovo_control/gui/pages.py:339
+#: laptux/gui/pages.py:339
 msgid "{time} remaining"
 msgstr "{time} বাকি"
 
-#: lenovo_control/gui/pages.py:347
+#: laptux/gui/pages.py:347
 msgid "Connected"
 msgstr "সংযুক্ত"
 
-#: lenovo_control/gui/pages.py:347
+#: laptux/gui/pages.py:347
 msgid "Not connected"
 msgstr "সংযুক্ত নয়"
 
-#: lenovo_control/gui/pages.py:364
+#: laptux/gui/pages.py:364
 msgid "No power mode interface was found."
 msgstr "কোনো পাওয়ার মোড ইন্টারফেস পাওয়া যায়নি।"
 
-#: lenovo_control/gui/pages.py:371
+#: laptux/gui/pages.py:371
 msgid "A sleeping discrete GPU uses almost no power. In GNOME, right-click an app and choose “Launch using Discrete Graphics Card” to run it on the dedicated GPU."
 msgstr "ঘুমন্ত ডেডিকেটেড GPU প্রায় কোনো বিদ্যুৎ খরচ করে না। GNOME-এ কোনো অ্যাপে রাইট-ক্লিক করে “Launch using Discrete Graphics Card” বাছুন, যাতে সেটি ডেডিকেটেড GPU-তে চলে।"
 
-#: lenovo_control/gui/pages.py:392
+#: laptux/gui/pages.py:392
 msgid "Integrated"
 msgstr "ইন্টিগ্রেটেড"
 
-#: lenovo_control/gui/pages.py:392
+#: laptux/gui/pages.py:392
 msgid "Discrete"
 msgstr "ডেডিকেটেড"
 
-#: lenovo_control/gui/pages.py:393
+#: laptux/gui/pages.py:393
 msgid "no driver"
 msgstr "কোনো ড্রাইভার নেই"
 
-#: lenovo_control/gui/pages.py:401
+#: laptux/gui/pages.py:401
 msgid "{pct:.0f}% busy"
 msgstr "{pct:.0f}% ব্যস্ত"
 
-#: lenovo_control/gui/pages.py:416
+#: laptux/gui/pages.py:416
 msgid "Keyboard"
 msgstr "কিবোর্ড"
 
-#: lenovo_control/gui/pages.py:418
+#: laptux/gui/pages.py:418
 msgid "Power and ports"
 msgstr "পাওয়ার ও পোর্ট"
 
-#: lenovo_control/gui/pages.py:419
+#: laptux/gui/pages.py:419
 msgid "Privacy"
 msgstr "গোপনীয়তা"
 
-#: lenovo_control/gui/pages.py:420
+#: laptux/gui/pages.py:420
 msgid "Cooling"
 msgstr "কুলিং"
 
-#: lenovo_control/gui/pages.py:435
+#: laptux/gui/pages.py:435
 msgid "No device controls were found on this laptop."
 msgstr "এই ল্যাপটপে কোনো ডিভাইস নিয়ন্ত্রণ পাওয়া যায়নি।"
 
-#: lenovo_control/gui/pages.py:464 lenovo_control/gui/themes.py:30
+#: laptux/gui/pages.py:464 laptux/gui/themes.py:30
 msgid "System"
 msgstr "সিস্টেম"
 
-#: lenovo_control/gui/pages.py:468
+#: laptux/gui/pages.py:468
 msgid "This device"
 msgstr "এই ডিভাইস"
 
-#: lenovo_control/gui/pages.py:471
+#: laptux/gui/pages.py:471
 msgid "Manufacturer"
 msgstr "নির্মাতা"
 
-#: lenovo_control/gui/pages.py:472
+#: laptux/gui/pages.py:472
 msgid "BIOS version"
 msgstr "BIOS সংস্করণ"
 
-#: lenovo_control/gui/pages.py:472
+#: laptux/gui/pages.py:472
 msgid "BIOS date"
 msgstr "BIOS-এর তারিখ"
 
-#: lenovo_control/gui/pages.py:478
+#: laptux/gui/pages.py:478
 msgid "Software"
 msgstr "সফটওয়্যার"
 
-#: lenovo_control/gui/pages.py:481
+#: laptux/gui/pages.py:481
 msgid "Desktop"
 msgstr "ডেস্কটপ"
 
-#: lenovo_control/gui/pages.py:482
+#: laptux/gui/pages.py:482
 msgid "{cpu} ({threads} threads)"
 msgstr "{cpu} ({threads}টি থ্রেড)"
 
-#: lenovo_control/gui/pages.py:486
+#: laptux/gui/pages.py:486
 msgid "Drivers in use"
 msgstr "ব্যবহৃত ড্রাইভার"
 
-#: lenovo_control/gui/pages.py:486
+#: laptux/gui/pages.py:486
 msgid "None of the known drivers"
 msgstr "কোনো পরিচিত ড্রাইভার নেই"
 
-#: lenovo_control/gui/pages.py:493
+#: laptux/gui/pages.py:493
 msgid "Firmware updates"
 msgstr "ফার্মওয়্যার আপডেট"
 
-#: lenovo_control/gui/pages.py:494
+#: laptux/gui/pages.py:494
 msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
 msgstr "fwupd ও LVFS দিয়ে পরীক্ষা করা হয়। আপনার মডেল সেখানে না থাকলে Lenovo-র সাপোর্ট ওয়েবসাইট থেকে BIOS আপডেট নিন।"
 
-#: lenovo_control/gui/pages.py:496 lenovo_control/gui/pages.py:527
+#: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "এখনই পরীক্ষা করুন"
 
-#: lenovo_control/gui/pages.py:502
+#: laptux/gui/pages.py:502
 msgid "Diagnostics"
 msgstr "ডায়াগনস্টিকস"
 
-#: lenovo_control/gui/pages.py:504
+#: laptux/gui/pages.py:504
 msgid "Run again"
 msgstr "আবার চালান"
 
-#: lenovo_control/gui/pages.py:507
+#: laptux/gui/pages.py:507
 msgid "Copy report"
 msgstr "রিপোর্ট কপি করুন"
 
-#: lenovo_control/gui/pages.py:523
+#: laptux/gui/pages.py:523
 msgid "Checking…"
 msgstr "পরীক্ষা করা হচ্ছে…"
 
-#: lenovo_control/gui/pages.py:531
+#: laptux/gui/pages.py:531
 msgid "fwupd is not installed"
 msgstr "fwupd ইনস্টল করা নেই"
 
-#: lenovo_control/gui/pages.py:531
+#: laptux/gui/pages.py:531
 msgid "Install the fwupd package to check for updates."
 msgstr "আপডেট খুঁজতে fwupd প্যাকেজ ইনস্টল করুন।"
 
-#: lenovo_control/gui/pages.py:533
+#: laptux/gui/pages.py:533
 msgid "No firmware updates available"
 msgstr "কোনো ফার্মওয়্যার আপডেট নেই"
 
-#: lenovo_control/gui/pages.py:538
+#: laptux/gui/pages.py:538
 msgid "{current} → {new}"
 msgstr "{current} → {new}"
 
-#: lenovo_control/gui/pages.py:543
+#: laptux/gui/pages.py:543
 msgid "Install with GNOME Software, GNOME Firmware or: sudo fwupdmgr update"
 msgstr "GNOME Software, GNOME Firmware বা এই কমান্ড দিয়ে ইনস্টল করুন: sudo fwupdmgr update"
 
-#: lenovo_control/gui/pages.py:572
+#: laptux/gui/pages.py:572
 msgid "Report copied to the clipboard."
 msgstr "রিপোর্ট ক্লিপবোর্ডে কপি হয়েছে।"
 
-#: lenovo_control/gui/pages.py:579
+#: laptux/gui/pages.py:579
 msgid "Settings"
 msgstr "সেটিংস"
 
-#: lenovo_control/gui/pages.py:581
+#: laptux/gui/pages.py:581
 msgid "Follow system"
 msgstr "সিস্টেম অনুযায়ী"
 
-#: lenovo_control/gui/pages.py:581
+#: laptux/gui/pages.py:581
 msgid "Light"
 msgstr "হালকা"
 
-#: lenovo_control/gui/pages.py:581
+#: laptux/gui/pages.py:581
 msgid "Dark"
 msgstr "গাঢ়"
 
-#: lenovo_control/gui/pages.py:586
+#: laptux/gui/pages.py:586
 msgid "Theme"
 msgstr "থিম"
 
-#: lenovo_control/gui/pages.py:586
+#: laptux/gui/pages.py:586
 msgid "Pick a look. Full themes also set light or dark."
 msgstr "একটি চেহারা বাছুন। পূর্ণ থিম হালকা বা গাঢ় মোডও ঠিক করে দেয়।"
 
-#: lenovo_control/gui/pages.py:605
+#: laptux/gui/pages.py:605
 msgid "Appearance"
 msgstr "চেহারা"
 
-#: lenovo_control/gui/pages.py:606
+#: laptux/gui/pages.py:606
 msgid "Style"
 msgstr "স্টাইল"
 
-#: lenovo_control/gui/pages.py:612
+#: laptux/gui/pages.py:612
 msgid "Language"
 msgstr "ভাষা"
 
-#: lenovo_control/gui/pages.py:614
+#: laptux/gui/pages.py:614
 msgid "Interface language"
 msgstr "ইন্টারফেসের ভাষা"
 
-#: lenovo_control/gui/pages.py:614
+#: laptux/gui/pages.py:614
 msgid "English is the default."
 msgstr "ডিফল্ট ভাষা ইংরেজি।"
 
-#: lenovo_control/gui/pages.py:624
+#: laptux/gui/pages.py:624
 msgid "Run in the background"
 msgstr "ব্যাকগ্রাউন্ডে চালান"
 
-#: lenovo_control/gui/pages.py:627
+#: laptux/gui/pages.py:627
 msgid "Close to tray"
 msgstr "বন্ধ করলে ট্রেতে রাখুন"
 
-#: lenovo_control/gui/pages.py:628
+#: laptux/gui/pages.py:628
 msgid "Closing the window keeps the app in the tray. Right-click the tray icon and choose Quit to exit."
 msgstr "উইন্ডো বন্ধ করলেও অ্যাপ ট্রেতে চলতে থাকে। বের হতে ট্রে আইকনে রাইট-ক্লিক করে \"বের হন\" বাছুন।"
 
-#: lenovo_control/gui/pages.py:629
+#: laptux/gui/pages.py:629
 msgid "No tray found. On GNOME, turn on the AppIndicator extension; until then closing the window quits the app."
 msgstr "কোনো ট্রে পাওয়া যায়নি। GNOME-এ AppIndicator এক্সটেনশন চালু করুন; ততক্ষণ উইন্ডো বন্ধ করলে অ্যাপ বন্ধ হয়ে যাবে।"
 
-#: lenovo_control/gui/pages.py:636
+#: laptux/gui/pages.py:636
 msgid "Start at login"
 msgstr "লগইনে চালু করুন"
 
-#: lenovo_control/gui/pages.py:637
+#: laptux/gui/pages.py:637
 msgid "Starts hidden in the tray when you log in."
 msgstr "লগইন করলে ট্রেতে লুকিয়ে চালু হয়।"
 
-#: lenovo_control/gui/pages.py:646
+#: laptux/gui/pages.py:646
 msgid "About"
 msgstr "সম্পর্কে"
 
-#: lenovo_control/gui/pages.py:647
-msgid "Lenovo Control is a community project"
-msgstr "Lenovo Control একটি কমিউনিটি প্রকল্প"
+#: laptux/gui/pages.py:647
+msgid "Laptux is a community project"
+msgstr "Laptux একটি কমিউনিটি প্রকল্প"
 
-#: lenovo_control/gui/pages.py:648
-msgid "Not affiliated with or endorsed by Lenovo. It only uses standard Linux kernel interfaces; nothing is installed in your firmware."
-msgstr "Lenovo-র সাথে সম্পর্কিত নয় এবং Lenovo-র অনুমোদিত নয়। এটি শুধু Linux কার্নেলের মানক ইন্টারফেস ব্যবহার করে; আপনার ফার্মওয়্যারে কিছুই ইনস্টল হয় না।"
-
-#: lenovo_control/gui/pages.py:663
+#: laptux/gui/pages.py:663
 msgid "Set by the selected theme"
 msgstr "বাছাই করা থিম ঠিক করে"
 
-#: lenovo_control/gui/pages.py:81
+#: laptux/gui/pages.py:81
 msgid "My device"
 msgstr "আমার ডিভাইস"
 
-#: lenovo_control/gui/pages.py:98
+#: laptux/gui/pages.py:98
 msgid "Machine type {mt}"
 msgstr "মেশিনের ধরন {mt}"
 
-#: lenovo_control/gui/themes.py:31
+#: laptux/gui/themes.py:31
 msgid "Crimson"
 msgstr "গাঢ় লাল"
 
-#: lenovo_control/gui/themes.py:32
+#: laptux/gui/themes.py:32
 msgid "Ocean"
 msgstr "সমুদ্র"
 
-#: lenovo_control/gui/themes.py:33
+#: laptux/gui/themes.py:33
 msgid "Forest"
 msgstr "অরণ্য"
 
-#: lenovo_control/gui/themes.py:34
+#: laptux/gui/themes.py:34
 msgid "Sunset"
 msgstr "সূর্যাস্ত"
 
-#: lenovo_control/gui/themes.py:35
+#: laptux/gui/themes.py:35
 msgid "Midnight"
 msgstr "মধ্যরাত"
 
-#: lenovo_control/gui/themes.py:44
+#: laptux/gui/themes.py:44
 msgid "Latte"
 msgstr "লাতে"
 
-#: lenovo_control/gui/tray.py:231
-msgid "Open Lenovo Control"
-msgstr "Lenovo Control খুলুন"
+#: laptux/gui/tray.py:231
+msgid "Open Laptux"
+msgstr "Laptux খুলুন"
 
-#: lenovo_control/gui/tray.py:261
+#: laptux/gui/tray.py:261
 msgid "Quit"
 msgstr "বের হন"
 
-#: lenovo_control/gui/widgets.py:166
+#: laptux/gui/widgets.py:166
 msgid "Start charging below"
 msgstr "এর নিচে চার্জ শুরু করুন"
 
-#: lenovo_control/gui/widgets.py:170
+#: laptux/gui/widgets.py:170
 msgid "Stop charging at"
 msgstr "এতে চার্জ থামান"
 
-#: lenovo_control/gui/widgets.py:171 lenovo_control/gui/widgets.py:167
+#: laptux/gui/widgets.py:171 laptux/gui/widgets.py:167
 msgid "Percent"
 msgstr "শতাংশ"
 
-#: lenovo_control/gui/widgets.py:174
+#: laptux/gui/widgets.py:174
 msgid "Presets"
 msgstr "প্রিসেট"
 
-#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+#: laptux/gui/widgets.py:176 laptux/gui/widgets.py:178
 msgid "Longest lifespan"
 msgstr "সবচেয়ে দীর্ঘ আয়ু"
 
-#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+#: laptux/gui/widgets.py:176 laptux/gui/widgets.py:178
 msgid "Full capacity"
 msgstr "পূর্ণ ক্ষমতা"
 
-#: lenovo_control/gui/widgets.py:186
+#: laptux/gui/widgets.py:186
 msgid "Apply thresholds"
 msgstr "সীমা প্রয়োগ করুন"
 
-#: lenovo_control/gui/widgets.py:187
+#: laptux/gui/widgets.py:187
 msgid "Apply"
 msgstr "প্রয়োগ করুন"
 
-#: lenovo_control/gui/widgets.py:52
+#: laptux/gui/widgets.py:52
 msgid "Could not change this setting."
 msgstr "এই সেটিং বদলানো যায়নি।"
 
-#: lenovo_control/gui/widgets.py:54
+#: laptux/gui/widgets.py:54
 msgid "Saved. Restart the computer to apply it."
 msgstr "সংরক্ষিত হয়েছে। প্রয়োগ করতে কম্পিউটার রিস্টার্ট করুন।"
 
-#: lenovo_control/gui/window.py:50 lenovo_control/gui/window.py:46
+#: laptux/gui/window.py:50 laptux/gui/window.py:46
 msgid "Refresh"
 msgstr "রিফ্রেশ"
 
-#: lenovo_control/gui/window.py:51
-msgid "About Lenovo Control"
-msgstr "Lenovo Control সম্পর্কে"
+#: laptux/gui/window.py:51
+msgid "About Laptux"
+msgstr "Laptux সম্পর্কে"
 
-#: lenovo_control/gui/window.py:53
+#: laptux/gui/window.py:53
 msgid "Main menu"
 msgstr "প্রধান মেনু"
 
-#: lenovo_control/gui/window.py:57
+#: laptux/gui/window.py:57
 msgid "Demo mode: a simulated laptop. Nothing on this computer is changed."
 msgstr "ডেমো মোড: একটি অনুকরণকৃত ল্যাপটপ। এই কম্পিউটারে কিছুই বদলায় না।"
 
-#: lenovo_control/gui/window.py:61
+#: laptux/gui/window.py:61
 msgid "Loading…"
 msgstr "লোড হচ্ছে…"
 
-#: lenovo_control/privileged.py:58
+#: laptux/privileged.py:58
 msgid "Authorization was cancelled."
 msgstr "অনুমোদন বাতিল করা হয়েছে।"
 
-#: lenovo_control/privileged.py:60
+#: laptux/privileged.py:60
 msgid "Not authorized to change hardware settings."
 msgstr "হার্ডওয়্যার সেটিংস বদলানোর অনুমতি নেই।"
 
-#: lenovo_control/privileged.py:63
+#: laptux/privileged.py:63
 msgid "The helper failed with exit code {code}."
 msgstr "হেল্পার এক্সিট কোড {code} দিয়ে ব্যর্থ হয়েছে।"
 
-#: lenovo_control/privileged.py:74
+#: laptux/privileged.py:74
 msgid "The helper is not installed: {path}"
 msgstr "হেল্পার ইনস্টল করা নেই: {path}"
 
-#: lenovo_control/summary.py:14
+#: laptux/summary.py:14
 msgid "{minutes} min"
 msgstr "{minutes} মিনিট"
 
-#: lenovo_control/summary.py:15
+#: laptux/summary.py:15
 msgid "{hours} h {minutes} min"
 msgstr "{hours} ঘণ্টা {minutes} মিনিট"
 
-#: lenovo_control/summary.py:21
+#: laptux/summary.py:21
 msgid "No battery"
 msgstr "ব্যাটারি নেই"
 
-#: lenovo_control/summary.py:21
+#: laptux/summary.py:21
 msgid "Running from the adapter."
 msgstr "অ্যাডাপ্টার থেকে চলছে।"
 
-#: lenovo_control/summary.py:26
+#: laptux/summary.py:26
 msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
 msgstr "সংরক্ষণ মোড ব্যাটারিকে সীমায় ধরে রেখেছে। ল্যাপটপ সরাসরি অ্যাডাপ্টার থেকে চলছে আর ব্যাটারি বিশ্রাম নিচ্ছে।"
 
-#: lenovo_control/summary.py:28 lenovo_control/summary.py:25
+#: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "প্লাগ লাগানো, চার্জ হচ্ছে না"
 
-#: lenovo_control/summary.py:29
+#: laptux/summary.py:29
 msgid "The battery reached its charge limit. The laptop is running directly from the adapter."
 msgstr "ব্যাটারি চার্জের সীমায় পৌঁছেছে। ল্যাপটপ সরাসরি অ্যাডাপ্টার থেকে চলছে।"
 
-#: lenovo_control/summary.py:34
+#: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "প্রায় {time}-এ পূর্ণ হবে।"
 
-#: lenovo_control/summary.py:36
+#: laptux/summary.py:36
 msgid "Rapid Charge is on."
 msgstr "র‍্যাপিড চার্জ চালু আছে।"
 
-#: lenovo_control/summary.py:38
+#: laptux/summary.py:38
 msgid "Charging will stop at the conservation limit."
 msgstr "সংরক্ষণ সীমায় চার্জিং থেমে যাবে।"
 
-#: lenovo_control/summary.py:41
+#: laptux/summary.py:41
 msgid "Fully charged"
 msgstr "পুরো চার্জ হয়েছে"
 
-#: lenovo_control/summary.py:41
+#: laptux/summary.py:41
 msgid "Running directly from the adapter."
 msgstr "সরাসরি অ্যাডাপ্টার থেকে চলছে।"
 
-#: lenovo_control/summary.py:44
+#: laptux/summary.py:44
 msgid "On battery"
 msgstr "ব্যাটারিতে চলছে"
 
-#: lenovo_control/summary.py:44
+#: laptux/summary.py:44
 msgid "About {time} remaining."
 msgstr "প্রায় {time} বাকি।"
 
-#: lenovo_control/summary.py:49 lenovo_control/summary.py:39 lenovo_control/gui/pages.py:265
+#: laptux/summary.py:49 laptux/summary.py:39 laptux/gui/pages.py:265
 msgid "Charging"
 msgstr "চার্জ হচ্ছে"
 
-#: lenovo_control/summary.py:49
+#: laptux/summary.py:49
 msgid "Discharging"
 msgstr "ডিসচার্জ হচ্ছে"
 
-#: lenovo_control/summary.py:49
+#: laptux/summary.py:49
 msgid "Not charging"
 msgstr "চার্জ হচ্ছে না"
 
-#: lenovo_control/summary.py:49
+#: laptux/summary.py:49
 msgid "Full"
 msgstr "পূর্ণ"
 
-#: lenovo_control/summary.py:49 lenovo_control/summary.py:55 lenovo_control/features/base.py:116
+#: laptux/summary.py:49 laptux/summary.py:55 laptux/features/base.py:116
 msgid "Unknown"
 msgstr "অজানা"
 
-#: lenovo_control/summary.py:52
+#: laptux/summary.py:52
 msgid "Good"
 msgstr "ভালো"
 
-#: lenovo_control/summary.py:53
+#: laptux/summary.py:53
 msgid "Fair"
 msgstr "মোটামুটি"
 
-#: lenovo_control/summary.py:54
+#: laptux/summary.py:54
 msgid "Worn"
 msgstr "জীর্ণ"
 
-#: lenovo_control/sysfs.py:117
+#: laptux/sysfs.py:117
 msgid "Permission denied. Administrator rights are required."
 msgstr "অনুমতি নেই। অ্যাডমিনিস্ট্রেটরের অধিকার দরকার।"
 
-#: lenovo_control/sysfs.py:122
+#: laptux/sysfs.py:122
 msgid "This setting is no longer available (driver unloaded?)."
 msgstr "এই সেটিং আর উপলব্ধ নেই (ড্রাইভার সরানো হয়েছে?)।"
 
-#: lenovo_control/sysfs.py:85
+#: laptux/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "ফার্মওয়্যার এই মান প্রত্যাখ্যান করেছে। এই মডেল হয়তো এটি সমর্থন করে না।"
 
-msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
-msgstr "শুধু সেই সেটিংগুলোই পাওয়া যায় যেগুলো আপনার হার্ডওয়্যার ও কার্নেল সমর্থন করে, আর কিছু মডেল বাড়তি মানও গ্রহণ করে (যেমন Legion-এর পাওয়ার মোড)। আপনার ল্যাপটপ ঠিক কী গ্রহণ করে তা দেখতে “lenovoctl list” চালান।"
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
+msgstr "শুধু সেই সেটিংগুলোই পাওয়া যায় যেগুলো আপনার হার্ডওয়্যার ও কার্নেল সমর্থন করে, আর কিছু মডেল বাড়তি মানও গ্রহণ করে (যেমন Legion-এর পাওয়ার মোড)। আপনার ল্যাপটপ ঠিক কী গ্রহণ করে তা দেখতে “laptux list” চালান।"
 
 msgid "holds the battery at about 60–80% while plugged in"
 msgstr "প্লাগ লাগানো থাকলে ব্যাটারি প্রায় 60–80%-এ ধরে রাখে"

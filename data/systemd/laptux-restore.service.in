@@ -1,0 +1,11 @@
+[Unit]
+Description=Laptux: re-apply saved battery and device settings
+ConditionPathExists=/var/lib/laptux/state.json
+After=systemd-modules-load.service upower.service power-profiles-daemon.service tlp.service
+
+[Service]
+Type=oneshot
+ExecStart=@LIBEXECDIR@/laptux-helper restore --wait 20
+
+[Install]
+WantedBy=multi-user.target

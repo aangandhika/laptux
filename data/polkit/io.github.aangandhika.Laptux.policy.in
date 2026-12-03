@@ -3,10 +3,10 @@
  "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
-  <vendor>Lenovo Control</vendor>
-  <icon_name>io.github.lenovocontrol.LenovoControl</icon_name>
+  <vendor>Laptux</vendor>
+  <icon_name>io.github.aangandhika.Laptux</icon_name>
 
-  <action id="io.github.lenovocontrol.helper">
+  <action id="io.github.aangandhika.Laptux.helper">
     <description>Change laptop battery and hardware settings</description>
     <description xml:lang="id">Ubah pengaturan baterai dan perangkat keras laptop</description>
     <message>Authentication is required to change battery, power or device settings</message>
@@ -31,6 +31,6 @@
       <allow_inactive>auth_admin</allow_inactive>
       <allow_active>auth_admin_keep</allow_active>
     </defaults>
-    <annotate key="org.freedesktop.policykit.exec.path">@LIBEXECDIR@/lenovo-control-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.path">@LIBEXECDIR@/laptux-helper</annotate>
   </action>
 </policyconfig>

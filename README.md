@@ -1,13 +1,14 @@
 <div align="center">
 
-<img src="data/icons/hicolor/scalable/apps/io.github.lenovocontrol.LenovoControl.svg" width="112" alt="Lenovo Control icon">
+<img src="data/icons/hicolor/scalable/apps/io.github.aangandhika.Laptux.svg" width="112" alt="Laptux icon">
 
-# Lenovo Control
+# Laptux
 
-**Battery Conservation mode, Rapid Charge, power modes and device settings for Lenovo laptops on Linux.**<br>
-A community-made, open-source alternative to the Windows-only Lenovo Vantage.
+**Laptux — laptop control center for Linux.**<br>
+Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo laptops are supported today, and more brands are on the way.<br>
+<sub>Laptux was formerly named lenovo-control.</sub>
 
-[![CI](https://github.com/aangandhika/lenovo-control/actions/workflows/ci.yml/badge.svg)](https://github.com/aangandhika/lenovo-control/actions/workflows/ci.yml)
+[![CI](https://github.com/aangandhika/laptux/actions/workflows/ci.yml/badge.svg)](https://github.com/aangandhika/laptux/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](#requirements)
 [![GTK 4 + libadwaita](https://img.shields.io/badge/GTK%204-libadwaita-4A86CF.svg?logo=gnome&logoColor=white)](#requirements)
@@ -21,18 +22,18 @@ A community-made, open-source alternative to the Windows-only Lenovo Vantage.
 [Contributing](CONTRIBUTING.md) ·
 [Architecture](docs/ARCHITECTURE.md)
 
-<img src="docs/screenshots/tour.gif" width="860" alt="A tour of Lenovo Control: the dashboard, battery, performance, devices, system and settings pages, then several color themes and a Legion laptop">
+<img src="docs/screenshots/tour.gif" width="860" alt="A tour of Laptux: the dashboard, battery, performance, devices, system and settings pages, then several color themes and a Legion laptop">
 
 <sub>Every page, three themes and dark mode. Recorded in demo mode on a simulated IdeaPad Gaming 3, see <a href="#screenshots">more screenshots</a>.</sub>
 
 </div>
 
 > [!NOTE]
-> Lenovo Control is not affiliated with, endorsed by, or sponsored by Lenovo. "Lenovo", "IdeaPad", "Legion", "ThinkPad", "Yoga", "LOQ" and "ThinkBook" are trademarks of Lenovo and are used here only to describe compatible hardware.
+> Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their respective owners. Names such as "Lenovo", "IdeaPad", "Legion", "ThinkPad", "Yoga", "LOQ" and "ThinkBook" are used here only to describe compatible hardware.
 
 ## Table of contents
 
-- [Why Lenovo Control?](#why-lenovo-control)
+- [Why Laptux?](#why-laptux)
 - [Features](#features)
 - [Hardware support](#hardware-support)
 - [Screenshots](#screenshots)
@@ -48,11 +49,11 @@ A community-made, open-source alternative to the Windows-only Lenovo Vantage.
 - [Acknowledgements](#acknowledgements)
 - [License](#license)
 
-## Why Lenovo Control?
+## Why Laptux?
 
 Keeping a laptop plugged in all day while charging the battery to 100% wears the battery out faster and can make it swell. On Windows, Lenovo Vantage avoids this with **Conservation mode**. The battery stops charging at about 60–80% (depending on the model). From then on the laptop runs straight from the adapter while the battery rests, ready for a power cut.
 
-You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop` driver has controlled the same embedded controller since Linux 4.14, and newer kernels expose it through a standard interface. Lenovo Control puts a friendly GUI, a tray icon and a CLI on top of these interfaces. It also covers the rest of what people use Vantage for.
+You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop` driver has controlled the same embedded controller since Linux 4.14, and newer kernels expose it through a standard interface. Laptux puts a friendly GUI, a tray icon and a CLI on top of these interfaces. It also covers the rest of what people use Vantage for.
 
 - **Safe by design.** It uses only mainline kernel interfaces and standard desktop services. There is no extra kernel module, no `acpi_call` and no hard-coded ACPI paths.
 - **Auto-detecting.** A setting appears only when your laptop and kernel actually support it. Nothing is hard-coded per model.
@@ -82,7 +83,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 **Also included**
 
 - **Tray icon.** Closing the window keeps the app running in the tray. Left-click the icon to bring the window back. The right-click menu shows the battery status and has Conservation mode, Rapid Charge, the power modes and **Quit**. Optionally the app starts hidden at login.
-- **`lenovoctl` command-line tool**, with JSON output for scripts and status bars.
+- **`laptux` command-line tool**, with JSON output for scripts and status bars.
 - **Re-apply after restart.** Battery settings are re-applied at boot and after suspend, as a safety net.
 - **17 languages**, English by default. The language switches instantly, and right-to-left scripts are supported.
 - **9 color themes** plus light/dark mode, and a responsive layout down to phone width.
@@ -104,10 +105,10 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | Conservation mode via the standard `charge_types` interface | 6.17 |
 | Rapid Charge | 6.19 |
 
-Run `lenovoctl doctor` to see exactly what your machine supports.
+Run `laptux doctor` to see exactly what your machine supports.
 
 > [!TIP]
-> Hardware reports help a lot. Please share how it works on your model with the [hardware report form](https://github.com/aangandhika/lenovo-control/issues/new?template=hardware_report.yml).
+> Hardware reports help a lot. Please share how it works on your model with the [hardware report form](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml).
 
 ## Screenshots
 
@@ -164,7 +165,7 @@ Follows the GNOME light/dark setting, or pick one yourself.
 
 ### One app for every Lenovo series
 
-Lenovo Control looks at what your kernel exposes and shows only the controls your laptop really has.
+Laptux looks at what your kernel exposes and shows only the controls your laptop really has.
 
 <table>
   <tr>
@@ -181,7 +182,7 @@ Lenovo Control looks at what your kernel exposes and shows only the controls you
   </tr>
   <tr>
     <td><img src="docs/screenshots/ideapad-legacy.png" alt="IdeaPad 5 14ALC05 on Ubuntu 22.04 using the legacy conservation mode interface"></td>
-    <td align="center">Run <code>lenovoctl doctor</code> and share the result in a<br><a href="https://github.com/aangandhika/lenovo-control/issues/new?template=hardware_report.yml"><b>hardware report</b></a>.<br>Every report helps other owners of the same model.</td>
+    <td align="center">Run <code>laptux doctor</code> and share the result in a<br><a href="https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml"><b>hardware report</b></a>.<br>Every report helps other owners of the same model.</td>
   </tr>
 </table>
 
@@ -201,10 +202,10 @@ English by default, switchable instantly. Arabic and Urdu use a right-to-left la
 
 ### Command line
 
-Everything in the app is also available from `lenovoctl`, with JSON output for scripts.
+Everything in the app is also available from `laptux`, with JSON output for scripts.
 
 <p align="center">
-  <img src="docs/screenshots/cli.png" width="760" alt="Terminal showing lenovoctl status, then turning Conservation mode off and switching to Performance mode">
+  <img src="docs/screenshots/cli.png" width="760" alt="Terminal showing laptux status, then turning Conservation mode off and switching to Performance mode">
 </p>
 
 ## Installation
@@ -219,8 +220,8 @@ Everything in the app is also available from `lenovoctl`, with JSON output for s
 ### Quick install (any supported distribution)
 
 ```bash
-git clone https://github.com/aangandhika/lenovo-control.git
-cd lenovo-control
+git clone https://github.com/aangandhika/laptux.git
+cd laptux
 ./install.sh
 ```
 
@@ -234,7 +235,7 @@ The script:
 | Option | Effect |
 |---|---|
 | `--passwordless` / `--no-passwordless` | Answer the password-less question up front |
-| `--cli-only` | Skip the GTK dependencies and install only `lenovoctl` |
+| `--cli-only` | Skip the GTK dependencies and install only `laptux` |
 | `--no-deps` | Don't touch the package manager |
 | `--uninstall [--purge]` | Remove the app; `--purge` also deletes saved settings |
 
@@ -243,11 +244,11 @@ The script:
 <details>
 <summary><b>Debian, Ubuntu, Linux Mint, Pop!_OS, AnduinOS (.deb)</b></summary>
 
-Download the `.deb` from the [latest release](https://github.com/aangandhika/lenovo-control/releases/latest), or build it yourself:
+Download the `.deb` from the [latest release](https://github.com/aangandhika/laptux/releases/latest), or build it yourself:
 
 ```bash
 make deb
-sudo apt install ./dist/lenovo-control_*_all.deb
+sudo apt install ./dist/laptux_*_all.deb
 ```
 </details>
 
@@ -263,11 +264,11 @@ makepkg -si
 <details>
 <summary><b>Fedora, openSUSE (RPM)</b></summary>
 
-See [`packaging/rpm/lenovo-control.spec`](packaging/rpm/lenovo-control.spec):
+See [`packaging/rpm/laptux.spec`](packaging/rpm/laptux.spec):
 
 ```bash
-git archive --prefix=lenovo-control-0.1.0/ -o ~/rpmbuild/SOURCES/lenovo-control-0.1.0.tar.gz HEAD
-rpmbuild -bb packaging/rpm/lenovo-control.spec
+git archive --prefix=laptux-0.2.0/ -o ~/rpmbuild/SOURCES/laptux-0.2.0.tar.gz HEAD
+rpmbuild -bb packaging/rpm/laptux.spec
 ```
 </details>
 
@@ -277,7 +278,7 @@ rpmbuild -bb packaging/rpm/lenovo-control.spec
 ```bash
 make
 sudo make install                 # PREFIX=/usr/local and DESTDIR=... are supported
-sudo systemctl enable lenovo-control-restore.service
+sudo systemctl enable laptux-restore.service
 sudo make install-passwordless    # optional
 ```
 </details>
@@ -286,7 +287,7 @@ sudo make install-passwordless    # optional
 
 ### Desktop app
 
-Open **Lenovo Control** from your app menu. The pages mirror Vantage:
+Open **Laptux** from your app menu. The pages mirror Vantage:
 
 | Page | What you can do |
 |---|---|
@@ -301,23 +302,23 @@ Keyboard shortcuts: <kbd>F5</kbd> or <kbd>Ctrl</kbd>+<kbd>R</kbd> refreshes and 
 
 ### Command line
 
-`lenovoctl --help` prints the full command reference, and `lenovoctl COMMAND --help` explains one command.
+`laptux --help` prints the full command reference, and `laptux COMMAND --help` explains one command.
 
 **Commands**
 
 | Command | What it does |
 |---|---|
-| `lenovoctl` or `lenovoctl status [--json]` | Overview: battery, health and every setting |
-| `lenovoctl battery [--json]` | Battery health, capacity, cycle count and power draw |
-| `lenovoctl info` | Model, BIOS and EC versions, OS, kernel, CPU, memory and GPUs |
-| `lenovoctl list [--json]` | Every setting your laptop supports, with its ID, current value and accepted values |
-| `lenovoctl get ID` | Print one setting, for example `lenovoctl get battery.charge_mode` |
-| `lenovoctl set ID VALUE` | Change one setting, for example `lenovoctl set device.usb_charging on` |
-| `lenovoctl doctor [--report]` | Check drivers, kernel support and conflicts. `--report` prints a full report for bug reports |
+| `laptux` or `laptux status [--json]` | Overview: battery, health and every setting |
+| `laptux battery [--json]` | Battery health, capacity, cycle count and power draw |
+| `laptux info` | Model, BIOS and EC versions, OS, kernel, CPU, memory and GPUs |
+| `laptux list [--json]` | Every setting your laptop supports, with its ID, current value and accepted values |
+| `laptux get ID` | Print one setting, for example `laptux get battery.charge_mode` |
+| `laptux set ID VALUE` | Change one setting, for example `laptux set device.usb_charging on` |
+| `laptux doctor [--report]` | Check drivers, kernel support and conflicts. `--report` prints a full report for bug reports |
 
 **Settings**
 
-Each setting has a short command. Run it without a value to print the current value, for example `lenovoctl conservation` prints `on` or `off`.
+Each setting has a short command. Run it without a value to print the current value, for example `laptux conservation` prints `on` or `off`.
 
 | Short command | Values | Setting ID | Notes |
 |---|---|---|---|
@@ -333,27 +334,27 @@ Each setting has a short command. Run it without a value to print the current va
 | `mic` | `on`, `off` | `audio.mic_mute` | `on` means muted. |
 | `fan` | `silent`, `standard`, `dust`, `cooling` | `device.fan_mode` | Older IdeaPad models. Newer ones use the power mode instead. |
 | `gpu` | `hybrid`, `nvidia`, `integrated` | `gpu.mode` | Needs `prime-select` or `envycontrol`. Applies after a restart. |
-| *(no short command)* | `auto`, `inhibit-charge`, `force-discharge` | `battery.charge_behaviour` | Use `lenovoctl set battery.charge_behaviour VALUE`. Temporary; resets to `auto` after a reboot. |
+| *(no short command)* | `auto`, `inhibit-charge`, `force-discharge` | `battery.charge_behaviour` | Use `laptux set battery.charge_behaviour VALUE`. Temporary; resets to `auto` after a reboot. |
 
 The on/off switches (`conservation`, `rapid`, `fnlock`, `usb`, `camera`, `mic`) also accept `1`/`0`, `true`/`false`, `yes`/`no` and `enable`/`disable`.
 
 > [!NOTE]
-> `conservation off` and `rapid off` only leave their own mode. For example, `lenovoctl rapid off` while Conservation mode is on changes nothing and tells you Rapid Charge is already off.
+> `conservation off` and `rapid off` only leave their own mode. For example, `laptux rapid off` while Conservation mode is on changes nothing and tells you Rapid Charge is already off.
 
-Only the settings that your hardware and kernel support are available. `lenovoctl list` shows exactly what your laptop accepts.
+Only the settings that your hardware and kernel support are available. `laptux list` shows exactly what your laptop accepts.
 
 **Examples**
 
 ```bash
-lenovoctl                          # overview
-lenovoctl conservation on          # keep the battery at ~60–80% while plugged in
-lenovoctl rapid on                 # Rapid Charge (turns Conservation mode off)
-lenovoctl rapid off                # back to Standard charging
-lenovoctl profile performance      # quiet | balanced | performance
-lenovoctl threshold 75-80          # ThinkPad and others: start/stop thresholds
-lenovoctl kbd high
-lenovoctl set battery.charge_behaviour inhibit-charge
-lenovoctl status --json            # machine-readable output
+laptux                          # overview
+laptux conservation on          # keep the battery at ~60–80% while plugged in
+laptux rapid on                 # Rapid Charge (turns Conservation mode off)
+laptux rapid off                # back to Standard charging
+laptux profile performance      # quiet | balanced | performance
+laptux threshold 75-80          # ThinkPad and others: start/stop thresholds
+laptux kbd high
+laptux set battery.charge_behaviour inhibit-charge
+laptux status --json            # machine-readable output
 ```
 
 The CLI uses the language chosen in the app (English by default). Override it per command with `--lang`, for example `--lang id` or `--lang ja`.
@@ -363,9 +364,9 @@ Exit codes: `0` success, `1`/`2` warnings or errors from `doctor`, `3` invalid v
 ### Try it without the hardware
 
 ```bash
-./bin/lenovo-control --demo                         # simulated IdeaPad Gaming 3
-./bin/lenovo-control --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic
-./bin/lenovoctl --demo status
+./bin/laptux-gui --demo                         # simulated IdeaPad Gaming 3
+./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic
+./bin/laptux --demo status
 ```
 
 Demo mode never touches your real hardware.
@@ -374,11 +375,11 @@ Demo mode never touches your real hardware.
 
 | Path | Contents | Written by |
 |---|---|---|
-| `~/.config/lenovo-control/ui.json` | Theme, language, close-to-tray, last page | the app (your user) |
-| `~/.config/autostart/io.github.lenovocontrol.LenovoControl.desktop` | Start at login | the app (your user) |
-| `/var/lib/lenovo-control/state.json` | Battery settings to re-apply at boot/resume | the helper (root) |
-| `/etc/polkit-1/rules.d/50-lenovo-control.rules` | Optional password-less rule | the installer |
-| `/usr/libexec/lenovo-control/lenovo-control-helper` | Privileged helper | the package |
+| `~/.config/laptux/ui.json` | Theme, language, close-to-tray, last page | the app (your user) |
+| `~/.config/autostart/io.github.aangandhika.Laptux.desktop` | Start at login | the app (your user) |
+| `/var/lib/laptux/state.json` | Battery settings to re-apply at boot/resume | the helper (root) |
+| `/etc/polkit-1/rules.d/50-laptux.rules` | Optional password-less rule | the installer |
+| `/usr/libexec/laptux/laptux-helper` | Privileged helper | the package |
 
 ## How it works
 
@@ -387,7 +388,7 @@ GUI (GTK 4) ─┐                 ┌─ sysfs (ideapad_laptop, thinkpad_acpi, 
 CLI ─────────┼─ feature registry ─┼─ D-Bus (power-profiles-daemon, UPower)        ← as your user
 Tray (D-Bus) ┘   picks a backend  └─ tools (gsettings, wpctl, prime-select, fwupd)
                           │
-                          └── privileged writes → pkexec → lenovo-control-helper (root, validated)
+                          └── privileged writes → pkexec → laptux-helper (root, validated)
 ```
 
 Each setting is a *feature* with one or more *backends*. The registry picks the first backend that works on your machine. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full picture and [docs/HARDWARE.md](docs/HARDWARE.md) for every kernel interface used.
@@ -395,7 +396,7 @@ Each setting is a *feature* with one or more *backends*. The registry picks the 
 ## Security model
 
 - Settings that only need your user account are changed directly as you. These are the power mode (via power-profiles-daemon), the keyboard backlight (UPower), the touchpad and the microphone.
-- Everything else goes through `lenovo-control-helper`, started with `pkexec`. The helper:
+- Everything else goes through `laptux-helper`, started with `pkexec`. The helper:
   - accepts only `set <known-setting> <value>`, `restore` and `set-restore on|off`;
   - never takes file paths from the caller;
   - checks every value against what the hardware advertises;
@@ -406,7 +407,7 @@ See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## Troubleshooting and FAQ
 
-Start with `lenovoctl doctor`. It checks drivers, kernel support and conflicting tools.
+Start with `laptux doctor`. It checks drivers, kernel support and conflicting tools.
 
 <details>
 <summary><b>"No battery charge control found"</b></summary>
@@ -429,7 +430,7 @@ Another tool is managing charging too. It is usually one of these:
 - a GNOME battery extension
 - GNOME Settings → Power → "Preserve Battery Health"
 
-Keep only one of them; `lenovoctl doctor` reports these.
+Keep only one of them; `laptux doctor` reports these.
 </details>
 
 <details>
@@ -503,9 +504,9 @@ Native speakers are very welcome to review and improve these. See [docs/TRANSLAT
 Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a Lenovo laptop, because demo mode simulates five different machines.
 
 ```bash
-git clone https://github.com/aangandhika/lenovo-control.git && cd lenovo-control
+git clone https://github.com/aangandhika/laptux.git && cd laptux
 make test                         # unit tests, no hardware needed
-./bin/lenovo-control --demo       # run the GUI from source
+./bin/laptux-gui --demo       # run the GUI from source
 ```
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and follow our [Code of Conduct](CODE_OF_CONDUCT.md). For questions, see [SUPPORT.md](SUPPORT.md).
@@ -518,7 +519,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, an
 - [ ] More real-hardware test reports, collected in a compatibility list
 - [ ] Native-speaker review of all translations
 
-Have an idea? [Open a feature request](https://github.com/aangandhika/lenovo-control/issues/new?template=feature_request.yml).
+Have an idea? [Open a feature request](https://github.com/aangandhika/laptux/issues/new?template=feature_request.yml).
 
 ## Acknowledgements
 
@@ -529,4 +530,4 @@ Have an idea? [Open a feature request](https://github.com/aangandhika/lenovo-con
 
 ## License
 
-Lenovo Control is free software, licensed under the [GNU General Public License v3.0 or later](LICENSE).
+Laptux is free software, licensed under the [GNU General Public License v3.0 or later](LICENSE).

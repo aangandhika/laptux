@@ -1,4 +1,4 @@
-"""Application entry point: `lenovo-control [--demo] [--page NAME] ...`."""
+"""Application entry point: `laptux-gui [--demo] [--page NAME] ...`."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def set_autostart(enabled: bool) -> None:
         if os.path.exists(path):
             os.unlink(path)
         return
-    command = shutil.which("lenovo-control") or os.path.join(paths.LIBEXECDIR, "lenovo-control")
+    command = shutil.which("laptux-gui") or os.path.join(paths.LIBEXECDIR, "laptux-gui")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write("[Desktop Entry]\nType=Application\n"
@@ -172,14 +172,14 @@ class Application(Adw.Application):
 
     def _on_about(self, *_args):
         from ..i18n import _
+        from ..summary import DESCRIPTION, DISCLAIMER
 
         kwargs = dict(
             application_name=APP_NAME,
             application_icon=APP_ID,
             version=__version__,
-            developer_name=_("Lenovo Control contributors"),
-            comments=_("Battery, power and device settings for Lenovo laptops on Linux. "
-                       "Not affiliated with Lenovo."),
+            developer_name=_("Laptux contributors"),
+            comments=_(DESCRIPTION) + "\n\n" + _(DISCLAIMER),
             license_type=Gtk.License.GPL_3_0,
             website=HOMEPAGE,
             issue_url=ISSUES,
@@ -201,7 +201,7 @@ def apply_language(code: str | None) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv if argv is None else argv)
-    parser = argparse.ArgumentParser(prog="lenovo-control", description=f"{APP_NAME} {__version__}")
+    parser = argparse.ArgumentParser(prog="laptux-gui", description=f"{APP_NAME} {__version__}")
     parser.add_argument("--demo", action="store_true", help="use a simulated laptop instead of the real hardware")
     parser.add_argument("--demo-profile", metavar="NAME", choices=sorted(demo.PROFILES),
                         help="simulated laptop: " + ", ".join(demo.PROFILES))
@@ -211,14 +211,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--scheme", choices=["system", "light", "dark"], help="override light/dark for this run")
     parser.add_argument("--lang", help="interface language for this run: " + ", ".join(i18n.LANGUAGES))
     parser.add_argument("--hidden", action="store_true", help="start in the tray without opening the window")
-    parser.add_argument("--version", action="version", version=f"lenovo-control {__version__}")
+    parser.add_argument("--version", action="version", version=f"laptux-gui {__version__}")
     args, gtk_args = parser.parse_known_args(argv[1:])
 
     apply_language(args.lang or ui_prefs.load().get("language") or i18n.DEFAULT_LANGUAGE)
 
     if Adw.get_major_version() == 1 and Adw.get_minor_version() < MIN_ADW_MINOR:
-        print(f"lenovo-control needs libadwaita 1.{MIN_ADW_MINOR} or newer "
-              f"(found 1.{Adw.get_minor_version()}). The command-line tool `lenovoctl` still works.",
+        print(f"laptux-gui needs libadwaita 1.{MIN_ADW_MINOR} or newer "
+              f"(found 1.{Adw.get_minor_version()}). The command-line tool `laptux` still works.",
               file=sys.stderr)
         return 1
 

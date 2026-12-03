@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract translatable strings (_("...") and N_("...")) into po/lenovo-control.pot.
+"""Extract translatable strings (_("...") and N_("...")) into po/laptux.pot.
 
 Usage: python3 tools/extract_strings.py                # write the .pot
        python3 tools/extract_strings.py --check        # merge gate (CI): Indonesian must be complete,
@@ -22,7 +22,7 @@ REQUIRED_LANGUAGES = ("id",)
 
 def extract() -> dict[str, list[str]]:
     found: dict[str, list[str]] = {}
-    package = os.path.join(ROOT, "lenovo_control")
+    package = os.path.join(ROOT, "laptux")
     for directory, _dirs, files in sorted(os.walk(package)):
         for name in sorted(files):
             if not name.endswith(".py"):
@@ -49,7 +49,7 @@ def write_pot(found) -> str:
         lines.append(f"msgid {quote(msgid)}")
         lines.append('msgstr ""')
         lines.append("")
-    path = os.path.join(ROOT, "po", "lenovo-control.pot")
+    path = os.path.join(ROOT, "po", "laptux.pot")
     with open(path, "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines))
     return path
@@ -57,7 +57,7 @@ def write_pot(found) -> str:
 
 def check(found, require_all: bool = False, po_dir: str | None = None) -> int:
     """Report translation coverage. Fails when a required catalog misses strings."""
-    from lenovo_control.i18n import parse_po
+    from laptux.i18n import parse_po
 
     status = 0
     po_dir = po_dir or os.path.join(ROOT, "po")

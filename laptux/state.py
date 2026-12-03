@@ -1,6 +1,6 @@
 """Settings remembered by the system so they can be re-applied at boot/resume.
 
-Stored as JSON at /var/lib/lenovo-control/state.json, writable only by root
+Stored as JSON at /var/lib/laptux/state.json, writable only by root
 (through the helper).
 """
 
@@ -12,7 +12,7 @@ import tempfile
 
 from . import sysfs
 
-STATE_FILE = "/var/lib/lenovo-control/state.json"
+STATE_FILE = "/var/lib/laptux/state.json"
 
 
 def _path() -> str:

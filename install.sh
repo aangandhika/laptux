@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Lenovo Control installer for Debian/Ubuntu (incl. AnduinOS, Mint, Pop!_OS),
+# Laptux installer for Debian/Ubuntu (incl. AnduinOS, Mint, Pop!_OS),
 # Fedora, Arch (incl. CachyOS, EndeavourOS, Manjaro) and openSUSE.
 #
 #   ./install.sh                  install (asks before allowing password-less use)
 #   ./install.sh --passwordless   also let admin users change settings without a password
-#   ./install.sh --cli-only       skip the GTK dependencies (lenovoctl only)
+#   ./install.sh --cli-only       skip the GTK dependencies (laptux only)
 #   ./install.sh --no-deps        do not touch the package manager
 #   ./install.sh --uninstall      remove (add --purge to also delete saved settings)
 set -euo pipefail
@@ -81,10 +81,10 @@ refresh_caches() {
 }
 
 if [ "$UNINSTALL" -eq 1 ]; then
-    say "Removing Lenovo Control"
-    if has systemctl; then systemctl disable lenovo-control-restore.service >/dev/null 2>&1 || true; fi
+    say "Removing Laptux"
+    if has systemctl; then systemctl disable laptux-restore.service >/dev/null 2>&1 || true; fi
     make --no-print-directory uninstall PREFIX="$PREFIX"
-    if [ "$PURGE" -eq 1 ]; then rm -rf /var/lib/lenovo-control; fi
+    if [ "$PURGE" -eq 1 ]; then rm -rf /var/lib/laptux; fi
     if has systemctl; then systemctl daemon-reload 2>/dev/null || true; fi
     refresh_caches
     say "Done. Your battery settings stay in the laptop's firmware until you change them."
@@ -94,12 +94,12 @@ fi
 [ "$WITH_DEPS" -eq 1 ] && install_deps
 has make || { warn "'make' is required"; exit 1; }
 
-say "Installing Lenovo Control to $PREFIX"
+say "Installing Laptux to $PREFIX"
 make --no-print-directory install PREFIX="$PREFIX"
 
 if has systemctl; then
     systemctl daemon-reload 2>/dev/null || true
-    systemctl enable lenovo-control-restore.service >/dev/null 2>&1 || true
+    systemctl enable laptux-restore.service >/dev/null 2>&1 || true
 fi
 refresh_caches
 
@@ -113,7 +113,7 @@ if [ "$PASSWORDLESS" = yes ]; then
     say "Password-less changes enabled for members of sudo/wheel/admin (rule in /etc/polkit-1/rules.d)."
 fi
 
-say 'Installed. Open "Lenovo Control" from your app menu, or try:'
-echo "      lenovoctl            # overview"
-echo "      lenovoctl conservation on"
-echo "      lenovoctl doctor     # check drivers and conflicts"
+say 'Installed. Open "Laptux" from your app menu, or try:'
+echo "      laptux            # overview"
+echo "      laptux conservation on"
+echo "      laptux doctor     # check drivers and conflicts"

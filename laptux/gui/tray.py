@@ -228,7 +228,7 @@ class Tray:
             status_text = f"{_('Battery')} {bat.capacity}% · {headline}" if bat.capacity is not None else headline
         items.append(MenuItem(ID_STATUS, status_text, enabled=False))
         items.append(MenuItem(-1, kind="separator"))
-        items.append(MenuItem(ID_OPEN, _("Open Lenovo Control"), action=self.app.show_window))
+        items.append(MenuItem(ID_OPEN, _("Open Laptux"), action=self.app.show_window))
 
         if controller is not None:
             charge = controller.features.get("battery.charge_mode")

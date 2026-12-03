@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea or a Lenovo Vantage feature that is missing.
+description: Suggest an idea, or a feature from a vendor app (Lenovo Vantage, MSI Center, ...) that is missing.
 labels: ["enhancement"]
 body:
   - type: textarea
@@ -13,7 +13,7 @@ body:
     id: solution
     attributes:
       label: Proposed solution
-      description: What should Lenovo Control do? Mockups are welcome.
+      description: What should Laptux do? Mockups are welcome.
     validations:
       required: true
   - type: textarea

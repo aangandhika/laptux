@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.lenovocontrol.LenovoControl</id>
+  <id>io.github.aangandhika.Laptux</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <name>Lenovo Control</name>
-  <summary>Battery, power and device settings for Lenovo laptops</summary>
-  <summary xml:lang="id">Pengaturan baterai, daya, dan perangkat untuk laptop Lenovo</summary>
+  <name>Laptux</name>
+  <summary>Laptop control center: battery, power and device settings</summary>
+  <summary xml:lang="id">Pusat kendali laptop: pengaturan baterai, daya, dan perangkat</summary>
   <description>
     <p>
-      A community-made control center for Lenovo laptops on Linux, inspired by the
-      Windows-only Lenovo Vantage. It uses the standard interfaces of the Linux kernel,
-      so nothing is written to your firmware and no extra kernel module is needed.
+      A community-made control center for laptops on Linux. It brings the settings of
+      Windows-only vendor apps such as Lenovo Vantage to Linux through the standard
+      interfaces of the Linux kernel, with support for more laptop brands on the way.
     </p>
     <ul>
       <li>Battery Conservation mode and Rapid Charge (IdeaPad, Legion, LOQ, Yoga, ThinkBook)</li>
@@ -23,44 +23,48 @@
       <li>Tray icon with quick toggles; closing the window keeps it running</li>
       <li>17 languages (English by default) and several color themes</li>
     </ul>
-    <p>Not affiliated with, endorsed by, or sponsored by Lenovo.</p>
+    <p>Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their respective owners.</p>
   </description>
-  <url type="homepage">https://github.com/aangandhika/lenovo-control</url>
-  <url type="bugtracker">https://github.com/aangandhika/lenovo-control/issues</url>
-  <url type="vcs-browser">https://github.com/aangandhika/lenovo-control</url>
-  <url type="translate">https://github.com/aangandhika/lenovo-control/blob/main/docs/TRANSLATING.md</url>
-  <url type="contribute">https://github.com/aangandhika/lenovo-control/blob/main/CONTRIBUTING.md</url>
+  <url type="homepage">https://github.com/aangandhika/laptux</url>
+  <url type="bugtracker">https://github.com/aangandhika/laptux/issues</url>
+  <url type="vcs-browser">https://github.com/aangandhika/laptux</url>
+  <url type="translate">https://github.com/aangandhika/laptux/blob/main/docs/TRANSLATING.md</url>
+  <url type="contribute">https://github.com/aangandhika/laptux/blob/main/CONTRIBUTING.md</url>
   <developer id="io.github.aangandhika">
     <name>A. Andhika and contributors</name>
   </developer>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/aangandhika/lenovo-control/main/docs/screenshots/dashboard.png</image>
+      <image>https://raw.githubusercontent.com/aangandhika/laptux/main/docs/screenshots/dashboard.png</image>
       <caption>Battery, power mode and quick settings at a glance</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/aangandhika/lenovo-control/main/docs/screenshots/battery.png</image>
+      <image>https://raw.githubusercontent.com/aangandhika/laptux/main/docs/screenshots/battery.png</image>
       <caption>Charging modes and battery health</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/aangandhika/lenovo-control/main/docs/screenshots/performance.png</image>
+      <image>https://raw.githubusercontent.com/aangandhika/laptux/main/docs/screenshots/performance.png</image>
       <caption>Power modes and graphics</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/aangandhika/lenovo-control/main/docs/screenshots/devices.png</image>
+      <image>https://raw.githubusercontent.com/aangandhika/laptux/main/docs/screenshots/devices.png</image>
       <caption>Keyboard, touchpad and other device settings</caption>
     </screenshot>
   </screenshots>
-  <launchable type="desktop-id">io.github.lenovocontrol.LenovoControl.desktop</launchable>
+  <launchable type="desktop-id">io.github.aangandhika.Laptux.desktop</launchable>
   <provides>
-    <binary>lenovo-control</binary>
-    <binary>lenovoctl</binary>
+    <binary>laptux-gui</binary>
+    <binary>laptux</binary>
   </provides>
+  <replaces>
+    <id>io.github.lenovocontrol.LenovoControl</id>
+  </replaces>
   <categories>
     <category>Settings</category>
     <category>HardwareSettings</category>
   </categories>
   <keywords>
+    <keyword>laptop</keyword>
     <keyword>battery</keyword>
     <keyword>conservation</keyword>
     <keyword>vantage</keyword>

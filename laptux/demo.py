@@ -226,7 +226,7 @@ def build(profile: str, destination: str) -> str:
 
 def cache_dir(profile: str) -> str:
     base = os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache")
-    return os.path.join(base, "lenovo-control", "demo", profile)
+    return os.path.join(base, "laptux", "demo", profile)
 
 
 def activate(profile: str, reset: bool = False) -> str:

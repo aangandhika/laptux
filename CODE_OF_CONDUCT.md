@@ -2,7 +2,7 @@
 
 ## Our pledge
 
-We want Lenovo Control to be a welcoming project for everyone, whatever their experience, background, identity or the language they speak. Contributors come from many countries and many first languages, so please read others generously and write so that you are easy to understand.
+We want Laptux to be a welcoming project for everyone, whatever their experience, background, identity or the language they speak. Contributors come from many countries and many first languages, so please read others generously and write so that you are easy to understand.
 
 This Code of Conduct is based on the principles of the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.
 
@@ -31,7 +31,7 @@ This Code of Conduct applies in all project spaces: issues, pull requests, discu
 If you experience or witness unacceptable behaviour, contact the maintainer privately:
 
 - by direct message to [@aangandhika](https://github.com/aangandhika) on GitHub, or
-- through the private [security advisory form](https://github.com/aangandhika/lenovo-control/security/advisories/new) if the matter is sensitive.
+- through the private [security advisory form](https://github.com/aangandhika/laptux/security/advisories/new) if the matter is sensitive.
 
 Reports are handled confidentially. The maintainer will not retaliate against anyone who reports in good faith.
 

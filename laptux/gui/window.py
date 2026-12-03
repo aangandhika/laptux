@@ -48,7 +48,7 @@ class MainWindow(Adw.ApplicationWindow):
         content_header.pack_start(refresh)
         menu = Gio.Menu()
         menu.append(_("Refresh"), "win.refresh")
-        menu.append(_("About Lenovo Control"), "app.about")
+        menu.append(_("About Laptux"), "app.about")
         content_header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu,
                                                tooltip_text=_("Main menu")))
         content_view = Adw.ToolbarView()

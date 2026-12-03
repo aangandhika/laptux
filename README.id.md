@@ -1,16 +1,19 @@
-# Lenovo Control (Bahasa Indonesia)
+# Laptux (Bahasa Indonesia)
 
 > Ini ringkasan berbahasa Indonesia. Dokumentasi utama dan paling lengkap ada di [README.md](README.md) (English).
 
-**Mode Konservasi baterai, Pengisian Cepat, mode daya, dan pengaturan perangkat untuk laptop Lenovo di Linux.** Alternatif open source untuk Lenovo Vantage, yang hanya tersedia di Windows.
+**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo sudah didukung, merek lain menyusul. Laptux sebelumnya bernama lenovo-control.
 
-![Dasbor Lenovo Control](docs/screenshots/dashboard-id.png)
+> [!NOTE]
+> Laptux adalah proyek independen dan tidak berafiliasi dengan, didukung, atau disponsori oleh Lenovo, Micro-Star International (MSI), maupun produsen laptop lainnya. Semua merek dagang adalah milik pemiliknya masing-masing.
+
+![Dasbor Laptux](docs/screenshots/dashboard-id.png)
 
 ## Kenapa ada aplikasi ini?
 
 Kalau laptop dicolok charger seharian, mengisi baterai sampai 100% terus-menerus membuat baterai cepat aus dan bisa menggembung. Di Windows, Lenovo Vantage mengatasinya dengan **Mode Konservasi**: baterai berhenti diisi di sekitar 60–80% (tergantung model). Setelah itu laptop mengambil daya langsung dari adaptor, sementara baterai beristirahat dan tetap siaga kalau listrik padam.
 
-Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop` di kernel sudah bisa mengatur fitur ini sejak Linux 4.14. Lenovo Control menyediakan tampilan, ikon tray, dan perintah terminal di atasnya, ditambah fitur lain yang biasa kamu pakai di Vantage.
+Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop` di kernel sudah bisa mengatur fitur ini sejak Linux 4.14. Laptux menyediakan tampilan, ikon tray, dan perintah terminal di atasnya, ditambah fitur lain yang biasa kamu pakai di Vantage.
 
 ## Fitur utama
 
@@ -25,8 +28,8 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 ## Instalasi singkat
 
 ```bash
-git clone https://github.com/aangandhika/lenovo-control.git
-cd lenovo-control
+git clone https://github.com/aangandhika/laptux.git
+cd laptux
 ./install.sh
 ```
 
@@ -34,23 +37,23 @@ Untuk paket `.deb`, Arch, dan RPM, lihat bagian [Installation](README.md#install
 
 ## Cara pakai lewat terminal
 
-`lenovoctl --help` menampilkan daftar perintah lengkap, dan `lenovoctl PERINTAH --help` menjelaskan satu perintah. Bantuan ini ikut bahasa yang dipilih di aplikasi, atau pakai `--lang id`.
+`laptux --help` menampilkan daftar perintah lengkap, dan `laptux PERINTAH --help` menjelaskan satu perintah. Bantuan ini ikut bahasa yang dipilih di aplikasi, atau pakai `--lang id`.
 
 **Perintah**
 
 | Perintah | Fungsi |
 |---|---|
-| `lenovoctl` atau `lenovoctl status [--json]` | Ringkasan baterai, kesehatan baterai, dan semua pengaturan |
-| `lenovoctl battery [--json]` | Kesehatan baterai, kapasitas, jumlah siklus, dan daya |
-| `lenovoctl info` | Model, versi BIOS dan EC, OS, kernel, CPU, RAM, dan GPU |
-| `lenovoctl list [--json]` | Semua pengaturan yang didukung laptop ini, beserta ID, nilai sekarang, dan nilai yang diterima |
-| `lenovoctl get ID` | Tampilkan satu pengaturan, misalnya `lenovoctl get battery.charge_mode` |
-| `lenovoctl set ID NILAI` | Ubah satu pengaturan, misalnya `lenovoctl set device.usb_charging on` |
-| `lenovoctl doctor [--report]` | Cek driver, dukungan kernel, dan konflik. `--report` membuat laporan lengkap untuk bug report |
+| `laptux` atau `laptux status [--json]` | Ringkasan baterai, kesehatan baterai, dan semua pengaturan |
+| `laptux battery [--json]` | Kesehatan baterai, kapasitas, jumlah siklus, dan daya |
+| `laptux info` | Model, versi BIOS dan EC, OS, kernel, CPU, RAM, dan GPU |
+| `laptux list [--json]` | Semua pengaturan yang didukung laptop ini, beserta ID, nilai sekarang, dan nilai yang diterima |
+| `laptux get ID` | Tampilkan satu pengaturan, misalnya `laptux get battery.charge_mode` |
+| `laptux set ID NILAI` | Ubah satu pengaturan, misalnya `laptux set device.usb_charging on` |
+| `laptux doctor [--report]` | Cek driver, dukungan kernel, dan konflik. `--report` membuat laporan lengkap untuk bug report |
 
 **Pengaturan**
 
-Setiap pengaturan punya perintah pendek. Jalankan tanpa nilai untuk melihat nilai sekarang, misalnya `lenovoctl conservation` menampilkan `on` atau `off`.
+Setiap pengaturan punya perintah pendek. Jalankan tanpa nilai untuk melihat nilai sekarang, misalnya `laptux conservation` menampilkan `on` atau `off`.
 
 | Perintah | Nilai | Keterangan |
 |---|---|---|
@@ -66,27 +69,27 @@ Setiap pengaturan punya perintah pendek. Jalankan tanpa nilai untuk melihat nila
 | `mic` | `on`, `off` | `on` artinya mikrofon dibisukan. |
 | `fan` | `silent`, `standard`, `dust`, `cooling` | Mode kipas, khusus IdeaPad lama. Model baru memakai mode daya. |
 | `gpu` | `hybrid`, `nvidia`, `integrated` | Butuh `prime-select` atau `envycontrol`. Berlaku setelah restart. |
-| *(tanpa perintah pendek)* | `auto`, `inhibit-charge`, `force-discharge` | `lenovoctl set battery.charge_behaviour NILAI`. Sementara; kembali ke `auto` setelah reboot. |
+| *(tanpa perintah pendek)* | `auto`, `inhibit-charge`, `force-discharge` | `laptux set battery.charge_behaviour NILAI`. Sementara; kembali ke `auto` setelah reboot. |
 
 Saklar on/off (`conservation`, `rapid`, `fnlock`, `usb`, `camera`, `mic`) juga menerima `1`/`0`, `true`/`false`, `yes`/`no`, dan `enable`/`disable`.
 
 > [!NOTE]
-> `conservation off` dan `rapid off` hanya mematikan mode masing-masing. Contohnya, `lenovoctl rapid off` saat Mode Konservasi menyala tidak mengubah apa pun, dan cukup memberi tahu bahwa Pengisian Cepat memang sudah mati.
+> `conservation off` dan `rapid off` hanya mematikan mode masing-masing. Contohnya, `laptux rapid off` saat Mode Konservasi menyala tidak mengubah apa pun, dan cukup memberi tahu bahwa Pengisian Cepat memang sudah mati.
 
-Yang muncul hanya pengaturan yang didukung hardware dan kernel laptop kamu. `lenovoctl list` menunjukkan persis nilai apa saja yang diterima.
+Yang muncul hanya pengaturan yang didukung hardware dan kernel laptop kamu. `laptux list` menunjukkan persis nilai apa saja yang diterima.
 
 **Contoh**
 
 ```bash
-lenovoctl                          # ringkasan
-lenovoctl conservation on          # tahan baterai di ~60–80% selama dicolok
-lenovoctl rapid on                 # Pengisian Cepat (Mode Konservasi ikut mati)
-lenovoctl rapid off                # kembali ke pengisian Standar
-lenovoctl profile performance      # quiet | balanced | performance
-lenovoctl threshold 75-80          # ThinkPad dan lainnya: batas mulai/berhenti mengisi
-lenovoctl kbd high
-lenovoctl set battery.charge_behaviour inhibit-charge
-lenovoctl status --json            # output untuk skrip
+laptux                          # ringkasan
+laptux conservation on          # tahan baterai di ~60–80% selama dicolok
+laptux rapid on                 # Pengisian Cepat (Mode Konservasi ikut mati)
+laptux rapid off                # kembali ke pengisian Standar
+laptux profile performance      # quiet | balanced | performance
+laptux threshold 75-80          # ThinkPad dan lainnya: batas mulai/berhenti mengisi
+laptux kbd high
+laptux set battery.charge_behaviour inhibit-charge
+laptux status --json            # output untuk skrip
 ```
 
 ## Ikut berkontribusi
