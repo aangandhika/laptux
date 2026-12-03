@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Charge thresholds:** the start and stop thresholds are separate settings (`battery.charge_start_threshold`, `battery.charge_end_threshold`). `laptux threshold 75-80` still sets both, in an order the kernel accepts.
 - **Helper:** it writes only what the write manifests allow, only inside `/sys`, and ignores the environment. One password prompt covers several settings.
 - **Diagnostics:** `laptux doctor --report` is now `laptux report`.
+- **Lenovo is a plugin.** Lenovo naming, kernel modules and diagnostics moved out of the core into `laptux/vendors/lenovo/`. Lenovo's own names ("Conservation mode", "Rapid Charge", the Fn+Q and Fn+Space hints) now only appear on Lenovo laptops; other brands see "Long life" and "Fast charging".
 - The About dialog, the Settings page and the README carry a disclaimer: Laptux is not affiliated with any laptop manufacturer.
 - Python 3.11 or newer is required (was 3.9). CI tests Python 3.11 to 3.15 and runs mypy.
 - Translations: Indonesian must be complete for a change to be merged. Other languages may lag behind and fall back to English until a release (`make check-release`).
@@ -21,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - The root directory of the `.deb` package had mode 0700.
+- Choosing the `custom` power mode on a Legion always failed, because the kernel only reports that mode. It is now shown as "Current mode: Custom" and no longer offered.
 - A setting whose driver disappeared now fails with a clear error instead of a Python `TypeError`.
 
 ### Added
@@ -31,6 +33,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Backends on the System page:** which backend serves each setting, and the status of the others.
 - **Laptops without a vendor plugin:** standard interfaces (power mode, stop threshold, keyboard backlight, sensors) work on laptops of any brand.
 - Recorded test fixtures replace the built-in simulated laptops, with a new generic laptop.
+- **Per-model data** in `laptux/vendors/<id>/devices.toml`, without Python code: notes shown in diagnostics and reports, features to hide and wording for one model. The first note explains that the IdeaPad Gaming 3 15ACH6 has no MUX switch.
+- **Docs:** `docs/vendors/lenovo.md` and `docs/vendors/generic.md` replace `docs/HARDWARE.md`.
 - `laptux --help` is now a full command reference: every command, every setting with its values, other settings, examples and a note on model-specific values. `laptux COMMAND --help` explains one command. Both are translated.
 - README and README.id.md: tables of every CLI command and setting, with values, setting IDs, notes and exit codes.
 

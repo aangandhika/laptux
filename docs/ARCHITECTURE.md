@@ -69,6 +69,25 @@ Every backend declares a few attributes:
 
 `Feature.parse()` validates user input against the hardware's own list of choices. Both the CLI and the helper use it, so the helper never trusts its caller.
 
+### Vendor plugins
+
+Every package `laptux/vendors/<id>/` is a plugin (`core/plugins.py`). Core code has no brand names in it: whatever is specific to a brand comes from the plugin.
+
+| Name | Required | What it gives |
+|---|:---:|---|
+| `VENDOR` | ✔︎ | The DMI `sys_vendor` values it matches, its kernel modules, the minimum kernel |
+| `BACKENDS` | ✔︎ | Feature ID → backend classes, tried before the generic ones |
+| `WRITE_MANIFEST` | ✔︎ | What the helper may write for this vendor |
+| `LABELS` | | The vendor's wording for a feature or a choice ("Conservation mode" instead of "Long life") |
+| `DEVICES` | | Per-model data from the plugin's `devices.toml` (`core/devices.py`): product lines, notes, features to hide, per-model wording |
+| `MODULES` | | Kernel modules to list in `laptux report` |
+| `describe_device(info)` | | Model name, machine type, product line and display name from DMI |
+| `checks(device, system, detected)` | | Extra hints for `laptux doctor` and the Diagnostics page |
+
+`registry.resolve()` applies them in this order: a feature that `devices.toml` disables for this model is not offered at all, then `LABELS`, then the per-model labels. `registry.explain()` reports a disabled feature as "disabled for this model". `device.device_info()` asks the plugin how to name the laptop, and `doctor.run_checks()` adds the plugin's checks and the model notes to the generic ones.
+
+`docs/vendors/<id>.md` documents each plugin, and [docs/vendors/generic.md](vendors/generic.md) the generic backends.
+
 ### sysfs access, fixtures and demo mode
 
 All file access goes through one `SysfsRoot` in `laptux/core/sysfs.py`. Paths are written as real absolute paths (`/sys/class/power_supply/...`) and resolved with `sysfs.path()`. Normal users can point the root at a recorded tree with `LAPTUX_SYSFS_ROOT`; root and the helper always use the real `/`.
@@ -138,7 +157,9 @@ GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, w
 | Test | What it covers |
 |---|---|
 | `tests/test_features.py` | Detection, reading, writing and validation on every fixture, the threshold order, standard interfaces without a vendor plugin |
-| `tests/test_registry.py` | Vendor backends before generic ones, the experimental tier, `explain()`, feature IDs, the plugin import rule |
+| `tests/test_registry.py` | Vendor backends before generic ones, the experimental tier, `explain()`, feature IDs, the plugin import rule, vendor and generic labels |
+| `tests/test_lenovo.py` | Lenovo naming, product lines, `devices.toml` (notes, disabled features, per-model labels), Lenovo diagnostics, a laptop without a plugin |
+| `tests/test_lenovo_parity.py` | Every setting of `docs/AUDIT.md` §5 on the Lenovo fixtures: backend, root, restore, value, write, CLI shortcut; the command backends against tool output outside demo mode |
 | `tests/test_helper.py` | Every refusal of SPEC.md §10 (unknown feature, range, start ≥ stop, path-like values, values the hardware does not offer, symlinks out of `/sys`, writes outside the manifest, the environment root, isolated Python, trusted commands), persistence and restore |
 | `tests/test_sysfs.py` | `SysfsRoot`, `LAPTUX_SYSFS_ROOT` for users and not for root, `inside_sys()` |
 | `tests/test_fixtures.py` | Fixture manifests, no serial number, UUID or MAC address, probing every fixture in under 300 ms |

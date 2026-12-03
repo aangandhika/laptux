@@ -164,16 +164,16 @@ New user-visible strings must be translated into Indonesian in the same PR; CI f
 
 ## Adding hardware support
 
-1. **Find the kernel interface.** Prefer mainline sysfs attributes and standard D-Bus services over raw ACPI calls. [docs/HARDWARE.md](docs/HARDWARE.md) lists what is already used.
+1. **Find the kernel interface.** Prefer mainline sysfs attributes and standard D-Bus services over raw ACPI calls. [docs/vendors/](docs/vendors/) lists what is already used: [generic.md](docs/vendors/generic.md) for the standard interfaces, and one page per vendor plugin such as [lenovo.md](docs/vendors/lenovo.md).
 2. **Write a backend.** Standard interfaces go in `laptux/backends/generic/`; anything specific to one brand goes in its plugin, `laptux/vendors/<id>/`.
    - Subclass `Feature` (from `laptux.core.features`) for sysfs, or `CommandFeature` for an external tool or D-Bus service.
    - Use a feature ID from `laptux/core/model.py`.
    - Implement `available()`, `get()` and `set()`, plus `choices()` for choice settings.
    - Set `privileged`, `persist`, `needs_reboot`, `volatile` and `tier` correctly. Attributes of out-of-tree drivers are `experimental`.
-3. **Register it** in the `BACKENDS` table of its package. Vendor backends are tried before generic ones, and within a table the first available backend wins. A vendor plugin imports only from `laptux.core` and `laptux.backends.generic`.
-4. **Simulate the hardware** by adding or extending a profile in `laptux/demo.py`.
+3. **Register it** in the `BACKENDS` table of its package. Vendor backends are tried before generic ones, and within a table the first available backend wins. A vendor plugin imports only from `laptux.core` and `laptux.backends.generic`. Vendor wording goes in the plugin's `LABELS`; quirks of one model (a note, a feature to hide, its own wording) go in the plugin's `devices.toml`.
+4. **Simulate the hardware** with a fixture in `tests/fixtures/sysfs/<vendor>/<name>/` (`manifest.toml` and `tree.toml`). `laptux report --capture` on a real laptop produces one; hand-made fixtures carry `synthetic = true`.
 5. **Test it** in `tests/` for detection, reading, writing and validation, including rejected values.
-6. **Update the docs**: `docs/HARDWARE.md` and the hardware table in the README.
+6. **Update the docs**: the vendor page in `docs/vendors/` (or `generic.md`) and the hardware table in the README.
 
 Rules for privileged code:
 

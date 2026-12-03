@@ -92,7 +92,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | Series | Kernel driver | What to expect |
 |---|---|---|
 | IdeaPad, IdeaPad Gaming, Yoga, ThinkBook, LOQ | `ideapad_laptop` | Conservation mode, Rapid Charge (if reported), power modes, Fn Lock, Always-on USB, keyboard backlight |
-| Legion | `ideapad_laptop`, `lenovo-wmi-gamezone` | Same as above, plus extra power modes such as `custom` and `balanced-performance` |
+| Legion | `ideapad_laptop`, `lenovo-wmi-gamezone` | Same as above, plus `max-power` (Extreme Mode) on models that have it |
 | ThinkPad | `thinkpad_acpi` | Start/stop thresholds, charge behaviour, power modes, keyboard backlight |
 | Other brands | generic power-supply class | Battery health, stop threshold where available, power modes |
 
@@ -172,7 +172,7 @@ Laptux looks at what your kernel exposes and shows only the controls your laptop
     <th width="50%">ThinkPad T14: start/stop charge thresholds</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/legion-5.png" alt="Legion 5 in dark mode with five power modes, including Balanced performance and Custom"></td>
+    <td><img src="docs/screenshots/legion-5.png" alt="Legion 5 in dark mode with four power modes, including Maximum power"></td>
     <td><img src="docs/screenshots/thinkpad-t14.png" alt="ThinkPad T14 battery page with start and stop charge thresholds and presets"></td>
   </tr>
   <tr>
@@ -326,7 +326,7 @@ Each setting has a short command. Run it without a value to print the current va
 | `conservation` | `on`, `off` | `battery.charge_mode` | Holds the battery at about 60–80% while plugged in. `off` returns to Standard. |
 | `rapid` | `on`, `off` | `battery.charge_mode` | Rapid Charge. Turning it on turns Conservation mode off, because only one charging mode can be active. `off` returns to Standard. |
 | `threshold` | `STOP` or `START-STOP`, for example `80` or `75-80` | `battery.charge_start_threshold`, `battery.charge_end_threshold` | ThinkPad and other laptops with charge thresholds. Both are written in an order the kernel accepts. |
-| `profile` (or `mode`) | `quiet`, `balanced`, `performance` | `power.profile` | Same as <kbd>Fn</kbd>+<kbd>Q</kbd>. Some models add more, for example `balanced-performance` and `custom` on Legion. |
+| `profile` (or `mode`) | `quiet`, `balanced`, `performance` | `power.profile` | Same as <kbd>Fn</kbd>+<kbd>Q</kbd>. Some models add more, for example `max-power` on Legion models with Extreme Mode. |
 | `fnlock` | `on`, `off` | `keyboard.fn_lock` | Same as <kbd>Fn</kbd>+<kbd>Esc</kbd>. |
 | `usb` | `on`, `off` | `usb.always_on` | Always-on USB: charge gadgets while the laptop sleeps or is off. |
 | `kbd` | `off`, `low`, `high`, `max` or a level number | `keyboard.backlight` | The number of levels depends on the keyboard. |
@@ -392,7 +392,7 @@ Tray (D-Bus) ┘   picks a backend  └─ tools (gsettings, wpctl, prime-select
                           └── privileged writes → pkexec → laptux-helper (root, validated)
 ```
 
-Each setting is a *feature* with one or more *backends*. The registry picks the first backend that works on your machine. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full picture and [docs/HARDWARE.md](docs/HARDWARE.md) for every kernel interface used.
+Each setting is a *feature* with one or more *backends*. The registry picks the first backend that works on your machine. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full picture and [docs/vendors/](docs/vendors/) for every kernel interface used, per vendor plugin and for the generic backends.
 
 ## Security model
 
