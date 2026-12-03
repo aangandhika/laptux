@@ -10,8 +10,8 @@ or used on demand. Two common tools are supported:
 
 from __future__ import annotations
 
-from ..commands import output, run, which
-from ..i18n import N_
+from ..core.commands import output, run, which
+from ..core.i18n import N_
 from .base import CHOICE, Choice, CommandFeature
 
 GPU_MODE_TEXT = {

@@ -14,8 +14,9 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
 
-from .. import APP_ID, APP_NAME, HOMEPAGE, ISSUES, __version__, demo, i18n, paths  # noqa: E402
-from .. import prefs as ui_prefs  # noqa: E402
+from .. import APP_ID, APP_NAME, HOMEPAGE, ISSUES, __version__  # noqa: E402
+from ..core import demo, i18n, paths  # noqa: E402
+from ..core import prefs as ui_prefs  # noqa: E402
 
 MIN_ADW_MINOR = 4
 
@@ -171,8 +172,8 @@ class Application(Adw.Application):
         self.refresh_tray(force=True)
 
     def _on_about(self, *_args):
-        from ..i18n import _
-        from ..summary import DESCRIPTION, DISCLAIMER
+        from ..core.i18n import _
+        from ..core.summary import DESCRIPTION, DISCLAIMER
 
         kwargs = dict(
             application_name=APP_NAME,

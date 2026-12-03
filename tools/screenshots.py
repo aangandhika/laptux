@@ -87,7 +87,7 @@ def take_shot(spec: dict, path: str) -> int:
 
     import dataclasses
 
-    from laptux import demo
+    from laptux.core import demo
     from laptux.gui import app as app_module
     from laptux.gui import themes
 

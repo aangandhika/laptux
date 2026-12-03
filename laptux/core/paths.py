@@ -6,11 +6,11 @@ When that file is missing we are running from the source tree.
 
 import os
 
-_PKG_DIR = os.path.dirname(os.path.abspath(__file__))
+_PKG_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # laptux/
 _SOURCE_ROOT = os.path.dirname(_PKG_DIR)
 
 try:  # pragma: no cover - depends on installation
-    from ._installed import DATADIR, LIBEXECDIR, LOCALEDIR  # type: ignore
+    from .._installed import DATADIR, LIBEXECDIR, LOCALEDIR  # type: ignore
 
     INSTALLED = True
 except ImportError:

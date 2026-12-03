@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 from gi.repository import Adw, Gdk, Gtk
 
-from ..i18n import N_
+from ..core.i18n import N_
 
 
 @dataclass(frozen=True)

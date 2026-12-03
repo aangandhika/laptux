@@ -8,15 +8,16 @@ import os
 import sys
 import textwrap
 
-from . import __version__, demo, doctor, features, i18n, prefs, privileged, sysfs
-from .battery import ac_online, batteries
-from .commands import CommandError
-from .device import device_info, system_info
+from . import __version__, features
+from .backends.generic.gpu import list_gpus
+from .backends.generic.power_supply import ac_online, batteries
+from .core import demo, doctor, i18n, prefs, privileged, sysfs
+from .core.commands import CommandError
+from .core.device import device_info, system_info
+from .core.i18n import N_, _
+from .core.summary import battery_state, format_duration, health_label
 from .features import THRESHOLDS
 from .features.battery import CHARGE_MODE_TEXT
-from .gpu import list_gpus
-from .i18n import N_, _
-from .summary import battery_state, format_duration, health_label
 
 # Short commands: name -> (feature id, {argument: value})
 SHORTCUTS = {

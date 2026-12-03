@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .battery import BatteryInfo
+from ..backends.generic.power_supply import BatteryInfo
 from .i18n import N_, _
 
 # Required in the About dialog and the README (SPEC.md §14).

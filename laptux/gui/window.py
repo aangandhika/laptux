@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from gi.repository import Adw, Gio, GLib, Gtk
 
-from .. import APP_ID, APP_NAME, sysfs
-from .. import prefs as ui_prefs
-from ..i18n import _
+from .. import APP_ID, APP_NAME
+from ..core import prefs as ui_prefs
+from ..core import sysfs
+from ..core.i18n import _
 from .controller import Controller
 from .pages import PAGES
 

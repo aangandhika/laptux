@@ -16,10 +16,11 @@ import re
 import sys
 import time
 
-from . import features, state, sysfs
-from .commands import CommandError
+from . import features
+from .core import state, sysfs
+from .core.commands import CommandError
+from .core.privileged import EXIT_FAILED, EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED, EXIT_USAGE
 from .features import FeatureError
-from .privileged import EXIT_FAILED, EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED, EXIT_USAGE
 
 _ID_RE = re.compile(r"^[a-z_]+\.[a-z_]+$")
 _VALUE_RE = re.compile(r"^[A-Za-z0-9_.:,+-]{1,64}$")

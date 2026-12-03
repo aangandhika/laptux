@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import re
 
-from .. import sysfs
-from ..commands import CommandError, output, run
-from ..i18n import N_
+from ..core import sysfs
+from ..core.commands import CommandError, output, run
+from ..core.i18n import N_
 from .base import CHOICE, Choice, CommandFeature, Feature
 
 PROFILE_TEXT = {
