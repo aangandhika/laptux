@@ -32,6 +32,12 @@ jobs:
         run: mypy
       - name: ShellCheck
         run: shellcheck install.sh packaging/debian/build-deb.sh
+      - name: LF line endings and executable bits
+        run: |
+          crlf=$(git ls-files --eol | awk '$1 ~ /crlf|mixed/ || $2 ~ /crlf|mixed/')
+          if [ -n "$crlf" ]; then echo "Files with CRLF line endings:"; echo "$crlf"; exit 1; fi
+          modes=$(git ls-files -s bin install.sh packaging/debian/build-deb.sh | awk '$1 != "100755"')
+          if [ -n "$modes" ]; then echo "These files must be mode 100755 in git:"; echo "$modes"; exit 1; fi
 
   test:
     name: Unit tests (Python ${{ matrix.python }})
@@ -81,6 +87,14 @@ jobs:
           sudo apt-get install -y ./dist/laptux_*_all.deb
           laptux --version
           laptux --demo status
+          test "$(stat -c %a /usr/libexec/laptux/laptux-helper)" = 755
+      - name: Uninstall the package
+        run: |
+          sudo apt-get purge -y laptux
+          if command -v laptux; then echo "laptux is still installed"; exit 1; fi
+          test ! -e /usr/libexec/laptux
+          test ! -e /usr/lib/laptux
+          test ! -e /usr/share/polkit-1/actions/io.github.aangandhika.Laptux.policy
       - uses: actions/upload-artifact@v7
         with:
           name: laptux-deb
