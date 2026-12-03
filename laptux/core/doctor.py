@@ -7,12 +7,13 @@ import os
 import re
 from dataclasses import dataclass
 
-from .. import ISSUES, __version__, features
+from .. import ISSUES, __version__
 from ..backends.generic.power_supply import battery_dirs
-from . import paths, sysfs
+from . import paths, registry, sysfs
 from .commands import output, which
 from .device import device_info, system_info
 from .i18n import _
+from .model import END_THRESHOLD
 
 OK, INFO, WARN, ERROR = "ok", "info", "warn", "error"
 
@@ -69,7 +70,7 @@ def run_checks() -> list[Check]:
     checks: list[Check] = []
     dev = device_info()
     sysinfo = system_info()
-    detected = {f.id: f for f in features.detect()}
+    detected = {f.id: f for f in registry.detect(experimental=True)}
 
     if dev.is_lenovo:
         checks.append(Check(OK, _("Lenovo laptop detected"), f"{dev.display_name} ({dev.machine_type})"))
@@ -89,11 +90,11 @@ def run_checks() -> list[Check]:
                 checks.append(Check(INFO, _("Rapid Charge needs Linux 6.19 or newer")))
             else:
                 checks.append(Check(INFO, _("This model does not report Rapid Charge support")))
-        if isinstance(charge, features.IdeapadConservationLegacy):
+        if getattr(charge, "legacy_interface", False):
             checks.append(Check(INFO, _("Using the legacy conservation_mode interface"),
                                 _("Linux 6.17 and newer use the standard charge_types interface instead.")))
-    elif "battery.thresholds" in detected:
-        checks.append(Check(OK, _("Battery charge thresholds are supported"), detected["battery.thresholds"].backend))
+    elif END_THRESHOLD in detected:
+        checks.append(Check(OK, _("Battery charge thresholds are supported"), detected[END_THRESHOLD].backend))
     elif battery_dirs():
         if dev.is_lenovo and dev.series in ("ideapad", "legion", "loq", "yoga", "thinkbook", "lenovo"):
             if "ideapad_laptop" not in sysinfo.modules:
@@ -159,7 +160,7 @@ def report_text() -> str:
         "",
         "Features:",
     ]
-    for feature in features.detect():
+    for feature in registry.detect(experimental=True):
         try:
             value = feature.to_str(feature.get())
         except Exception as exc:  # noqa: BLE001

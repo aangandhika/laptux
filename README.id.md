@@ -48,7 +48,7 @@ Untuk paket `.deb`, Arch, dan RPM, lihat bagian [Installation](README.md#install
 | `laptux info` | Model, versi BIOS dan EC, OS, kernel, CPU, RAM, dan GPU |
 | `laptux list [--json]` | Semua pengaturan yang didukung laptop ini, beserta ID, nilai sekarang, dan nilai yang diterima |
 | `laptux get ID` | Tampilkan satu pengaturan, misalnya `laptux get battery.charge_mode` |
-| `laptux set ID NILAI` | Ubah satu pengaturan, misalnya `laptux set device.usb_charging on` |
+| `laptux set ID NILAI` | Ubah satu pengaturan, misalnya `laptux set usb.always_on on` |
 | `laptux doctor [--report]` | Cek driver, dukungan kernel, dan konflik. `--report` membuat laporan lengkap untuk bug report |
 
 **Pengaturan**

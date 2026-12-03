@@ -15,10 +15,10 @@ flowchart LR
     GUI --> Controller["gui/controller.py<br/>threads + async pkexec"]
     Tray --> Controller
     Controller --> Registry
-    CLI --> Registry["features/__init__.py<br/>feature registry"]
+    CLI --> Registry["core/registry.py<br/>matching vendor first, then generic"]
 
-    Registry --> Backends["Backends<br/>features/*.py"]
-    Backends -->|read always, write if unprivileged| Sys["sysfs / procfs<br/>sysfs.py"]
+    Registry --> Backends["Backends<br/>vendors/&lt;id&gt;/ and backends/generic/"]
+    Backends -->|read always, write if unprivileged| Sys["sysfs / procfs<br/>core/sysfs.py (SysfsRoot)"]
     Backends -->|as the user| DBus["D-Bus: power-profiles-daemon, UPower"]
     Backends -->|as the user| Tools["gsettings, wpctl, nvidia-smi, fwupdmgr"]
 
@@ -34,30 +34,34 @@ flowchart LR
 
 ### Features and backends
 
-A **feature** is one setting the user sees, with a stable id such as `battery.charge_mode`, `power.profile` or `input.fn_lock`. A **backend** is one way to implement it on some hardware or software stack.
+A **feature** is one setting the user sees, with a vendor-neutral id such as `battery.charge_mode`, `power.profile` or `keyboard.fn_lock` (all of them in `core/model.py`). A **backend** is one way to implement it on some hardware or software stack.
 
-| Feature id | Backends, in order of preference |
-|---|---|
-| `battery.charge_mode` | `ChargeTypes` (`charge_types`), `IdeapadConservationLegacy` (`conservation_mode`) |
-| `battery.thresholds` | `ChargeThresholds` |
-| `battery.charge_behaviour` | `ChargeBehaviour` |
-| `power.profile` | `PowerProfilesDaemon` (D-Bus), `PlatformProfile` (sysfs) |
-| `gpu.mode` | `PrimeSelect`, `EnvyControl` |
-| `input.fn_lock` | `FnLock` |
-| `input.kbd_backlight` | `KbdBacklightUPower`, `KbdBacklightSysfs` |
-| `input.touchpad` | `TouchpadEC`, `GnomeTouchpad` |
-| `device.usb_charging` | `AlwaysOnUsb` |
-| `device.camera` | `CameraPower` |
-| `audio.mic_mute` | `MicMute` |
-| `device.fan_mode` | `FanMode` |
+| Feature id | Lenovo plugin (`vendors/lenovo/`) | Generic (`backends/generic/`) |
+|---|---|---|
+| `battery.charge_mode` | `IdeapadConservationLegacy` (`conservation_mode`, steps aside when `charge_types` exists) | `ChargeTypes` (`charge_types`) |
+| `battery.charge_start_threshold` | | `ChargeStartThreshold` |
+| `battery.charge_end_threshold` | | `ChargeEndThreshold` |
+| `battery.charge_behaviour` | | `ChargeBehaviour` |
+| `power.profile` | | `PowerProfilesDaemon` (D-Bus), `PlatformProfile` (sysfs) |
+| `gpu.mode` | | `PrimeSelect`, `EnvyControl` |
+| `keyboard.fn_lock` | `FnLock` | |
+| `keyboard.backlight` | | `KbdBacklightUPower`, `KbdBacklightSysfs` |
+| `input.touchpad` | `TouchpadEC` | `GnomeTouchpad` |
+| `usb.always_on` | `AlwaysOnUsb` | |
+| `camera.power` | `CameraPower` | |
+| `audio.mic_mute` | | `MicMute` |
+| `fan.mode` | `FanMode` | |
 
-`features.resolve(id)` returns the first backend whose `available()` is true, and `features.detect()` returns all available features. The UI and the CLI never know which backend they are talking to.
+`registry.resolve(id)` tries the plugins whose `VENDOR` matches the DMI `sys_vendor` first, then the generic backends, and returns the first one whose `available()` is true. `registry.detect()` returns all available features; tier `experimental` ones only when the user turned them on. The UI and the CLI never know which backend they are talking to.
+
+The two charge thresholds are separate features, but the kernel rejects a start at or above the stop. `registry.check_thresholds()` and `registry.write_order()` validate and order them, for the CLI, the GUI, the helper and the restore service alike.
 
 Every backend declares a few attributes:
 
 | Attribute | Meaning |
 |---|---|
-| `kind` | `toggle`, `choice`, `range` or `thresholds`. Decides the widget and how values are parsed. |
+| `kind` | `toggle`, `choice` or `range`. Decides the widget and how values are parsed. |
+| `tier` | `stable` (mainline interfaces, shown by default) or `experimental` (attributes of out-of-tree drivers, hidden until enabled). |
 | `privileged` | Writing needs root, so it goes through the helper. |
 | `persist` | The restore service re-applies the value at boot and after resume. |
 | `volatile` | The value can change behind our back (hotkeys, other apps), so it is re-read on every refresh. |
@@ -67,7 +71,7 @@ Every backend declares a few attributes:
 
 ### sysfs access and demo mode
 
-All file access goes through `laptux/sysfs.py`. Paths are written as real absolute paths (`/sys/class/power_supply/...`) and resolved with `sysfs.path()`. When the root is moved to a fake tree:
+All file access goes through one `SysfsRoot` in `laptux/core/sysfs.py`. Paths are written as real absolute paths (`/sys/class/power_supply/...`) and resolved with `sysfs.path()`. When the root is moved to a fake tree:
 
 - `demo.py` builds realistic `/sys`, `/proc` and `/etc` trees for five laptops;
 - writes are emulated, so bracketed lists like `Fast [Standard] Long_Life` behave like the real kernel attributes and invalid values are rejected;

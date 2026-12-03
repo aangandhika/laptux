@@ -9,10 +9,10 @@ from __future__ import annotations
 
 import re
 
-from ..core import sysfs
-from ..core.commands import CommandError, output, run
-from ..core.i18n import N_
-from .base import CHOICE, Choice, CommandFeature, Feature
+from ...core import sysfs
+from ...core.commands import CommandError, output, run
+from ...core.features import CHOICE, Choice, CommandFeature, Feature
+from ...core.i18n import N_
 
 PROFILE_TEXT = {
     "low-power": (N_("Quiet"), N_("Lowest fan noise and power draw. Best on battery.")),

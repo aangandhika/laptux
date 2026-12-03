@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from gi.repository import Adw, GLib, Gtk
 
+from ..backends.generic.battery import parse_thresholds
+from ..core.features import CHOICE, TOGGLE
 from ..core.i18n import _
-from ..features import CHOICE, THRESHOLDS, TOGGLE
+from ..core.model import END_THRESHOLD, START_THRESHOLD
 
 
 class Binding:
@@ -156,10 +158,11 @@ class ComboBinding(Binding):
 
 
 class ThresholdBinding(Binding):
-    def __init__(self, page, feature_id: str, group: Adw.PreferencesGroup):
-        super().__init__(page, feature_id)
-        feature = self.feature
-        self.has_start = feature.has_start()
+    """The start and stop charge thresholds: two features, edited and applied together."""
+
+    def __init__(self, page, group: Adw.PreferencesGroup):
+        super().__init__(page, END_THRESHOLD)
+        self.has_start = START_THRESHOLD in self.controller.features
         self.start_row = None
         if self.has_start:
             self.start_row = Adw.SpinRow.new_with_range(0, 99, 1)
@@ -195,9 +198,17 @@ class ThresholdBinding(Binding):
     def widgets(self):
         return [w for w in (self.start_row, self.end_row, self._presets_row, self.apply_row) if w]
 
-    def _sync(self, value) -> None:
-        if not value:
+    def sync(self) -> None:
+        if {START_THRESHOLD, END_THRESHOLD} & self.controller.busy:
             return
+        self._syncing = True
+        try:
+            values = self.controller.values
+            self._sync((values.get(START_THRESHOLD), values.get(END_THRESHOLD)))
+        finally:
+            self._syncing = False
+
+    def _sync(self, value) -> None:
         start, end = value
         if self.start_row is not None and start is not None:
             self.start_row.set_value(start)
@@ -213,11 +224,21 @@ class ThresholdBinding(Binding):
         end = int(self.end_row.get_value())
         start = int(self.start_row.get_value()) if self.start_row is not None else None
         try:
-            value = self.feature.parse((start, end) if start is not None else (end,))
+            values = parse_thresholds((start, end) if start is not None else (end,), self.has_start,
+                                      self.controller.values.get(START_THRESHOLD))
         except ValueError as exc:
             self.page.window.toast(str(exc))
             return
-        self.apply(value)
+        self.set_busy(True)
+
+        def done(ok, message):
+            self.set_busy(False)
+            if not ok:
+                self.page.window.toast(message or _("Could not change this setting."))
+            self.sync()
+            self.page.window.on_value_changed(END_THRESHOLD)
+
+        self.controller.apply_many(values, done)
 
 
 def profile_icon(value: str) -> str:
@@ -317,8 +338,8 @@ def binding_for(page, feature_id: str, group: Adw.PreferencesGroup):
     elif feature.kind == CHOICE:
         binding = ComboBinding(page, feature_id)
         group.add(binding.row)
-    elif feature.kind == THRESHOLDS:
-        binding = ThresholdBinding(page, feature_id, group)
+    elif feature_id == END_THRESHOLD:
+        binding = ThresholdBinding(page, group)
     else:
         return None
     return binding

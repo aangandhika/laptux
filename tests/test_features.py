@@ -1,10 +1,12 @@
 import unittest
 
-from laptux import features
+from laptux.backends.generic.battery import ChargeTypes, parse_thresholds
+from laptux.backends.generic.devices import KbdBacklightSysfs
 from laptux.backends.generic.power_supply import ac_online, batteries
-from laptux.core import sysfs
+from laptux.core import privileged, registry, sysfs
 from laptux.core.device import device_info
-from laptux.features.battery import ChargeTypes, IdeapadConservationLegacy
+from laptux.core.model import END_THRESHOLD, START_THRESHOLD
+from laptux.vendors.lenovo.ideapad import IdeapadConservationLegacy
 from tests.helpers import FakeMachineTest
 
 BAT = "/sys/class/power_supply/BAT0/"
@@ -21,20 +23,20 @@ class IdeapadGaming3(FakeMachineTest):
         self.assertEqual(info.display_name, "Lenovo IdeaPad Gaming 3 15ACH6")
 
     def test_charge_types_preferred_over_legacy(self):
-        feature = features.resolve("battery.charge_mode")
+        feature = registry.resolve("battery.charge_mode")
         self.assertIsInstance(feature, ChargeTypes)
         self.assertEqual([c.value for c in feature.choices()], ["standard", "conservation", "rapid"])
         self.assertEqual(feature.get(), "conservation")
 
     def test_switch_to_rapid_and_back(self):
-        feature = features.resolve("battery.charge_mode")
+        feature = registry.resolve("battery.charge_mode")
         feature.set(feature.parse("rapid"))
         self.assertEqual(self.read(BAT + "charge_types"), "[Fast] Standard Long_Life")
         feature.set(feature.parse("standard"))
         self.assertEqual(feature.get(), "standard")
 
     def test_aliases(self):
-        feature = features.resolve("battery.charge_mode")
+        feature = registry.resolve("battery.charge_mode")
         self.assertEqual(feature.parse("Long_Life"), "conservation")
         self.assertEqual(feature.parse("fast"), "rapid")
         self.assertEqual(feature.parse("CONSERVATION"), "conservation")
@@ -54,7 +56,7 @@ class IdeapadGaming3(FakeMachineTest):
         self.assertTrue(ac_online())
 
     def test_toggles(self):
-        fn_lock = features.resolve("input.fn_lock")
+        fn_lock = registry.resolve("keyboard.fn_lock")
         self.assertFalse(fn_lock.get())
         fn_lock.set(fn_lock.parse("on"))
         self.assertTrue(fn_lock.get())
@@ -63,7 +65,7 @@ class IdeapadGaming3(FakeMachineTest):
             fn_lock.parse("maybe")
 
     def test_keyboard_backlight_levels(self):
-        kbd = features.resolve("input.kbd_backlight")
+        kbd = registry.resolve("keyboard.backlight")
         self.assertEqual([c.label for c in kbd.choices()], ["Off", "Low", "High"])
         kbd.set(kbd.parse("high"))
         self.assertEqual(kbd.get(), "2")
@@ -71,29 +73,29 @@ class IdeapadGaming3(FakeMachineTest):
             sysfs.write(self.path("/sys/class/leds/platform::kbd_backlight/brightness"), "5")
 
     def test_command_features_use_demo_store(self):
-        profile = features.resolve("power.profile")
+        profile = registry.resolve("power.profile")
         self.assertFalse(profile.privileged)
         self.assertEqual(profile.parse("quiet"), "power-saver")
         profile.set("performance")
         self.assertEqual(profile.get(), "performance")
-        gpu = features.resolve("gpu.mode")
+        gpu = registry.resolve("gpu.mode")
         self.assertTrue(gpu.needs_reboot)
         self.assertEqual(gpu.parse("hybrid"), "on-demand")
 
     def test_detect_lists_expected_features(self):
-        ids = [f.id for f in features.detect()]
-        for fid in ("battery.charge_mode", "power.profile", "gpu.mode", "input.fn_lock",
-                    "input.kbd_backlight", "device.usb_charging"):
+        ids = [f.id for f in registry.detect()]
+        for fid in ("battery.charge_mode", "power.profile", "gpu.mode", "keyboard.fn_lock",
+                    "keyboard.backlight", "usb.always_on"):
             self.assertIn(fid, ids)
-        self.assertNotIn("battery.thresholds", ids)
-        self.assertNotIn("device.fan_mode", ids)
+        self.assertNotIn(END_THRESHOLD, ids)
+        self.assertNotIn("fan.mode", ids)
 
 
 class IdeapadLegacy(FakeMachineTest):
     profile = "ideapad-legacy"
 
     def test_legacy_conservation(self):
-        feature = features.resolve("battery.charge_mode")
+        feature = registry.resolve("battery.charge_mode")
         self.assertIsInstance(feature, IdeapadConservationLegacy)
         self.assertEqual([c.value for c in feature.choices()], ["standard", "conservation"])
         feature.set(feature.parse("on"))
@@ -102,12 +104,12 @@ class IdeapadLegacy(FakeMachineTest):
             feature.parse("rapid")
 
     def test_platform_profile_and_fan_mode(self):
-        profile = features.resolve("power.profile")
+        profile = registry.resolve("power.profile")
         self.assertTrue(profile.privileged)
         self.assertEqual(profile.parse("quiet"), "low-power")
         profile.set("performance")
         self.assertEqual(self.read("/sys/firmware/acpi/platform_profile"), "performance")
-        fan = features.resolve("device.fan_mode")
+        fan = registry.resolve("fan.mode")
         self.write("/sys/bus/platform/devices/VPC2004:00/fan_mode", "133")
         self.assertEqual(fan.get(), "0")
         self.assertEqual(fan.parse("dust"), "2")
@@ -121,33 +123,42 @@ class IdeapadLegacy(FakeMachineTest):
 class ThinkPad(FakeMachineTest):
     profile = "thinkpad-t14"
 
-    def test_thresholds(self):
-        feature = features.resolve("battery.thresholds")
-        self.assertEqual(feature.get(), (75, 80))
-        self.assertEqual(feature.parse("40-60"), (40, 60))
-        self.assertEqual(feature.parse("90"), (75, 90))  # keeps the current start
+    def test_thresholds_are_two_features(self):
+        start, end = registry.resolve(START_THRESHOLD), registry.resolve(END_THRESHOLD)
+        self.assertEqual((start.get(), end.get()), (75, 80))
+        self.assertEqual(parse_thresholds("40-60", True, 75), {START_THRESHOLD: 40, END_THRESHOLD: 60})
+        self.assertEqual(parse_thresholds("90", True, 75), {START_THRESHOLD: 75, END_THRESHOLD: 90})  # keeps start
+        self.assertEqual(parse_thresholds("60", True, 75), {START_THRESHOLD: 59, END_THRESHOLD: 60})
         with self.assertRaises(ValueError):
-            feature.parse("80-70")
+            parse_thresholds("80-70", True, 75)
         with self.assertRaises(ValueError):
-            feature.parse("101")
+            parse_thresholds("101", True, 75)
+        with self.assertRaises(ValueError):
+            end.parse("101")
 
     def test_threshold_write_order(self):
-        feature = features.resolve("battery.thresholds")
-        feature.set((85, 95))  # new start above current end: end must be written first
-        self.assertEqual(feature.get(), (85, 95))
-        feature.set((40, 50))  # new end below current start: start first
-        self.assertEqual(feature.get(), (40, 50))
+        start, end = registry.resolve(START_THRESHOLD), registry.resolve(END_THRESHOLD)
+        # New start above the current end: the end must be written first.
+        privileged.apply_many([(start, 85), (end, 95)])
+        self.assertEqual((start.get(), end.get()), (85, 95))
+        # New end below the current start: the start goes first.
+        privileged.apply_many([(end, 50), (start, 40)])
+        self.assertEqual((start.get(), end.get()), (40, 50))
+        with self.assertRaises(privileged.PrivilegedError):
+            privileged.apply_many([(start, 60), (end, 60)])
+        with self.assertRaises(privileged.PrivilegedError):
+            privileged.apply_many([(start, 55)])  # above the current end of 50
 
     def test_charge_behaviour(self):
-        feature = features.resolve("battery.charge_behaviour")
+        feature = registry.resolve("battery.charge_behaviour")
         self.assertFalse(feature.persist)
         feature.set(feature.parse("inhibit-charge"))
         self.assertEqual(self.read(BAT + "charge_behaviour"), "auto [inhibit-charge] force-discharge")
 
     def test_no_ideapad_features(self):
-        ids = [f.id for f in features.detect()]
+        ids = [f.id for f in registry.detect()]
         self.assertNotIn("battery.charge_mode", ids)
-        self.assertNotIn("input.fn_lock", ids)
+        self.assertNotIn("keyboard.fn_lock", ids)
 
 
 class Generic(FakeMachineTest):
@@ -156,11 +167,10 @@ class Generic(FakeMachineTest):
     def test_end_only_threshold(self):
         info = device_info()
         self.assertFalse(info.is_lenovo)
-        feature = features.resolve("battery.thresholds")
-        self.assertFalse(feature.has_start())
-        self.assertEqual(feature.parse("60"), (None, 60))
-        self.assertEqual(feature.parse("50-60"), (None, 60))
-        feature.set((None, 60))
+        self.assertIsNone(registry.resolve(START_THRESHOLD))
+        self.assertEqual(parse_thresholds("60", False, None), {END_THRESHOLD: 60})
+        self.assertEqual(parse_thresholds("50-60", False, None), {END_THRESHOLD: 60})
+        privileged.apply_many([(registry.resolve(END_THRESHOLD), 60)])
         self.assertEqual(self.read(BAT + "charge_control_end_threshold"), "60")
 
     def test_zero_cycle_count_is_unknown(self):
@@ -186,7 +196,7 @@ class VanishedAttributes(FakeMachineTest):
             sysfs.write(None, "1")
 
     def test_keyboard_backlight_without_led(self):
-        feature = features.KbdBacklightSysfs()
+        feature = KbdBacklightSysfs()
         self.assertFalse(feature.available())
         self.assertIsNone(feature.get())
         with self.assertRaises(sysfs.SysfsError):

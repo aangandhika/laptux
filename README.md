@@ -312,7 +312,7 @@ Keyboard shortcuts: <kbd>F5</kbd> or <kbd>Ctrl</kbd>+<kbd>R</kbd> refreshes and 
 | `laptux info` | Model, BIOS and EC versions, OS, kernel, CPU, memory and GPUs |
 | `laptux list [--json]` | Every setting your laptop supports, with its ID, current value and accepted values |
 | `laptux get ID` | Print one setting, for example `laptux get battery.charge_mode` |
-| `laptux set ID VALUE` | Change one setting, for example `laptux set device.usb_charging on` |
+| `laptux set ID VALUE` | Change one setting, for example `laptux set usb.always_on on` |
 | `laptux doctor [--report]` | Check drivers, kernel support and conflicts. `--report` prints a full report for bug reports |
 
 **Settings**
@@ -323,15 +323,15 @@ Each setting has a short command. Run it without a value to print the current va
 |---|---|---|---|
 | `conservation` | `on`, `off` | `battery.charge_mode` | Holds the battery at about 60–80% while plugged in. `off` returns to Standard. |
 | `rapid` | `on`, `off` | `battery.charge_mode` | Rapid Charge. Turning it on turns Conservation mode off, because only one charging mode can be active. `off` returns to Standard. |
-| `threshold` | `STOP` or `START-STOP`, for example `80` or `75-80` | `battery.thresholds` | ThinkPad and other laptops with charge thresholds. |
+| `threshold` | `STOP` or `START-STOP`, for example `80` or `75-80` | `battery.charge_start_threshold`, `battery.charge_end_threshold` | ThinkPad and other laptops with charge thresholds. Both are written in an order the kernel accepts. |
 | `profile` (or `mode`) | `quiet`, `balanced`, `performance` | `power.profile` | Same as <kbd>Fn</kbd>+<kbd>Q</kbd>. Some models add more, for example `balanced-performance` and `custom` on Legion. |
-| `fnlock` | `on`, `off` | `input.fn_lock` | Same as <kbd>Fn</kbd>+<kbd>Esc</kbd>. |
-| `usb` | `on`, `off` | `device.usb_charging` | Always-on USB: charge gadgets while the laptop sleeps or is off. |
-| `kbd` | `off`, `low`, `high`, `max` or a level number | `input.kbd_backlight` | The number of levels depends on the keyboard. |
+| `fnlock` | `on`, `off` | `keyboard.fn_lock` | Same as <kbd>Fn</kbd>+<kbd>Esc</kbd>. |
+| `usb` | `on`, `off` | `usb.always_on` | Always-on USB: charge gadgets while the laptop sleeps or is off. |
+| `kbd` | `off`, `low`, `high`, `max` or a level number | `keyboard.backlight` | The number of levels depends on the keyboard. |
 | `touchpad` | `on`, `off`, `auto` | `input.touchpad` | `auto` turns the touchpad off while a mouse is connected (GNOME). |
-| `camera` | `on`, `off` | `device.camera` | Hardware camera switch, on models that have one. |
+| `camera` | `on`, `off` | `camera.power` | Hardware camera switch, on models that have one. |
 | `mic` | `on`, `off` | `audio.mic_mute` | `on` means muted. |
-| `fan` | `silent`, `standard`, `dust`, `cooling` | `device.fan_mode` | Older IdeaPad models. Newer ones use the power mode instead. |
+| `fan` | `silent`, `standard`, `dust`, `cooling` | `fan.mode` | Older IdeaPad models. Newer ones use the power mode instead. |
 | `gpu` | `hybrid`, `nvidia`, `integrated` | `gpu.mode` | Needs `prime-select` or `envycontrol`. Applies after a restart. |
 | *(no short command)* | `auto`, `inhibit-charge`, `force-discharge` | `battery.charge_behaviour` | Use `laptux set battery.charge_behaviour VALUE`. Temporary; resets to `auto` after a reboot. |
 

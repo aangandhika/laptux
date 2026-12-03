@@ -64,7 +64,7 @@ class CliTest(FakeMachineTest):
 
     def test_errors(self):
         self.assertEqual(run("set", "battery.charge_mode", "turbo")[0], 3)
-        self.assertEqual(run("get", "battery.thresholds")[0], 4)
+        self.assertEqual(run("get", "battery.charge_end_threshold")[0], 4)
         self.assertEqual(run("get", "nope.nope")[0], 4)
 
     def test_indonesian(self):

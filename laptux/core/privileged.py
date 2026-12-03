@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import os
 import shutil
+from collections.abc import Sequence
 
-from ..features import Feature
-from . import paths, state, sysfs
+from . import paths, registry, state, sysfs
+from .features import Feature
 from .i18n import _
 
 EXIT_OK = 0
@@ -52,6 +53,14 @@ def set_command(feature: Feature, value) -> list[str]:
     return helper_command("set", feature.id, feature.to_str(value))
 
 
+def set_many_command(items: Sequence[tuple[Feature, object]]) -> list[str]:
+    """One helper call (one password prompt) for several settings."""
+    args: list[str] = []
+    for feature, value in items:
+        args += [feature.id, feature.to_str(value)]
+    return helper_command("set", *args)
+
+
 def explain_exit(code: int, stderr: str) -> str:
     detail = (stderr or "").strip().splitlines()
     if code == PKEXEC_DISMISSED:
@@ -65,13 +74,28 @@ def explain_exit(code: int, stderr: str) -> str:
 
 def apply(feature: Feature, value) -> None:
     """Apply synchronously (used by the CLI)."""
-    if not needs_helper(feature):
-        apply_local(feature, value)
+    apply_many([(feature, value)])
+
+
+def apply_many(items: Sequence[tuple[Feature, object]]) -> None:
+    """Apply several settings in an order the kernel accepts (charge thresholds: start < stop)."""
+    by_id = {feature.id: (feature, value) for feature, value in items}
+    values = {fid: value for fid, (_feature, value) in by_id.items()}
+    try:
+        registry.check_thresholds(values)
+    except ValueError as exc:
+        raise PrivilegedError(str(exc)) from exc
+    ordered = [by_id[fid] for fid, _value in registry.write_order(values)]
+    remote = [(f, v) for f, v in ordered if needs_helper(f)]
+    for feature, value in ordered:
+        if not needs_helper(feature):
+            apply_local(feature, value)
+    if not remote:
         return
     import subprocess
 
     if not os.path.exists(paths.HELPER):
         raise PrivilegedError(_("The helper is not installed: {path}").format(path=paths.HELPER))
-    proc = subprocess.run(set_command(feature, value), capture_output=True, text=True)
+    proc = subprocess.run(set_many_command(remote), capture_output=True, text=True)
     if proc.returncode != 0:
         raise PrivilegedError(explain_exit(proc.returncode, proc.stderr))
