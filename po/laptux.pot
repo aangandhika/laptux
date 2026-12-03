@@ -234,355 +234,359 @@ msgstr ""
 msgid "Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models."
 msgstr ""
 
-#: laptux/cli.py:152
+#: laptux/cli.py:154
 msgid "health {pct:.0f}% ({rating})"
 msgstr ""
 
-#: laptux/cli.py:154
+#: laptux/cli.py:156
 msgid "{count} cycles"
 msgstr ""
 
-#: laptux/cli.py:161
+#: laptux/cli.py:163
 msgid "No supported hardware controls were found. Run `laptux doctor` for details."
 msgstr ""
 
-#: laptux/cli.py:172
+#: laptux/cli.py:174
 msgid "needs reboot"
 msgstr ""
 
-#: laptux/cli.py:184
+#: laptux/cli.py:178
+msgid "Sensors"
+msgstr ""
+
+#: laptux/cli.py:196
 msgid "value"
 msgstr ""
 
-#: laptux/cli.py:187 laptux/cli.py:191 laptux/cli.py:189
+#: laptux/cli.py:199 laptux/cli.py:203 laptux/cli.py:201
 msgid "values"
 msgstr ""
 
-#: laptux/cli.py:192
+#: laptux/cli.py:204
 msgid "backend"
 msgstr ""
 
-#: laptux/cli.py:192
+#: laptux/cli.py:204
 msgid "(no root needed)"
 msgstr ""
 
-#: laptux/cli.py:202
+#: laptux/cli.py:214
 msgid "No battery found."
 msgstr ""
 
-#: laptux/cli.py:205
+#: laptux/cli.py:217
 msgid "connected"
 msgstr ""
 
-#: laptux/cli.py:205 laptux/gui/pages.py:282
+#: laptux/cli.py:217 laptux/gui/pages.py:282
 msgid "Adapter"
 msgstr ""
 
-#: laptux/cli.py:205
+#: laptux/cli.py:217
 msgid "not connected"
 msgstr ""
 
-#: laptux/cli.py:205
+#: laptux/cli.py:217
 msgid "unknown"
 msgstr ""
 
-#: laptux/cli.py:210 laptux/gui/pages.py:240
+#: laptux/cli.py:222 laptux/gui/pages.py:240
 msgid "Charge"
 msgstr ""
 
-#: laptux/cli.py:211 laptux/gui/pages.py:240
+#: laptux/cli.py:223 laptux/gui/pages.py:240
 msgid "Status"
 msgstr ""
 
-#: laptux/cli.py:212 laptux/gui/pages.py:137 laptux/gui/pages.py:240
+#: laptux/cli.py:224 laptux/gui/pages.py:137 laptux/gui/pages.py:240
 msgid "Health"
 msgstr ""
 
-#: laptux/cli.py:213 laptux/gui/pages.py:241
+#: laptux/cli.py:225 laptux/gui/pages.py:241
 msgid "Full charge capacity"
 msgstr ""
 
-#: laptux/cli.py:214 laptux/gui/pages.py:241
+#: laptux/cli.py:226 laptux/gui/pages.py:241
 msgid "Design capacity"
 msgstr ""
 
-#: laptux/cli.py:215 laptux/gui/pages.py:241
+#: laptux/cli.py:227 laptux/gui/pages.py:241
 msgid "Cycle count"
 msgstr ""
 
-#: laptux/cli.py:215
+#: laptux/cli.py:227
 msgid "not reported"
 msgstr ""
 
-#: laptux/cli.py:216 laptux/gui/pages.py:141 laptux/gui/pages.py:242
+#: laptux/cli.py:228 laptux/gui/pages.py:141 laptux/gui/pages.py:242
 msgid "Power"
 msgstr ""
 
-#: laptux/cli.py:217 laptux/gui/pages.py:242
+#: laptux/cli.py:229 laptux/gui/pages.py:242
 msgid "Voltage"
 msgstr ""
 
-#: laptux/cli.py:218 laptux/gui/pages.py:243
+#: laptux/cli.py:230 laptux/gui/pages.py:243
 msgid "Technology"
 msgstr ""
 
-#: laptux/cli.py:222
+#: laptux/cli.py:234
 msgid "Time to full"
 msgstr ""
 
-#: laptux/cli.py:222
+#: laptux/cli.py:234
 msgid "Time remaining"
 msgstr ""
 
-#: laptux/cli.py:231
+#: laptux/cli.py:243
 msgid "Unknown setting: {id}"
 msgstr ""
 
-#: laptux/cli.py:232
+#: laptux/cli.py:244
 msgid "Known settings: {ids}"
 msgstr ""
 
-#: laptux/cli.py:236 laptux/cli.py:334
+#: laptux/cli.py:248 laptux/cli.py:346
 msgid "{id} is not supported on this machine."
 msgstr ""
 
-#: laptux/cli.py:262
+#: laptux/cli.py:274
 msgid "Restart the computer to apply this change."
 msgstr ""
 
-#: laptux/cli.py:323 laptux/core/features.py:105
+#: laptux/cli.py:335 laptux/core/features.py:105
 msgid "Expected on or off, got “{value}”."
 msgstr ""
 
-#: laptux/cli.py:330
+#: laptux/cli.py:342
 msgid "{name} is already off."
 msgstr ""
 
-#: laptux/cli.py:357 laptux/gui/pages.py:470
+#: laptux/cli.py:369 laptux/gui/pages.py:493
 msgid "Model"
 msgstr ""
 
-#: laptux/cli.py:357 laptux/gui/pages.py:470
+#: laptux/cli.py:369 laptux/gui/pages.py:493
 msgid "Machine type"
 msgstr ""
 
-#: laptux/cli.py:358
+#: laptux/cli.py:370
 msgid "BIOS"
 msgstr ""
 
-#: laptux/cli.py:358 laptux/gui/pages.py:473
+#: laptux/cli.py:370 laptux/gui/pages.py:496
 msgid "EC firmware"
 msgstr ""
 
-#: laptux/cli.py:359 laptux/gui/pages.py:481
+#: laptux/cli.py:371 laptux/gui/pages.py:504
 msgid "Operating system"
 msgstr ""
 
-#: laptux/cli.py:359 laptux/gui/pages.py:481
+#: laptux/cli.py:371 laptux/gui/pages.py:504
 msgid "Kernel"
 msgstr ""
 
-#: laptux/cli.py:360 laptux/gui/pages.py:482
+#: laptux/cli.py:372 laptux/gui/pages.py:505
 msgid "Processor"
 msgstr ""
 
-#: laptux/cli.py:360 laptux/gui/pages.py:483
+#: laptux/cli.py:372 laptux/gui/pages.py:506
 msgid "Memory"
 msgstr ""
 
-#: laptux/cli.py:363
+#: laptux/cli.py:375
 msgid "sleeping"
 msgstr ""
 
-#: laptux/cli.py:363
+#: laptux/cli.py:375
 msgid "active"
 msgstr ""
 
-#: laptux/cli.py:402
+#: laptux/cli.py:414
 msgid "Control laptop hardware features on Linux."
 msgstr ""
 
-#: laptux/cli.py:403
+#: laptux/cli.py:415
 msgid "commands"
 msgstr ""
 
-#: laptux/cli.py:404
+#: laptux/cli.py:416
 msgid "settings"
 msgstr ""
 
-#: laptux/cli.py:405 laptux/cli.py:459
+#: laptux/cli.py:417 laptux/cli.py:471
 msgid "Without a value, prints the current setting."
 msgstr ""
 
-#: laptux/cli.py:406
+#: laptux/cli.py:418
 msgid "other settings"
 msgstr ""
 
-#: laptux/cli.py:411
+#: laptux/cli.py:423
 msgid "examples"
 msgstr ""
 
-#: laptux/cli.py:412
+#: laptux/cli.py:424
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
 msgstr ""
 
-#: laptux/cli.py:426
+#: laptux/cli.py:438
 msgid "use a simulated laptop instead of the real hardware"
 msgstr ""
 
-#: laptux/cli.py:428
-msgid "simulated laptop to use: {names}"
-msgstr ""
-
-#: laptux/cli.py:429
-msgid "rebuild the simulated laptop"
-msgstr ""
-
-#: laptux/cli.py:43 laptux/backends/generic/battery.py:25 laptux/gui/pages.py:177
+#: laptux/cli.py:44 laptux/backends/generic/battery.py:25 laptux/gui/pages.py:177
 msgid "Conservation mode"
 msgstr ""
 
-#: laptux/cli.py:43
+#: laptux/cli.py:44
 msgid "holds the battery at about 60–80% while plugged in"
 msgstr ""
 
-#: laptux/cli.py:431
+#: laptux/cli.py:440
+msgid "simulated laptop to use: {names}"
+msgstr ""
+
+#: laptux/cli.py:441
+msgid "rebuild the simulated laptop"
+msgstr ""
+
+#: laptux/cli.py:443
 msgid "interface language: {codes} (default: the one chosen in the app, otherwise English)"
 msgstr ""
 
-#: laptux/cli.py:433
+#: laptux/cli.py:445
 msgid "disable colors"
 msgstr ""
 
-#: laptux/cli.py:44 laptux/backends/generic/battery.py:30 laptux/gui/pages.py:184
+#: laptux/cli.py:45 laptux/backends/generic/battery.py:30 laptux/gui/pages.py:184
 msgid "Rapid Charge"
 msgstr ""
 
-#: laptux/cli.py:44
+#: laptux/cli.py:45
 msgid "faster charging; turns Conservation mode off"
 msgstr ""
 
-#: laptux/cli.py:441 laptux/cli.py:392
+#: laptux/cli.py:453 laptux/cli.py:404
 msgid "overview of the battery and all settings"
 msgstr ""
 
-#: laptux/cli.py:443 laptux/cli.py:395
+#: laptux/cli.py:455 laptux/cli.py:407
 msgid "list settings with their ids and accepted values"
 msgstr ""
 
-#: laptux/cli.py:445 laptux/cli.py:393
+#: laptux/cli.py:457 laptux/cli.py:405
 msgid "detailed battery health"
 msgstr ""
 
-#: laptux/cli.py:447 laptux/cli.py:394
+#: laptux/cli.py:459 laptux/cli.py:406
 msgid "device and system information"
 msgstr ""
 
-#: laptux/cli.py:448 laptux/cli.py:396
-msgid "print one setting"
-msgstr ""
-
-#: laptux/cli.py:45 laptux/cli.py:296 laptux/gui/pages.py:254
+#: laptux/cli.py:46 laptux/cli.py:308 laptux/gui/pages.py:254
 msgid "Charge thresholds"
 msgstr ""
 
-#: laptux/cli.py:45
+#: laptux/cli.py:46
 msgid "for example 80 or 75-80"
 msgstr ""
 
-#: laptux/cli.py:450 laptux/cli.py:397
+#: laptux/cli.py:460 laptux/cli.py:408
+msgid "print one setting"
+msgstr ""
+
+#: laptux/cli.py:462 laptux/cli.py:409
 msgid "change one setting"
 msgstr ""
 
-#: laptux/cli.py:453 laptux/cli.py:398
+#: laptux/cli.py:465 laptux/cli.py:410
 msgid "check drivers and conflicts"
 msgstr ""
 
-#: laptux/cli.py:454
+#: laptux/cli.py:466
 msgid "print a full report for bug reports"
 msgstr ""
 
-#: laptux/cli.py:46 laptux/backends/generic/power.py:53 laptux/gui/pages.py:148
+#: laptux/cli.py:47 laptux/backends/generic/power.py:53 laptux/gui/pages.py:148
 msgid "Power mode"
 msgstr ""
 
-#: laptux/cli.py:46
+#: laptux/cli.py:47
 msgid "same as Fn+Q (alias: mode)"
 msgstr ""
 
-#: laptux/cli.py:47 laptux/vendors/lenovo/ideapad.py:53
+#: laptux/cli.py:48 laptux/vendors/lenovo/ideapad.py:53
 msgid "Fn Lock"
 msgstr ""
 
-#: laptux/cli.py:477
+#: laptux/cli.py:489
 msgid "unknown demo profile {name}"
 msgstr ""
 
-#: laptux/cli.py:48 laptux/vendors/lenovo/ideapad.py:64
+#: laptux/cli.py:49 laptux/vendors/lenovo/ideapad.py:64
 msgid "Always-on USB"
 msgstr ""
 
-#: laptux/cli.py:49 laptux/backends/generic/devices.py:33
+#: laptux/cli.py:50 laptux/backends/generic/devices.py:33
 msgid "Keyboard backlight"
 msgstr ""
 
-#: laptux/cli.py:50 laptux/backends/generic/devices.py:119 laptux/gui/pages.py:417
+#: laptux/cli.py:51 laptux/backends/generic/devices.py:119 laptux/gui/pages.py:440
 msgid "Touchpad"
 msgstr ""
 
-#: laptux/cli.py:50
+#: laptux/cli.py:51
 msgid "auto = off while a mouse is connected"
 msgstr ""
 
-#: laptux/cli.py:51 laptux/vendors/lenovo/ideapad.py:76
+#: laptux/cli.py:52 laptux/vendors/lenovo/ideapad.py:76
 msgid "Camera"
 msgstr ""
 
-#: laptux/cli.py:52 laptux/backends/generic/devices.py:157
+#: laptux/cli.py:53 laptux/backends/generic/devices.py:157
 msgid "Mute microphone"
 msgstr ""
 
-#: laptux/cli.py:52
+#: laptux/cli.py:53
 msgid "on = muted"
 msgstr ""
 
-#: laptux/cli.py:53 laptux/vendors/lenovo/ideapad.py:104
+#: laptux/cli.py:54 laptux/vendors/lenovo/ideapad.py:104
 msgid "Fan mode"
 msgstr ""
 
-#: laptux/cli.py:53
+#: laptux/cli.py:54
 msgid "older IdeaPad models"
 msgstr ""
 
-#: laptux/cli.py:54 laptux/backends/generic/graphics.py:35
+#: laptux/cli.py:55 laptux/backends/generic/graphics.py:35
 msgid "GPU mode"
 msgstr ""
 
-#: laptux/cli.py:54
+#: laptux/cli.py:55
 msgid "applies after a restart"
 msgstr ""
 
-#: laptux/cli.py:58 laptux/backends/generic/battery.py:217
+#: laptux/cli.py:59 laptux/backends/generic/battery.py:217
 msgid "Charge behaviour"
 msgstr ""
 
-#: laptux/cli.py:72 laptux/cli.py:155 laptux/cli.py:208
+#: laptux/cli.py:73 laptux/cli.py:157 laptux/cli.py:220
 msgid "Battery"
 msgstr ""
 
-#: laptux/cli.py:73 laptux/backends/generic/power.py:24 laptux/gui/pages.py:356
+#: laptux/cli.py:74 laptux/backends/generic/power.py:24 laptux/gui/pages.py:356
 msgid "Performance"
 msgstr ""
 
-#: laptux/cli.py:74 laptux/cli.py:364 laptux/gui/pages.py:370
+#: laptux/cli.py:75 laptux/cli.py:376 laptux/gui/pages.py:370
 msgid "Graphics"
 msgstr ""
 
-#: laptux/cli.py:75
+#: laptux/cli.py:76
 msgid "Keyboard & touchpad"
 msgstr ""
 
-#: laptux/cli.py:76 laptux/gui/pages.py:413 laptux/gui/pages.py:435
+#: laptux/cli.py:77 laptux/gui/pages.py:436 laptux/gui/pages.py:458
 msgid "Devices"
 msgstr ""
 
@@ -882,11 +886,11 @@ msgstr ""
 msgid "Laptux contributors"
 msgstr ""
 
-#: laptux/gui/controller.py:145 laptux/gui/controller.py:170
+#: laptux/gui/controller.py:163 laptux/gui/controller.py:188
 msgid "Unexpected error: {error}"
 msgstr ""
 
-#: laptux/gui/controller.py:195
+#: laptux/gui/controller.py:213
 msgid "Could not start pkexec: {error}"
 msgstr ""
 
@@ -914,11 +918,11 @@ msgstr ""
 msgid "Limit {end}%"
 msgstr ""
 
-#: laptux/gui/pages.py:230 laptux/gui/pages.py:406
+#: laptux/gui/pages.py:230 laptux/gui/pages.py:429
 msgid "Sleeping"
 msgstr ""
 
-#: laptux/gui/pages.py:232 laptux/gui/pages.py:408
+#: laptux/gui/pages.py:232 laptux/gui/pages.py:431
 msgid "Active"
 msgstr ""
 
@@ -986,211 +990,219 @@ msgstr ""
 msgid "A sleeping discrete GPU uses almost no power. In GNOME, right-click an app and choose “Launch using Discrete Graphics Card” to run it on the dedicated GPU."
 msgstr ""
 
-#: laptux/gui/pages.py:392
+#: laptux/gui/pages.py:389
+msgid "Temperatures and fans"
+msgstr ""
+
+#: laptux/gui/pages.py:390
+msgid "Read from the hardware monitors (hwmon) every 2 seconds while this window is open."
+msgstr ""
+
+#: laptux/gui/pages.py:415
 msgid "Integrated"
 msgstr ""
 
-#: laptux/gui/pages.py:392
+#: laptux/gui/pages.py:415
 msgid "Discrete"
 msgstr ""
 
-#: laptux/gui/pages.py:393
+#: laptux/gui/pages.py:416
 msgid "no driver"
 msgstr ""
 
-#: laptux/gui/pages.py:401
+#: laptux/gui/pages.py:424
 msgid "{pct:.0f}% busy"
 msgstr ""
 
-#: laptux/gui/pages.py:416
+#: laptux/gui/pages.py:439
 msgid "Keyboard"
 msgstr ""
 
-#: laptux/gui/pages.py:418
+#: laptux/gui/pages.py:441
 msgid "Power and ports"
 msgstr ""
 
-#: laptux/gui/pages.py:419
+#: laptux/gui/pages.py:442
 msgid "Privacy"
 msgstr ""
 
-#: laptux/gui/pages.py:420
+#: laptux/gui/pages.py:443
 msgid "Cooling"
 msgstr ""
 
-#: laptux/gui/pages.py:435
+#: laptux/gui/pages.py:458
 msgid "No device controls were found on this laptop."
 msgstr ""
 
-#: laptux/gui/pages.py:464 laptux/gui/themes.py:30
+#: laptux/gui/pages.py:487 laptux/gui/themes.py:30
 msgid "System"
 msgstr ""
 
-#: laptux/gui/pages.py:468
+#: laptux/gui/pages.py:491
 msgid "This device"
 msgstr ""
 
-#: laptux/gui/pages.py:471
+#: laptux/gui/pages.py:494
 msgid "Manufacturer"
 msgstr ""
 
-#: laptux/gui/pages.py:472
+#: laptux/gui/pages.py:495
 msgid "BIOS version"
 msgstr ""
 
-#: laptux/gui/pages.py:472
+#: laptux/gui/pages.py:495
 msgid "BIOS date"
 msgstr ""
 
-#: laptux/gui/pages.py:478
+#: laptux/gui/pages.py:501
 msgid "Software"
 msgstr ""
 
-#: laptux/gui/pages.py:481
+#: laptux/gui/pages.py:504
 msgid "Desktop"
 msgstr ""
 
-#: laptux/gui/pages.py:482
+#: laptux/gui/pages.py:505
 msgid "{cpu} ({threads} threads)"
 msgstr ""
 
-#: laptux/gui/pages.py:486
+#: laptux/gui/pages.py:509
 msgid "Drivers in use"
 msgstr ""
 
-#: laptux/gui/pages.py:486
+#: laptux/gui/pages.py:509
 msgid "None of the known drivers"
 msgstr ""
 
-#: laptux/gui/pages.py:493
+#: laptux/gui/pages.py:516
 msgid "Firmware updates"
 msgstr ""
 
-#: laptux/gui/pages.py:494
+#: laptux/gui/pages.py:517
 msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
 msgstr ""
 
-#: laptux/gui/pages.py:496 laptux/gui/pages.py:527
+#: laptux/gui/pages.py:519 laptux/gui/pages.py:550
 msgid "Check now"
 msgstr ""
 
-#: laptux/gui/pages.py:502
+#: laptux/gui/pages.py:525
 msgid "Diagnostics"
 msgstr ""
 
-#: laptux/gui/pages.py:504
+#: laptux/gui/pages.py:527
 msgid "Run again"
 msgstr ""
 
-#: laptux/gui/pages.py:507
+#: laptux/gui/pages.py:530
 msgid "Copy report"
 msgstr ""
 
-#: laptux/gui/pages.py:523
+#: laptux/gui/pages.py:546
 msgid "Checking…"
 msgstr ""
 
-#: laptux/gui/pages.py:531
+#: laptux/gui/pages.py:554
 msgid "fwupd is not installed"
 msgstr ""
 
-#: laptux/gui/pages.py:531
+#: laptux/gui/pages.py:554
 msgid "Install the fwupd package to check for updates."
 msgstr ""
 
-#: laptux/gui/pages.py:533
+#: laptux/gui/pages.py:556
 msgid "No firmware updates available"
 msgstr ""
 
-#: laptux/gui/pages.py:538
+#: laptux/gui/pages.py:561
 msgid "{current} → {new}"
 msgstr ""
 
-#: laptux/gui/pages.py:543
+#: laptux/gui/pages.py:566
 msgid "Install with GNOME Software, GNOME Firmware or: sudo fwupdmgr update"
 msgstr ""
 
-#: laptux/gui/pages.py:572
+#: laptux/gui/pages.py:595
 msgid "Report copied to the clipboard."
 msgstr ""
 
-#: laptux/gui/pages.py:579
+#: laptux/gui/pages.py:602
 msgid "Settings"
 msgstr ""
 
-#: laptux/gui/pages.py:581
+#: laptux/gui/pages.py:604
 msgid "Follow system"
 msgstr ""
 
-#: laptux/gui/pages.py:581
+#: laptux/gui/pages.py:604
 msgid "Light"
 msgstr ""
 
-#: laptux/gui/pages.py:581
+#: laptux/gui/pages.py:604
 msgid "Dark"
 msgstr ""
 
-#: laptux/gui/pages.py:586
+#: laptux/gui/pages.py:609
 msgid "Theme"
 msgstr ""
 
-#: laptux/gui/pages.py:586
+#: laptux/gui/pages.py:609
 msgid "Pick a look. Full themes also set light or dark."
 msgstr ""
 
-#: laptux/gui/pages.py:605
+#: laptux/gui/pages.py:628
 msgid "Appearance"
 msgstr ""
 
-#: laptux/gui/pages.py:606
+#: laptux/gui/pages.py:629
 msgid "Style"
 msgstr ""
 
-#: laptux/gui/pages.py:612
+#: laptux/gui/pages.py:635
 msgid "Language"
 msgstr ""
 
-#: laptux/gui/pages.py:614
+#: laptux/gui/pages.py:637
 msgid "Interface language"
 msgstr ""
 
-#: laptux/gui/pages.py:614
+#: laptux/gui/pages.py:637
 msgid "English is the default."
 msgstr ""
 
-#: laptux/gui/pages.py:624
+#: laptux/gui/pages.py:647
 msgid "Run in the background"
 msgstr ""
 
-#: laptux/gui/pages.py:627
+#: laptux/gui/pages.py:650
 msgid "Close to tray"
 msgstr ""
 
-#: laptux/gui/pages.py:628
+#: laptux/gui/pages.py:651
 msgid "Closing the window keeps the app in the tray. Right-click the tray icon and choose Quit to exit."
 msgstr ""
 
-#: laptux/gui/pages.py:629
+#: laptux/gui/pages.py:652
 msgid "No tray found. On GNOME, turn on the AppIndicator extension; until then closing the window quits the app."
 msgstr ""
 
-#: laptux/gui/pages.py:636
+#: laptux/gui/pages.py:659
 msgid "Start at login"
 msgstr ""
 
-#: laptux/gui/pages.py:637
+#: laptux/gui/pages.py:660
 msgid "Starts hidden in the tray when you log in."
 msgstr ""
 
-#: laptux/gui/pages.py:646
+#: laptux/gui/pages.py:669
 msgid "About"
 msgstr ""
 
-#: laptux/gui/pages.py:647
+#: laptux/gui/pages.py:670
 msgid "Laptux is a community project"
 msgstr ""
 
-#: laptux/gui/pages.py:661
+#: laptux/gui/pages.py:684
 msgid "Set by the selected theme"
 msgstr ""
 
@@ -1266,23 +1278,23 @@ msgstr ""
 msgid "Saved. Restart the computer to apply it."
 msgstr ""
 
-#: laptux/gui/window.py:51 laptux/gui/window.py:47
+#: laptux/gui/window.py:52 laptux/gui/window.py:48
 msgid "Refresh"
 msgstr ""
 
-#: laptux/gui/window.py:52
+#: laptux/gui/window.py:53
 msgid "About Laptux"
 msgstr ""
 
-#: laptux/gui/window.py:54
+#: laptux/gui/window.py:55
 msgid "Main menu"
 msgstr ""
 
-#: laptux/gui/window.py:58
+#: laptux/gui/window.py:59
 msgid "Demo mode: a simulated laptop. Nothing on this computer is changed."
 msgstr ""
 
-#: laptux/gui/window.py:62
+#: laptux/gui/window.py:63
 msgid "Loading…"
 msgstr ""
 

@@ -12,6 +12,7 @@ from . import __version__
 from .backends.generic.battery import CHARGE_MODE_TEXT, describe_thresholds, parse_thresholds
 from .backends.generic.gpu import list_gpus
 from .backends.generic.power_supply import ac_online, batteries
+from .backends.generic.sensors import read_sensors
 from .core import demo, doctor, i18n, prefs, privileged, registry, sysfs
 from .core.commands import CommandError
 from .core.device import device_info, system_info
@@ -135,6 +136,7 @@ def cmd_status(args, style: Style) -> int:
             "ac_online": ac_online(),
             "batteries": battery_dicts(),
             "features": [feature_dict(f) for f in detected],
+            "sensors": sensor_dicts(),
         }, indent=2, ensure_ascii=False))
         return 0
 
@@ -171,7 +173,17 @@ def cmd_status(args, style: Style) -> int:
         label = style.green(label) if value not in (None, False, "0", "standard", "off") else label
         hint = feature.id + (" " + style.dim("(" + _("needs reboot") + ")") if feature.needs_reboot else "")
         print(f"  {_(feature.title):<{width}} {label} {style.dim(hint)}")
+    readings = read_sensors()
+    if readings:
+        print(style.bold(_("Sensors")))
+        column = max(len(r.label) for r in readings) + 2
+        for reading in readings:
+            print(f"  {reading.label:<{column}} {reading.text()}")
     return 0
+
+
+def sensor_dicts() -> list[dict]:
+    return [{"id": r.id, "chip": r.chip, "label": r.label, "value": r.value, "unit": r.unit} for r in read_sensors()]
 
 
 def cmd_list(args, style: Style) -> int:

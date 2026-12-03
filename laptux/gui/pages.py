@@ -384,6 +384,29 @@ class PerformancePage(Page):
             binding = self.keep(ChoiceGroupBinding(self, "gpu.mode"))
             self.add(binding.group)
 
+        self.sensor_rows: dict[str, Gtk.Label] = {}
+        self.sensor_group = Adw.PreferencesGroup(
+            title=_("Temperatures and fans"),
+            description=_("Read from the hardware monitors (hwmon) every 2 seconds while this window is open."))
+        self.sensor_group.set_visible(False)
+        self.add(self.sensor_group)
+        self.update_sensors()
+
+    def update_sensors(self) -> None:
+        readings = self.controller.sensors
+        self.sensor_group.set_visible(bool(readings))
+        for reading in readings:
+            label = self.sensor_rows.get(reading.label)
+            if label is None:
+                row = Adw.ActionRow(title=reading.label)
+                row.add_prefix(Gtk.Image.new_from_icon_name(
+                    "temperature-symbolic" if reading.unit == "°C" else "weather-windy-symbolic"))
+                label = Gtk.Label(css_classes=["numeric"])
+                row.add_suffix(label)
+                self.sensor_group.add(row)
+                self.sensor_rows[reading.label] = label
+            label.set_label(reading.text())
+
     def update_extra(self) -> None:
         for gpu in self.controller.gpus:
             if gpu.address not in self.gpu_rows:
