@@ -23,5 +23,5 @@ known-first-party = ["laptux"]
 [tool.mypy]
 python_version = "3.11"
 files = ["laptux"]
-exclude = ["^laptux/gui/"]
+exclude = ["^laptux/ui/"]
 warn_unused_configs = true

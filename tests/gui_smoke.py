@@ -23,9 +23,9 @@ gi.require_version("Adw", "1")
 from gi.repository import Gio, GLib  # noqa: E402
 
 from laptux.core import demo, i18n, sysfs  # noqa: E402
-from laptux.gui import app as app_module  # noqa: E402
-from laptux.gui.tray import ID_CONSERVATION, ID_QUIT, ID_RAPID  # noqa: E402
-from laptux.gui.widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding  # noqa: E402
+from laptux.ui import app as app_module  # noqa: E402
+from laptux.ui.tray import ID_CONSERVATION, ID_QUIT, ID_RAPID  # noqa: E402
+from laptux.ui.widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding  # noqa: E402
 
 host = subprocess.Popen([sys.executable, os.path.join(HERE, "fake_tray_host.py")], stdout=subprocess.PIPE, text=True)
 assert host.stdout.readline().strip() == "ready"

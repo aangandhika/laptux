@@ -8,18 +8,18 @@ import os
 import sys
 import textwrap
 
-from . import __version__
-from .backends.generic.battery import CHARGE_MODE_TEXT, describe_thresholds, parse_thresholds
-from .backends.generic.gpu import list_gpus
-from .backends.generic.power_supply import ac_online, batteries
-from .backends.generic.sensors import read_sensors
-from .core import demo, doctor, i18n, prefs, privileged, registry, report, sysfs
-from .core.commands import CommandError
-from .core.device import device_info, system_info
-from .core.features import RANGE
-from .core.i18n import N_, _
-from .core.model import END_THRESHOLD, START_THRESHOLD
-from .core.summary import battery_state, format_duration, health_label
+from .. import __version__
+from ..backends.generic.battery import CHARGE_MODE_TEXT, describe_thresholds, parse_thresholds
+from ..backends.generic.gpu import list_gpus
+from ..backends.generic.power_supply import ac_online, batteries
+from ..backends.generic.sensors import read_sensors
+from ..core import demo, doctor, i18n, prefs, privileged, registry, report, sysfs
+from ..core.commands import CommandError
+from ..core.device import device_info, system_info
+from ..core.features import RANGE
+from ..core.i18n import N_, _
+from ..core.model import END_THRESHOLD, START_THRESHOLD
+from ..core.summary import battery_state, format_duration, health_label
 
 # Short commands: name -> (feature id, {argument: value})
 SHORTCUTS = {

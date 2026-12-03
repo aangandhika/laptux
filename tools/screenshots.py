@@ -88,8 +88,8 @@ def take_shot(spec: dict, path: str) -> int:
     import dataclasses
 
     from laptux.core import demo
-    from laptux.gui import app as app_module
-    from laptux.gui import themes
+    from laptux.ui import app as app_module
+    from laptux.ui import themes
 
     themes.THEME_BY_ID["system"] = dataclasses.replace(themes.THEME_BY_ID["system"], accent=GNOME_ACCENT)
 

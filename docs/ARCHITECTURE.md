@@ -12,7 +12,7 @@ flowchart LR
         CLI["laptux"]
     end
 
-    GUI --> Controller["gui/controller.py<br/>threads + async pkexec"]
+    GUI --> Controller["ui/controller.py<br/>threads + async pkexec"]
     Tray --> Controller
     Controller --> Registry
     CLI --> Registry["core/registry.py<br/>matching vendor first, then generic"]
@@ -107,19 +107,19 @@ Every refusal has a test in `tests/test_helper.py`.
 
 | Module | Responsibility |
 |---|---|
-| `gui/app.py` | `Adw.Application`: argument parsing, language and text direction, themes, tray lifecycle, autostart, live language switching |
-| `gui/window.py` | Main window: sidebar, pages, refresh timer (3 s visible, 30 s hidden), close-to-tray |
-| `gui/controller.py` | Detection and refreshes on a worker thread; applies values; runs the helper asynchronously |
-| `gui/pages.py` | The six pages (My device, Battery, Performance, Devices, System, Settings) |
-| `gui/widgets.py` | `Binding` classes that keep a widget in sync with a feature (switch, radio group, combo, mode buttons, thresholds) |
-| `gui/themes.py` | Theme definitions; generates CSS for libadwaita ≥ 1.6 (CSS variables) and older versions (named colors) |
-| `gui/tray.py` | StatusNotifierItem and DBusMenu implemented directly with Gio |
+| `ui/app.py` | `Adw.Application`: argument parsing, language and text direction, themes, tray lifecycle, autostart, live language switching |
+| `ui/window.py` | Main window: sidebar, pages, refresh timer (3 s visible, 30 s hidden), close-to-tray |
+| `ui/controller.py` | Detection and refreshes on a worker thread; applies values; runs the helper asynchronously |
+| `ui/pages.py` | The six pages (My device, Battery, Performance, Devices, System, Settings) |
+| `ui/widgets.py` | `Binding` classes that keep a widget in sync with a feature (switch, radio group, combo, mode buttons, thresholds) |
+| `ui/themes.py` | Theme definitions; generates CSS for libadwaita ≥ 1.6 (CSS variables) and older versions (named colors) |
+| `ui/tray.py` | StatusNotifierItem and DBusMenu implemented directly with Gio |
 
 Refreshes read only *volatile* features. Values that rarely change, such as the GPU mode, are read at start-up and after changes, because querying `prime-select` every few seconds would waste CPU. NVIDIA telemetry is collected only while the Performance page is visible, because `nvidia-smi` would keep the GPU awake.
 
 ### Why the tray is implemented by hand
 
-GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, which cannot be loaded into a GTK 4 process. The StatusNotifierItem protocol is plain D-Bus, so `gui/tray.py` implements it, together with the `com.canonical.dbusmenu` menu protocol, in under 400 lines of Gio code. When no tray host is present, `Tray.available()` returns False and closing the window quits normally.
+GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, which cannot be loaded into a GTK 4 process. The StatusNotifierItem protocol is plain D-Bus, so `ui/tray.py` implements it, together with the `com.canonical.dbusmenu` menu protocol, in under 400 lines of Gio code. When no tray host is present, `Tray.available()` returns False and closing the window quits normally.
 
 ## Internationalisation
 
