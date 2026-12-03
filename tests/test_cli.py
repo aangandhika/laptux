@@ -80,5 +80,27 @@ class CliTest(FakeMachineTest):
         self.assertIn("battery.charge_mode = conservation", run("doctor", "--report")[1])
 
 
+class WithoutGtk(unittest.TestCase):
+    """SPEC.md §11.4: the CLI works on systems without a display, so it never loads GTK."""
+
+    def test_help_and_version_do_not_load_gtk(self):
+        import os
+        import subprocess
+        import sys
+
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        code = "\n".join([
+            "import contextlib, io, sys",
+            f"sys.path.insert(0, {root!r})",
+            "from laptux.cli import main",
+            "for argv in (['--help'], ['--version']):",
+            "    with contextlib.suppress(SystemExit), contextlib.redirect_stdout(io.StringIO()):",
+            "        main(argv)",
+            "print('GTK' if 'gi' in sys.modules else 'no GTK')",
+        ])
+        proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+        self.assertEqual(proc.stdout.strip(), "no GTK", proc.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

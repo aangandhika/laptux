@@ -77,7 +77,7 @@ Without `--demo`, the source checkout talks to your real hardware. Privileged ch
 ## Project layout
 
 ```
-laptux/          Python package (everything outside gui/ works without GTK)
+laptux/          Python package (everything outside ui/ works without GTK)
 ├── core/                hardware-independent core
 │   ├── sysfs.py         SysfsRoot: all file access, against a recorded tree in demo/tests
 │   ├── features.py      the feature model (Feature, CommandFeature, kinds, tiers)
@@ -88,9 +88,9 @@ laptux/          Python package (everything outside gui/ works without GTK)
 │   └── …                commands, device, state, prefs, doctor, demo, i18n, paths, summary
 ├── backends/generic/    standard kernel interfaces and desktop services, for every brand
 ├── vendors/<id>/        vendor plugins (vendors/lenovo/ today)
-├── helper.py            privileged helper (pkexec / systemd)
-├── cli.py               laptux
-└── gui/                 GTK 4 + libadwaita app, tray (StatusNotifierItem)
+├── helper/              privileged helper (pkexec / systemd)
+├── cli/                 the laptux command line
+└── ui/                  GTK 4 + libadwaita app, tray (StatusNotifierItem)
 bin/                     launchers (laptux-gui, laptux, laptux-helper)
 data/                    desktop file, AppStream, icon, polkit, systemd units
 po/                      translations (*.po) and the template (laptux.pot)
@@ -119,7 +119,7 @@ CI runs all of these on every push and pull request. Please run `make check lint
 ## Coding guidelines
 
 - **Python 3.11+.** CI tests 3.11 to 3.15. Use `from __future__ import annotations` in new modules.
-- **Keep the core GTK-free.** Everything outside `laptux/gui/` must work with only the standard library, so the CLI and the helper run without a desktop.
+- **Keep the core GTK-free.** Everything outside `laptux/ui/` must work with only the standard library, so the CLI and the helper run without a desktop.
 - **All file access goes through `sysfs.path()` / `sysfs.read()` / `sysfs.write()`**, and external programs go through `commands.run()`. This keeps demo mode and the tests working.
 - **Never block the GTK main loop.** Hardware reads and writes go through `Controller` / `run_in_thread`.
 - **Style** is enforced by `ruff`, configured in `pyproject.toml`. Lines may be up to 120 characters.

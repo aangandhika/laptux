@@ -9,6 +9,6 @@ if LIBDIR.startswith("@"):  # running from a source checkout
     LIBDIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.path.insert(0, LIBDIR)
 
-from laptux.gui.app import main  # noqa: E402
+from laptux.ui.app import main  # noqa: E402
 
 sys.exit(main())
