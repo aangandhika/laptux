@@ -221,10 +221,6 @@ msgstr "ubah satu pengaturan"
 msgid "check drivers and conflicts"
 msgstr "periksa driver dan konflik"
 
-#: laptux/cli.py:316
-msgid "print a full report for bug reports"
-msgstr "cetak laporan lengkap untuk laporan bug"
-
 #: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "profil demo tidak dikenal: {name}"
@@ -1329,3 +1325,15 @@ msgstr "Suhu dan kipas"
 
 msgid "Read from the hardware monitors (hwmon) every 2 seconds while this window is open."
 msgstr "Dibaca dari pemantau perangkat keras (hwmon) setiap 2 detik selama jendela ini terbuka."
+
+msgid "everything Laptux sees, for bug and hardware reports"
+msgstr "semua yang dilihat Laptux, untuk laporan bug dan laporan hardware"
+
+msgid "save the allowed sysfs files as an archive in DIR, without serial numbers, UUIDs or MAC addresses"
+msgstr "simpan file sysfs yang diizinkan sebagai arsip di DIR, tanpa nomor seri, UUID, atau alamat MAC"
+
+msgid "Saved {path}"
+msgstr "Tersimpan di {path}"
+
+msgid "Check what it contains before you attach it to an issue: tar -tzvf {path}"
+msgstr "Periksa isinya sebelum kamu lampirkan ke issue: tar -tzvf {path}"

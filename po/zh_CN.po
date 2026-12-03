@@ -221,10 +221,6 @@ msgstr "更改一项设置"
 msgid "check drivers and conflicts"
 msgstr "检查驱动程序和冲突"
 
-#: laptux/cli.py:316
-msgid "print a full report for bug reports"
-msgstr "输出完整报告以便提交错误"
-
 #: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "未知的演示配置：{name}"

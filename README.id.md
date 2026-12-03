@@ -49,7 +49,9 @@ Untuk paket `.deb`, Arch, dan RPM, lihat bagian [Installation](README.md#install
 | `laptux list [--json]` | Semua pengaturan yang didukung laptop ini, beserta ID, nilai sekarang, dan nilai yang diterima |
 | `laptux get ID` | Tampilkan satu pengaturan, misalnya `laptux get battery.charge_mode` |
 | `laptux set ID NILAI` | Ubah satu pengaturan, misalnya `laptux set usb.always_on on` |
-| `laptux doctor [--report]` | Cek driver, dukungan kernel, dan konflik. `--report` membuat laporan lengkap untuk bug report |
+| `laptux report [--json]` | Semua yang dilihat Laptux: perangkat (tanpa nomor seri), driver, backend tiap pengaturan, sensor, dan hasil cek. Tempel ke laporan bug atau laporan hardware |
+| `laptux report --capture DIR` | Simpan file sysfs yang relevan sebagai arsip, tanpa nomor seri, UUID, atau alamat MAC. Periksa isinya sebelum dilampirkan ke issue; arsip ini bisa langsung jadi fixture test untuk modelmu |
+| `laptux doctor` | Cek driver, dukungan kernel, dan konflik |
 
 **Pengaturan**
 

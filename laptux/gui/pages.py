@@ -7,7 +7,7 @@ import os
 
 from gi.repository import Adw, Gdk, GLib, Gtk
 
-from ..core import doctor, sysfs
+from ..core import doctor, report, sysfs
 from ..core import prefs as ui_prefs
 from ..core.commands import CommandError, run, which
 from ..core.i18n import LANGUAGES, N_, _, active_language
@@ -594,7 +594,7 @@ class SystemPage(Page):
                 Gdk.Display.get_default().get_clipboard().set(text)
                 self.window.toast(_("Report copied to the clipboard."))
 
-        run_in_thread(doctor.report_text, done)
+        run_in_thread(report.text, done)
 
 
 # ---------------------------------------------------------------------------

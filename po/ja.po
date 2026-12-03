@@ -221,10 +221,6 @@ msgstr "設定を 1 つ変更"
 msgid "check drivers and conflicts"
 msgstr "ドライバーと競合を確認"
 
-#: laptux/cli.py:316
-msgid "print a full report for bug reports"
-msgstr "不具合報告用の詳しいレポートを出力"
-
 #: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "不明なデモプロファイル：{name}"
