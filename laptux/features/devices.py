@@ -5,9 +5,9 @@ from __future__ import annotations
 import os
 import re
 
-from .. import sysfs
-from ..commands import output, run, which
-from ..i18n import N_
+from ..core import sysfs
+from ..core.commands import output, run, which
+from ..core.i18n import N_
 from .base import CHOICE, TOGGLE, Choice, CommandFeature, Feature, SysfsToggle
 from .battery import ideapad_attr
 

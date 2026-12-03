@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from gi.repository import Adw, GLib, Gtk
 
+from ..core.i18n import _
 from ..features import CHOICE, THRESHOLDS, TOGGLE
-from ..i18n import _
 
 
 class Binding:

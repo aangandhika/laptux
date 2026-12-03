@@ -11,8 +11,8 @@ from __future__ import annotations
 import os
 import shutil
 
+from ..features import Feature
 from . import paths, state, sysfs
-from .features import Feature
 from .i18n import _
 
 EXIT_OK = 0

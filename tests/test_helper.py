@@ -1,8 +1,9 @@
 import json
 import unittest
 
-from laptux import helper, state
-from laptux.privileged import EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED, explain_exit
+from laptux import helper
+from laptux.core import state
+from laptux.core.privileged import EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED, explain_exit
 from tests.helpers import FakeMachineTest
 
 STATE = "/var/lib/laptux/state.json"

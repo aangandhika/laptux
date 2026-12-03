@@ -15,9 +15,10 @@ import os
 
 from gi.repository import Gio, GLib
 
-from .. import APP_ID, APP_NAME, paths
-from ..i18n import _, is_rtl
-from ..summary import battery_state
+from .. import APP_ID, APP_NAME
+from ..core import paths
+from ..core.i18n import _, is_rtl
+from ..core.summary import battery_state
 
 WATCHER = "org.kde.StatusNotifierWatcher"
 ITEM_PATH = "/StatusNotifierItem"

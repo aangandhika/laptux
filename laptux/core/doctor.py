@@ -7,8 +7,9 @@ import os
 import re
 from dataclasses import dataclass
 
-from . import ISSUES, __version__, features, paths, sysfs
-from .battery import battery_dirs
+from .. import ISSUES, __version__, features
+from ..backends.generic.power_supply import battery_dirs
+from . import paths, sysfs
 from .commands import output, which
 from .device import device_info, system_info
 from .i18n import _

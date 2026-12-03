@@ -22,7 +22,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gio, GLib  # noqa: E402
 
-from laptux import demo, i18n, sysfs  # noqa: E402
+from laptux.core import demo, i18n, sysfs  # noqa: E402
 from laptux.gui import app as app_module  # noqa: E402
 from laptux.gui.tray import ID_CONSERVATION, ID_QUIT, ID_RAPID  # noqa: E402
 from laptux.gui.widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding  # noqa: E402
@@ -84,7 +84,7 @@ def step2(window):
 
 
 def step3(window):
-    from laptux.commands import DemoStore
+    from laptux.core.commands import DemoStore
 
     check("power mode stored", DemoStore.get("power.profile") == "performance")
     check("theme saved", application.prefs["theme"] == "nord")

@@ -10,12 +10,13 @@ import threading
 
 from gi.repository import Gio, GLib, GObject
 
-from .. import features, privileged, state, sysfs
-from ..battery import ac_online, batteries
-from ..commands import CommandError
-from ..device import device_info, system_info
-from ..gpu import list_gpus, nvidia_telemetry
-from ..i18n import _
+from .. import features
+from ..backends.generic.gpu import list_gpus, nvidia_telemetry
+from ..backends.generic.power_supply import ac_online, batteries
+from ..core import privileged, state, sysfs
+from ..core.commands import CommandError
+from ..core.device import device_info, system_info
+from ..core.i18n import _
 
 
 def run_in_thread(work, done=None):

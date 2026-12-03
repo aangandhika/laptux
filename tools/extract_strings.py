@@ -57,7 +57,7 @@ def write_pot(found) -> str:
 
 def check(found, require_all: bool = False, po_dir: str | None = None) -> int:
     """Report translation coverage. Fails when a required catalog misses strings."""
-    from laptux.i18n import parse_po
+    from laptux.core.i18n import parse_po
 
     status = 0
     po_dir = po_dir or os.path.join(ROOT, "po")

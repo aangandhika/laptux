@@ -12,9 +12,9 @@ from __future__ import annotations
 
 import os
 
-from .. import sysfs
-from ..battery import battery_dirs
-from ..i18n import N_, _
+from ..backends.generic.power_supply import battery_dirs
+from ..core import sysfs
+from ..core.i18n import N_, _
 from .base import CHOICE, THRESHOLDS, Choice, Feature
 
 VPC = "/sys/bus/platform/devices/VPC2004:*"

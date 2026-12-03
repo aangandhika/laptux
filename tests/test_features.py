@@ -1,8 +1,9 @@
 import unittest
 
-from laptux import features, sysfs
-from laptux.battery import ac_online, batteries
-from laptux.device import device_info
+from laptux import features
+from laptux.backends.generic.power_supply import ac_online, batteries
+from laptux.core import sysfs
+from laptux.core.device import device_info
 from laptux.features.battery import ChargeTypes, IdeapadConservationLegacy
 from tests.helpers import FakeMachineTest
 

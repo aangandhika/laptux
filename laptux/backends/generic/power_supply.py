@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
-from . import sysfs
+from ...core import sysfs
 
 POWER_SUPPLY = "/sys/class/power_supply"
 

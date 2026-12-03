@@ -3,7 +3,7 @@ import re
 import tempfile
 import unittest
 
-from laptux import i18n, paths
+from laptux.core import i18n, paths
 
 
 class TranslationTest(unittest.TestCase):

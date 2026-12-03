@@ -12,9 +12,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .. import sysfs
-from ..commands import DemoStore
-from ..i18n import _
+from ..core import sysfs
+from ..core.commands import DemoStore
+from ..core.i18n import _
 
 TOGGLE = "toggle"
 CHOICE = "choice"
