@@ -70,7 +70,7 @@ EXPECTED: dict[str, dict[str, Row]] = {
     "legion-5": {
         "battery.charge_mode": Row("ChargeTypes", True, True, "standard", "conservation",
                                    BAT + "charge_types", "Fast Standard [Long_Life]"),
-        "power.profile": Row("PlatformProfile", True, False, "performance", "balanced-performance", PROFILE),
+        "power.profile": Row("PlatformProfile", True, False, "performance", "max-power", PROFILE),
         "gpu.mode": Row("PrimeSelect", True, False, "hybrid", "integrated"),
         "keyboard.fn_lock": Row("FnLock", True, False, "off", "on", VPC + "fn_lock", "1"),
         "keyboard.backlight": Row("KbdBacklightSysfs", True, False, "2", "0", LED),

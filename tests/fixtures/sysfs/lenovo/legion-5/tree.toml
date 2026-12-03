@@ -146,7 +146,7 @@ MemFree:        4000000 kB
 "/sys/class/power_supply/BAT0/voltage_min_design" = "15360000"
 "/sys/class/power_supply/BAT0/voltage_now" = "15960000"
 "/sys/firmware/acpi/platform_profile" = "performance"
-"/sys/firmware/acpi/platform_profile_choices" = "quiet balanced balanced-performance performance custom"
+"/sys/firmware/acpi/platform_profile_choices" = "low-power balanced performance max-power custom"
 "/usr/share/hwdata/pci.ids" = '''
 # Minimal pci.ids for demo mode
 10de  NVIDIA Corporation
