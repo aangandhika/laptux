@@ -12,7 +12,7 @@ import re
 from ...core import sysfs
 from ...core.commands import CommandError, output, run
 from ...core.features import CHOICE, Choice, CommandFeature, Feature
-from ...core.i18n import N_
+from ...core.i18n import N_, _
 
 PROFILE_TEXT = {
     "low-power": (N_("Quiet"), N_("Lowest fan noise and power draw. Best on battery.")),
@@ -52,6 +52,11 @@ class _ProfileBase(Feature):
     kind = CHOICE
     title = N_("Power mode")
     subtitle = N_("Power limits and fan behaviour set by the firmware.")
+
+    def describe_value(self, value) -> str:
+        if value is not None and value not in {c.value for c in self.choices()}:
+            return _(profile_choice(value).label)  # a state such as "custom" that cannot be chosen here
+        return super().describe_value(value)
 
     def aliases(self) -> dict[str, str]:
         # Map friendly names onto whatever this backend calls its modes.
@@ -118,8 +123,11 @@ class PlatformProfile(_ProfileBase):
         return sysfs.exists(self._attr()) and len(self._values()) >= 2
 
     def _values(self) -> list[str]:
+        # "custom" is a state the kernel reports (drivers disagree, or Lenovo Gamezone runs with
+        # changed power limits). Writing it to this file fails with EINVAL
+        # (drivers/acpi/platform_profile.c), so it is shown but never offered.
         text = sysfs.read(sysfs.path("/sys/firmware/acpi/platform_profile_choices"), "") or ""
-        return _sorted(text.split())
+        return _sorted([value for value in text.split() if value != "custom"])
 
     def get(self):
         return sysfs.read(self._attr())

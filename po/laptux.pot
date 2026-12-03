@@ -1278,6 +1278,10 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
+#: laptux/ui/widgets.py:306
+msgid "Current mode: {mode}"
+msgstr ""
+
 #: laptux/ui/widgets.py:54 laptux/ui/widgets.py:237
 msgid "Could not change this setting."
 msgstr ""

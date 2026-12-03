@@ -91,6 +91,14 @@ def step3(window):
 
     check("power mode stored", DemoStore.get("power.profile") == "performance")
     check("theme saved", application.prefs["theme"] == "nord")
+    modes = next(b for b in window.pages["dashboard"].bindings if isinstance(b, ModeButtonsBinding))
+    modes.controller.values["power.profile"] = "custom"  # reported by the firmware, cannot be chosen
+    modes.sync()
+    check("a mode that cannot be chosen is shown as text",
+          not any(b.get_active() for b in modes.buttons.values())
+          and modes.description.get_label() == "Current mode: Custom")
+    modes.controller.values["power.profile"] = "performance"
+    modes.sync()
 
     def got_layout(result):
         _revision, (root_id, _props, children) = result.unpack()

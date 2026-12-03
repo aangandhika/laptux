@@ -296,7 +296,14 @@ class ModeButtonsBinding(Binding):
         button = self.buttons.get(value)
         if button is not None:
             button.set_active(True)
-        self.description.set_label(self.texts.get(value, ""))
+            self.description.set_label(self.texts.get(value, ""))
+            return
+        # A state the firmware reports but that cannot be chosen here, such as "custom".
+        for other in self.buttons.values():
+            other.set_active(False)
+        feature = self.feature
+        self.description.set_label("" if value is None or feature is None else
+                                   _("Current mode: {mode}").format(mode=feature.describe_value(value)))
 
     def _on_toggled(self, button, value) -> None:
         if button.get_active() and not self._syncing and self.controller.values.get(self.feature_id) != value:
