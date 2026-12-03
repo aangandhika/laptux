@@ -1,9 +1,0 @@
-post_install() {
-    systemctl daemon-reload >/dev/null 2>&1 || true
-    systemctl enable lenovo-control-restore.service >/dev/null 2>&1 || true
-    echo "Optional: allow admins to change settings without a password:"
-    echo "  sudo install -Dm644 /usr/share/doc/lenovo-control/examples/50-lenovo-control.rules /etc/polkit-1/rules.d/"
-}
-pre_remove() {
-    systemctl disable lenovo-control-restore.service >/dev/null 2>&1 || true
-}

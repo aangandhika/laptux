@@ -1,6 +1,6 @@
 # Hardware interfaces
 
-Lenovo Control only uses interfaces provided by mainline Linux and standard desktop services. This page lists them so contributors know where each setting comes from and what to check on a new machine.
+Laptux only uses interfaces provided by mainline Linux and standard desktop services. This page lists them so contributors know where each setting comes from and what to check on a new machine.
 
 ## Battery charging
 
@@ -13,7 +13,7 @@ $ cat /sys/class/power_supply/BAT0/charge_types
 Fast Standard [Long_Life]
 ```
 
-| Token | Meaning in Lenovo Control | Lenovo Vantage name |
+| Token | Meaning in Laptux | Lenovo Vantage name |
 |---|---|---|
 | `Standard` | `standard` | (both toggles off) |
 | `Long_Life` | `conservation` | Conservation mode |
@@ -70,7 +70,7 @@ GPU mode uses `prime-select` (Ubuntu's `nvidia-prime`) or `envycontrol`. Laptops
 ## Checking a new machine
 
 ```bash
-lenovoctl doctor --report
+laptux doctor --report
 ls /sys/bus/platform/devices/VPC2004:*/
 cat /sys/class/power_supply/BAT*/charge_types
 cat /sys/firmware/acpi/platform_profile_choices

@@ -3,7 +3,7 @@ import io
 import json
 import unittest
 
-from lenovo_control import cli
+from laptux import cli
 from tests.helpers import FakeMachineTest
 
 
@@ -50,7 +50,7 @@ class CliTest(FakeMachineTest):
         self.assertEqual(run("get", "battery.charge_mode")[1].strip(), "conservation")
 
     def test_help_lists_every_command(self):
-        from lenovo_control import cli
+        from laptux import cli
 
         text = cli.build_parser().format_help()
         for name in ("status", "battery", "info", "list", "get", "set", "doctor", *cli.SHORTCUTS):
@@ -60,7 +60,7 @@ class CliTest(FakeMachineTest):
                 self.assertIn(f"\n  {name} ", text)
         self.assertIn("rapid on|off", text)
         self.assertIn("battery.charge_behaviour", text)
-        self.assertIn("lenovoctl rapid off", text)
+        self.assertIn("laptux rapid off", text)
 
     def test_errors(self):
         self.assertEqual(run("set", "battery.charge_mode", "turbo")[0], 3)

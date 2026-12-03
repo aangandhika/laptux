@@ -59,7 +59,7 @@ def explain_exit(code: int, stderr: str) -> str:
     if code == PKEXEC_NOT_AUTHORIZED and not detail:
         return _("Not authorized to change hardware settings.")
     if detail:
-        return detail[-1].removeprefix("lenovo-control-helper: ")
+        return detail[-1].removeprefix("laptux-helper: ")
     return _("The helper failed with exit code {code}.").format(code=code)
 
 

@@ -1,4 +1,4 @@
-"""Per-user preferences shared by the GUI and the CLI (~/.config/lenovo-control/ui.json)."""
+"""Per-user preferences shared by the GUI and the CLI (~/.config/laptux/ui.json)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ DEFAULTS = {"theme": "system", "color_scheme": "system", "language": "en", "last
 
 def _file() -> str:
     base = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
-    return os.path.join(base, "lenovo-control", "ui.json")
+    return os.path.join(base, "laptux", "ui.json")
 
 
 def load() -> dict:

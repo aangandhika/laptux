@@ -1,6 +1,6 @@
 # Security Policy
 
-Lenovo Control includes a small helper that runs as **root** to change hardware settings, so we take security reports seriously.
+Laptux includes a small helper that runs as **root** to change hardware settings, so we take security reports seriously.
 
 ## Supported versions
 
@@ -14,7 +14,7 @@ Lenovo Control includes a small helper that runs as **root** to change hardware 
 
 **Please do not open a public issue.** Instead:
 
-1. Use GitHub's private vulnerability reporting: go to [**Security → Report a vulnerability**](https://github.com/aangandhika/lenovo-control/security/advisories/new).
+1. Use GitHub's private vulnerability reporting: go to [**Security → Report a vulnerability**](https://github.com/aangandhika/laptux/security/advisories/new).
 2. Include:
    - the affected version or commit;
    - your distribution;
@@ -37,8 +37,8 @@ You will be credited in the advisory and the changelog, unless you prefer otherw
 
 In scope:
 
-- `lenovo-control-helper` and its validation of commands and values
-- The polkit policy (`io.github.lenovocontrol.helper`) and the optional password-less rule
+- `laptux-helper` and its validation of commands and values
+- The polkit policy (`io.github.aangandhika.Laptux.helper`) and the optional password-less rule
 - The restore service and the system-sleep hook
 - The installer (`install.sh`), the Makefile install targets and the distribution packages
 - Anything that lets an unprivileged user write arbitrary files, run arbitrary code as root, or change settings without authorization

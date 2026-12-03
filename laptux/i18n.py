@@ -13,7 +13,7 @@ import os
 
 from . import paths
 
-DOMAIN = "lenovo-control"
+DOMAIN = "laptux"
 # Offered in the app, in their own names. English is the default.
 # Indonesian, then the world's most spoken languages (Ethnologue 2025) plus Thai,
 # one variant each (no Malay next to Indonesian, no British next to US English).

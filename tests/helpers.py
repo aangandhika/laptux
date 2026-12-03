@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from lenovo_control import demo, i18n, sysfs
+from laptux import demo, i18n, sysfs
 
 
 class FakeMachineTest(unittest.TestCase):

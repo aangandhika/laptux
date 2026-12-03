@@ -3,7 +3,7 @@ import re
 import tempfile
 import unittest
 
-from lenovo_control import i18n, paths
+from laptux import i18n, paths
 
 
 class TranslationTest(unittest.TestCase):

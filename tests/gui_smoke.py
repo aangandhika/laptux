@@ -22,10 +22,10 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gio, GLib  # noqa: E402
 
-from lenovo_control import demo, i18n, sysfs  # noqa: E402
-from lenovo_control.gui import app as app_module  # noqa: E402
-from lenovo_control.gui.tray import ID_CONSERVATION, ID_QUIT, ID_RAPID  # noqa: E402
-from lenovo_control.gui.widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding  # noqa: E402
+from laptux import demo, i18n, sysfs  # noqa: E402
+from laptux.gui import app as app_module  # noqa: E402
+from laptux.gui.tray import ID_CONSERVATION, ID_QUIT, ID_RAPID  # noqa: E402
+from laptux.gui.widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding  # noqa: E402
 
 host = subprocess.Popen([sys.executable, os.path.join(HERE, "fake_tray_host.py")], stdout=subprocess.PIPE, text=True)
 assert host.stdout.readline().strip() == "ready"
@@ -53,7 +53,7 @@ def menu_call(method, args, signature, callback):
 
 i18n.setup("en")
 application = app_module.Application(start_page="dashboard")
-application.set_application_id("io.github.lenovocontrol.LenovoControl.Test")
+application.set_application_id("io.github.aangandhika.Laptux.Test")
 
 
 def step1():
@@ -84,7 +84,7 @@ def step2(window):
 
 
 def step3(window):
-    from lenovo_control.commands import DemoStore
+    from laptux.commands import DemoStore
 
     check("power mode stored", DemoStore.get("power.profile") == "performance")
     check("theme saved", application.prefs["theme"] == "nord")
@@ -93,7 +93,7 @@ def step3(window):
         _revision, (root_id, _props, children) = result.unpack()
         labels = {child[0]: child[1].get("label", "") for child in children}
         states = {child[0]: child[1].get("toggle-state") for child in children}
-        check("tray menu has Open and Quit", labels.get(ID_QUIT) == "Quit" and "Open Lenovo Control" in labels.values())
+        check("tray menu has Open and Quit", labels.get(ID_QUIT) == "Quit" and "Open Laptux" in labels.values())
         check("tray menu shows Rapid Charge as checked", states.get(ID_RAPID) == 1 and states.get(ID_CONSERVATION) == 0)
         check("tray status line shows the battery", any(str(v).startswith("Battery 60%") for v in labels.values()))
         menu_call("Event", (ID_CONSERVATION, "clicked", GLib.Variant("s", ""), 0), "(isvu)",

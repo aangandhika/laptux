@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **The project is renamed to Laptux, the laptop control center for Linux** (formerly lenovo-control). Lenovo stays fully supported, and more brands follow. Every name changed, and old settings are not migrated:
+  - package `lenovo-control` → `laptux` (it provides, replaces and conflicts with `lenovo-control`)
+  - CLI `lenovoctl` → `laptux`, GUI `lenovo-control` → `laptux-gui`, Python package `lenovo_control` → `laptux`
+  - App ID `io.github.lenovocontrol.LenovoControl` → `io.github.aangandhika.Laptux`
+  - helper `/usr/libexec/laptux/laptux-helper`, polkit action `io.github.aangandhika.Laptux.helper`, optional rule `50-laptux.rules`
+  - `laptux-restore.service`, `~/.config/laptux/ui.json`, `/var/lib/laptux/state.json`, gettext domain `laptux`
+- The About dialog, the Settings page and the README carry a disclaimer: Laptux is not affiliated with any laptop manufacturer.
+- Python 3.11 or newer is required (was 3.9). CI tests Python 3.11 to 3.15 and runs mypy.
+- Translations: Indonesian must be complete for a change to be merged. Other languages may lag behind and fall back to English until a release (`make check-release`).
+
+### Fixed
+
+- The root directory of the `.deb` package had mode 0700.
+- A setting whose driver disappeared now fails with a clear error instead of a Python `TypeError`.
+
 ### Added
 
 - `lenovoctl --help` is now a full command reference: every command, every setting with its values, other settings, examples and a note on model-specific values. `lenovoctl COMMAND --help` explains one command. Both are translated.
@@ -46,5 +63,5 @@ First public version.
 - **Demo mode** with five simulated laptops, unit tests and a headless GUI and tray smoke test.
 - **Packaging**: cross-distribution `install.sh`, Makefile, `.deb` build script, Arch PKGBUILD and RPM spec.
 
-[Unreleased]: https://github.com/aangandhika/lenovo-control/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/aangandhika/lenovo-control/releases/tag/v0.1.0
+[Unreleased]: https://github.com/aangandhika/laptux/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/aangandhika/laptux/releases/tag/v0.1.0

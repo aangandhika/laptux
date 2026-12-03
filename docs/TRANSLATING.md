@@ -1,6 +1,6 @@
-# Translating Lenovo Control
+# Translating Laptux
 
-Lenovo Control uses standard gettext `.po` files in [`po/`](../po). English is the source language and the default; users pick another language under **Settings → Language**.
+Laptux uses standard gettext `.po` files in [`po/`](../po). English is the source language and the default; users pick another language under **Settings → Language**.
 
 ## Current languages
 
@@ -31,8 +31,8 @@ The project keeps **one variant per language**. For example, there is no Malay n
 2. Run the app with your changes. No build step is needed:
 
    ```bash
-   ./bin/lenovo-control --demo --lang <code>
-   ./bin/lenovoctl --demo --lang <code> status
+   ./bin/laptux-gui --demo --lang <code>
+   ./bin/laptux --demo --lang <code> status
    ```
 
 3. Run `make check`. It reports how complete every language is, and fails if a placeholder was changed or an Indonesian string is missing. `make check-release` also fails if any language is incomplete.
@@ -50,9 +50,9 @@ The project keeps **one variant per language**. For example, there is no Malay n
 ## Adding a new language
 
 1. Regenerate the template with `make pot`.
-2. Copy it with `cp po/lenovo-control.pot po/<code>.po`, then fill in the header (`Language:`, `Plural-Forms:`) and every `msgstr`.
-3. Add the language, written in its own name, to `LANGUAGES` in [`lenovo_control/i18n.py`](../lenovo_control/i18n.py). If it is written right-to-left, add its code to `RTL_LANGUAGES` too.
-4. Optional: translate `GenericName[<code>]` and `Comment[<code>]` in [`data/io.github.lenovocontrol.LenovoControl.desktop`](../data/io.github.lenovocontrol.LenovoControl.desktop), and the `<message xml:lang="<code>">` in [`data/polkit/io.github.lenovocontrol.policy.in`](../data/polkit/io.github.lenovocontrol.policy.in).
+2. Copy it with `cp po/laptux.pot po/<code>.po`, then fill in the header (`Language:`, `Plural-Forms:`) and every `msgstr`.
+3. Add the language, written in its own name, to `LANGUAGES` in [`laptux/i18n.py`](../laptux/i18n.py). If it is written right-to-left, add its code to `RTL_LANGUAGES` too.
+4. Optional: translate `GenericName[<code>]` and `Comment[<code>]` in [`data/io.github.aangandhika.Laptux.desktop`](../data/io.github.aangandhika.Laptux.desktop), and the `<message xml:lang="<code>">` in [`data/polkit/io.github.aangandhika.Laptux.policy.in`](../data/polkit/io.github.aangandhika.Laptux.policy.in).
 5. Run `make check` and open a pull request.
 
 ## For developers: adding new strings

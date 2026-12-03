@@ -11,7 +11,7 @@ from .. import doctor, sysfs
 from .. import prefs as ui_prefs
 from ..commands import CommandError, run, which
 from ..i18n import LANGUAGES, N_, _, active_language
-from ..summary import battery_state, format_duration, health_label
+from ..summary import DISCLAIMER, battery_state, format_duration, health_label
 from .controller import run_in_thread
 from .themes import THEME_BY_ID, THEMES
 from .widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding, binding_for, info_row, pill, set_pill
@@ -643,9 +643,7 @@ class SettingsPage(Page):
         self.add(group)
 
         group = Adw.PreferencesGroup(title=_("About"))
-        group.add(Adw.ActionRow(title=_("Lenovo Control is a community project"),
-                                subtitle=_("Not affiliated with or endorsed by Lenovo. It only uses standard Linux "
-                                           "kernel interfaces; nothing is installed in your firmware.")))
+        group.add(Adw.ActionRow(title=_("Laptux is a community project"), subtitle=_(DISCLAIMER)))
         self.add(group)
         self._syncing = False
 

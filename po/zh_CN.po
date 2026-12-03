@@ -1,1272 +1,1268 @@
-# Chinese (Simplified) translation for Lenovo Control.
-# This file is distributed under the same license as the Lenovo Control package.
+# Chinese (Simplified) translation for Laptux.
+# This file is distributed under the same license as the Laptux package.
 msgid ""
 msgstr ""
-"Project-Id-Version: lenovo-control\n"
+"Project-Id-Version: laptux\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: lenovo_control/cli.py:117
+#: laptux/cli.py:117
 msgid "health {pct:.0f}% ({rating})"
 msgstr "健康度 {pct:.0f}%（{rating}）"
 
-#: lenovo_control/cli.py:119
+#: laptux/cli.py:119
 msgid "{count} cycles"
 msgstr "{count} 次循环"
 
-#: lenovo_control/cli.py:126
-msgid "No supported hardware controls were found. Run `lenovoctl doctor` for details."
-msgstr "未找到受支持的硬件控制项。运行 `lenovoctl doctor` 查看详情。"
+#: laptux/cli.py:126
+msgid "No supported hardware controls were found. Run `laptux doctor` for details."
+msgstr "未找到受支持的硬件控制项。运行 `laptux doctor` 查看详情。"
 
-#: lenovo_control/cli.py:137
+#: laptux/cli.py:137
 msgid "needs reboot"
 msgstr "需要重启"
 
-#: lenovo_control/cli.py:149
+#: laptux/cli.py:149
 msgid "value"
 msgstr "值"
 
-#: lenovo_control/cli.py:151
+#: laptux/cli.py:151
 msgid "STOP or START-STOP, for example 80 or 75-80"
 msgstr "停止 或 开始-停止，例如 80 或 75-80"
 
-#: lenovo_control/cli.py:151 lenovo_control/cli.py:155 lenovo_control/cli.py:153
+#: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "可选值"
 
-#: lenovo_control/cli.py:156
+#: laptux/cli.py:156
 msgid "backend"
 msgstr "后端"
 
-#: lenovo_control/cli.py:156
+#: laptux/cli.py:156
 msgid "(no root needed)"
 msgstr "（无需 root）"
 
-#: lenovo_control/cli.py:166
+#: laptux/cli.py:166
 msgid "No battery found."
 msgstr "未找到电池。"
 
-#: lenovo_control/cli.py:169
+#: laptux/cli.py:169
 msgid "connected"
 msgstr "已连接"
 
-#: lenovo_control/cli.py:169 lenovo_control/gui/pages.py:282
+#: laptux/cli.py:169 laptux/gui/pages.py:282
 msgid "Adapter"
 msgstr "电源适配器"
 
-#: lenovo_control/cli.py:169
+#: laptux/cli.py:169
 msgid "not connected"
 msgstr "未连接"
 
-#: lenovo_control/cli.py:169
+#: laptux/cli.py:169
 msgid "unknown"
 msgstr "未知"
 
-#: lenovo_control/cli.py:174 lenovo_control/gui/pages.py:240
+#: laptux/cli.py:174 laptux/gui/pages.py:240
 msgid "Charge"
 msgstr "电量"
 
-#: lenovo_control/cli.py:175 lenovo_control/gui/pages.py:240
+#: laptux/cli.py:175 laptux/gui/pages.py:240
 msgid "Status"
 msgstr "状态"
 
-#: lenovo_control/cli.py:176 lenovo_control/gui/pages.py:137 lenovo_control/gui/pages.py:240
+#: laptux/cli.py:176 laptux/gui/pages.py:137 laptux/gui/pages.py:240
 msgid "Health"
 msgstr "健康度"
 
-#: lenovo_control/cli.py:177 lenovo_control/gui/pages.py:241
+#: laptux/cli.py:177 laptux/gui/pages.py:241
 msgid "Full charge capacity"
 msgstr "充满时容量"
 
-#: lenovo_control/cli.py:178 lenovo_control/gui/pages.py:241
+#: laptux/cli.py:178 laptux/gui/pages.py:241
 msgid "Design capacity"
 msgstr "设计容量"
 
-#: lenovo_control/cli.py:179 lenovo_control/gui/pages.py:241
+#: laptux/cli.py:179 laptux/gui/pages.py:241
 msgid "Cycle count"
 msgstr "循环次数"
 
-#: lenovo_control/cli.py:179
+#: laptux/cli.py:179
 msgid "not reported"
 msgstr "未报告"
 
-#: lenovo_control/cli.py:180 lenovo_control/gui/pages.py:141 lenovo_control/gui/pages.py:242
+#: laptux/cli.py:180 laptux/gui/pages.py:141 laptux/gui/pages.py:242
 msgid "Power"
 msgstr "功率"
 
-#: lenovo_control/cli.py:181 lenovo_control/gui/pages.py:242
+#: laptux/cli.py:181 laptux/gui/pages.py:242
 msgid "Voltage"
 msgstr "电压"
 
-#: lenovo_control/cli.py:182 lenovo_control/gui/pages.py:243
+#: laptux/cli.py:182 laptux/gui/pages.py:243
 msgid "Technology"
 msgstr "电池技术"
 
-#: lenovo_control/cli.py:186
+#: laptux/cli.py:186
 msgid "Time to full"
 msgstr "充满所需时间"
 
-#: lenovo_control/cli.py:186
+#: laptux/cli.py:186
 msgid "Time remaining"
 msgstr "剩余时间"
 
-#: lenovo_control/cli.py:195
+#: laptux/cli.py:195
 msgid "Unknown setting: {id}"
 msgstr "未知设置：{id}"
 
-#: lenovo_control/cli.py:196
+#: laptux/cli.py:196
 msgid "Known settings: {ids}"
 msgstr "可用设置：{ids}"
 
-#: lenovo_control/cli.py:200
+#: laptux/cli.py:200
 msgid "{id} is not supported on this machine."
 msgstr "此电脑不支持 {id}。"
 
-#: lenovo_control/cli.py:226
+#: laptux/cli.py:226
 msgid "Restart the computer to apply this change."
 msgstr "重启电脑以应用此更改。"
 
-#: lenovo_control/cli.py:253 lenovo_control/features/base.py:87
+#: laptux/cli.py:253 laptux/features/base.py:87
 msgid "Expected on or off, got “{value}”."
 msgstr "应为 on 或 off，而不是“{value}”。"
 
-#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:470
+#: laptux/cli.py:276 laptux/gui/pages.py:470
 msgid "Model"
 msgstr "型号"
 
-#: lenovo_control/cli.py:276 lenovo_control/gui/pages.py:470
+#: laptux/cli.py:276 laptux/gui/pages.py:470
 msgid "Machine type"
 msgstr "机器类型"
 
-#: lenovo_control/cli.py:277
+#: laptux/cli.py:277
 msgid "BIOS"
 msgstr "BIOS"
 
-#: lenovo_control/cli.py:277 lenovo_control/gui/pages.py:473
+#: laptux/cli.py:277 laptux/gui/pages.py:473
 msgid "EC firmware"
 msgstr "EC 固件"
 
-#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:481
+#: laptux/cli.py:278 laptux/gui/pages.py:481
 msgid "Operating system"
 msgstr "操作系统"
 
-#: lenovo_control/cli.py:278 lenovo_control/gui/pages.py:481
+#: laptux/cli.py:278 laptux/gui/pages.py:481
 msgid "Kernel"
 msgstr "内核"
 
-#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:482
+#: laptux/cli.py:279 laptux/gui/pages.py:482
 msgid "Processor"
 msgstr "处理器"
 
-#: lenovo_control/cli.py:279 lenovo_control/gui/pages.py:483
+#: laptux/cli.py:279 laptux/gui/pages.py:483
 msgid "Memory"
 msgstr "内存"
 
-#: lenovo_control/cli.py:282
+#: laptux/cli.py:282
 msgid "sleeping"
 msgstr "休眠"
 
-#: lenovo_control/cli.py:282
+#: laptux/cli.py:282
 msgid "active"
 msgstr "活动"
 
-#: lenovo_control/cli.py:291
-msgid "Control Lenovo laptop hardware features on Linux."
-msgstr "在 Linux 上控制联想笔记本的硬件功能。"
+#: laptux/cli.py:291
+msgid "Control laptop hardware features on Linux."
+msgstr "在 Linux 上控制笔记本的硬件功能。"
 
-#: lenovo_control/cli.py:293
+#: laptux/cli.py:293
 msgid "use a simulated laptop instead of the real hardware"
 msgstr "使用模拟笔记本，而不是真实硬件"
 
-#: lenovo_control/cli.py:295
+#: laptux/cli.py:295
 msgid "simulated laptop to use: {names}"
 msgstr "要使用的模拟笔记本：{names}"
 
-#: lenovo_control/cli.py:296
+#: laptux/cli.py:296
 msgid "rebuild the simulated laptop"
 msgstr "重新生成模拟笔记本"
 
-#: lenovo_control/cli.py:298
+#: laptux/cli.py:298
 msgid "interface language: {codes} (default: the one chosen in the app, otherwise English)"
 msgstr "界面语言：{codes}（默认：应用中选择的语言，否则为英语）"
 
-#: lenovo_control/cli.py:300
+#: laptux/cli.py:300
 msgid "disable colors"
 msgstr "关闭颜色"
 
-#: lenovo_control/cli.py:303
+#: laptux/cli.py:303
 msgid "overview of the battery and all settings"
 msgstr "电池和所有设置的概览"
 
-#: lenovo_control/cli.py:305
+#: laptux/cli.py:305
 msgid "list settings with their ids and accepted values"
 msgstr "列出设置及其 ID 和可接受的值"
 
-#: lenovo_control/cli.py:307
+#: laptux/cli.py:307
 msgid "detailed battery health"
 msgstr "详细的电池健康信息"
 
-#: lenovo_control/cli.py:309
+#: laptux/cli.py:309
 msgid "device and system information"
 msgstr "设备和系统信息"
 
-#: lenovo_control/cli.py:310
+#: laptux/cli.py:310
 msgid "print one setting"
 msgstr "显示一项设置"
 
-#: lenovo_control/cli.py:312
+#: laptux/cli.py:312
 msgid "change one setting"
 msgstr "更改一项设置"
 
-#: lenovo_control/cli.py:315
+#: laptux/cli.py:315
 msgid "check drivers and conflicts"
 msgstr "检查驱动程序和冲突"
 
-#: lenovo_control/cli.py:316
+#: laptux/cli.py:316
 msgid "print a full report for bug reports"
 msgstr "输出完整报告以便提交错误"
 
-#: lenovo_control/cli.py:335
+#: laptux/cli.py:335
 msgid "unknown demo profile {name}"
 msgstr "未知的演示配置：{name}"
 
-#: lenovo_control/cli.py:37 lenovo_control/cli.py:120 lenovo_control/cli.py:172
+#: laptux/cli.py:37 laptux/cli.py:120 laptux/cli.py:172
 msgid "Battery"
 msgstr "电池"
 
-#: lenovo_control/cli.py:38 lenovo_control/features/power.py:24 lenovo_control/gui/pages.py:356
+#: laptux/cli.py:38 laptux/features/power.py:24 laptux/gui/pages.py:356
 msgid "Performance"
 msgstr "性能"
 
-#: lenovo_control/cli.py:39 lenovo_control/cli.py:283 lenovo_control/gui/pages.py:370
+#: laptux/cli.py:39 laptux/cli.py:283 laptux/gui/pages.py:370
 msgid "Graphics"
 msgstr "显卡"
 
-#: lenovo_control/cli.py:40
+#: laptux/cli.py:40
 msgid "Keyboard & touchpad"
 msgstr "键盘和触摸板"
 
-#: lenovo_control/cli.py:41 lenovo_control/gui/pages.py:413 lenovo_control/gui/pages.py:435
+#: laptux/cli.py:41 laptux/gui/pages.py:413 laptux/gui/pages.py:435
 msgid "Devices"
 msgstr "设备"
 
-#: lenovo_control/device.py:68
+#: laptux/device.py:68
 msgid "Unknown device"
 msgstr "未知设备"
 
-#: lenovo_control/doctor.py:100
+#: laptux/doctor.py:100
 msgid "Try: sudo modprobe ideapad_laptop"
 msgstr "试试：sudo modprobe ideapad_laptop"
 
-#: lenovo_control/doctor.py:102 lenovo_control/doctor.py:108
+#: laptux/doctor.py:102 laptux/doctor.py:108
 msgid "No battery charge control found"
 msgstr "未找到电池充电控制"
 
-#: lenovo_control/doctor.py:103
+#: laptux/doctor.py:103
 msgid "Your firmware may not offer Conservation mode to Linux."
 msgstr "固件可能没有向 Linux 提供养护模式。"
 
-#: lenovo_control/doctor.py:105
+#: laptux/doctor.py:105
 msgid "The thinkpad_acpi driver is not loaded"
 msgstr "thinkpad_acpi 驱动未加载"
 
-#: lenovo_control/doctor.py:106
+#: laptux/doctor.py:106
 msgid "Try: sudo modprobe thinkpad_acpi"
 msgstr "试试：sudo modprobe thinkpad_acpi"
 
-#: lenovo_control/doctor.py:110
+#: laptux/doctor.py:110
 msgid "No battery found"
 msgstr "未找到电池"
 
-#: lenovo_control/doctor.py:113
+#: laptux/doctor.py:113
 msgid "Power modes are supported"
 msgstr "支持电源模式"
 
-#: lenovo_control/doctor.py:115
+#: laptux/doctor.py:115
 msgid "No power mode interface found"
 msgstr "未找到电源模式接口"
 
-#: lenovo_control/doctor.py:116
+#: laptux/doctor.py:116
 msgid "Install power-profiles-daemon or check the platform_profile driver."
 msgstr "请安装 power-profiles-daemon 或检查 platform_profile 驱动。"
 
-#: lenovo_control/doctor.py:119
+#: laptux/doctor.py:119
 msgid "Custom fan curves are not managed here"
 msgstr "此处不管理自定义风扇曲线"
 
-#: lenovo_control/doctor.py:120
+#: laptux/doctor.py:120
 msgid "For fan curves on Legion/LOQ see the LenovoLegionLinux project."
 msgstr "Legion/LOQ 的风扇曲线请参阅 LenovoLegionLinux 项目。"
 
-#: lenovo_control/doctor.py:125
+#: laptux/doctor.py:125
 msgid "TLP also controls battery charging"
 msgstr "TLP 也在控制电池充电"
 
-#: lenovo_control/doctor.py:126
+#: laptux/doctor.py:126
 msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
 msgstr "请删除这些 TLP 设置，或只让一个工具管理充电：{lines}"
 
-#: lenovo_control/doctor.py:129
+#: laptux/doctor.py:129
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr "GNOME 的“Preserve Battery Health”已开启"
 
-#: lenovo_control/doctor.py:130
+#: laptux/doctor.py:130
 msgid "UPower applies it at startup. That is fine with Conservation mode, but if you choose Standard or Rapid here, turn it off in Settings → Power."
 msgstr "UPower 会在启动时应用它。这与养护模式不冲突，但如果你在此选择标准或快速充电，请在 设置 → 电源 中关闭它。"
 
-#: lenovo_control/doctor.py:134
+#: laptux/doctor.py:134
 msgid "Battery extensions may fight over the same setting"
 msgstr "多个电池扩展可能争抢同一设置"
 
-#: lenovo_control/doctor.py:136
+#: laptux/doctor.py:136
 msgid "TLP and power-profiles-daemon are both running"
 msgstr "TLP 和 power-profiles-daemon 同时在运行"
 
-#: lenovo_control/doctor.py:137
+#: laptux/doctor.py:137
 msgid "They override each other. Keep only one of them enabled."
 msgstr "它们会相互覆盖。只保留一个启用。"
 
-#: lenovo_control/doctor.py:139
+#: laptux/doctor.py:139
 msgid "pkexec is missing"
 msgstr "缺少 pkexec"
 
-#: lenovo_control/doctor.py:139
+#: laptux/doctor.py:139
 msgid "Install the pkexec / polkit package."
 msgstr "请安装 pkexec / polkit 软件包。"
 
-#: lenovo_control/doctor.py:141
+#: laptux/doctor.py:141
 msgid "Helper not found"
 msgstr "未找到辅助程序"
 
-#: lenovo_control/doctor.py:143
+#: laptux/doctor.py:143
 msgid "acpi_call is loaded"
 msgstr "已加载 acpi_call"
 
-#: lenovo_control/doctor.py:144
+#: laptux/doctor.py:144
 msgid "It is not needed: everything here uses official kernel interfaces."
 msgstr "不需要它：这里只使用官方内核接口。"
 
-#: lenovo_control/doctor.py:74
+#: laptux/doctor.py:74
 msgid "Lenovo laptop detected"
 msgstr "检测到联想笔记本"
 
-#: lenovo_control/doctor.py:76
+#: laptux/doctor.py:76
 msgid "This is not a Lenovo laptop"
 msgstr "这不是联想笔记本"
 
-#: lenovo_control/doctor.py:77
+#: laptux/doctor.py:77
 msgid "Generic Linux interfaces will still be used where available."
 msgstr "在可用时仍会使用标准 Linux 接口。"
 
-#: lenovo_control/doctor.py:80
+#: laptux/doctor.py:80
 msgid "Kernel {version}"
 msgstr "内核 {version}"
 
-#: lenovo_control/doctor.py:85
+#: laptux/doctor.py:85
 msgid "Battery charging mode is supported"
 msgstr "支持电池充电模式"
 
-#: lenovo_control/doctor.py:88
+#: laptux/doctor.py:88
 msgid "Rapid Charge needs Linux 6.19 or newer"
 msgstr "快速充电需要 Linux 6.19 或更高版本"
 
-#: lenovo_control/doctor.py:90
+#: laptux/doctor.py:90
 msgid "This model does not report Rapid Charge support"
 msgstr "此型号未报告支持快速充电"
 
-#: lenovo_control/doctor.py:92
+#: laptux/doctor.py:92
 msgid "Using the legacy conservation_mode interface"
 msgstr "正在使用旧的 conservation_mode 接口"
 
-#: lenovo_control/doctor.py:93
+#: laptux/doctor.py:93
 msgid "Linux 6.17 and newer use the standard charge_types interface instead."
 msgstr "Linux 6.17 及更高版本改用标准的 charge_types 接口。"
 
-#: lenovo_control/doctor.py:95
+#: laptux/doctor.py:95
 msgid "Battery charge thresholds are supported"
 msgstr "支持电池充电阈值"
 
-#: lenovo_control/doctor.py:99
+#: laptux/doctor.py:99
 msgid "The ideapad_laptop driver is not loaded"
 msgstr "ideapad_laptop 驱动未加载"
 
-#: lenovo_control/features/base.py:102
+#: laptux/features/base.py:102
 msgid "Expected a whole number."
 msgstr "应为整数。"
 
-#: lenovo_control/features/base.py:105
+#: laptux/features/base.py:105
 msgid "Expected a number between {low} and {high}."
 msgstr "应为 {low} 到 {high} 之间的数字。"
 
-#: lenovo_control/features/base.py:118 lenovo_control/features/devices.py:185 lenovo_control/features/devices.py:104
+#: laptux/features/base.py:118 laptux/features/devices.py:185 laptux/features/devices.py:104
 msgid "On"
 msgstr "开"
 
-#: lenovo_control/features/base.py:118 lenovo_control/features/devices.py:186 lenovo_control/features/devices.py:104
+#: laptux/features/base.py:118 laptux/features/devices.py:186 laptux/features/devices.py:104
 msgid "Off"
 msgstr "关"
 
-#: lenovo_control/features/base.py:97
+#: laptux/features/base.py:97
 msgid "Expected one of: {values}."
 msgstr "应为以下之一：{values}。"
 
-#: lenovo_control/features/battery.py:142
+#: laptux/features/battery.py:142
 msgid "Charge thresholds"
 msgstr "充电阈值"
 
-#: lenovo_control/features/battery.py:143
+#: laptux/features/battery.py:143
 msgid "Start charging below the first value and stop at the second."
 msgstr "低于第一个值时开始充电，到第二个值时停止。"
 
-#: lenovo_control/features/battery.py:192 lenovo_control/features/battery.py:187
+#: laptux/features/battery.py:192 laptux/features/battery.py:187
 msgid "Expected STOP or START-STOP, for example 80 or 75-80."
 msgstr "应为 停止 或 开始-停止，例如 80 或 75-80。"
 
-#: lenovo_control/features/battery.py:194
+#: laptux/features/battery.py:194
 msgid "The stop threshold must be between 1 and 100."
 msgstr "停止阈值必须在 1 到 100 之间。"
 
-#: lenovo_control/features/battery.py:197
+#: laptux/features/battery.py:197
 msgid "The start threshold must be lower than the stop threshold."
 msgstr "开始阈值必须低于停止阈值。"
 
-#: lenovo_control/features/battery.py:215
+#: laptux/features/battery.py:215
 msgid "Stop at {end}%"
 msgstr "在 {end}% 停止"
 
-#: lenovo_control/features/battery.py:216
+#: laptux/features/battery.py:216
 msgid "Start at {start}%, stop at {end}%"
 msgstr "在 {start}% 开始，在 {end}% 停止"
 
-#: lenovo_control/features/battery.py:235
+#: laptux/features/battery.py:235
 msgid "Automatic"
 msgstr "自动"
 
-#: lenovo_control/features/battery.py:235
+#: laptux/features/battery.py:235
 msgid "Normal charging."
 msgstr "正常充电。"
 
-#: lenovo_control/features/battery.py:236
+#: laptux/features/battery.py:236
 msgid "Pause charging"
 msgstr "暂停充电"
 
-#: lenovo_control/features/battery.py:236
+#: laptux/features/battery.py:236
 msgid "Do not charge even when plugged in."
 msgstr "即使接通电源也不充电。"
 
-#: lenovo_control/features/battery.py:237
+#: laptux/features/battery.py:237
 msgid "Discharge on adapter"
 msgstr "接通电源时放电"
 
-#: lenovo_control/features/battery.py:237
+#: laptux/features/battery.py:237
 msgid "Run from the battery even when plugged in (for calibration)."
 msgstr "即使接通电源也使用电池供电（用于校准）。"
 
-#: lenovo_control/features/battery.py:245
+#: laptux/features/battery.py:245
 msgid "Charge behaviour"
 msgstr "充电行为"
 
-#: lenovo_control/features/battery.py:246
+#: laptux/features/battery.py:246
 msgid "Temporary override. Resets to automatic after a reboot."
 msgstr "临时设置。重启后恢复为自动。"
 
-#: lenovo_control/features/battery.py:32 lenovo_control/features/devices.py:65
+#: laptux/features/battery.py:32 laptux/features/devices.py:65
 msgid "Standard"
 msgstr "标准"
 
-#: lenovo_control/features/battery.py:32
+#: laptux/features/battery.py:32
 msgid "Charges the battery to 100%."
 msgstr "将电池充至 100%。"
 
-#: lenovo_control/features/battery.py:34 lenovo_control/gui/pages.py:177 lenovo_control/gui/tray.py:239
+#: laptux/features/battery.py:34 laptux/gui/pages.py:177 laptux/gui/tray.py:239
 msgid "Conservation mode"
 msgstr "养护模式"
 
-#: lenovo_control/features/battery.py:35
+#: laptux/features/battery.py:35
 msgid "Stops charging at about 60–80% (depends on the model) while plugged in. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
 msgstr "接通电源时，在约 60–80%（视型号而定）停止充电。之后笔记本直接由适配器供电，电池只是待机休息。适合整天插着充电器使用。"
 
-#: lenovo_control/features/battery.py:39 lenovo_control/gui/pages.py:184 lenovo_control/gui/tray.py:243
+#: laptux/features/battery.py:39 laptux/gui/pages.py:184 laptux/gui/tray.py:243
 msgid "Rapid Charge"
 msgstr "快速充电"
 
-#: lenovo_control/features/battery.py:39
+#: laptux/features/battery.py:39
 msgid "Charges faster with higher power. More heat; use it only when you need it."
 msgstr "以更高功率更快充电。发热更多，仅在需要时使用。"
 
-#: lenovo_control/features/battery.py:40
+#: laptux/features/battery.py:40
 msgid "Adaptive"
 msgstr "自适应"
 
-#: lenovo_control/features/battery.py:40
+#: laptux/features/battery.py:40
 msgid "Firmware decides how to charge based on your usage."
 msgstr "固件根据你的使用习惯决定如何充电。"
 
-#: lenovo_control/features/battery.py:41 lenovo_control/features/power.py:26
+#: laptux/features/battery.py:41 laptux/features/power.py:26
 msgid "Custom"
 msgstr "自定义"
 
-#: lenovo_control/features/battery.py:41
+#: laptux/features/battery.py:41
 msgid "Uses the start/stop thresholds below."
 msgstr "使用下方的开始/停止阈值。"
 
-#: lenovo_control/features/battery.py:42
+#: laptux/features/battery.py:42
 msgid "Trickle"
 msgstr "涓流"
 
-#: lenovo_control/features/battery.py:42
+#: laptux/features/battery.py:42
 msgid "Very slow charging."
 msgstr "非常缓慢的充电。"
 
-#: lenovo_control/features/battery.py:43
+#: laptux/features/battery.py:43
 msgid "Bypass"
 msgstr "旁路"
 
-#: lenovo_control/features/battery.py:43
+#: laptux/features/battery.py:43
 msgid "The adapter powers the laptop directly."
 msgstr "适配器直接为笔记本供电。"
 
-#: lenovo_control/features/battery.py:68
+#: laptux/features/battery.py:68
 msgid "Charging mode"
 msgstr "充电模式"
 
-#: lenovo_control/features/battery.py:69
+#: laptux/features/battery.py:69
 msgid "How the battery charges while the adapter is connected."
 msgstr "连接适配器时电池的充电方式。"
 
-#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+#: laptux/features/devices.py:106 laptux/features/devices.py:108
 msgid "Low"
 msgstr "低"
 
-#: lenovo_control/features/devices.py:106 lenovo_control/features/devices.py:108
+#: laptux/features/devices.py:106 laptux/features/devices.py:108
 msgid "High"
 msgstr "高"
 
-#: lenovo_control/features/devices.py:108
+#: laptux/features/devices.py:108
 msgid "Medium"
 msgstr "中"
 
-#: lenovo_control/features/devices.py:118
+#: laptux/features/devices.py:118
 msgid "Keyboard backlight"
 msgstr "键盘背光"
 
-#: lenovo_control/features/devices.py:119
+#: laptux/features/devices.py:119
 msgid "Fn+Space changes it from the keyboard."
 msgstr "也可以用 Fn+空格键 调整。"
 
-#: lenovo_control/features/devices.py:187
+#: laptux/features/devices.py:187
 msgid "Off when a mouse is connected"
 msgstr "连接鼠标时关闭"
 
-#: lenovo_control/features/devices.py:201
+#: laptux/features/devices.py:201
 msgid "Applies to your GNOME session."
 msgstr "应用于你的 GNOME 会话。"
 
-#: lenovo_control/features/devices.py:21
+#: laptux/features/devices.py:21
 msgid "Fn Lock"
 msgstr "Fn 锁定"
 
-#: lenovo_control/features/devices.py:22
+#: laptux/features/devices.py:22
 msgid "Same as Fn+Esc: swaps the F1–F12 row between hotkeys and standard function keys."
 msgstr "与 Fn+Esc 相同：在快捷键和标准功能键之间切换 F1–F12 这一行。"
 
-#: lenovo_control/features/devices.py:234
+#: laptux/features/devices.py:234
 msgid "Mute microphone"
 msgstr "麦克风静音"
 
-#: lenovo_control/features/devices.py:235
+#: laptux/features/devices.py:235
 msgid "Mutes the default input device (PipeWire or PulseAudio)."
 msgstr "将默认输入设备静音（PipeWire 或 PulseAudio）。"
 
-#: lenovo_control/features/devices.py:32
+#: laptux/features/devices.py:32
 msgid "Always-on USB"
 msgstr "USB 常供电"
 
-#: lenovo_control/features/devices.py:33
+#: laptux/features/devices.py:33
 msgid "Keep charging phones and other gadgets from the USB port while the laptop sleeps or is off."
 msgstr "笔记本睡眠或关机时，仍可通过 USB 为手机等设备充电。"
 
-#: lenovo_control/features/devices.py:44
+#: laptux/features/devices.py:44
 msgid "Camera"
 msgstr "摄像头"
 
-#: lenovo_control/features/devices.py:45
+#: laptux/features/devices.py:45
 msgid "Switch the built-in webcam on or off at the hardware level."
 msgstr "在硬件层面打开或关闭内置摄像头。"
 
-#: lenovo_control/features/devices.py:55 lenovo_control/features/devices.py:200 lenovo_control/gui/pages.py:417
+#: laptux/features/devices.py:55 laptux/features/devices.py:200 laptux/gui/pages.py:417
 msgid "Touchpad"
 msgstr "触摸板"
 
-#: lenovo_control/features/devices.py:56
+#: laptux/features/devices.py:56
 msgid "Enable or disable the touchpad in the embedded controller."
 msgstr "通过嵌入式控制器启用或禁用触摸板。"
 
-#: lenovo_control/features/devices.py:64
+#: laptux/features/devices.py:64
 msgid "Super silent"
 msgstr "超静音"
 
-#: lenovo_control/features/devices.py:64
+#: laptux/features/devices.py:64
 msgid "Lowest fan speed."
 msgstr "最低风扇转速。"
 
-#: lenovo_control/features/devices.py:65
+#: laptux/features/devices.py:65
 msgid "Default fan behaviour."
 msgstr "默认风扇行为。"
 
-#: lenovo_control/features/devices.py:66
+#: laptux/features/devices.py:66
 msgid "Dust cleaning"
 msgstr "除尘"
 
-#: lenovo_control/features/devices.py:66
+#: laptux/features/devices.py:66
 msgid "Spins the fans up briefly to blow out dust."
 msgstr "短时间高速运转风扇以吹出灰尘。"
 
-#: lenovo_control/features/devices.py:67
+#: laptux/features/devices.py:67
 msgid "Efficient thermal dissipation"
 msgstr "高效散热"
 
-#: lenovo_control/features/devices.py:67
+#: laptux/features/devices.py:67
 msgid "Higher fan speed for better cooling."
 msgstr "更高的风扇转速，散热更好。"
 
-#: lenovo_control/features/devices.py:75
+#: laptux/features/devices.py:75
 msgid "Fan mode"
 msgstr "风扇模式"
 
-#: lenovo_control/features/devices.py:76
+#: laptux/features/devices.py:76
 msgid "Available on older IdeaPad models. Newer ones use the power mode instead."
 msgstr "适用于较旧的 IdeaPad 型号。新型号改用电源模式。"
 
-#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+#: laptux/features/graphics.py:18 laptux/features/graphics.py:19
 msgid "Hybrid (on demand)"
 msgstr "混合（按需）"
 
-#: lenovo_control/features/graphics.py:18 lenovo_control/features/graphics.py:19
+#: laptux/features/graphics.py:18 laptux/features/graphics.py:19
 msgid "Integrated GPU drives the desktop; the NVIDIA GPU wakes up only for apps that ask for it. Recommended."
 msgstr "集成显卡负责桌面；NVIDIA 显卡只为请求它的应用唤醒。推荐。"
 
-#: lenovo_control/features/graphics.py:20
+#: laptux/features/graphics.py:20
 msgid "NVIDIA always on"
 msgstr "NVIDIA 常开"
 
-#: lenovo_control/features/graphics.py:20
+#: laptux/features/graphics.py:20
 msgid "Everything renders on the NVIDIA GPU. Fastest, shortest battery life."
 msgstr "所有内容都在 NVIDIA 显卡上渲染。最快，但续航最短。"
 
-#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+#: laptux/features/graphics.py:21 laptux/features/graphics.py:22
 msgid "Integrated only"
 msgstr "仅集成显卡"
 
-#: lenovo_control/features/graphics.py:21 lenovo_control/features/graphics.py:22
+#: laptux/features/graphics.py:21 laptux/features/graphics.py:22
 msgid "The NVIDIA driver is not loaded at all. Longest battery life."
 msgstr "完全不加载 NVIDIA 驱动。续航最长。"
 
-#: lenovo_control/features/graphics.py:35
+#: laptux/features/graphics.py:35
 msgid "GPU mode"
 msgstr "显卡模式"
 
-#: lenovo_control/features/graphics.py:36
+#: laptux/features/graphics.py:36
 msgid "Takes effect after you restart the computer."
 msgstr "重启电脑后生效。"
 
-#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+#: laptux/features/power.py:18 laptux/features/power.py:19 laptux/features/power.py:20
 msgid "Quiet"
 msgstr "安静"
 
-#: lenovo_control/features/power.py:18 lenovo_control/features/power.py:19 lenovo_control/features/power.py:20
+#: laptux/features/power.py:18 laptux/features/power.py:19 laptux/features/power.py:20
 msgid "Lowest fan noise and power draw. Best on battery."
 msgstr "风扇噪音和功耗最低。最适合用电池时。"
 
-#: lenovo_control/features/power.py:21
+#: laptux/features/power.py:21
 msgid "Cool"
 msgstr "凉爽"
 
-#: lenovo_control/features/power.py:21
+#: laptux/features/power.py:21
 msgid "Keeps the surface temperature low."
 msgstr "保持机身表面温度较低。"
 
-#: lenovo_control/features/power.py:22 lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+#: laptux/features/power.py:22 laptux/gui/widgets.py:176 laptux/gui/widgets.py:178
 msgid "Balanced"
 msgstr "均衡"
 
-#: lenovo_control/features/power.py:22
+#: laptux/features/power.py:22
 msgid "Intelligent cooling: adapts performance and fan speed to what you are doing."
 msgstr "智能散热：根据你的使用情况调整性能和风扇转速。"
 
-#: lenovo_control/features/power.py:23
+#: laptux/features/power.py:23
 msgid "Balanced performance"
 msgstr "均衡性能"
 
-#: lenovo_control/features/power.py:23
+#: laptux/features/power.py:23
 msgid "Leans towards performance while staying reasonably quiet."
 msgstr "偏向性能，同时保持较为安静。"
 
-#: lenovo_control/features/power.py:24
+#: laptux/features/power.py:24
 msgid "Maximum CPU and GPU power with faster fans. Best when plugged in."
 msgstr "最大的 CPU 和 GPU 功率，风扇更快。最适合接通电源时。"
 
-#: lenovo_control/features/power.py:25
+#: laptux/features/power.py:25
 msgid "Maximum power"
 msgstr "最大功率"
 
-#: lenovo_control/features/power.py:25
+#: laptux/features/power.py:25
 msgid "Highest power limits. Can be very loud."
 msgstr "最高功率限制。可能非常吵。"
 
-#: lenovo_control/features/power.py:26
+#: laptux/features/power.py:26
 msgid "Uses limits configured by firmware or another tool."
 msgstr "使用固件或其他工具设置的限制。"
 
-#: lenovo_control/features/power.py:53 lenovo_control/gui/pages.py:148 lenovo_control/gui/pages.py:364
+#: laptux/features/power.py:53 laptux/gui/pages.py:148 laptux/gui/pages.py:364
 msgid "Power mode"
 msgstr "电源模式"
 
-#: lenovo_control/features/power.py:54
+#: laptux/features/power.py:54
 msgid "Also switchable with Fn+Q on many IdeaPad, Legion and LOQ models."
 msgstr "在许多 IdeaPad、Legion 和 LOQ 型号上也可以按 Fn+Q 切换。"
 
-#: lenovo_control/gui/app.py:180
-msgid "Lenovo Control contributors"
-msgstr "Lenovo Control 贡献者"
+#: laptux/gui/app.py:180
+msgid "Laptux contributors"
+msgstr "Laptux 贡献者"
 
-#: lenovo_control/gui/app.py:181
-msgid "Battery, power and device settings for Lenovo laptops on Linux. Not affiliated with Lenovo."
-msgstr "适用于 Linux 上联想笔记本的电池、电源和设备设置。与联想无关。"
+#: laptux/gui/app.py:181
+msgid "Battery, power and device settings for laptops on Linux."
+msgstr "适用于 Linux 笔记本的电池、电源和设备设置。"
 
-#: lenovo_control/gui/controller.py:144
+#: laptux/gui/controller.py:144
 msgid "Unexpected error: {error}"
 msgstr "意外错误：{error}"
 
-#: lenovo_control/gui/controller.py:168
+#: laptux/gui/controller.py:168
 msgid "Could not start pkexec: {error}"
 msgstr "无法启动 pkexec：{error}"
 
-#: lenovo_control/gui/pages.py:139
+#: laptux/gui/pages.py:139
 msgid "Cycles"
 msgstr "循环"
 
-#: lenovo_control/gui/pages.py:157
+#: laptux/gui/pages.py:157
 msgid "Not available on this device."
 msgstr "此设备不支持。"
 
-#: lenovo_control/gui/pages.py:172
+#: laptux/gui/pages.py:172
 msgid "Quick settings"
 msgstr "快速设置"
 
-#: lenovo_control/gui/pages.py:178
+#: laptux/gui/pages.py:178
 msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
 msgstr "接通电源时将电池保持在约 60–80%。如果充电器整天插着，推荐开启。"
 
-#: lenovo_control/gui/pages.py:185
+#: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "赶时间时更快地充电。"
 
-#: lenovo_control/gui/pages.py:220
+#: laptux/gui/pages.py:220
 msgid "Limit {end}%"
 msgstr "上限 {end}%"
 
-#: lenovo_control/gui/pages.py:230 lenovo_control/gui/pages.py:406
+#: laptux/gui/pages.py:230 laptux/gui/pages.py:406
 msgid "Sleeping"
 msgstr "休眠"
 
-#: lenovo_control/gui/pages.py:232 lenovo_control/gui/pages.py:408
+#: laptux/gui/pages.py:232 laptux/gui/pages.py:408
 msgid "Active"
 msgstr "活动"
 
-#: lenovo_control/gui/pages.py:242
+#: laptux/gui/pages.py:242
 msgid "Time estimate"
 msgstr "预计时间"
 
-#: lenovo_control/gui/pages.py:243
+#: laptux/gui/pages.py:243
 msgid "Manufacturer and model"
 msgstr "制造商和型号"
 
-#: lenovo_control/gui/pages.py:265
+#: laptux/gui/pages.py:265
 msgid "No charge control was found. See System → Diagnostics."
 msgstr "未找到充电控制。请查看 系统 → 诊断。"
 
-#: lenovo_control/gui/pages.py:269
+#: laptux/gui/pages.py:269
 msgid "Battery health"
 msgstr "电池健康"
 
-#: lenovo_control/gui/pages.py:283
+#: laptux/gui/pages.py:283
 msgid "Power adapter"
 msgstr "电源适配器"
 
-#: lenovo_control/gui/pages.py:290
+#: laptux/gui/pages.py:290
 msgid "Startup"
 msgstr "启动"
 
-#: lenovo_control/gui/pages.py:292
+#: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "重启后重新应用电池设置"
 
-#: lenovo_control/gui/pages.py:293
+#: laptux/gui/pages.py:293
 msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
 msgstr "大多数联想固件本身会记住这些设置；这只是额外保障。"
 
-#: lenovo_control/gui/pages.py:328 lenovo_control/gui/pages.py:334
+#: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
 msgstr "未报告"
 
-#: lenovo_control/gui/pages.py:339
+#: laptux/gui/pages.py:339
 msgid "{time} until full"
 msgstr "{time} 后充满"
 
-#: lenovo_control/gui/pages.py:339
+#: laptux/gui/pages.py:339
 msgid "{time} remaining"
 msgstr "剩余 {time}"
 
-#: lenovo_control/gui/pages.py:347
+#: laptux/gui/pages.py:347
 msgid "Connected"
 msgstr "已连接"
 
-#: lenovo_control/gui/pages.py:347
+#: laptux/gui/pages.py:347
 msgid "Not connected"
 msgstr "未连接"
 
-#: lenovo_control/gui/pages.py:364
+#: laptux/gui/pages.py:364
 msgid "No power mode interface was found."
 msgstr "未找到电源模式接口。"
 
-#: lenovo_control/gui/pages.py:371
+#: laptux/gui/pages.py:371
 msgid "A sleeping discrete GPU uses almost no power. In GNOME, right-click an app and choose “Launch using Discrete Graphics Card” to run it on the dedicated GPU."
 msgstr "休眠中的独立显卡几乎不耗电。在 GNOME 中，右键单击应用并选择“Launch using Discrete Graphics Card”即可在独立显卡上运行它。"
 
-#: lenovo_control/gui/pages.py:392
+#: laptux/gui/pages.py:392
 msgid "Integrated"
 msgstr "集成"
 
-#: lenovo_control/gui/pages.py:392
+#: laptux/gui/pages.py:392
 msgid "Discrete"
 msgstr "独立"
 
-#: lenovo_control/gui/pages.py:393
+#: laptux/gui/pages.py:393
 msgid "no driver"
 msgstr "无驱动"
 
-#: lenovo_control/gui/pages.py:401
+#: laptux/gui/pages.py:401
 msgid "{pct:.0f}% busy"
 msgstr "使用率 {pct:.0f}%"
 
-#: lenovo_control/gui/pages.py:416
+#: laptux/gui/pages.py:416
 msgid "Keyboard"
 msgstr "键盘"
 
-#: lenovo_control/gui/pages.py:418
+#: laptux/gui/pages.py:418
 msgid "Power and ports"
 msgstr "电源和接口"
 
-#: lenovo_control/gui/pages.py:419
+#: laptux/gui/pages.py:419
 msgid "Privacy"
 msgstr "隐私"
 
-#: lenovo_control/gui/pages.py:420
+#: laptux/gui/pages.py:420
 msgid "Cooling"
 msgstr "散热"
 
-#: lenovo_control/gui/pages.py:435
+#: laptux/gui/pages.py:435
 msgid "No device controls were found on this laptop."
 msgstr "此笔记本上未找到设备控制项。"
 
-#: lenovo_control/gui/pages.py:464 lenovo_control/gui/themes.py:30
+#: laptux/gui/pages.py:464 laptux/gui/themes.py:30
 msgid "System"
 msgstr "系统"
 
-#: lenovo_control/gui/pages.py:468
+#: laptux/gui/pages.py:468
 msgid "This device"
 msgstr "本机"
 
-#: lenovo_control/gui/pages.py:471
+#: laptux/gui/pages.py:471
 msgid "Manufacturer"
 msgstr "制造商"
 
-#: lenovo_control/gui/pages.py:472
+#: laptux/gui/pages.py:472
 msgid "BIOS version"
 msgstr "BIOS 版本"
 
-#: lenovo_control/gui/pages.py:472
+#: laptux/gui/pages.py:472
 msgid "BIOS date"
 msgstr "BIOS 日期"
 
-#: lenovo_control/gui/pages.py:478
+#: laptux/gui/pages.py:478
 msgid "Software"
 msgstr "软件"
 
-#: lenovo_control/gui/pages.py:481
+#: laptux/gui/pages.py:481
 msgid "Desktop"
 msgstr "桌面"
 
-#: lenovo_control/gui/pages.py:482
+#: laptux/gui/pages.py:482
 msgid "{cpu} ({threads} threads)"
 msgstr "{cpu}（{threads} 线程）"
 
-#: lenovo_control/gui/pages.py:486
+#: laptux/gui/pages.py:486
 msgid "Drivers in use"
 msgstr "正在使用的驱动"
 
-#: lenovo_control/gui/pages.py:486
+#: laptux/gui/pages.py:486
 msgid "None of the known drivers"
 msgstr "没有已知驱动"
 
-#: lenovo_control/gui/pages.py:493
+#: laptux/gui/pages.py:493
 msgid "Firmware updates"
 msgstr "固件更新"
 
-#: lenovo_control/gui/pages.py:494
+#: laptux/gui/pages.py:494
 msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
 msgstr "通过 fwupd 和 LVFS 检查。如果你的型号不在其中，请从联想支持网站获取 BIOS 更新。"
 
-#: lenovo_control/gui/pages.py:496 lenovo_control/gui/pages.py:527
+#: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "立即检查"
 
-#: lenovo_control/gui/pages.py:502
+#: laptux/gui/pages.py:502
 msgid "Diagnostics"
 msgstr "诊断"
 
-#: lenovo_control/gui/pages.py:504
+#: laptux/gui/pages.py:504
 msgid "Run again"
 msgstr "重新运行"
 
-#: lenovo_control/gui/pages.py:507
+#: laptux/gui/pages.py:507
 msgid "Copy report"
 msgstr "复制报告"
 
-#: lenovo_control/gui/pages.py:523
+#: laptux/gui/pages.py:523
 msgid "Checking…"
 msgstr "正在检查…"
 
-#: lenovo_control/gui/pages.py:531
+#: laptux/gui/pages.py:531
 msgid "fwupd is not installed"
 msgstr "未安装 fwupd"
 
-#: lenovo_control/gui/pages.py:531
+#: laptux/gui/pages.py:531
 msgid "Install the fwupd package to check for updates."
 msgstr "安装 fwupd 软件包以检查更新。"
 
-#: lenovo_control/gui/pages.py:533
+#: laptux/gui/pages.py:533
 msgid "No firmware updates available"
 msgstr "没有可用的固件更新"
 
-#: lenovo_control/gui/pages.py:538
+#: laptux/gui/pages.py:538
 msgid "{current} → {new}"
 msgstr "{current} → {new}"
 
-#: lenovo_control/gui/pages.py:543
+#: laptux/gui/pages.py:543
 msgid "Install with GNOME Software, GNOME Firmware or: sudo fwupdmgr update"
 msgstr "使用 GNOME 软件、GNOME Firmware 或以下命令安装：sudo fwupdmgr update"
 
-#: lenovo_control/gui/pages.py:572
+#: laptux/gui/pages.py:572
 msgid "Report copied to the clipboard."
 msgstr "报告已复制到剪贴板。"
 
-#: lenovo_control/gui/pages.py:579
+#: laptux/gui/pages.py:579
 msgid "Settings"
 msgstr "设置"
 
-#: lenovo_control/gui/pages.py:581
+#: laptux/gui/pages.py:581
 msgid "Follow system"
 msgstr "跟随系统"
 
-#: lenovo_control/gui/pages.py:581
+#: laptux/gui/pages.py:581
 msgid "Light"
 msgstr "浅色"
 
-#: lenovo_control/gui/pages.py:581
+#: laptux/gui/pages.py:581
 msgid "Dark"
 msgstr "深色"
 
-#: lenovo_control/gui/pages.py:586
+#: laptux/gui/pages.py:586
 msgid "Theme"
 msgstr "主题"
 
-#: lenovo_control/gui/pages.py:586
+#: laptux/gui/pages.py:586
 msgid "Pick a look. Full themes also set light or dark."
 msgstr "选择外观。完整主题也会固定浅色或深色。"
 
-#: lenovo_control/gui/pages.py:605
+#: laptux/gui/pages.py:605
 msgid "Appearance"
 msgstr "外观"
 
-#: lenovo_control/gui/pages.py:606
+#: laptux/gui/pages.py:606
 msgid "Style"
 msgstr "样式"
 
-#: lenovo_control/gui/pages.py:612
+#: laptux/gui/pages.py:612
 msgid "Language"
 msgstr "语言"
 
-#: lenovo_control/gui/pages.py:614
+#: laptux/gui/pages.py:614
 msgid "Interface language"
 msgstr "界面语言"
 
-#: lenovo_control/gui/pages.py:614
+#: laptux/gui/pages.py:614
 msgid "English is the default."
 msgstr "默认为英语。"
 
-#: lenovo_control/gui/pages.py:624
+#: laptux/gui/pages.py:624
 msgid "Run in the background"
 msgstr "在后台运行"
 
-#: lenovo_control/gui/pages.py:627
+#: laptux/gui/pages.py:627
 msgid "Close to tray"
 msgstr "关闭到托盘"
 
-#: lenovo_control/gui/pages.py:628
+#: laptux/gui/pages.py:628
 msgid "Closing the window keeps the app in the tray. Right-click the tray icon and choose Quit to exit."
 msgstr "关闭窗口后应用会保留在托盘中。右键单击托盘图标并选择“退出”即可退出。"
 
-#: lenovo_control/gui/pages.py:629
+#: laptux/gui/pages.py:629
 msgid "No tray found. On GNOME, turn on the AppIndicator extension; until then closing the window quits the app."
 msgstr "未找到托盘。在 GNOME 中请启用 AppIndicator 扩展；在此之前，关闭窗口会退出应用。"
 
-#: lenovo_control/gui/pages.py:636
+#: laptux/gui/pages.py:636
 msgid "Start at login"
 msgstr "登录时启动"
 
-#: lenovo_control/gui/pages.py:637
+#: laptux/gui/pages.py:637
 msgid "Starts hidden in the tray when you log in."
 msgstr "登录时隐藏在托盘中启动。"
 
-#: lenovo_control/gui/pages.py:646
+#: laptux/gui/pages.py:646
 msgid "About"
 msgstr "关于"
 
-#: lenovo_control/gui/pages.py:647
-msgid "Lenovo Control is a community project"
-msgstr "Lenovo Control 是一个社区项目"
+#: laptux/gui/pages.py:647
+msgid "Laptux is a community project"
+msgstr "Laptux 是一个社区项目"
 
-#: lenovo_control/gui/pages.py:648
-msgid "Not affiliated with or endorsed by Lenovo. It only uses standard Linux kernel interfaces; nothing is installed in your firmware."
-msgstr "与联想无关，也未获联想认可。它只使用标准的 Linux 内核接口；不会向你的固件安装任何东西。"
-
-#: lenovo_control/gui/pages.py:663
+#: laptux/gui/pages.py:663
 msgid "Set by the selected theme"
 msgstr "由所选主题决定"
 
-#: lenovo_control/gui/pages.py:81
+#: laptux/gui/pages.py:81
 msgid "My device"
 msgstr "我的设备"
 
-#: lenovo_control/gui/pages.py:98
+#: laptux/gui/pages.py:98
 msgid "Machine type {mt}"
 msgstr "机器类型 {mt}"
 
-#: lenovo_control/gui/themes.py:31
+#: laptux/gui/themes.py:31
 msgid "Crimson"
 msgstr "绯红"
 
-#: lenovo_control/gui/themes.py:32
+#: laptux/gui/themes.py:32
 msgid "Ocean"
 msgstr "海洋"
 
-#: lenovo_control/gui/themes.py:33
+#: laptux/gui/themes.py:33
 msgid "Forest"
 msgstr "森林"
 
-#: lenovo_control/gui/themes.py:34
+#: laptux/gui/themes.py:34
 msgid "Sunset"
 msgstr "日落"
 
-#: lenovo_control/gui/themes.py:35
+#: laptux/gui/themes.py:35
 msgid "Midnight"
 msgstr "午夜"
 
-#: lenovo_control/gui/themes.py:44
+#: laptux/gui/themes.py:44
 msgid "Latte"
 msgstr "拿铁"
 
-#: lenovo_control/gui/tray.py:231
-msgid "Open Lenovo Control"
-msgstr "打开 Lenovo Control"
+#: laptux/gui/tray.py:231
+msgid "Open Laptux"
+msgstr "打开 Laptux"
 
-#: lenovo_control/gui/tray.py:261
+#: laptux/gui/tray.py:261
 msgid "Quit"
 msgstr "退出"
 
-#: lenovo_control/gui/widgets.py:166
+#: laptux/gui/widgets.py:166
 msgid "Start charging below"
 msgstr "低于此值时开始充电"
 
-#: lenovo_control/gui/widgets.py:170
+#: laptux/gui/widgets.py:170
 msgid "Stop charging at"
 msgstr "在此值停止充电"
 
-#: lenovo_control/gui/widgets.py:171 lenovo_control/gui/widgets.py:167
+#: laptux/gui/widgets.py:171 laptux/gui/widgets.py:167
 msgid "Percent"
 msgstr "百分比"
 
-#: lenovo_control/gui/widgets.py:174
+#: laptux/gui/widgets.py:174
 msgid "Presets"
 msgstr "预设"
 
-#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+#: laptux/gui/widgets.py:176 laptux/gui/widgets.py:178
 msgid "Longest lifespan"
 msgstr "最长寿命"
 
-#: lenovo_control/gui/widgets.py:176 lenovo_control/gui/widgets.py:178
+#: laptux/gui/widgets.py:176 laptux/gui/widgets.py:178
 msgid "Full capacity"
 msgstr "完整容量"
 
-#: lenovo_control/gui/widgets.py:186
+#: laptux/gui/widgets.py:186
 msgid "Apply thresholds"
 msgstr "应用阈值"
 
-#: lenovo_control/gui/widgets.py:187
+#: laptux/gui/widgets.py:187
 msgid "Apply"
 msgstr "应用"
 
-#: lenovo_control/gui/widgets.py:52
+#: laptux/gui/widgets.py:52
 msgid "Could not change this setting."
 msgstr "无法更改此设置。"
 
-#: lenovo_control/gui/widgets.py:54
+#: laptux/gui/widgets.py:54
 msgid "Saved. Restart the computer to apply it."
 msgstr "已保存。重启电脑以应用。"
 
-#: lenovo_control/gui/window.py:50 lenovo_control/gui/window.py:46
+#: laptux/gui/window.py:50 laptux/gui/window.py:46
 msgid "Refresh"
 msgstr "刷新"
 
-#: lenovo_control/gui/window.py:51
-msgid "About Lenovo Control"
-msgstr "关于 Lenovo Control"
+#: laptux/gui/window.py:51
+msgid "About Laptux"
+msgstr "关于 Laptux"
 
-#: lenovo_control/gui/window.py:53
+#: laptux/gui/window.py:53
 msgid "Main menu"
 msgstr "主菜单"
 
-#: lenovo_control/gui/window.py:57
+#: laptux/gui/window.py:57
 msgid "Demo mode: a simulated laptop. Nothing on this computer is changed."
 msgstr "演示模式：模拟的笔记本。不会更改这台电脑上的任何内容。"
 
-#: lenovo_control/gui/window.py:61
+#: laptux/gui/window.py:61
 msgid "Loading…"
 msgstr "正在加载…"
 
-#: lenovo_control/privileged.py:58
+#: laptux/privileged.py:58
 msgid "Authorization was cancelled."
 msgstr "授权已取消。"
 
-#: lenovo_control/privileged.py:60
+#: laptux/privileged.py:60
 msgid "Not authorized to change hardware settings."
 msgstr "无权更改硬件设置。"
 
-#: lenovo_control/privileged.py:63
+#: laptux/privileged.py:63
 msgid "The helper failed with exit code {code}."
 msgstr "辅助程序失败，退出代码 {code}。"
 
-#: lenovo_control/privileged.py:74
+#: laptux/privileged.py:74
 msgid "The helper is not installed: {path}"
 msgstr "辅助程序未安装：{path}"
 
-#: lenovo_control/summary.py:14
+#: laptux/summary.py:14
 msgid "{minutes} min"
 msgstr "{minutes} 分钟"
 
-#: lenovo_control/summary.py:15
+#: laptux/summary.py:15
 msgid "{hours} h {minutes} min"
 msgstr "{hours} 小时 {minutes} 分钟"
 
-#: lenovo_control/summary.py:21
+#: laptux/summary.py:21
 msgid "No battery"
 msgstr "无电池"
 
-#: lenovo_control/summary.py:21
+#: laptux/summary.py:21
 msgid "Running from the adapter."
 msgstr "正在使用适配器供电。"
 
-#: lenovo_control/summary.py:26
+#: laptux/summary.py:26
 msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
 msgstr "养护模式正将电池保持在上限。笔记本直接由适配器供电，电池正在休息。"
 
-#: lenovo_control/summary.py:28 lenovo_control/summary.py:25
+#: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "已接通电源，未充电"
 
-#: lenovo_control/summary.py:29
+#: laptux/summary.py:29
 msgid "The battery reached its charge limit. The laptop is running directly from the adapter."
 msgstr "电池已达到充电上限。笔记本直接由适配器供电。"
 
-#: lenovo_control/summary.py:34
+#: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "约 {time} 后充满。"
 
-#: lenovo_control/summary.py:36
+#: laptux/summary.py:36
 msgid "Rapid Charge is on."
 msgstr "快速充电已开启。"
 
-#: lenovo_control/summary.py:38
+#: laptux/summary.py:38
 msgid "Charging will stop at the conservation limit."
 msgstr "充电将在养护上限处停止。"
 
-#: lenovo_control/summary.py:41
+#: laptux/summary.py:41
 msgid "Fully charged"
 msgstr "已充满"
 
-#: lenovo_control/summary.py:41
+#: laptux/summary.py:41
 msgid "Running directly from the adapter."
 msgstr "正在直接使用适配器供电。"
 
-#: lenovo_control/summary.py:44
+#: laptux/summary.py:44
 msgid "On battery"
 msgstr "使用电池"
 
-#: lenovo_control/summary.py:44
+#: laptux/summary.py:44
 msgid "About {time} remaining."
 msgstr "约剩 {time}。"
 
-#: lenovo_control/summary.py:49 lenovo_control/summary.py:39 lenovo_control/gui/pages.py:265
+#: laptux/summary.py:49 laptux/summary.py:39 laptux/gui/pages.py:265
 msgid "Charging"
 msgstr "正在充电"
 
-#: lenovo_control/summary.py:49
+#: laptux/summary.py:49
 msgid "Discharging"
 msgstr "正在放电"
 
-#: lenovo_control/summary.py:49
+#: laptux/summary.py:49
 msgid "Not charging"
 msgstr "未充电"
 
-#: lenovo_control/summary.py:49
+#: laptux/summary.py:49
 msgid "Full"
 msgstr "已充满"
 
-#: lenovo_control/summary.py:49 lenovo_control/summary.py:55 lenovo_control/features/base.py:116
+#: laptux/summary.py:49 laptux/summary.py:55 laptux/features/base.py:116
 msgid "Unknown"
 msgstr "未知"
 
-#: lenovo_control/summary.py:52
+#: laptux/summary.py:52
 msgid "Good"
 msgstr "良好"
 
-#: lenovo_control/summary.py:53
+#: laptux/summary.py:53
 msgid "Fair"
 msgstr "一般"
 
-#: lenovo_control/summary.py:54
+#: laptux/summary.py:54
 msgid "Worn"
 msgstr "已老化"
 
-#: lenovo_control/sysfs.py:117
+#: laptux/sysfs.py:117
 msgid "Permission denied. Administrator rights are required."
 msgstr "权限被拒绝。需要管理员权限。"
 
-#: lenovo_control/sysfs.py:122
+#: laptux/sysfs.py:122
 msgid "This setting is no longer available (driver unloaded?)."
 msgstr "此设置已不可用（驱动被卸载？）。"
 
-#: lenovo_control/sysfs.py:85
+#: laptux/sysfs.py:85
 msgid "The firmware rejected this value. It may not be supported on this model."
 msgstr "固件拒绝了此值。此型号可能不支持。"
 
-msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what yours accepts."
-msgstr "只有您的硬件和内核支持的设置才可用，部分机型还接受额外的值（例如 Legion 的电源模式）。运行“lenovoctl list”可查看您的电脑具体接受哪些值。"
+msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
+msgstr "只有您的硬件和内核支持的设置才可用，部分机型还接受额外的值（例如 Legion 的电源模式）。运行“laptux list”可查看您的电脑具体接受哪些值。"
 
 msgid "holds the battery at about 60–80% while plugged in"
 msgstr "插电时将电池保持在约 60–80%"

@@ -1,5 +1,5 @@
 name: Hardware report
-description: Tell us how Lenovo Control works on your laptop (working or not). Very valuable!
+description: Tell us how Laptux works on your laptop (working or not). Very valuable!
 title: "[Hardware] "
 labels: ["hardware-report"]
 body:
@@ -44,7 +44,7 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: Output of `lenovoctl doctor --report`
+      label: Output of `laptux doctor --report`
       render: text
     validations:
       required: true

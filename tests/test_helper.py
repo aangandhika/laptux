@@ -1,11 +1,11 @@
 import json
 import unittest
 
-from lenovo_control import helper, state
-from lenovo_control.privileged import EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED, explain_exit
+from laptux import helper, state
+from laptux.privileged import EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED, explain_exit
 from tests.helpers import FakeMachineTest
 
-STATE = "/var/lib/lenovo-control/state.json"
+STATE = "/var/lib/laptux/state.json"
 
 
 class HelperTest(FakeMachineTest):
@@ -66,7 +66,7 @@ class HelperTest(FakeMachineTest):
 
     def test_explain_exit(self):
         self.assertIn("cancelled", explain_exit(126, ""))
-        self.assertEqual(explain_exit(5, "lenovo-control-helper: boom\n"), "boom")
+        self.assertEqual(explain_exit(5, "laptux-helper: boom\n"), "boom")
 
 
 if __name__ == "__main__":

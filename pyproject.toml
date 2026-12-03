@@ -1,4 +1,4 @@
-# Lenovo Control is installed with `make install` / install.sh / distribution
+# Laptux is installed with `make install` / install.sh / distribution
 # packages (it needs system files: polkit, systemd, desktop entry). This file
 # only configures development tools.
 
@@ -15,13 +15,13 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["lenovo_control"]
+known-first-party = ["laptux"]
 
 # `make typecheck`. For now this covers all non-GUI code; once the new layout
 # exists it covers core, backends, vendors, helper and cli (SPEC.md §6). The
 # GTK UI is excluded because the PyGObject stubs are limited.
 [tool.mypy]
 python_version = "3.11"
-files = ["lenovo_control"]
-exclude = ["^lenovo_control/gui/"]
+files = ["laptux"]
+exclude = ["^laptux/gui/"]
 warn_unused_configs = true

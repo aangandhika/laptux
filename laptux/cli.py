@@ -1,4 +1,4 @@
-"""`lenovoctl`: command-line interface."""
+"""`laptux`: command-line interface."""
 
 from __future__ import annotations
 
@@ -35,8 +35,8 @@ SHORTCUTS = {
     "gpu": ("gpu.mode", None),
 }
 
-# What `lenovoctl --help` shows for each shortcut: (command, values, title, note).
-# Values are the common ones; some models accept more (`lenovoctl list` shows them).
+# What `laptux --help` shows for each shortcut: (command, values, title, note).
+# Values are the common ones; some models accept more (`laptux list` shows them).
 SHORTCUT_HELP = [
     ("conservation", "on|off", N_("Conservation mode"), N_("holds the battery at about 60–80% while plugged in")),
     ("rapid", "on|off", N_("Rapid Charge"), N_("faster charging; turns Conservation mode off")),
@@ -51,19 +51,19 @@ SHORTCUT_HELP = [
     ("fan", "silent|standard|dust|cooling", N_("Fan mode"), N_("older IdeaPad models")),
     ("gpu", "hybrid|nvidia|integrated", N_("GPU mode"), N_("applies after a restart")),
 ]
-# Settings without a shortcut, changed with `lenovoctl set ID VALUE`.
+# Settings without a shortcut, changed with `laptux set ID VALUE`.
 OTHER_SETTINGS_HELP = [
     ("battery.charge_behaviour", "auto|inhibit-charge|force-discharge", N_("Charge behaviour")),
 ]
 EXAMPLES = [
-    "lenovoctl conservation on",
-    "lenovoctl rapid off",
-    "lenovoctl profile performance",
-    "lenovoctl threshold 75-80",
-    "lenovoctl kbd high",
-    "lenovoctl set battery.charge_behaviour inhibit-charge",
-    "lenovoctl status --json",
-    "lenovoctl --demo status",
+    "laptux conservation on",
+    "laptux rapid off",
+    "laptux profile performance",
+    "laptux threshold 75-80",
+    "laptux kbd high",
+    "laptux set battery.charge_behaviour inhibit-charge",
+    "laptux status --json",
+    "laptux --demo status",
 ]
 
 CATEGORY_TITLES = {
@@ -156,7 +156,7 @@ def cmd_status(args, style: Style) -> int:
     print()
 
     if not detected:
-        print(style.yellow(_("No supported hardware controls were found. Run `lenovoctl doctor` for details.")))
+        print(style.yellow(_("No supported hardware controls were found. Run `laptux doctor` for details.")))
         return 1
     current = None
     width = max(len(_(f.title)) for f in detected) + 2
@@ -355,7 +355,7 @@ def _shortcut_line(title, note) -> str:
 
 
 def help_text() -> str:
-    """The command reference shown by `lenovoctl --help` (before the options)."""
+    """The command reference shown by `laptux --help` (before the options)."""
     commands = [
         ("status [--json]", _("overview of the battery and all settings")),
         ("battery [--json]", _("detailed battery health")),
@@ -367,7 +367,7 @@ def help_text() -> str:
     ]
     settings = [(f"{name} {values}", _shortcut_line(title, note)) for name, values, title, note in SHORTCUT_HELP]
     others = [(f"set {fid} VALUE", f"{_(title)}: {values}") for fid, values, title in OTHER_SETTINGS_HELP]
-    parts = [_("Control Lenovo laptop hardware features on Linux."), "",
+    parts = [_("Control laptop hardware features on Linux."), "",
              _("commands") + ":", *_rows(commands), "",
              _("settings") + ":", *_rows(settings),
              "  " + _("Without a value, prints the current setting."), "",
@@ -378,19 +378,19 @@ def help_text() -> str:
 def epilog_text() -> str:
     lines = [_("examples") + ":"] + ["  " + example for example in EXAMPLES] + [""]
     note = _("Only the settings that your hardware and kernel support are available, and some models accept "
-             "extra values (for example the Legion power modes). Run “lenovoctl list” to see exactly what "
+             "extra values (for example the Legion power modes). Run “laptux list” to see exactly what "
              "yours accepts.")
     # Keep the command in one piece when wrapping (textwrap does not split at a no-break space).
-    lines.append(textwrap.fill(note.replace("lenovoctl list", "lenovoctl\u00a0list"), width=88)
-                 .replace("lenovoctl\u00a0list", "lenovoctl list"))
+    lines.append(textwrap.fill(note.replace("laptux list", "laptux\u00a0list"), width=88)
+                 .replace("laptux\u00a0list", "laptux list"))
     return "\n".join(lines)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="lenovoctl", usage="%(prog)s [OPTIONS] [COMMAND [VALUE]]", description=help_text(),
+        prog="laptux", usage="%(prog)s [OPTIONS] [COMMAND [VALUE]]", description=help_text(),
         epilog=epilog_text(), formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--version", action="version", version=f"lenovoctl {__version__}")
+    parser.add_argument("--version", action="version", version=f"laptux {__version__}")
     parser.add_argument("--demo", action="store_true", help=_("use a simulated laptop instead of the real hardware"))
     parser.add_argument("--demo-profile", metavar="NAME",
                         help=_("simulated laptop to use: {names}").format(names=", ".join(demo.PROFILES)))
@@ -404,7 +404,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     def add(name, summary, usage_args=""):
         return sub.add_parser(name, description=summary, formatter_class=argparse.RawDescriptionHelpFormatter,
-                              usage=f"lenovoctl {name} {usage_args}".rstrip())
+                              usage=f"laptux {name} {usage_args}".rstrip())
 
     p = add("status", _("overview of the battery and all settings"), "[--json]")
     p.add_argument("--json", action="store_true")
@@ -453,7 +453,7 @@ def main(argv: list[str] | None = None) -> int:
         if command in SHORTCUTS:
             return cmd_shortcut(args, style)
         return handlers[command](args, style)
-    except BrokenPipeError:  # e.g. `lenovoctl status | head`
+    except BrokenPipeError:  # e.g. `laptux status | head`
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         return 0
 

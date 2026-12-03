@@ -4,9 +4,9 @@ It only accepts a tiny, validated command set. It never takes file paths from
 the caller: it resolves the feature by id, checks the value against what the
 hardware advertises and lets the feature write its own fixed sysfs file.
 
-    lenovo-control-helper set <feature-id> <value>
-    lenovo-control-helper restore [--wait SECONDS]
-    lenovo-control-helper set-restore on|off
+    laptux-helper set <feature-id> <value>
+    laptux-helper restore [--wait SECONDS]
+    laptux-helper set-restore on|off
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ _VALUE_RE = re.compile(r"^[A-Za-z0-9_.:,+-]{1,64}$")
 
 
 def _log(message: str) -> None:
-    print(f"lenovo-control-helper: {message}", file=sys.stderr)
+    print(f"laptux-helper: {message}", file=sys.stderr)
 
 
 def _usage() -> int:

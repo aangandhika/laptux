@@ -24,7 +24,7 @@ Fixes #
 
 - [ ] `make check` (unit tests + translations: Indonesian complete, others reported)
 - [ ] `make lint` and `make typecheck`
-- [ ] GUI checked with `./bin/lenovo-control --demo` (and `--lang ar` for layout changes)
+- [ ] GUI checked with `./bin/laptux-gui --demo` (and `--lang ar` for layout changes)
 - [ ] Tested on real hardware: <!-- model, distro, kernel version -->
 
 ## Screenshots
