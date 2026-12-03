@@ -1,0 +1,66 @@
+# Handoff
+
+Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
+
+## 2026-12-03: Phase 0 (preparation and audit) finished, waiting for approval
+
+**Branch:** `chore/agent-kit`. It holds the agent kit plus Phase 0. The next phase starts only after the maintainer approves (SPEC §23).
+
+**Done**
+
+- Agent kit added: `SPEC.md`, `CLAUDE.md`, `.mcp.json`, `.claude/skills/`, `tools/wsl.ps1`.
+- Environment checked (results in `docs/AUDIT.md` §2). The repo is registered in Orca.
+- `.gitattributes` completed. The renormalize step changed nothing else.
+- Tooling:
+  - `Makefile`: `VENV`, `BUILD_DIR`, new targets `venv`, `typecheck` and `demo`; `deb` builds in `~/.cache/laptux-build/`.
+  - `requirements-dev.txt` (ruff 0.17.6, mypy 2.4.1) and `[tool.mypy]` in `pyproject.toml`.
+- `tools/wsl.ps1` bug fixed: Linux flags such as `-c`, `-e`, `-o`, `-p` and `-v` are now passed through.
+- `docs/AUDIT.md` written: identities, feature mapping, helper gaps, versions, tests, CI, name check, MSI laptop, risks.
+
+**Baseline** (from Windows through the wrapper)
+
+| Check | Result |
+|---|---|
+| `make test` | 44 OK |
+| `make check` | OK |
+| Ruff | OK |
+| `make typecheck` | 8 known errors in application code, left for Phase 1 |
+| `make deb` | OK |
+| ShellCheck and the GUI smoke test | not runnable until the apt packages below are installed |
+
+**Waiting on the maintainer**
+
+1. Install the system packages in WSL. In an Ubuntu terminal (`wsl -d Ubuntu-26.04`):
+
+   ```bash
+   sudo apt-get update
+   sudo apt-get install -y --no-install-recommends python3-venv gir1.2-gtk-4.0 gir1.2-adw-1 gettext shellcheck xvfb desktop-file-utils
+   ```
+
+   Then, from Windows:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 make venv
+   powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 make lint
+   powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 xvfb-run -a dbus-run-session -- python3 tests/gui_smoke.py
+   ```
+
+   `make demo` should then open the GUI through WSLg.
+2. Answer the Phase 0 questions in the PR (Python 3.11, the mypy fixes, the translation gate, the MSI/DKMS expectation).
+3. Review and merge the PR. Agents never merge.
+
+**Next: Phase 1** (`refactor/f1-rename`, branched from `main` after the merge)
+
+1. Fix the 8 mypy errors (only if approved), so that `make typecheck` passes.
+2. Apply the rename table in `docs/AUDIT.md` §4.1 in one PR. Keep the coupled items in §14 risk 6 together. Bump the version to 0.2.0.
+3. Raise the minimum Python to 3.11 and update CI (CRLF and `100755` checks, mypy), if approved.
+4. `make test lint typecheck check` must pass. The `grep` check in SPEC §7 must be clean.
+5. Checkpoint: ask for an explicit "yes" before `gh repo rename laptux`.
+
+**Verify the current state**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 make test check
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 make typecheck   # expect the 8 known errors
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 make deb
+```
