@@ -909,10 +909,6 @@ msgstr "Bilinen sürücülerin hiçbiri"
 msgid "Firmware updates"
 msgstr "Donanım yazılımı güncellemeleri"
 
-#: laptux/gui/pages.py:494
-msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
-msgstr "fwupd ve LVFS üzerinden denetlenir. Modeliniz orada yoksa BIOS güncellemelerini Lenovo destek sitesinden alın."
-
 #: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "Şimdi denetle"

@@ -909,10 +909,6 @@ msgstr "没有已知驱动"
 msgid "Firmware updates"
 msgstr "固件更新"
 
-#: laptux/gui/pages.py:494
-msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
-msgstr "通过 fwupd 和 LVFS 检查。如果你的型号不在其中，请从联想支持网站获取 BIOS 更新。"
-
 #: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "立即检查"

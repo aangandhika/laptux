@@ -909,10 +909,6 @@ msgstr "Tidak ada driver yang dikenal"
 msgid "Firmware updates"
 msgstr "Pembaruan firmware"
 
-#: laptux/gui/pages.py:494
-msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
-msgstr "Diperiksa lewat fwupd dan LVFS. Kalau modelmu tidak ada di sana, ambil pembaruan BIOS dari situs dukungan Lenovo."
-
 #: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "Periksa sekarang"
@@ -1337,3 +1333,27 @@ msgstr "Tersimpan di {path}"
 
 msgid "Check what it contains before you attach it to an issue: tar -tzvf {path}"
 msgstr "Periksa isinya sebelum kamu lampirkan ke issue: tar -tzvf {path}"
+
+msgid "Backends"
+msgstr "Backend"
+
+msgid "Each setting uses the first backend that works: the laptop maker's plugin first, then standard Linux interfaces."
+msgstr "Setiap pengaturan memakai backend pertama yang berfungsi: plugin dari produsen laptop dulu, lalu antarmuka standar Linux."
+
+msgid "Not available on this laptop"
+msgstr "Tidak tersedia di laptop ini"
+
+msgid "Used"
+msgstr "Dipakai"
+
+msgid "Available, not used"
+msgstr "Tersedia, tidak dipakai"
+
+msgid "Not available"
+msgstr "Tidak tersedia"
+
+msgid "tier"
+msgstr "tingkat"
+
+msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from your laptop maker's support website."
+msgstr "Dicek lewat fwupd dan LVFS. Kalau modelmu tidak terdaftar di sana, ambil pembaruan BIOS dari situs dukungan produsen laptopmu."

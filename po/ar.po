@@ -909,10 +909,6 @@ msgstr "لا يوجد أي تعريف معروف"
 msgid "Firmware updates"
 msgstr "تحديثات البرامج الثابتة"
 
-#: laptux/gui/pages.py:494
-msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
-msgstr "يتم الفحص عبر fwupd وLVFS. إن لم يكن طرازك مدرجًا هناك، فاحصل على تحديثات BIOS من موقع دعم Lenovo."
-
 #: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "افحص الآن"

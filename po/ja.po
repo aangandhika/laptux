@@ -909,10 +909,6 @@ msgstr "既知のドライバーはありません"
 msgid "Firmware updates"
 msgstr "ファームウェアの更新"
 
-#: laptux/gui/pages.py:494
-msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
-msgstr "fwupd と LVFS で確認します。お使いのモデルが見つからない場合は、Lenovo のサポートサイトから BIOS の更新を入手してください。"
-
 #: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "今すぐ確認"

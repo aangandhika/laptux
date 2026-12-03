@@ -909,10 +909,6 @@ msgstr "کوئی معلوم ڈرائیور نہیں"
 msgid "Firmware updates"
 msgstr "فرم ویئر اپ ڈیٹس"
 
-#: laptux/gui/pages.py:494
-msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from Lenovo's support website."
-msgstr "fwupd اور LVFS کے ذریعے جانچا جاتا ہے۔ اگر آپ کا ماڈل وہاں نہیں ہے تو BIOS اپ ڈیٹس Lenovo کی سپورٹ ویب سائٹ سے لیں۔"
-
 #: laptux/gui/pages.py:496 laptux/gui/pages.py:527
 msgid "Check now"
 msgstr "ابھی جانچیں"
