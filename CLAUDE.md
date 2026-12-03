@@ -39,6 +39,7 @@ On Windows prefix each with `powershell -NoProfile -ExecutionPolicy Bypass -File
 - `make deb`: builds in `~/.cache/laptux-build/` (`BUILD_DIR=...`), copies the package to `dist/`.
 - `make demo`: GUI on a simulated laptop (WSLg on Windows). Pick one with `DEMO_ARGS="--demo-profile legion-5"`.
 - GUI smoke test (needs GTK 4, libadwaita, Xvfb): `xvfb-run -a dbus-run-session -- python3 tests/gui_smoke.py`.
+- `make screenshots`: retake `docs/screenshots/` from demo mode (Xvfb, the fonts Adwaita Sans and Noto, Pillow from the venv).
 
 ## Rules
 - Feature IDs are vendor-neutral (`area.name`). Vendor-specific wording goes in label overrides.

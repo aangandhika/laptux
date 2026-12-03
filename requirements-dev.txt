@@ -3,3 +3,5 @@
 # distribution, which is why the virtualenv uses --system-site-packages).
 ruff==0.17.6
 mypy==2.4.1
+# Only for tools/screenshots.py (make screenshots).
+pillow==13.0.0

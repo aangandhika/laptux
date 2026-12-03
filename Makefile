@@ -11,6 +11,7 @@
 #   make typecheck             mypy on the non-GUI code
 #   make deb                   build the .deb in $(BUILD_DIR), copy it to dist/
 #   make demo                  GUI on a simulated laptop (DEMO_ARGS="--demo-profile legion-5")
+#   make screenshots           retake docs/screenshots/ from demo mode (needs Xvfb and the fonts)
 #
 # Development tools come from the virtualenv $(VENV) when it exists, otherwise
 # from PATH. On Windows run every target inside WSL2 through tools/wsl.ps1.
@@ -40,7 +41,7 @@ PY_FILES = $(shell find laptux -name '*.py' -not -path '*/__pycache__/*')
 LANGS    = $(basename $(notdir $(wildcard po/*.po)))
 MSGFMT  := $(shell command -v msgfmt 2>/dev/null)
 
-.PHONY: all build install install-passwordless uninstall venv test check check-release lint typecheck pot deb demo clean
+.PHONY: all build install install-passwordless uninstall venv test check check-release lint typecheck pot deb demo screenshots clean
 
 all: build
 
@@ -136,6 +137,9 @@ deb:
 
 demo:
 	$(PYTHON) bin/laptux-gui --demo $(DEMO_ARGS)
+
+screenshots:
+	xvfb-run -a -s "-screen 0 1920x1200x24" dbus-run-session -- $(PYTHON) tools/screenshots.py
 
 clean:
 	rm -rf build dist
