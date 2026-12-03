@@ -21,16 +21,26 @@ def format_duration(hours: float | None) -> str:
     return _("{hours} h {minutes} min").format(hours=minutes // 60, minutes=minutes % 60)
 
 
-def battery_state(bat: BatteryInfo | None, ac: bool | None, charge_mode: str | None) -> tuple[str, str]:
-    """(headline, explanation) for the current battery state."""
+def battery_state(bat: BatteryInfo | None, ac: bool | None, charge_mode: str | None,
+                  mode_label: str | None = None) -> tuple[str, str]:
+    """(headline, explanation) for the current battery state.
+
+    `mode_label` is what this laptop calls the charging mode (a vendor label such as "Conservation mode",
+    or the generic one); see `registry.choice_label`.
+    """
+    if mode_label is None and charge_mode:
+        from ..backends.generic.battery import charge_mode_choice
+
+        mode_label = charge_mode_choice(charge_mode).label
+    mode = _(mode_label) if mode_label else ""
     if bat is None:
         return _("No battery"), _("Running from the adapter.")
     status = bat.status
     if status == "Not charging" or (status == "Unknown" and ac):
         if charge_mode == "conservation":
             return (_("Plugged in, not charging"),
-                    _("Conservation mode is holding the battery at its limit. "
-                      "The laptop is running directly from the adapter and the battery is resting."))
+                    _("{mode} is holding the battery at its limit. "
+                      "The laptop is running directly from the adapter and the battery is resting.").format(mode=mode))
         return (_("Plugged in, not charging"),
                 _("The battery reached its charge limit. The laptop is running directly from the adapter."))
     if status == "Charging":
@@ -39,9 +49,9 @@ def battery_state(bat: BatteryInfo | None, ac: bool | None, charge_mode: str | N
         if remaining:
             detail.append(_("About {time} until full.").format(time=remaining))
         if charge_mode == "rapid":
-            detail.append(_("Rapid Charge is on."))
+            detail.append(_("{mode} is on.").format(mode=mode))
         elif charge_mode == "conservation":
-            detail.append(_("Charging will stop at the conservation limit."))
+            detail.append(_("Charging will stop at the limit of {mode}.").format(mode=mode))
         return _("Charging"), " ".join(detail)
     if status == "Full":
         return _("Fully charged"), _("Running directly from the adapter.")

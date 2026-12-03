@@ -749,10 +749,6 @@ msgstr "Non disponible sur cet appareil."
 msgid "Quick settings"
 msgstr "Réglages rapides"
 
-#: laptux/gui/pages.py:178
-msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
-msgstr "Maintient la batterie vers 60–80 % tant que l'ordinateur est branché. Recommandé si le chargeur reste branché toute la journée."
-
 #: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "Charge plus vite quand vous êtes pressé."
@@ -796,10 +792,6 @@ msgstr "Démarrage"
 #: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "Réappliquer les réglages de batterie après un redémarrage"
-
-#: laptux/gui/pages.py:293
-msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
-msgstr "La plupart des micrologiciels Lenovo s'en souviennent déjà ; c'est une simple sécurité."
 
 #: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
@@ -1165,10 +1157,6 @@ msgstr "Pas de batterie"
 msgid "Running from the adapter."
 msgstr "Fonctionne sur l'adaptateur."
 
-#: laptux/summary.py:26
-msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
-msgstr "Le mode conservation maintient la batterie à sa limite. L'ordinateur fonctionne directement sur l'adaptateur et la batterie se repose."
-
 #: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "Branché, pas en charge"
@@ -1180,14 +1168,6 @@ msgstr "La batterie a atteint sa limite de charge. L'ordinateur fonctionne direc
 #: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "Environ {time} avant charge complète."
-
-#: laptux/summary.py:36
-msgid "Rapid Charge is on."
-msgstr "La charge rapide est activée."
-
-#: laptux/summary.py:38
-msgid "Charging will stop at the conservation limit."
-msgstr "La charge s'arrêtera à la limite de conservation."
 
 #: laptux/summary.py:41
 msgid "Fully charged"
@@ -1252,26 +1232,17 @@ msgstr "Le micrologiciel a refusé cette valeur. Elle n'est peut-être pas prise
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
 msgstr "Seuls les réglages pris en charge par votre matériel et votre noyau sont disponibles, et certains modèles acceptent des valeurs supplémentaires (par exemple les modes d'alimentation des Legion). Lancez « laptux list » pour voir exactement ce que le vôtre accepte."
 
-msgid "holds the battery at about 60–80% while plugged in"
-msgstr "maintient la batterie vers 60–80 % sur secteur"
-
 msgid "faster charging; turns Conservation mode off"
 msgstr "charge plus rapide ; désactive le mode conservation"
 
 msgid "for example 80 or 75-80"
 msgstr "par exemple 80 ou 75-80"
 
-msgid "same as Fn+Q (alias: mode)"
-msgstr "identique à Fn+Q (alias : mode)"
-
 msgid "auto = off while a mouse is connected"
 msgstr "auto = désactivé quand une souris est branchée"
 
 msgid "on = muted"
 msgstr "on = micro coupé"
-
-msgid "older IdeaPad models"
-msgstr "anciens modèles IdeaPad"
 
 msgid "applies after a restart"
 msgstr "s'applique après un redémarrage"

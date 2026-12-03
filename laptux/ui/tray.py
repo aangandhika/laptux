@@ -225,7 +225,9 @@ class Tray:
         status_text = APP_NAME
         if controller is not None and controller.batteries:
             bat = controller.batteries[0]
-            headline, _detail = battery_state(bat, controller.ac, controller.values.get("battery.charge_mode"))
+            mode = controller.values.get("battery.charge_mode")
+            labels = {c.value: c.label for c in controller.choices.get("battery.charge_mode", [])}
+            headline, _detail = battery_state(bat, controller.ac, mode, labels.get(mode))
             status_text = f"{_('Battery')} {bat.capacity}% · {headline}" if bat.capacity is not None else headline
         items.append(MenuItem(ID_STATUS, status_text, enabled=False))
         items.append(MenuItem(-1, kind="separator"))
@@ -233,15 +235,15 @@ class Tray:
 
         if controller is not None:
             charge = controller.features.get("battery.charge_mode")
-            values = [c.value for c in controller.choices.get("battery.charge_mode", [])]
+            names = {c.value: _(c.label) for c in controller.choices.get("battery.charge_mode", [])}
             current = controller.values.get("battery.charge_mode")
             toggles = []
-            if charge is not None and "conservation" in values:
-                toggles.append(MenuItem(ID_CONSERVATION, _("Conservation mode"), toggle="checkmark",
+            if charge is not None and "conservation" in names:
+                toggles.append(MenuItem(ID_CONSERVATION, names["conservation"], toggle="checkmark",
                                         state=int(current == "conservation"),
                                         action=lambda: self._toggle_charge("conservation")))
-            if charge is not None and "rapid" in values:
-                toggles.append(MenuItem(ID_RAPID, _("Rapid Charge"), toggle="checkmark",
+            if charge is not None and "rapid" in names:
+                toggles.append(MenuItem(ID_RAPID, names["rapid"], toggle="checkmark",
                                         state=int(current == "rapid"),
                                         action=lambda: self._toggle_charge("rapid")))
             profile = controller.features.get("power.profile")

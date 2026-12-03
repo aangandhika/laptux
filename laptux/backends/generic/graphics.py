@@ -1,6 +1,6 @@
 """GPU working mode on hybrid laptops (like Vantage's "Hybrid mode").
 
-Laptops without a MUX switch (e.g. IdeaPad Gaming 3) cannot change the wiring
+Laptops without a MUX switch cannot change the wiring
 of the internal display, but the NVIDIA driver can still be kept off entirely
 or used on demand. Two common tools are supported:
 

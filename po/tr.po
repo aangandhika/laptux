@@ -749,10 +749,6 @@ msgstr "Bu cihazda kullanılamaz."
 msgid "Quick settings"
 msgstr "Hızlı ayarlar"
 
-#: laptux/gui/pages.py:178
-msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
-msgstr "Prize takılıyken pili yaklaşık %60–80'de tutar. Şarj aleti bütün gün takılıysa önerilir."
-
 #: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "Aceleniz olduğunda daha hızlı şarj eder."
@@ -796,10 +792,6 @@ msgstr "Başlangıç"
 #: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "Yeniden başlatmadan sonra pil ayarlarını tekrar uygula"
-
-#: laptux/gui/pages.py:293
-msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
-msgstr "Çoğu Lenovo donanım yazılımı bunları zaten hatırlar; bu yalnızca bir güvencedir."
 
 #: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
@@ -1165,10 +1157,6 @@ msgstr "Pil yok"
 msgid "Running from the adapter."
 msgstr "Adaptörden çalışıyor."
 
-#: laptux/summary.py:26
-msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
-msgstr "Koruma modu pili sınırında tutuyor. Dizüstü doğrudan adaptörden çalışıyor ve pil dinleniyor."
-
 #: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "Prize takılı, şarj olmuyor"
@@ -1180,14 +1168,6 @@ msgstr "Pil şarj sınırına ulaştı. Dizüstü doğrudan adaptörden çalış
 #: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "Dolmasına yaklaşık {time}."
-
-#: laptux/summary.py:36
-msgid "Rapid Charge is on."
-msgstr "Hızlı Şarj açık."
-
-#: laptux/summary.py:38
-msgid "Charging will stop at the conservation limit."
-msgstr "Şarj, koruma sınırında duracak."
 
 #: laptux/summary.py:41
 msgid "Fully charged"
@@ -1252,26 +1232,17 @@ msgstr "Donanım yazılımı bu değeri reddetti. Bu model desteklemiyor olabili
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
 msgstr "Yalnızca donanımınızın ve çekirdeğinizin desteklediği ayarlar kullanılabilir; bazı modeller ek değerler de kabul eder (örneğin Legion güç modları). Sizinkinin tam olarak neyi kabul ettiğini görmek için “laptux list” komutunu çalıştırın."
 
-msgid "holds the battery at about 60–80% while plugged in"
-msgstr "prize takılıyken pili yaklaşık %60–80'de tutar"
-
 msgid "faster charging; turns Conservation mode off"
 msgstr "daha hızlı şarj; Koruma modunu kapatır"
 
 msgid "for example 80 or 75-80"
 msgstr "örneğin 80 veya 75-80"
 
-msgid "same as Fn+Q (alias: mode)"
-msgstr "Fn+Q ile aynı (diğer adı: mode)"
-
 msgid "auto = off while a mouse is connected"
 msgstr "auto = fare bağlıyken kapalı"
 
 msgid "on = muted"
 msgstr "on = sessiz"
-
-msgid "older IdeaPad models"
-msgstr "eski IdeaPad modelleri"
 
 msgid "applies after a restart"
 msgstr "yeniden başlatınca uygulanır"

@@ -749,10 +749,6 @@ msgstr "此设备不支持。"
 msgid "Quick settings"
 msgstr "快速设置"
 
-#: laptux/gui/pages.py:178
-msgid "Keep the battery at about 60–80% while plugged in. Recommended if the charger is connected all day."
-msgstr "接通电源时将电池保持在约 60–80%。如果充电器整天插着，推荐开启。"
-
 #: laptux/gui/pages.py:185
 msgid "Charge faster when you are in a hurry."
 msgstr "赶时间时更快地充电。"
@@ -796,10 +792,6 @@ msgstr "启动"
 #: laptux/gui/pages.py:292
 msgid "Re-apply battery settings after restart"
 msgstr "重启后重新应用电池设置"
-
-#: laptux/gui/pages.py:293
-msgid "Most Lenovo firmware remembers them anyway; this is a safety net."
-msgstr "大多数联想固件本身会记住这些设置；这只是额外保障。"
 
 #: laptux/gui/pages.py:328 laptux/gui/pages.py:334
 msgid "Not reported"
@@ -1165,10 +1157,6 @@ msgstr "无电池"
 msgid "Running from the adapter."
 msgstr "正在使用适配器供电。"
 
-#: laptux/summary.py:26
-msgid "Conservation mode is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
-msgstr "养护模式正将电池保持在上限。笔记本直接由适配器供电，电池正在休息。"
-
 #: laptux/summary.py:28 laptux/summary.py:25
 msgid "Plugged in, not charging"
 msgstr "已接通电源，未充电"
@@ -1180,14 +1168,6 @@ msgstr "电池已达到充电上限。笔记本直接由适配器供电。"
 #: laptux/summary.py:34
 msgid "About {time} until full."
 msgstr "约 {time} 后充满。"
-
-#: laptux/summary.py:36
-msgid "Rapid Charge is on."
-msgstr "快速充电已开启。"
-
-#: laptux/summary.py:38
-msgid "Charging will stop at the conservation limit."
-msgstr "充电将在养护上限处停止。"
 
 #: laptux/summary.py:41
 msgid "Fully charged"
@@ -1252,26 +1232,17 @@ msgstr "固件拒绝了此值。此型号可能不支持。"
 msgid "Only the settings that your hardware and kernel support are available, and some models accept extra values (for example the Legion power modes). Run “laptux list” to see exactly what yours accepts."
 msgstr "只有您的硬件和内核支持的设置才可用，部分机型还接受额外的值（例如 Legion 的电源模式）。运行“laptux list”可查看您的电脑具体接受哪些值。"
 
-msgid "holds the battery at about 60–80% while plugged in"
-msgstr "插电时将电池保持在约 60–80%"
-
 msgid "faster charging; turns Conservation mode off"
 msgstr "更快充电；会关闭养护模式"
 
 msgid "for example 80 or 75-80"
 msgstr "例如 80 或 75-80"
 
-msgid "same as Fn+Q (alias: mode)"
-msgstr "与 Fn+Q 相同（别名：mode）"
-
 msgid "auto = off while a mouse is connected"
 msgstr "auto = 连接鼠标时关闭"
 
 msgid "on = muted"
 msgstr "on = 静音"
-
-msgid "older IdeaPad models"
-msgstr "较旧的 IdeaPad 机型"
 
 msgid "applies after a restart"
 msgstr "重启后生效"

@@ -80,6 +80,30 @@ class RegistryOrder(FakeMachineTest):
         self.assertEqual(rows["ideapad_laptop: conservation_mode"], "not available")
 
 
+class VendorLabels(FakeMachineTest):
+    """SPEC.md §9: a vendor's wording replaces the generic labels on its own laptops only."""
+
+    profile = "ideapad-gaming-3"
+
+    def test_lenovo_wording(self):
+        labels = {c.value: c.label for c in registry.resolve("battery.charge_mode").choices()}
+        self.assertEqual(labels["conservation"], "Conservation mode")
+        self.assertEqual(labels["rapid"], "Rapid Charge")
+        self.assertIn("Fn+Q", registry.resolve("power.profile").subtitle)
+        self.assertEqual(registry.choice_label(registry.resolve("battery.charge_mode"), "rapid", ""), "Rapid Charge")
+
+
+class GenericLabels(FakeMachineTest):
+    profile = "generic-only"
+
+    def test_generic_wording(self):
+        self.write("/sys/class/power_supply/BAT0/charge_types", "Fast [Standard] Long_Life")
+        labels = {c.value: c.label for c in registry.resolve("battery.charge_mode").choices()}
+        self.assertEqual(labels["conservation"], "Long life")
+        self.assertEqual(labels["rapid"], "Fast charging")
+        self.assertNotIn("Fn+Q", registry.resolve("power.profile").subtitle)
+
+
 class FeatureIds(unittest.TestCase):
     def test_ids_are_vendor_neutral_and_unique(self):
         self.assertEqual(len(model.FEATURE_IDS), len(set(model.FEATURE_IDS)))
