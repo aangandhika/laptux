@@ -31,8 +31,14 @@ docs/roadmap/packages/<ID>.md     work packages with status and session log
 ```
 
 ## Commands
-<!-- Fill in during Phase 0 from the Makefile. Expected: make test, make lint, make typecheck, make deb, make demo.
-     On Windows prefix each with: powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 -->
+On Windows prefix each with `powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1`.
+- `make venv`: create `~/.venvs/laptux` (`--system-site-packages`) with the tools pinned in `requirements-dev.txt`. Override with `VENV=...`.
+- `make test`: unit tests (unittest, simulated sysfs, no hardware). `make check` adds the translation completeness check.
+- `make lint`: Ruff + ShellCheck.
+- `make typecheck`: mypy on the non-GUI code (config in `pyproject.toml`).
+- `make deb`: builds in `~/.cache/laptux-build/` (`BUILD_DIR=...`), copies the package to `dist/`.
+- `make demo`: GUI on a simulated laptop (WSLg on Windows). Pick one with `DEMO_ARGS="--demo-profile legion-5"`.
+- GUI smoke test (needs GTK 4, libadwaita, Xvfb): `xvfb-run -a dbus-run-session -- python3 tests/gui_smoke.py`.
 
 ## Rules
 - Feature IDs are vendor-neutral (`area.name`). Vendor-specific wording goes in label overrides.
