@@ -29,10 +29,6 @@ msgstr "يتطلب إعادة التشغيل"
 msgid "value"
 msgstr "القيمة"
 
-#: laptux/cli.py:151
-msgid "STOP or START-STOP, for example 80 or 75-80"
-msgstr "إيقاف أو بدء-إيقاف، مثل 80 أو 75-80"
-
 #: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "القيم"

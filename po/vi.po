@@ -29,10 +29,6 @@ msgstr "cần khởi động lại"
 msgid "value"
 msgstr "giá trị"
 
-#: laptux/cli.py:151
-msgid "STOP or START-STOP, for example 80 or 75-80"
-msgstr "DỪNG hoặc BẮT ĐẦU-DỪNG, ví dụ 80 hoặc 75-80"
-
 #: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "các giá trị"

@@ -29,10 +29,6 @@ msgstr "再起動が必要"
 msgid "value"
 msgstr "値"
 
-#: laptux/cli.py:151
-msgid "STOP or START-STOP, for example 80 or 75-80"
-msgstr "停止 または 開始-停止（例：80 または 75-80）"
-
 #: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "指定できる値"

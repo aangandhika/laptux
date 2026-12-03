@@ -29,10 +29,6 @@ msgstr "রিস্টার্ট প্রয়োজন"
 msgid "value"
 msgstr "মান"
 
-#: laptux/cli.py:151
-msgid "STOP or START-STOP, for example 80 or 75-80"
-msgstr "থামুন অথবা শুরু-থামুন, যেমন 80 বা 75-80"
-
 #: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "মানসমূহ"

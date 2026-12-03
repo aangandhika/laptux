@@ -14,6 +14,8 @@ from __future__ import annotations
 import errno
 import glob as _glob
 import os
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 
 from .i18n import _
 
@@ -121,6 +123,8 @@ class SysfsRoot:
         # Features look their attribute up again on every write; None means it vanished.
         if not real_path:
             raise _gone()
+        if _guard is not None:
+            _guard(self, real_path)
         text = str(value)
         if self.is_fake:
             text = self._emulate_write(real_path, text)
@@ -148,6 +152,18 @@ def initial_root(environ=None, euid: int | None = None) -> str:
 
 
 _current = SysfsRoot(initial_root())
+_guard: Callable[[SysfsRoot, str], None] | None = None
+
+
+@contextmanager
+def guarded(check: Callable[[SysfsRoot, str], None]) -> Iterator[None]:
+    """Run `check(root, path)` before every write in this block; it raises to refuse (the helper)."""
+    global _guard
+    previous, _guard = _guard, check
+    try:
+        yield
+    finally:
+        _guard = previous
 
 
 # -- the process-wide root and its shortcuts --------------------------------------------------------

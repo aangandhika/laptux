@@ -10,10 +10,15 @@ import json
 import os
 import shutil
 import subprocess
+from collections.abc import Iterator
+from contextlib import contextmanager
 
 from . import sysfs
 
 _EXTRA_PATH = ["/usr/local/sbin", "/usr/local/bin", "/usr/sbin", "/usr/bin", "/sbin", "/bin"]
+# The privileged helper only runs tools from root-owned system directories (SPEC.md §10).
+_SYSTEM_PATH = ["/usr/sbin", "/usr/bin", "/sbin", "/bin"]
+_trusted: set[str] | None = None  # None: normal mode; a set: helper mode, only these tool names
 
 
 class CommandError(Exception):
@@ -21,20 +26,38 @@ class CommandError(Exception):
 
 
 def which(name: str) -> str | None:
+    if _trusted is not None:
+        return shutil.which(name, path=os.pathsep.join(_SYSTEM_PATH)) if "/" not in name else None
     found = shutil.which(name)
     if found:
         return found
     return shutil.which(name, path=os.pathsep.join(_EXTRA_PATH))
 
 
+@contextmanager
+def trusted(tools: set[str]) -> Iterator[None]:
+    """Helper mode: run only these tools, found in system directories, with a clean environment."""
+    global _trusted
+    previous, _trusted = _trusted, set(tools)
+    try:
+        yield
+    finally:
+        _trusted = previous
+
+
 def run(argv: list[str], timeout: float = 10.0, check: bool = True) -> subprocess.CompletedProcess:
     if sysfs.is_fake():
         raise CommandError("external commands are disabled in demo mode")
+    if _trusted is not None and argv[0] not in _trusted:
+        raise CommandError(f"{argv[0]}: not allowed for this setting")
     exe = which(argv[0])
     if not exe:
         raise CommandError(f"{argv[0]}: not installed")
-    env = dict(os.environ)
-    env["LC_ALL"] = "C"  # stable, parseable output
+    if _trusted is not None:
+        env = {"PATH": os.pathsep.join(_SYSTEM_PATH), "LC_ALL": "C"}
+    else:
+        env = dict(os.environ)
+        env["LC_ALL"] = "C"  # stable, parseable output
     try:
         proc = subprocess.run(
             [exe, *argv[1:]],

@@ -1,12 +1,20 @@
-"""The privileged helper (runs as root through pkexec or the systemd service).
-
-It only accepts a tiny, validated command set. It never takes file paths from
-the caller: it resolves the feature by id, checks the value against what the
-hardware advertises and lets the feature write its own fixed sysfs file.
+"""The privileged helper (SPEC.md §10).
 
     laptux-helper set <feature-id> <value> [<feature-id> <value> ...]
     laptux-helper restore [--wait SECONDS]
     laptux-helper set-restore on|off
+
+It runs as root through pkexec, the restore service and the sleep hook. The rules:
+
+* The caller passes feature IDs and values only, never a path.
+* Values are checked by the feature (against what the hardware reports) and by the write manifests
+  of the generic backends and the installed vendor plugins (`laptux.core.manifest`).
+* Every sysfs write must match the manifest rule of its feature, and its real location must stay
+  inside /sys. Charge thresholds must keep start < stop.
+* The real / is always used: LAPTUX_SYSFS_ROOT and every other environment variable are ignored.
+  The launcher runs Python with -I and loads code only from the installed, root-owned directory.
+* External tools run only when the manifest lists them, from system directories, without a shell
+  and with a clean environment.
 """
 
 from __future__ import annotations
@@ -16,13 +24,14 @@ import re
 import sys
 import time
 
-from .core import registry, state, sysfs
-from .core.commands import CommandError
-from .core.features import FeatureError
-from .core.privileged import EXIT_FAILED, EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED, EXIT_USAGE
+from ..core import commands, manifest, registry, state, sysfs
+from ..core.commands import CommandError
+from ..core.features import Feature, FeatureError
+from ..core.privileged import EXIT_FAILED, EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED, EXIT_USAGE
 
 _ID_RE = re.compile(r"^[a-z_]+\.[a-z_]+$")
 _VALUE_RE = re.compile(r"^[A-Za-z0-9_.:,+-]{1,64}$")
+_WRITE_ERRORS = (sysfs.SysfsError, CommandError, FeatureError, OSError)
 
 
 def _log(message: str) -> None:
@@ -34,8 +43,14 @@ def _usage() -> int:
     return EXIT_USAGE
 
 
+def _write(feature: Feature, value) -> None:
+    """Write through the feature, inside the limits of its write manifest."""
+    with sysfs.guarded(manifest.path_guard(feature.id)), commands.trusted(manifest.allowed_commands(feature.id)):
+        feature.set(value)
+
+
 def cmd_set(pairs: list[tuple[str, str]]) -> int:
-    parsed = {}
+    parsed: dict[str, tuple[Feature, object]] = {}
     for feature_id, raw in pairs:
         if not _ID_RE.match(feature_id) or feature_id not in registry.FEATURE_IDS:
             _log(f"unknown setting: {feature_id}")
@@ -54,10 +69,12 @@ def cmd_set(pairs: list[tuple[str, str]]) -> int:
             _log(f"{feature_id} does not need administrator rights; change it as your user")
             return EXIT_INVALID
         try:
-            parsed[feature_id] = (feature, feature.parse(raw))
-        except ValueError as exc:
+            value = feature.parse(raw)
+            manifest.check_value(feature, value)
+        except (ValueError, manifest.ManifestError) as exc:
             _log(str(exc))
             return EXIT_INVALID
+        parsed[feature_id] = (feature, value)
     values = {fid: value for fid, (_feature, value) in parsed.items()}
     try:
         registry.check_thresholds(values)
@@ -67,8 +84,11 @@ def cmd_set(pairs: list[tuple[str, str]]) -> int:
     for feature_id, value in registry.write_order(values):
         feature = parsed[feature_id][0]
         try:
-            feature.set(value)
-        except (sysfs.SysfsError, CommandError, FeatureError, OSError) as exc:
+            _write(feature, value)
+        except manifest.ManifestError as exc:
+            _log(str(exc))
+            return EXIT_INVALID
+        except _WRITE_ERRORS as exc:
             _log(str(exc))
             return EXIT_FAILED
         if feature.persist:
@@ -87,27 +107,30 @@ def cmd_restore(wait: float = 0.0) -> int:
     deadline = time.monotonic() + max(wait, 0.0)
     status = EXIT_OK
     while pending:
-        ready = {}
+        ready: dict[str, tuple[Feature, str, object]] = {}
         for feature_id in list(pending):
             feature = registry.resolve(feature_id) if feature_id in registry.FEATURE_IDS else None
             if feature is None:
-                continue  # driver may still be loading; retry until the deadline
+                continue  # the driver may still be loading; retry until the deadline
             raw = pending.pop(feature_id)
             if not feature.privileged or not feature.persist:
                 continue
             try:
-                ready[feature_id] = (feature, raw, feature.parse(raw))
-            except ValueError as exc:
+                value = feature.parse(raw)
+                manifest.check_value(feature, value)
+            except (ValueError, manifest.ManifestError) as exc:
                 _log(f"could not restore {feature_id}: {exc}")
                 status = EXIT_FAILED
-        values = {fid: value for fid, (_f, _raw, value) in ready.items()}
+                continue
+            ready[feature_id] = (feature, raw, value)
+        values = {fid: value for fid, (_feature, _raw, value) in ready.items()}
         for feature_id, value in registry.write_order(values):
             feature, raw, _value = ready[feature_id]
             try:
                 if feature.get() != value:
-                    feature.set(value)
+                    _write(feature, value)
                     _log(f"restored {feature_id} = {raw}")
-            except (sysfs.SysfsError, CommandError, FeatureError, OSError) as exc:
+            except (manifest.ManifestError, *_WRITE_ERRORS) as exc:
                 _log(f"could not restore {feature_id}: {exc}")
                 status = EXIT_FAILED
         if not pending or time.monotonic() >= deadline:
@@ -119,6 +142,9 @@ def cmd_restore(wait: float = 0.0) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if argv is None:
+        # Started as a program: always the real system, whatever the environment says.
+        sysfs.set_root("/")
     args = list(sys.argv[1:] if argv is None else argv)
     if os.geteuid() != 0 and not sysfs.is_fake():
         _log("must be run as root (use pkexec)")

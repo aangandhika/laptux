@@ -84,17 +84,20 @@ This is how the unit tests and `--demo` run without hardware or root.
 `privileged.needs_helper(feature)` decides how a value is applied:
 
 - Unprivileged features are applied directly as the user. For example, power-profiles-daemon must be called as the user so that GNOME and KDE stay in sync, and gsettings must change the user's own settings.
-- Privileged features run `pkexec laptux-helper set <id> <value>`. In the GUI this is asynchronous (`Gio.Subprocess`), so the window never freezes while polkit asks for a password.
+- Privileged features run `pkexec laptux-helper set <id> <value> [<id> <value> ...]`. Several settings go in one call, so there is one password prompt. The GUI does this in a background thread, so the window never freezes while polkit asks for a password.
 - When already root, or in demo mode, the logic runs in-process.
 
-The helper (`helper.py`):
+The helper (`laptux/helper/`, SPEC.md §10):
 
-1. checks the id and the value against strict regular expressions;
-2. resolves the feature;
-3. refuses unprivileged features;
-4. validates the value with `Feature.parse()`;
-5. writes it;
-6. records persistent settings in `state.json`.
+1. Uses the real `/` whatever the environment says (`LAPTUX_SYSFS_ROOT` is ignored). The launcher runs `python3 -I` and loads code only from the installed, root-owned directory.
+2. Checks every ID and value against strict regular expressions. A value can never be a path.
+3. Resolves the feature through the registry and refuses unprivileged ones.
+4. Validates the value with `Feature.parse()` (against the choices the hardware reports) and with the **write manifests** (`laptux/core/manifest.py`) of the generic backends and the installed vendor plugins. A manifest rule lists where the feature may write under `/sys` and which values it accepts (an enum from the hardware, on/off, or a number range).
+5. Checks that the charge thresholds keep start < stop, and orders the writes.
+6. Writes inside a guard (`sysfs.guarded()`): every path must match the feature's manifest rule, segment by segment, and its real location (after symlinks) must stay inside `/sys`. External tools run only if the manifest lists them, from system directories, without a shell and with a clean environment.
+7. Records persistent settings in `state.json`.
+
+Every refusal has a test in `tests/test_helper.py`.
 
 ### Restore
 

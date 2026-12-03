@@ -29,10 +29,6 @@ msgstr "perlu restart"
 msgid "value"
 msgstr "nilai"
 
-#: laptux/cli.py:151
-msgid "STOP or START-STOP, for example 80 or 75-80"
-msgstr "BERHENTI atau MULAI-BERHENTI, misalnya 80 atau 75-80"
-
 #: laptux/cli.py:151 laptux/cli.py:155 laptux/cli.py:153
 msgid "values"
 msgstr "pilihan"
@@ -1309,3 +1305,18 @@ msgstr "{name} sudah mati."
 #: laptux/summary.py:8
 msgid "Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their respective owners."
 msgstr "Laptux adalah proyek independen dan tidak berafiliasi dengan, didukung, atau disponsori oleh Lenovo, Micro-Star International (MSI), maupun produsen laptop lainnya. Semua merek dagang adalah milik pemiliknya masing-masing."
+
+msgid "The value is out of range."
+msgstr "Nilainya di luar rentang yang diizinkan."
+
+msgid "The hardware does not offer this value."
+msgstr "Perangkat keras tidak menyediakan nilai ini."
+
+msgid "{id} cannot be changed by the helper."
+msgstr "{id} tidak bisa diubah oleh helper."
+
+msgid "Refused to write {path}: not in the write manifest."
+msgstr "Menolak menulis {path}: tidak ada di manifest tulis."
+
+msgid "Refused to write {path}: it leads outside /sys."
+msgstr "Menolak menulis {path}: lokasinya mengarah ke luar /sys."
