@@ -2,6 +2,51 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-03: Phase 3 (Lenovo plugin) finished, waiting for approval of Phase 4
+
+Branch `refactor/f3-lenovo-plugin`, PR #11. It is merged once CI passes; Phase 4 (MSI) starts only after the maintainer approves.
+
+**Done (SPEC §23 Phase 3)**
+
+- **Plugin:** `laptux/vendors/lenovo/` holds:
+  - `__init__.py`: `VENDOR`, `BACKENDS`, `LABELS`, `WRITE_MANIFEST`;
+  - `ideapad.py`: the VPC2004 backends;
+  - `support.py`: naming, `MODULES`, `checks()`;
+  - `devices.toml`.
+  - Core has no brand names left: `core/device.py`, `core/doctor.py` and `core/report.py` call the optional plugin hooks (documented in `core/plugins.py` and docs/ARCHITECTURE.md).
+- **`devices.toml`** (`core/devices.py`):
+  - `[[series]]` keyword rules;
+  - `[[device]]` with glob `match` on `product_name`, `product_version`, `product_family` and `board_name`;
+  - `notes` (translated, extracted by `tools/extract_strings.py`), `disable` and `labels`.
+  - One model so far: the IdeaPad Gaming 3 15ACH6 MUX note.
+- **Labels:** generic wording is brand-neutral ("Long life", "Fast charging"). Lenovo gets "Conservation mode", "Rapid Charge" and the Fn+Q and Fn+Space hints through `LABELS`.
+- **Parity:** `tests/test_lenovo_parity.py` covers every setting of `docs/AUDIT.md` §5 on the four Lenovo fixtures, plus the command backends outside demo mode. 118 tests; GUI smoke test 21/21.
+- **Fix:** `custom` from `platform_profile_choices` is shown as a state and never offered. The kernel refuses it on `/sys/firmware/acpi/platform_profile`.
+- **Fixture:** `legion-5` has the `lenovo-wmi-gamezone` modes from the kernel docs (`max-power` is marked in the manifest as a newer-model mode).
+- **Docs:**
+  - `docs/vendors/lenovo.md` (from `docs/HARDWARE.md`) and `docs/vendors/generic.md`;
+  - ARCHITECTURE and CONTRIBUTING updated;
+  - screenshots retaken.
+
+**Notes for later**
+
+- **Lenovo support status:** stays unverified until a real-hardware report lands in `docs/hardware/`. All Lenovo fixtures are `synthetic = true`.
+- **Demo mode:** `CommandFeature` picks the first backend class whose ID is in the demo store. On `legion-5` the GPU mode values are envycontrol's, but the backend shown is `PrimeSelect`. This affects the demo only.
+- **Phase 4 (MSI):**
+  - the plugin;
+  - fixtures for msi-ec mainline and DKMS;
+  - the "Experimental features" switch (§11.5);
+  - `docs/vendors/msi.md` and `docs/hardware/msi.md`, with the Katana GF66 12UE DKMS note (SPEC §11.3).
+  - Use `docs/vendors/lenovo.md` as the model for the vendor page.
+
+**Verify**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 make check lint typecheck deb
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 xvfb-run -a dbus-run-session -- python3 tests/gui_smoke.py
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 python3 bin/laptux --demo --demo-profile legion-5 status
+```
+
 ## 2026-12-03: Phase 2 (core, generic backends, helper, report) finished, waiting for approval of Phase 3
 
 Branch `refactor/f2-core`, PR #10. It is merged once CI passes; Phase 3 starts only after the maintainer approves.
