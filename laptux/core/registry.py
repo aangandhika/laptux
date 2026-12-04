@@ -18,6 +18,7 @@ from .features import EXPERIMENTAL, Choice, Feature
 from .i18n import _
 
 FEATURE_IDS = model.FEATURE_IDS
+REAPPLY_AFTER = model.REAPPLY_AFTER
 
 _experimental = False
 
@@ -166,15 +167,57 @@ def check_thresholds(values: dict) -> None:
 
 
 def write_order(values: dict) -> list[tuple[str, object]]:
-    """The (ID, value) pairs in an order that the kernel accepts."""
-    others = [(fid, value) for fid, value in values.items()
-              if fid not in (model.START_THRESHOLD, model.END_THRESHOLD)]
+    """The (ID, value) pairs in an order that the kernel accepts.
+
+    Settings that another write turns off (model.REAPPLY_AFTER, such as fan curves after the power mode)
+    come last.
+    """
+    later = {fid for ids in model.REAPPLY_AFTER.values() for fid in ids}
+    thresholds = (model.START_THRESHOLD, model.END_THRESHOLD)
+    others = [(fid, value) for fid, value in values.items() if fid not in thresholds and fid not in later]
+    last = [(fid, value) for fid, value in values.items() if fid in later]
     start, end = values.get(model.START_THRESHOLD), values.get(model.END_THRESHOLD)
     if start is None or end is None:
-        pairs = [(fid, values[fid]) for fid in (model.START_THRESHOLD, model.END_THRESHOLD) if fid in values]
-        return others + pairs
+        pairs = [(fid, values[fid]) for fid in thresholds if fid in values]
+        return others + pairs + last
     feature = resolve(model.END_THRESHOLD)
     current_end = feature.get() if feature is not None else None
     if current_end is not None and start >= current_end:
-        return others + [(model.END_THRESHOLD, end), (model.START_THRESHOLD, start)]
-    return others + [(model.START_THRESHOLD, start), (model.END_THRESHOLD, end)]
+        return others + [(model.END_THRESHOLD, end), (model.START_THRESHOLD, start)] + last
+    return others + [(model.START_THRESHOLD, start), (model.END_THRESHOLD, end)] + last
+
+
+def needs_write(feature: Feature, value) -> bool:
+    """Restoring `value`: does it have to be written? (Not when the hardware already has it.)"""
+    if feature.write_again(value):
+        return True
+    try:
+        return feature.get() != value
+    except Exception:  # noqa: BLE001 - unreadable: write it
+        return True
+
+
+def follow_ups(written, data: dict) -> list[tuple[Feature, object]]:
+    """The remembered settings that the writes of `written` (IDs) turned off, to write again after them.
+
+    `data` is state.json (laptux.core.state.load()). Only persistent settings of the helper are taken, only
+    when restoring is on, and never one of `written` itself (SPEC.md §16: fan curves after a power mode).
+    """
+    if not data.get("restore", True):
+        return []
+    found: list[tuple[Feature, object]] = []
+    for key in written:
+        for feature_id in REAPPLY_AFTER.get(key, ()):
+            raw = data["settings"].get(feature_id)
+            if raw is None or feature_id in written or any(f.id == feature_id for f, _value in found):
+                continue
+            feature = resolve(feature_id)
+            if feature is None or not feature.persist or not feature.privileged:
+                continue
+            try:
+                value = feature.parse(raw)
+            except ValueError:
+                continue
+            if needs_write(feature, value):
+                found.append((feature, value))
+    return found

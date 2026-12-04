@@ -14,13 +14,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from . import sysfs
+from . import curves, sysfs
 from .commands import DemoStore
 from .i18n import _
 
 TOGGLE = "toggle"
 CHOICE = "choice"
 RANGE = "range"
+CURVE = "curve"  # a fan curve (laptux.core.curves): the value is a curves.Curve
 
 STABLE = "stable"  # mainline kernel interfaces and standard services, shown by default
 EXPERIMENTAL = "experimental"  # attributes of out-of-tree drivers, shown only when the user opts in
@@ -94,6 +95,18 @@ class Feature:
     def aliases(self) -> dict[str, str]:
         return {}
 
+    def curve_size(self) -> int:
+        """CURVE features: how many points the hardware takes."""
+        return 0
+
+    def write_again(self, value) -> bool:
+        """Write `value` at restore even when it reads back the same.
+
+        For settings whose driver keeps its own idea of the state, which the firmware may have dropped
+        (asus-wmi fan curves after a resume).
+        """
+        return False
+
     def warning(self, value) -> str:
         """A caution shown after this value is applied (e.g. a fan mode that stops the fans), or ""."""
         return ""
@@ -120,6 +133,8 @@ class Feature:
             if alias in values:
                 return alias
             raise ValueError(_("Expected one of: {values}.").format(values=", ".join(values)))
+        if self.kind == CURVE:
+            return curves.parse(raw, self.curve_size())
         if self.kind == RANGE:
             try:
                 number = int(str(raw).strip())
@@ -134,6 +149,8 @@ class Feature:
     def to_str(self, value) -> str:
         if self.kind == TOGGLE:
             return "on" if value else "off"
+        if self.kind == CURVE:
+            return curves.to_str(value)
         return str(value)
 
     def describe_value(self, value) -> str:
@@ -141,6 +158,8 @@ class Feature:
             return _("Unknown")
         if self.kind == TOGGLE:
             return _("On") if value else _("Off")
+        if self.kind == CURVE:
+            return curves.describe(value)
         if self.kind == CHOICE:
             for choice in self.choices():
                 if choice.value == value:

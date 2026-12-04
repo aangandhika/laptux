@@ -18,11 +18,11 @@ msgstr ""
 msgid "The stop threshold must be between 1 and 100."
 msgstr ""
 
-#: laptux/backends/generic/battery.py:192 laptux/core/registry.py:165
+#: laptux/backends/generic/battery.py:192 laptux/core/registry.py:166
 msgid "The start threshold must be lower than the stop threshold."
 msgstr ""
 
-#: laptux/backends/generic/battery.py:199 laptux/backends/generic/battery.py:140 laptux/core/features.py:141
+#: laptux/backends/generic/battery.py:199 laptux/backends/generic/battery.py:140 laptux/core/curves.py:124
 msgid "Unknown"
 msgstr ""
 
@@ -130,7 +130,7 @@ msgstr ""
 msgid "How the battery charges while the adapter is connected."
 msgstr ""
 
-#: laptux/backends/generic/devices.py:103 laptux/backends/generic/devices.py:19 laptux/core/features.py:143
+#: laptux/backends/generic/devices.py:103 laptux/backends/generic/devices.py:19 laptux/core/features.py:160
 msgid "On"
 msgstr ""
 
@@ -470,7 +470,7 @@ msgstr ""
 msgid "Restart the computer to apply this change."
 msgstr ""
 
-#: laptux/cli/main.py:359 laptux/core/features.py:112
+#: laptux/cli/main.py:359 laptux/core/features.py:125
 msgid "Expected on or off, got “{value}”."
 msgstr ""
 
@@ -862,6 +862,46 @@ msgstr ""
 msgid "Change the GPU mode with supergfxctl, or stop supergfxd before you change it here."
 msgstr ""
 
+#: laptux/core/curves.py:125
+msgid "Firmware curve"
+msgstr ""
+
+#: laptux/core/curves.py:125 laptux/vendors/gigabyte/backends.py:37
+msgid "Custom curve"
+msgstr ""
+
+#: laptux/core/curves.py:132
+msgid "{temperature} °C {speed}%"
+msgstr ""
+
+#: laptux/core/curves.py:66
+msgid "This fan curve needs {count} points, got {got}."
+msgstr ""
+
+#: laptux/core/curves.py:69
+msgid "Temperatures must be between {low} and {high} °C."
+msgstr ""
+
+#: laptux/core/curves.py:71
+msgid "Fan speeds must be between 0 and 100%."
+msgstr ""
+
+#: laptux/core/curves.py:74
+msgid "The temperatures of a fan curve must not go down ({first} °C, then {second} °C)."
+msgstr ""
+
+#: laptux/core/curves.py:77
+msgid "The fan speeds of a fan curve must not go down ({first}%, then {second}%)."
+msgstr ""
+
+#: laptux/core/curves.py:81
+msgid "Too slow for a hot laptop: from {temperature} °C the fans must run at least {speed}%."
+msgstr ""
+
+#: laptux/core/curves.py:86
+msgid "Expected firmware, or points such as 30:0,40:10,… (temperature in °C, then fan speed in %)."
+msgstr ""
+
 #: laptux/core/device.py:73
 msgid "Unknown device"
 msgstr ""
@@ -934,39 +974,39 @@ msgstr ""
 msgid "Install power-profiles-daemon or check the platform_profile driver."
 msgstr ""
 
-#: laptux/core/features.py:122
+#: laptux/core/features.py:135
 msgid "Expected one of: {values}."
 msgstr ""
 
-#: laptux/core/features.py:127
+#: laptux/core/features.py:142
 msgid "Expected a whole number."
 msgstr ""
 
-#: laptux/core/features.py:130
+#: laptux/core/features.py:145
 msgid "Expected a number between {low} and {high}."
 msgstr ""
 
-#: laptux/core/manifest.py:52
+#: laptux/core/manifest.py:53
 msgid "{id} cannot be changed by the helper."
 msgstr ""
 
-#: laptux/core/manifest.py:64
+#: laptux/core/manifest.py:72
 msgid "The hardware does not offer this value."
 msgstr ""
 
-#: laptux/core/manifest.py:65 laptux/core/manifest.py:60
+#: laptux/core/manifest.py:73 laptux/core/manifest.py:61
 msgid "The value is out of range."
 msgstr ""
 
-#: laptux/core/manifest.py:83
+#: laptux/core/manifest.py:91
 msgid "Refused to write {path}: not in the write manifest."
 msgstr ""
 
-#: laptux/core/manifest.py:85
+#: laptux/core/manifest.py:93
 msgid "Refused to write {path}: it leads outside /sys."
 msgstr ""
 
-#: laptux/core/privileged.py:103
+#: laptux/core/privileged.py:116
 msgid "The helper is not installed: {path}"
 msgstr ""
 
@@ -1090,11 +1130,11 @@ msgstr ""
 msgid "Laptux contributors"
 msgstr ""
 
-#: laptux/ui/controller.py:181 laptux/ui/controller.py:208
+#: laptux/ui/controller.py:182 laptux/ui/controller.py:209
 msgid "Unexpected error: {error}"
 msgstr ""
 
-#: laptux/ui/controller.py:233
+#: laptux/ui/controller.py:234
 msgid "Could not start pkexec: {error}"
 msgstr ""
 
@@ -1884,10 +1924,6 @@ msgstr ""
 
 #: laptux/vendors/gigabyte/backends.py:36
 msgid "Faster fans for long, heavy loads."
-msgstr ""
-
-#: laptux/vendors/gigabyte/backends.py:37
-msgid "Custom curve"
 msgstr ""
 
 #: laptux/vendors/gigabyte/backends.py:38

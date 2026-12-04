@@ -154,7 +154,15 @@ ID yang ditambahkan lewat paket roadmap: `power.on_lid_open` (laptop menyala saa
 
 `fan.boost` tetap saklar on/off: kipas berputar maksimum atau kembali ke firmware (MSI Cooler Boost, HP). Tambahan kecepatan bertingkat per kipas memakai `fan.cpu_boost` (kipas CPU) dan `fan.gpu_boost` (kipas GPU), bertipe `int` 0–100 persen: 0 berarti kurva firmware apa adanya, 100 berarti kecepatan penuh. Satu ID mencakup semua kipas dengan peran yang sama menurut label driver dan menulis nilai yang sama ke semuanya. Pembagian per peran dipakai karena ID fitur tetap dan tidak bernomor, sedangkan jumlah kipas berbeda per model. Kipas dengan peran lain tidak diatur.
 
-Setiap definisi fitur memuat: `id`, tipe nilai (`enum`, `bool`, `int` dengan rentang, `readonly`), label dan deskripsi yang bisa diterjemahkan, `persistent` (dipulihkan saat boot dan resume), `needs_root`, dan `tier`.
+Kurva kipas (PK-X04, keputusan §16) memakai `fan.cpu_curve`, `fan.gpu_curve`, dan `fan.mid_curve` (kipas tengah di sebagian laptop ASUS), bertipe `curve` (`laptux/core/curves.py`). Nilainya `firmware` (kurva bawaan firmware) atau titik `SUHU:KECEPATAN` dipisah koma, misalnya `30:0,40:10,50:20,60:35,70:50,80:70,90:90,100:100`, dengan suhu dalam °C dan kecepatan dalam persen. Bentuk teks yang sama dipakai CLI, helper, dan `state.json`. Feature dan helper HARUS menolak kurva yang:
+- jumlah titiknya tidak sama dengan yang diterima hardware;
+- suhunya di luar 0–120 °C atau kecepatannya di luar 0–100 %;
+- suhu atau kecepatannya turun dari satu titik ke titik berikutnya;
+- di bawah batas bawah: mulai 80 °C kipas minimal 20 %, mulai 90 °C minimal 40 %. Kecepatan pada suatu suhu dihitung dari titik terakhir pada atau di bawah suhu itu, dan 0 di bawah titik pertama.
+
+Menulis `power.profile` mematikan kurva custom di sebagian firmware, jadi kurva ditulis setelah mode daya, dan kurva yang tersimpan ditulis ulang setelah Laptux mengganti mode daya (`REAPPLY_AFTER` di `laptux/core/model.py`).
+
+Setiap definisi fitur memuat: `id`, tipe nilai (`enum`, `bool`, `int` dengan rentang, `curve`, `readonly`), label dan deskripsi yang bisa diterjemahkan, `persistent` (dipulihkan saat boot dan resume), `needs_root`, dan `tier`.
 
 ### Tier dan tingkat dukungan
 - `tier = "stable"`: memakai interface kernel mainline. Tampil secara default.

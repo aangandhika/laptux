@@ -2005,3 +2005,30 @@ msgstr "LAN atau WLAN"
 
 msgid "Last state"
 msgstr "Keadaan terakhir"
+
+msgid "Expected firmware, or points such as 30:0,40:10,… (temperature in °C, then fan speed in %)."
+msgstr "Harus firmware, atau titik seperti 30:0,40:10,… (suhu dalam °C, lalu kecepatan kipas dalam %)."
+
+msgid "Firmware curve"
+msgstr "Kurva firmware"
+
+msgid "Fan speeds must be between 0 and 100%."
+msgstr "Kecepatan kipas harus antara 0 dan 100%."
+
+msgid "This fan curve needs {count} points, got {got}."
+msgstr "Kurva kipas ini butuh {count} titik, yang diberikan {got}."
+
+msgid "{temperature} °C {speed}%"
+msgstr "{temperature} °C {speed}%"
+
+msgid "Temperatures must be between {low} and {high} °C."
+msgstr "Suhu harus antara {low} dan {high} °C."
+
+msgid "The temperatures of a fan curve must not go down ({first} °C, then {second} °C)."
+msgstr "Suhu pada kurva kipas tidak boleh turun ({first} °C, lalu {second} °C)."
+
+msgid "The fan speeds of a fan curve must not go down ({first}%, then {second}%)."
+msgstr "Kecepatan pada kurva kipas tidak boleh turun ({first}%, lalu {second}%)."
+
+msgid "Too slow for a hot laptop: from {temperature} °C the fans must run at least {speed}%."
+msgstr "Terlalu pelan untuk laptop yang panas: mulai {temperature} °C kipas harus berputar minimal {speed}%."
