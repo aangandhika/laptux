@@ -17,7 +17,8 @@ UUID = re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4
 class FixtureContract(unittest.TestCase):
     def test_v1_fixtures_exist(self):
         found = fixtures.available()
-        for name in ("ideapad-gaming-3", "ideapad-legacy", "legion-5", "thinkpad-t14", "generic-only"):
+        for name in ("ideapad-gaming-3", "ideapad-legacy", "legion-5", "thinkpad-t14", "generic-only", "msi-mainline",
+                     "msi-dkms"):
             self.assertIn(name, found)
 
     def test_manifests_are_complete(self):

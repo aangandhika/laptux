@@ -1,0 +1,6 @@
+name = "msi-mainline"
+description = "GF63 Thin 11UC with the msi-ec driver of the official kernel: charge thresholds only"
+vendor = "msi"
+synthetic = true
+source = "Hand-made from public information; not recorded on the laptop. EC firmware 16R6EMS1.104 is in the list of the official kernel's msi-ec driver (drivers/platform/x86/msi-ec.c), which adds only charge_control_start_threshold and charge_control_end_threshold, with start = end - 10. BIOS version and readings are illustrative."
+kernel = "7.0.0-14-generic"

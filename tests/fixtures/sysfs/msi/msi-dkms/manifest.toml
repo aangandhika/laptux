@@ -1,0 +1,6 @@
+name = "msi-dkms"
+description = "Katana GF66 12UE with the msi-ec DKMS driver: power, fan and keyboard settings (experimental)"
+vendor = "msi"
+synthetic = true
+source = "Hand-made from public information; not recorded on the laptop. DMI as read from Windows on the maintainer's laptop (docs/AUDIT.md §13). EC firmware 1583EMS1.111 as in public EC dumps of this board on BIOS E1583IMS.112 (MControlSuite/msi-ec issues #404 and #541). The msi-ec attributes and value lists follow configuration G2_1 of the DKMS driver (msi-ec.c, MControlSuite/msi-ec main, December 2026). Readings are illustrative."
+kernel = "7.0.0-14-generic"

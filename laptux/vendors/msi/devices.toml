@@ -1,0 +1,96 @@
+# MSI model data for Laptux. The format is described in laptux/core/devices.py.
+#
+# MSI puts the model in DMI product_name ("Katana GF66 12UE") and the board in board_name
+# ("MS-1583"). The msi-ec driver does not look at either: it recognises the firmware of the
+# embedded controller (EC), so laptops of one board can behave differently after a BIOS update.
+# Add a [[device]] only with what you verified on the laptop itself, and mention the source in your
+# pull request.
+
+# Product lines, checked in this order against product_name, product_version and product_family.
+[[series]]
+id = "katana"
+label = "Katana"
+keywords = ["katana"]
+
+[[series]]
+id = "sword"
+label = "Sword"
+keywords = ["sword"]
+
+[[series]]
+id = "cyborg"
+label = "Cyborg"
+keywords = ["cyborg"]
+
+[[series]]
+id = "pulse"
+label = "Pulse"
+keywords = ["pulse"]
+
+[[series]]
+id = "crosshair"
+label = "Crosshair"
+keywords = ["crosshair"]
+
+[[series]]
+id = "bravo"
+label = "Bravo"
+keywords = ["bravo"]
+
+[[series]]
+id = "alpha"
+label = "Alpha"
+keywords = ["alpha"]
+
+[[series]]
+id = "stealth"
+label = "Stealth"
+keywords = ["stealth"]
+
+[[series]]
+id = "raider"
+label = "Raider"
+keywords = ["raider"]
+
+[[series]]
+id = "vector"
+label = "Vector"
+keywords = ["vector"]
+
+[[series]]
+id = "titan"
+label = "Titan"
+keywords = ["titan"]
+
+[[series]]
+id = "creator"
+label = "Creator"
+keywords = ["creator"]
+
+[[series]]
+id = "prestige"
+label = "Prestige"
+keywords = ["prestige"]
+
+[[series]]
+id = "summit"
+label = "Summit"
+keywords = ["summit"]
+
+[[series]]
+id = "modern"
+label = "Modern"
+keywords = ["modern"]
+
+[[series]]
+id = "thin"
+label = "Thin"
+keywords = ["thin"]
+
+# Models.
+[[device]]
+name = "MS-1583 board (Katana GF66 12U, Pulse GL66 12U, Crosshair 15 B12U)"
+match = { board_name = "MS-1583" }
+notes = [
+  "With recent BIOS versions (E1583IMS.112) this board reports EC firmware 1583EMS1.111. The msi-ec driver of the official kernel only knows 1583EMS1.109 for this board, so even the charge limit then needs the msi-ec DKMS driver.",
+]
