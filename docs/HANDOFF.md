@@ -2,6 +2,44 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: Phase 5 (docs and roadmap) finished: v1 is feature-complete
+
+Branch `docs/f5-roadmap`. The maintainer approved Phase 5 on 2026-12-04. After this phase the v1 phases are done; what remains before the first release is the maintainer's test on real hardware and the translations (below).
+
+**Done (SPEC §23 Phase 5)**
+
+- **Roadmap:** `docs/roadmap/README.md` (index without status, workflow, package format, rules without hardware) and `docs/roadmap/packages/PK-V01.md` … `PK-X03.md`. Every source link was checked against the current kernel tree.
+  - New facts compared with SPEC §17: `acer-wmi-battery` gives Acer a standard `charge_types` (Standard, Long_Life), and `cros_charge-control` gives Framework standard thresholds and `charge_behaviour`. The generic backends cover both.
+  - `tools/packages.py` prints the table that `/lanjut-paket` shows (ID, title, size, status, steps ticked, dependencies) and suggests the next package (now PK-V01). `tests/test_roadmap.py` checks the format and the index.
+  - `.claude/skills/lanjut-paket/SKILL.md` calls the script; SPEC §18 records it.
+- **Vendor template:** `laptux/vendors/_template/` is a working plugin, never loaded by itself (names starting with `_` are skipped). `tests/test_template.py` loads it on the generic fixture. `tools/extract_strings.py` skips it, so it adds no strings to translate. `docs/vendors/_template.md` is the page skeleton. CONTRIBUTING has "Adding a vendor".
+- **Issue forms:** "Device support request" (`laptux report --json`, optional capture archive, SPEC §11.7); the hardware report lists the MSI settings and restore. The labels the forms use (`triage`, `device-support`, `hardware-report`, `i18n`) did not exist on GitHub and were created.
+- **Testing:** `docs/testing/manual-checklist.md` (the release gate), `docs/hardware/README.md` and `docs/hardware/lenovo.md` next to `msi.md`.
+- **README:** a support table per brand and series with the support level (verified, unverified, experimental), links to the roadmap and the device support form; README.id.md has the same table. Package and AppStream descriptions mention MSI.
+- **Screenshots** retaken with `make screenshots`; new `msi-dkms.png` (the Katana's experimental settings), also in `tour.gif`. `tools/screenshots.py` shots take `experimental=True`.
+- **CI:** the `.deb` is built, installed and purged in an `ubuntu:26.04` container (SPEC §15, §21), without Recommends.
+- **SPEC §21:** every criterion with a test is ticked. Phases 2–5 are marked done.
+
+**v1 summary**
+
+- Generic backends for any brand; Lenovo plugin with parity tests; MSI plugin with the experimental tier; helper with write manifests; `laptux report` and capture; demo mode on seven fixtures; 17 languages (English and Indonesian complete).
+- Tests: 162 unit tests, GUI smoke test 26/26, CI on Python 3.11–3.15 and the Ubuntu 26.04 package job.
+
+**Waiting for the maintainer**
+
+1. **`/lanjut-paket` without an argument** (SPEC §21): the skill can only be started by the maintainer. It should show the twelve packages and suggest PK-V01. Tick the box in SPEC §21 afterwards.
+2. **The release gate:** `docs/testing/manual-checklist.md` on both laptops with AnduinOS 2.0. Results go to `docs/hardware/lenovo.md` and `docs/hardware/msi.md`, captures become real fixtures, and only then may a model be `verified`. On the Katana the official kernel's msi-ec will most likely not load (EC 1583EMS1.111); the DKMS driver is needed even for the charge limit.
+3. **Translations:** the 15 other languages are at about 75% (`make check-release` must pass before a release).
+4. **The release itself:** version number (SPEC §22 is open: default one minor step, 0.3.0), tag by the maintainer (SPEC §19), `docs/RELEASING.md`.
+
+**Verify**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 make check lint typecheck deb
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 xvfb-run -a dbus-run-session -- python3 tests/gui_smoke.py
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 python3 tools/packages.py
+```
+
 ## 2026-12-04: Phase 4 (MSI plugin) finished, waiting for approval of Phase 5
 
 Branch `feat/f4-msi`. It is merged once CI passes; Phase 5 (docs and roadmap) starts only after the maintainer approves. The maintainer decided on 2026-12-04: no early Lenovo pre-release, the first release waits for v1.
