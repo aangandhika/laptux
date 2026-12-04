@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ...core import devices
 from ...core.device import PLACEHOLDERS
-from ...core.doctor import WARN, Check, docs_url
+from ...core.doctor import INFO, WARN, Check, docs_url
 from ...core.i18n import _
 from . import dbus
 
@@ -53,7 +53,17 @@ def checks(dev, system, detected) -> list[Check]:
     if dev.series in GAMING and "asus_wmi" not in system.modules:
         found.append(Check(WARN, _("The {driver} driver is not loaded").format(driver="asus-wmi"),
                            _("The charge limit and power modes of ASUS laptops come from it."), DOCS))
-    if dbus.owns(dbus.ASUSD) and dbus.get_property(dbus.ASUSD, "Version") is None:
+    asusd = dbus.get_property(dbus.ASUSD, "Version") is not None
+    if asusd:
+        found.append(Check(INFO, _("Some ASUS settings stay with asusctl"),
+                           _("Laptux changes the charge limit and the power mode through asusd. Keyboard lighting, "
+                             "fan curves, panel overdrive, power limits and the AniMe display stay with asusctl and "
+                             "ROG Control Center.")))
+    elif dev.series in GAMING and not dbus.owns(dbus.ASUSD):
+        found.append(Check(INFO, _("asusctl offers more ASUS settings"),
+                           _("Fan curves, keyboard lighting, panel overdrive and power limits of ROG and TUF laptops "
+                             "are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it.")))
+    if dbus.owns(dbus.ASUSD) and not asusd:
         found.append(Check(WARN, _("Laptux cannot reach {daemon}").format(daemon="asusd"),
                            _("asusd manages the charge limit and the power mode, so Laptux leaves them alone. Laptux "
                              "needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or "

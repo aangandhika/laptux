@@ -2,7 +2,7 @@
 
 > Ini ringkasan berbahasa Indonesia. Dokumentasi utama dan paling lengkap ada di [README.md](README.md) (English).
 
-**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework, HP OMEN dan Victus, Dell Alienware dan seri G, serta Acer Predator dan Nitro sudah didukung, merek lain menyusul.
+**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework, HP OMEN dan Victus, Dell Alienware dan seri G, Acer Predator dan Nitro, serta ASUS sudah didukung, merek lain menyusul.
 
 > [!NOTE]
 > Laptux adalah proyek independen dan tidak berafiliasi dengan, didukung, atau disponsori oleh Lenovo, Micro-Star International (MSI), maupun produsen laptop lainnya. Semua merek dagang adalah milik pemiliknya masing-masing.
@@ -40,13 +40,14 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 | HP | OMEN, Victus | `hp-wmi` | Mode daya per board (cool, quiet, low-power, balanced, performance), kecepatan kipas; **eksperimental**: kipas maksimal | unverified |
 | Dell | Alienware, Dell G | `alienware-wmi` (Linux 6.16+), `dell-laptop` | Mode daya dengan G-Mode, suhu dan kipas, boost kipas CPU dan GPU; mode dan batas pengisian bila firmware menyediakan | unverified |
 | Acer | Predator, Nitro | `acer-wmi`, `acer-wmi-battery` (Linux 7.4) | Mode daya dengan nama Acer (Eco sampai Turbo), suhu dan kipas, kipas maksimal (Linux 6.19+), mode kesehatan baterai 80%; **eksperimental**: battery limiter dan kecepatan kipas Linuwu-Sense | unverified |
+| ASUS | ROG, TUF, Zenbook, Vivobook | asusd dan supergfxd lewat D-Bus bila berjalan, selain itu `asus-wmi` | Batas pengisian, mode daya, dan mode GPU lewat asusd dan supergfxd; tanpa keduanya batas pengisian, mode daya, lampu keyboard, dan kipas. Sisanya tetap di asusctl | unverified |
 | Merek lain | | interface kernel standar | Kesehatan baterai, batas pengisian bila driver menyediakan, mode daya, lampu keyboard, suhu dan kipas | tergantung driver |
 
 - **verified:** sudah diuji di laptop asli dan ada laporannya di [docs/hardware/](docs/hardware/README.md). Belum ada; IdeaPad Gaming 3 dan Katana GF66 milik pemelihara jadi yang pertama sebelum rilis.
 - **unverified:** dibangun dari dokumentasi kernel dan kode driver, baru diuji di laptop simulasi.
 - **eksperimental:** memakai driver yang bukan bagian dari kernel resmi.
 
-Merek lain (ASUS, Gigabyte, HP dan Dell lini bisnis) direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+Merek lain (Gigabyte, HP dan Dell lini bisnis) direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 ## Instalasi singkat
 

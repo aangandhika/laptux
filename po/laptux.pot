@@ -22,7 +22,7 @@ msgstr ""
 msgid "The start threshold must be lower than the stop threshold."
 msgstr ""
 
-#: laptux/backends/generic/battery.py:199 laptux/backends/generic/battery.py:140 laptux/core/features.py:138
+#: laptux/backends/generic/battery.py:199 laptux/backends/generic/battery.py:140 laptux/core/features.py:141
 msgid "Unknown"
 msgstr ""
 
@@ -130,7 +130,7 @@ msgstr ""
 msgid "How the battery charges while the adapter is connected."
 msgstr ""
 
-#: laptux/backends/generic/devices.py:103 laptux/backends/generic/devices.py:19 laptux/core/features.py:140
+#: laptux/backends/generic/devices.py:103 laptux/backends/generic/devices.py:19 laptux/core/features.py:143
 msgid "On"
 msgstr ""
 
@@ -198,7 +198,7 @@ msgstr ""
 msgid "The NVIDIA driver is not loaded at all. Longest battery life."
 msgstr ""
 
-#: laptux/backends/generic/graphics.py:35 laptux/cli/main.py:55
+#: laptux/backends/generic/graphics.py:35 laptux/cli/main.py:55 laptux/vendors/asus/backends.py:120
 msgid "GPU mode"
 msgstr ""
 
@@ -410,7 +410,7 @@ msgstr ""
 msgid "Restart the computer to apply this change."
 msgstr ""
 
-#: laptux/cli/main.py:358 laptux/core/features.py:109
+#: laptux/cli/main.py:358 laptux/core/features.py:112
 msgid "Expected on or off, got “{value}”."
 msgstr ""
 
@@ -658,111 +658,111 @@ msgstr ""
 msgid "Devices"
 msgstr ""
 
-#: laptux/core/conflicts.py:122
+#: laptux/core/conflicts.py:131
 msgid "TLP also controls battery charging"
 msgstr ""
 
-#: laptux/core/conflicts.py:123
+#: laptux/core/conflicts.py:132
 msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
 msgstr ""
 
-#: laptux/core/conflicts.py:126
+#: laptux/core/conflicts.py:135
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr ""
 
-#: laptux/core/conflicts.py:127
+#: laptux/core/conflicts.py:136
 msgid "UPower applies it at startup. That is fine with a charge limit, but if you want full or fast charging here, turn it off in Settings → Power."
 msgstr ""
 
-#: laptux/core/conflicts.py:131
+#: laptux/core/conflicts.py:140
 msgid "Battery extensions may fight over the same setting"
 msgstr ""
 
-#: laptux/core/conflicts.py:134
+#: laptux/core/conflicts.py:143
 msgid "TLP and power-profiles-daemon are both running"
 msgstr ""
 
-#: laptux/core/conflicts.py:135
+#: laptux/core/conflicts.py:144
 msgid "They override each other. Keep only one of them enabled."
 msgstr ""
 
-#: laptux/core/conflicts.py:137
+#: laptux/core/conflicts.py:146
 msgid "TLP also sets the power mode"
 msgstr ""
 
-#: laptux/core/conflicts.py:138
+#: laptux/core/conflicts.py:147
 msgid "TLP changes platform_profile when the power source changes. Enable tlp-pd so that Laptux and the desktop switch TLP's profiles, or let only one tool set the power mode."
 msgstr ""
 
-#: laptux/core/conflicts.py:145
+#: laptux/core/conflicts.py:154
 msgid "auto-cpufreq and power-profiles-daemon are both running"
 msgstr ""
 
-#: laptux/core/conflicts.py:146
+#: laptux/core/conflicts.py:155
 msgid "They override each other's CPU settings. auto-cpufreq asks to mask power-profiles-daemon; keep only one of them."
 msgstr ""
 
-#: laptux/core/conflicts.py:150
+#: laptux/core/conflicts.py:159
 msgid "auto-cpufreq also sets the power mode"
 msgstr ""
 
-#: laptux/core/conflicts.py:151
+#: laptux/core/conflicts.py:160
 msgid "Remove platform_profile from /etc/auto-cpufreq.conf or let only one tool set the power mode: {lines}"
 msgstr ""
 
-#: laptux/core/conflicts.py:155
+#: laptux/core/conflicts.py:164
 msgid "auto-cpufreq also controls battery charging"
 msgstr ""
 
-#: laptux/core/conflicts.py:156
+#: laptux/core/conflicts.py:165
 msgid "Turn enable_thresholds off in /etc/auto-cpufreq.conf or let only one tool manage charging."
 msgstr ""
 
-#: laptux/core/conflicts.py:160
+#: laptux/core/conflicts.py:169
 msgid "TuneD runs without tuned-ppd"
 msgstr ""
 
-#: laptux/core/conflicts.py:161
+#: laptux/core/conflicts.py:170
 msgid "TuneD profiles can change the power mode behind Laptux's back. Install tuned-ppd so that Laptux and the desktop switch TuneD profiles, or let only one tool set the power mode."
 msgstr ""
 
-#: laptux/core/conflicts.py:166
+#: laptux/core/conflicts.py:175
 msgid "power-profiles-daemon and tuned-ppd are both enabled"
 msgstr ""
 
-#: laptux/core/conflicts.py:167
+#: laptux/core/conflicts.py:176
 msgid "Both provide the same power profiles service, and only one can run. Disable one of them."
 msgstr ""
 
-#: laptux/core/conflicts.py:171
+#: laptux/core/conflicts.py:180
 msgid "system76-power also manages power"
 msgstr ""
 
-#: laptux/core/conflicts.py:172
+#: laptux/core/conflicts.py:181
 msgid "It sets power profiles, and charge thresholds on System76 laptops. Let only one tool change them."
 msgstr ""
 
-#: laptux/core/conflicts.py:175
+#: laptux/core/conflicts.py:186
 msgid "asusd also manages this laptop"
 msgstr ""
 
-#: laptux/core/conflicts.py:176
+#: laptux/core/conflicts.py:187
 msgid "asusd sets the charge limit and the power mode. Change them with asusctl, or stop asusd before you change them here."
 msgstr ""
 
-#: laptux/core/conflicts.py:180
+#: laptux/core/conflicts.py:191
 msgid "Div Acer Manager Max also manages this laptop"
 msgstr ""
 
-#: laptux/core/conflicts.py:181
+#: laptux/core/conflicts.py:192
 msgid "Its daemon sets the power mode, the fan speeds and the battery limiter through Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them here."
 msgstr ""
 
-#: laptux/core/conflicts.py:185
+#: laptux/core/conflicts.py:196
 msgid "supergfxd also switches the GPU mode"
 msgstr ""
 
-#: laptux/core/conflicts.py:186
+#: laptux/core/conflicts.py:197
 msgid "Change the GPU mode with supergfxctl, or stop supergfxd before you change it here."
 msgstr ""
 
@@ -838,15 +838,15 @@ msgstr ""
 msgid "Install power-profiles-daemon or check the platform_profile driver."
 msgstr ""
 
-#: laptux/core/features.py:119
+#: laptux/core/features.py:122
 msgid "Expected one of: {values}."
 msgstr ""
 
-#: laptux/core/features.py:124
+#: laptux/core/features.py:127
 msgid "Expected a whole number."
 msgstr ""
 
-#: laptux/core/features.py:127
+#: laptux/core/features.py:130
 msgid "Expected a number between {low} and {high}."
 msgstr ""
 
@@ -1550,7 +1550,7 @@ msgstr ""
 msgid "It replaces acer-wmi. Its settings are experimental: {names}."
 msgstr ""
 
-#: laptux/vendors/acer/support.py:60 laptux/vendors/dell/support.py:53 laptux/vendors/framework/support.py:55
+#: laptux/vendors/acer/support.py:60 laptux/vendors/asus/support.py:54 laptux/vendors/dell/support.py:53
 msgid "The {driver} driver is not loaded"
 msgstr ""
 
@@ -1564,6 +1564,94 @@ msgstr ""
 
 #: laptux/vendors/acer/support.py:65
 msgid "The driver offers them only on the models it lists, and a newer kernel may add yours. The Acer page of the documentation explains the module option predator_v4."
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:121
+msgid "Switched by supergfxd. Some changes need you to log out or restart."
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:39
+msgid "Hybrid without modeset"
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:40
+msgid "Like Hybrid, for systems that boot with nvidia-drm.modeset=0."
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:41
+msgid "VFIO"
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:41
+msgid "The NVIDIA GPU is handed to a virtual machine."
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:42
+msgid "External GPU"
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:42
+msgid "Uses the ASUS XG Mobile external GPU."
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:43
+msgid "Discrete GPU (MUX)"
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:44
+msgid "The NVIDIA GPU drives the display through the MUX switch. Change it in asusctl or the firmware."
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:48
+msgid "Log out and back in to finish switching the GPU mode."
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:49
+msgid "Restart the computer to finish switching the GPU mode."
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:50
+msgid "Switch to Integrated first, then to this mode."
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:51
+msgid "Turn the external GPU off first."
+msgstr ""
+
+#: laptux/vendors/asus/backends.py:56
+msgid "Laptux cannot reach {daemon}, which manages this setting. Change it with {tool}, or see the ASUS page of the documentation."
+msgstr ""
+
+#: laptux/vendors/asus/support.py:55
+msgid "The charge limit and power modes of ASUS laptops come from it."
+msgstr ""
+
+#: laptux/vendors/asus/support.py:58
+msgid "Some ASUS settings stay with asusctl"
+msgstr ""
+
+#: laptux/vendors/asus/support.py:59
+msgid "Laptux changes the charge limit and the power mode through asusd. Keyboard lighting, fan curves, panel overdrive, power limits and the AniMe display stay with asusctl and ROG Control Center."
+msgstr ""
+
+#: laptux/vendors/asus/support.py:63
+msgid "asusctl offers more ASUS settings"
+msgstr ""
+
+#: laptux/vendors/asus/support.py:64
+msgid "Fan curves, keyboard lighting, panel overdrive and power limits of ROG and TUF laptops are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it."
+msgstr ""
+
+#: laptux/vendors/asus/support.py:67 laptux/vendors/asus/support.py:72
+msgid "Laptux cannot reach {daemon}"
+msgstr ""
+
+#: laptux/vendors/asus/support.py:68
+msgid "asusd manages the charge limit and the power mode, so Laptux leaves them alone. Laptux needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or wheel."
+msgstr ""
+
+#: laptux/vendors/asus/support.py:73
+msgid "supergfxd switches the GPU mode, so Laptux leaves it alone. Your user must be in one of the groups adm, sudo, users or wheel."
 msgstr ""
 
 #: laptux/vendors/dell/backends.py:106

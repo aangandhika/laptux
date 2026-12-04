@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-V05 (ASUS) done
+
+Branch `pk/pk-v05-asus`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V05.md`.
+
+- **Plugin** `laptux/vendors/asus/`: with asusd (asusctl 6.1+) and supergfxd, the charge limit and power mode go through asusd and the GPU mode through supergfxd over D-Bus (`busctl`, as the user, not persistent). Without them, `asus-wmi` through the generic backends.
+- **Hands off:** a daemon that runs or is enabled but does not answer keeps its settings; Laptux shows no value, refuses changes and explains why. The generic backends never write those files.
+- **Core:** `Feature.via` (the daemon a backend goes through); conflicts skip asusd/supergfxd for those settings. A fake D-Bus in the demo store (`dbus:<bus>:<member>`) tests the busctl parsing.
+- **Fixtures** `asus/rog-zephyrus-g14`, `asus/vivobook` (synthetic). 311 unit tests, `id.po` 511/511.
+- **Next:** four packages remain. `python3 tools/packages.py` suggests PK-V10 (Gigabyte AERO and AORUS, size M); PK-V06 waits for PK-X01. The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-V04 (Acer Predator and Nitro) done
 
 Branch `pk/pk-v04-acer`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V04.md`.
