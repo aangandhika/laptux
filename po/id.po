@@ -1612,3 +1612,15 @@ msgstr "Fn Lock di model yang lebih baru butuh Linux 7.3 atau yang lebih baru"
 
 msgid "Models such as the MateBook 14 2024 switch Fn Lock through new ACPI methods."
 msgstr "Model seperti MateBook 14 2024 mengatur Fn Lock lewat metode ACPI yang baru."
+
+msgid "Framework laptops reach their embedded controller through it: charge control, fan readings and the keyboard backlight need it."
+msgstr "Laptop Framework mengakses embedded controller-nya lewat driver ini: kontrol pengisian, pembacaan kipas, dan lampu keyboard membutuhkannya."
+
+msgid "Reported by the ChromeOS EC driver."
+msgstr "Dilaporkan oleh driver ChromeOS EC."
+
+msgid "The charge limit is kept by the Framework firmware"
+msgstr "Batas pengisian diatur oleh firmware Framework"
+
+msgid "This embedded controller has Framework's own charge limit, so the kernel's standard interface stays off. Set the limit in the BIOS setup or with framework_tool."
+msgstr "Embedded controller ini punya batas pengisian khusus Framework, jadi interface standar kernel tidak aktif. Atur batasnya di BIOS setup atau dengan framework_tool."

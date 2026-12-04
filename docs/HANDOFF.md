@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-V08 (Framework) done
+
+Branch `pk/pk-v08-framework`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V08.md`.
+
+- **Plugin** `laptux/vendors/framework/` without backends: thresholds and charge behaviour (`cros_charge-control`, Linux 6.11+), the keyboard backlight (`chromeos::kbd_backlight`) and the EC sensors (`cros_ec_hwmon`, now shown as "EC") are all generic. The plugin names the laptop, shows the running EC firmware and has two dashboard checks: `cros_ec_lpcs` missing, and "The charge limit is kept by the Framework firmware".
+- **Key finding:** when the EC has Framework's own charge-limit command, `cros_charge-control` refuses to load (unless `probe_with_fwk_charge_control`), so there are no standard thresholds; users set the limit in the BIOS setup or with `framework_tool`. Laptux explains that and sets no module parameters.
+- **Fixtures** `framework/laptop-13-amd` (standard charge control) and `framework/laptop-12th-gen` (Framework's own limit), synthetic. 201 unit tests, `id.po` 438/438.
+- **Fixed `tools/screenshots.py`:** the random hang noted under PK-V07 was the tool, not the app. When the window was not drawn yet at 2.5 s, `snapshot.to_node()` returned `None`, the `TypeError` was swallowed inside the GLib timeout and `application.quit()` never ran. It now retries every 0.5 s (up to 20 times) and always quits, printing the error.
+- **Next:** `python3 tools/packages.py` suggests PK-V09 (Gigabyte and AORUS, a research spike: a report, not code). The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-V07 (Huawei and HONOR) done
 
 Branch `pk/pk-v07-huawei`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V07.md`.
