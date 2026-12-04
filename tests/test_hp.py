@@ -7,7 +7,7 @@ import unittest
 from laptux import helper
 from laptux.backends.generic.power import PlatformProfile, PowerProfilesDaemon
 from laptux.backends.generic.sensors import read_sensors
-from laptux.core import doctor, manifest, plugins, registry, state
+from laptux.core import doctor, manifest, plugins, registry, report, state
 from laptux.core.device import DeviceInfo, device_info
 from laptux.core.features import EXPERIMENTAL
 from laptux.core.privileged import EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED
@@ -95,6 +95,11 @@ class MaximumFanSpeed(FakeMachineTest):
     def test_no_fans_no_setting(self):
         os.unlink(self.path(PWM))  # the driver hides pwm1_enable when no fan is usable
         self.assertIsNone(registry.resolve("fan.boost", experimental=True))
+
+    def test_capture_keeps_what_the_backend_reads(self):
+        files, _dirs, _links = report.collect()
+        for name in ("name", "pwm1_enable"):
+            self.assertIn(f"/sys/devices/platform/hp-wmi/hwmon/hwmon4/{name}", files)
 
     def test_manifest_allows_only_the_hp_device(self):
         from laptux.helper.main import _write
