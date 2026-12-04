@@ -1,0 +1,119 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/bus/pci/drivers/nvidia",
+  "/sys/module/acer_wmi_battery",
+  "/sys/module/i915",
+  "/sys/module/linuwu_sense",
+  "/sys/module/nvidia",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Arch Linux"
+PRETTY_NAME="Arch Linux"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="SYNA7DB5:00 06CB:CEB1 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="Acer WMI hotkeys"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i9-14900HX
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i9-14900HX
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i9-14900HX
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i9-14900HX
+'''
+"/proc/meminfo" = '''
+MemTotal:       32654321 kB
+MemFree:        21000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.3.6-arch1-1"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0xa788"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/bus/pci/devices/0000:01:00.0/boot_vga" = "0"
+"/sys/bus/pci/devices/0000:01:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:01:00.0/device" = "0x2860"
+"/sys/bus/pci/devices/0000:01:00.0/power/runtime_status" = "suspended"
+"/sys/bus/pci/devices/0000:01:00.0/power_state" = "D3cold"
+"/sys/bus/pci/devices/0000:01:00.0/vendor" = "0x10de"
+"/sys/class/dmi/id/product_name" = "Predator PH16-72"
+"/sys/class/dmi/id/sys_vendor" = "Acer"
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "48000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "64000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "40850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/platform-profile/platform-profile-0/choices" = "low-power quiet balanced balanced-performance performance"
+"/sys/class/platform-profile/platform-profile-0/name" = "acer-wmi"
+"/sys/class/platform-profile/platform-profile-0/profile" = "balanced"
+"/sys/class/power_supply/ADP1/online" = "1"
+"/sys/class/power_supply/ADP1/type" = "Mains"
+"/sys/class/power_supply/BAT1/capacity" = "91"
+"/sys/class/power_supply/BAT1/cycle_count" = "0"
+"/sys/class/power_supply/BAT1/energy_full" = "87200000"
+"/sys/class/power_supply/BAT1/energy_full_design" = "90000000"
+"/sys/class/power_supply/BAT1/energy_now" = "79400000"
+"/sys/class/power_supply/BAT1/manufacturer" = "LGC"
+"/sys/class/power_supply/BAT1/model_name" = "AP21A7T"
+"/sys/class/power_supply/BAT1/power_now" = "11800000"
+"/sys/class/power_supply/BAT1/present" = "1"
+"/sys/class/power_supply/BAT1/status" = "Charging"
+"/sys/class/power_supply/BAT1/technology" = "Li-ion"
+"/sys/class/power_supply/BAT1/temp" = "318"
+"/sys/class/power_supply/BAT1/type" = "Battery"
+"/sys/class/power_supply/BAT1/voltage_min_design" = "15400000"
+"/sys/class/power_supply/BAT1/voltage_now" = "16900000"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon4/fan1_input" = "3100"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon4/fan2_input" = "2900"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon4/name" = "acer"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon4/temp1_input" = "65000"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon4/temp2_input" = "52000"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon4/temp3_input" = "43000"
+"/sys/devices/platform/acer-wmi/predator_sense/backlight_timeout" = "0"
+"/sys/devices/platform/acer-wmi/predator_sense/battery_calibration" = "0"
+"/sys/devices/platform/acer-wmi/predator_sense/battery_limiter" = "0"
+"/sys/devices/platform/acer-wmi/predator_sense/boot_animation_sound" = "1"
+"/sys/devices/platform/acer-wmi/predator_sense/fan_speed" = "0,0"
+"/sys/devices/platform/acer-wmi/predator_sense/lcd_override" = "0"
+"/sys/devices/platform/acer-wmi/predator_sense/usb_charging" = "0"
+"/sys/firmware/acpi/platform_profile" = "balanced"
+"/sys/firmware/acpi/platform_profile_choices" = "low-power quiet balanced balanced-performance performance"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+10de  NVIDIA Corporation
+	2860  AD106M [GeForce RTX 4070 Max-Q / Mobile]
+8086  Intel Corporation
+	a788  Raptor Lake-S UHD Graphics
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/bus/pci/devices/0000:01:00.0/driver" = "/sys/bus/pci/drivers/nvidia"
+"/sys/bus/platform/drivers/acer-wmi/acer-wmi" = "/sys/devices/platform/acer-wmi"
+"/sys/class/hwmon/hwmon4" = "/sys/devices/platform/acer-wmi/hwmon/hwmon4"
+"/sys/module/linuwu_sense/drivers/platform:acer-wmi" = "/sys/bus/platform/drivers/acer-wmi"
