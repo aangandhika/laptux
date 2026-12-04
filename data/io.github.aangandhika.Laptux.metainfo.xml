@@ -9,12 +9,13 @@
   <description>
     <p>
       A community-made control center for laptops on Linux. It brings the settings of
-      Windows-only vendor apps such as Lenovo Vantage to Linux through the standard
+      Windows-only vendor apps such as Lenovo Vantage and MSI Center to Linux through the
       interfaces of the Linux kernel, with support for more laptop brands on the way.
     </p>
     <ul>
       <li>Battery Conservation mode and Rapid Charge (IdeaPad, Legion, LOQ, Yoga, ThinkBook)</li>
-      <li>Start/stop charge thresholds (ThinkPad and other laptops)</li>
+      <li>Start/stop charge thresholds (ThinkPad, MSI and other laptops)</li>
+      <li>MSI shift modes, fan modes, Cooler Boost and Fn/Windows key swap with the msi-ec driver, as experimental features</li>
       <li>Battery health, capacity, cycle count and power draw</li>
       <li>Power modes (Quiet, Balanced, Performance)</li>
       <li>Fn Lock, Always-on USB, keyboard backlight, camera, microphone and touchpad</li>

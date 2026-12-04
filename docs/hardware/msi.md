@@ -22,7 +22,7 @@ Real-hardware notes for MSI laptops, as SPEC.md §9 requires before a model may 
 
 ### Test on AnduinOS
 
-Record the results here, then mark the model verified only if everything below works.
+Follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–3, 5 and 6. In short, record the results here, then mark the model verified only if everything below works.
 
 1. Without msi-ec DKMS: `uname -r`, `lsmod | grep msi`, `sudo dmesg | grep -i msi`. Note whether the driver loads and which firmware version it prints.
 2. Install msi-ec DKMS, reboot, then `cat /sys/devices/platform/msi-ec/fw_version` and `ls /sys/devices/platform/msi-ec/`.
