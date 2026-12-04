@@ -26,6 +26,7 @@ WARN, INFO = "warn", "info"
 UNITS = (
     "tlp.service", "tlp-pd.service", "power-profiles-daemon.service", "tuned.service", "tuned-ppd.service",
     "auto-cpufreq.service", "com.system76.PowerDaemon.service", "asusd.service", "supergfxd.service",
+    "damx-daemon.service", "DAMX-Daemon.service",
 )
 AUTO_CPUFREQ_CONF = "/etc/auto-cpufreq.conf"
 
@@ -174,6 +175,12 @@ def find(detected: dict | None = None, slow: bool = True) -> list[Conflict]:
         found.append(Conflict("asusd", (*POWER, *THRESHOLDS), _("asusd also manages this laptop"),
                               _("asusd sets the charge limit and the power mode. Change them with asusctl, or stop "
                                 "asusd before you change them here.")))
+    if active & {"damx-daemon.service", "DAMX-Daemon.service"}:  # the second is its older name
+        found.append(Conflict("Div Acer Manager Max", (*POWER, "fan.boost", "battery.charge_mode"),
+                              _("Div Acer Manager Max also manages this laptop"),
+                              _("Its daemon sets the power mode, the fan speeds and the battery limiter through "
+                                "Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them "
+                                "here.")))
     if "supergfxd.service" in active and "gpu.mode" in detected:
         found.append(Conflict("supergfxd", ("gpu.mode",), _("supergfxd also switches the GPU mode"),
                               _("Change the GPU mode with supergfxctl, or stop supergfxd before you change it here.")))
