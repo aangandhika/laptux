@@ -1,0 +1,29 @@
+# Acer model data for Laptux. The format is described in laptux/core/devices.py.
+#
+# Acer laptops report DMI sys_vendor "Acer" and a product_name such as "Predator PH16-71" or
+# "Nitro AN515-58". The acer-wmi driver (drivers/platform/x86/acer-wmi.c, acer_quirks) picks the
+# gaming features by a substring of product_name. Add a [[device]] only with what you verified on the
+# laptop itself, and mention the source in your pull request.
+
+[[series]]
+id = "predator"
+label = "Predator"
+keywords = ["predator"]
+
+[[series]]
+id = "nitro"
+label = "Nitro"
+keywords = ["nitro"]
+
+# PredatorSense and NitroSense names of the five thermal profiles of acer-wmi (and Linuwu-Sense):
+# Eco = low-power, Quiet, Balanced, Performance = balanced-performance, Turbo = performance.
+# power-profiles-daemon's power-saver selects Eco there.
+[[device]]
+name = "Predator and Nitro"
+match = { product_name = ["Predator *", "Nitro *"] }
+
+[device.labels."power.profile".choices]
+low-power = ["Eco", "Lowest power draw and fan noise. Best on battery."]
+power-saver = ["Eco", "Lowest power draw and fan noise. Best on battery."]
+balanced-performance = ["Performance", "More power than Balanced, with faster fans."]
+performance = ["Turbo", "Maximum CPU and GPU power with fast fans. Loud; best when plugged in."]

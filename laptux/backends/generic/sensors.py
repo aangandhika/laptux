@@ -22,7 +22,12 @@ CHIP_NAMES = {
     "k10temp": "CPU", "coretemp": "CPU", "zenpower": "CPU", "cpu_thermal": "CPU",
     "amdgpu": "AMD GPU", "nouveau": "NVIDIA GPU", "i915": "Intel GPU", "xe": "Intel GPU",
     "nvme": "SSD", "acpitz": "Mainboard", "thinkpad": "ThinkPad", "iwlwifi_1": "Wi-Fi", "cros_ec": "EC", "hp": "HP",
-    "alienware_wmi": "Dell",
+    "alienware_wmi": "Dell", "acer": "Acer",
+}
+#: Labels for chips whose driver gives none but numbers its channels the same way on every model
+#: (acer-wmi: drivers/platform/x86/acer-wmi.c, acer_wmi_temp/fan_channel_to_sensor_id).
+CHANNEL_LABELS = {
+    "acer": {"temp1": "CPU", "temp2": "GPU", "fan1": "CPU fan", "fan2": "GPU fan"},
 }
 
 
@@ -56,7 +61,8 @@ def read_sensors() -> list[Reading]:
             raw = sysfs.read_int(os.path.join(chip_dir, f"{kind}{number}_input"))
             if raw is None:
                 continue
-            label = sysfs.read(os.path.join(chip_dir, f"{kind}{number}_label"), "")
+            label = (sysfs.read(os.path.join(chip_dir, f"{kind}{number}_label"), "")
+                     or CHANNEL_LABELS.get(chip, {}).get(f"{kind}{number}", ""))
             if not label:
                 label = "" if kind == "temp" else "fan"
                 label = f"{label} {number}".strip() if number > 1 or kind == "fan" else label
