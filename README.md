@@ -75,7 +75,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | Hybrid GPU status and NVIDIA telemetry | NVIDIA hybrid laptops | PCI runtime PM (never wakes the GPU) | — |
 | GPU mode (hybrid / NVIDIA / integrated) | Ubuntu family, Arch, Fedora | `prime-select` or `envycontrol` | ✔︎¹ |
 | Firmware update check | Models published on LVFS | fwupd | — |
-| Diagnostics and conflict detection | Any | drivers, TLP, UPower, GNOME extensions | — |
+| Diagnostics and conflict detection | Any | drivers; TLP, auto-cpufreq, TuneD, system76-power, asusd, supergfxd, GNOME extensions, UPower | — |
 
 ¹ Through a small helper started with `pkexec`. You are asked for your password once every few minutes, or never with the [optional password-less rule](#security-model).
 
@@ -456,10 +456,11 @@ It needs Linux 6.19 or newer (check with `uname -r`), and it only appears if you
 Another tool is managing charging too. It is usually one of these:
 
 - TLP, with `START/STOP_CHARGE_THRESH_BAT0`
+- auto-cpufreq, with `enable_thresholds = true`
 - a GNOME battery extension
 - GNOME Settings → Power → "Preserve Battery Health"
 
-Keep only one of them; `laptux doctor` reports these.
+Keep only one of them. The dashboard, `laptux status` and `laptux doctor` name the tool that interferes.
 </details>
 
 <details>
@@ -487,7 +488,7 @@ Install the Noto fonts:
 <details>
 <summary><b>Power mode keeps changing back</b></summary>
 
-TLP and power-profiles-daemon are probably both running and overriding each other. Keep only one of them.
+Another tool sets it too: TLP without `tlp-pd`, auto-cpufreq with `platform_profile`, TuneD without `tuned-ppd`, system76-power or asusd. The dashboard and `laptux status` name it and say what to do; [docs/vendors/generic.md](docs/vendors/generic.md#conflicts-with-other-tools) lists every case.
 </details>
 
 <details>

@@ -2,7 +2,7 @@
 id: PK-X02
 title: Conflicts with other tools
 size: S
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -32,7 +32,7 @@ Already detected in v1: TLP charge thresholds (with `tlp.service` active), TLP t
 - [x] Move the existing conflict checks into one place (`core/conflicts.py`) with a common shape (tool, what it changes, how to fix). No behaviour change; tests. Commit.
 - [x] Add the tools in the table, each with a test using a fixture file or demo value. Commit.
 - [x] Show conflicts on the dashboard (`doctor.notices()`) and in `laptux status`. Tests and GUI smoke test. Commit.
-- [ ] Docs (`docs/vendors/generic.md`), README troubleshooting, CHANGELOG, Indonesian strings. Commit.
+- [x] Docs (`docs/vendors/generic.md`), README troubleshooting, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
 
@@ -49,3 +49,9 @@ Already detected in v1: TLP charge thresholds (with `tlp.service` active), TLP t
   - **system76-power** (pop-os/system76-power): `com.system76.PowerDaemon.service` (alias `system76-power.service`), bus name `com.system76.PowerDaemon`.
   - **asusd / supergfxd** (asusctl): `asusd.service`, `supergfxd.service`.
 - 2026-12-04: step 1 done. `laptux/core/conflicts.py` holds the four existing checks (TLP thresholds, UPower "Preserve Battery Health", GNOME battery extensions, TLP with power-profiles-daemon) with the same wording. Service states come from one `systemctl is-active` call; files are read through `SysfsRoot`; on recorded laptops the demo store answers (`service:<unit>`, `upower:ChargeThresholdEnabled`), so the checks are now tested on fixtures. MControlCenter stays in the MSI plugin (core has no brand names).
+- 2026-12-04: done.
+  - `laptux/core/conflicts.py`: `Conflict(tool, features, title, detail, level)`, `unit_states()` (one `systemctl is-active` and one `is-enabled` call, the demo store on fixtures) and `find(detected, slow)`. New checks: TLP setting `platform_profile` without tlp-pd, auto-cpufreq (with power-profiles-daemon, `platform_profile`, `enable_thresholds`), TuneD without tuned-ppd, power-profiles-daemon and tuned-ppd both enabled, system76-power, asusd, supergfxd (only where Laptux offers the GPU mode). Daemons that own the power-profiles D-Bus service are not conflicts: Laptux goes through them.
+  - Shown as dashboard cards (`doctor.notices()`, warnings only, with a link to `generic.md#conflicts-with-other-tools`), in `laptux status` ("Other tools that change these settings", `conflicts` in `--json`) and in Diagnostics.
+  - `tests/test_conflicts.py` (20 tests) and a GUI smoke check; 221 unit tests, GUI smoke test 27/27, `id.po` 457/457.
+  - Docs: `docs/vendors/generic.md` (a table of every check), README troubleshooting, ARCHITECTURE, CHANGELOG.
+  - Left out on purpose: D-Bus name ownership (the service state is enough and needs no extra query), USB autosuspend (no Laptux setting touches it), MControlCenter (stays in the MSI plugin).

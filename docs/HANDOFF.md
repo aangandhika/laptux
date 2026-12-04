@@ -2,6 +2,15 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-X02 (conflicts with other tools) done
+
+Branch `pk/pk-x02-conflicts`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-X02.md`.
+
+- **`laptux/core/conflicts.py`** replaces the inline checks of `doctor.py` (same wording) and adds TLP without tlp-pd setting `platform_profile`, auto-cpufreq, TuneD without tuned-ppd, power-profiles-daemon with tuned-ppd, system76-power, asusd and supergfxd. Each conflict names the tool, the feature IDs and what to do.
+- **Testable on fixtures:** service states come from one `systemctl is-active` and one `is-enabled` call, or from the demo store (`service:<unit>`, `enabled:<unit>`, `upower:ChargeThresholdEnabled`); configuration files are read through `SysfsRoot`.
+- **Shown** as dashboard cards with a docs link, in `laptux status` (and `--json`) and in Diagnostics. 221 unit tests, GUI smoke test 27/27, `id.po` 457/457.
+- **Next:** every small package is done. `python3 tools/packages.py` suggests PK-V02 (HP OMEN and Victus, size M). The 15 other languages are now at 68%; the release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-V09 (Gigabyte and AORUS research spike) done
 
 Branch `pk/pk-v09-gigabyte`, at the maintainer's request. A report, no code: [docs/research/gigabyte.md](research/gigabyte.md).
