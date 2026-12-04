@@ -27,6 +27,8 @@ PROFILE_TEXT = {
 }
 _ORDER = ["low-power", "quiet", "power-saver", "cool", "balanced", "balanced-performance",
           "performance", "max-power", "custom"]
+#: Some drivers (alienware-wmi) offer both "low-power" and "quiet": then "low-power" gets its own name.
+LOW_POWER_BESIDE_QUIET = (N_("Low power"), N_("Lowest power draw; slower than Quiet. Best on battery."))
 
 
 def profile_choice(value: str) -> Choice:
@@ -133,7 +135,9 @@ class PlatformProfile(_ProfileBase):
         return sysfs.read(self._attr())
 
     def choices(self) -> list[Choice]:
-        return [profile_choice(v) for v in self._values()]
+        values = self._values()
+        both = "low-power" in values and "quiet" in values
+        return [Choice(v, *LOW_POWER_BESIDE_QUIET) if both and v == "low-power" else profile_choice(v) for v in values]
 
     def set(self, value) -> None:
         sysfs.write(self._attr(), value)

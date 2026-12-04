@@ -180,6 +180,14 @@ class Legion(FakeMachineTest):
         self.assertEqual(feature.describe_value("custom"), "Custom")
         self.assertEqual(feature.describe_value("balanced"), "Balanced")
 
+    def test_low_power_and_quiet_get_different_names(self):
+        feature = registry.resolve("power.profile")
+        self.assertEqual(feature.describe_value("low-power"), "Quiet")  # the lowest mode, when alone
+        self.write("/sys/firmware/acpi/platform_profile_choices", "low-power quiet balanced performance")
+        labels = [c.label for c in feature.choices()]
+        self.assertEqual(labels, ["Low power", "Quiet", "Balanced", "Performance"])
+        self.assertEqual(feature.describe_value("low-power"), "Low power")
+
 
 class Generic(FakeMachineTest):
     profile = "generic-only"
