@@ -2,7 +2,7 @@
 id: PK-V02
 title: HP OMEN and Victus
 size: M
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -34,11 +34,11 @@ There is no admin-guide page for `hp-wmi`; read the driver of the target kernel.
 - [x] HP plugin from the template: `VENDOR` (DMI `HP`), naming, product lines (OMEN, Victus) in `devices.toml`. Commit.
 - [x] Synthetic fixtures `hp/victus-16-d1` (board 8A26, Victus profiles) and `hp/omen-16-wf1` (board 8C77, board-data profiles with manual fan control in the driver). The generic power mode and fan sensors work on both. Test. Commit.
 - [x] Experimental `fan.boost` backend on `pwm1_enable` (maximum or automatic; no manual PWM), write manifest limited to the `hp-wmi` hwmon device. Tests: hidden without experimental features, rejected values. Commit.
-- [ ] `docs/vendors/hp.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
+- [x] `docs/vendors/hp.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
 
-- Both fixtures show the power mode and fan speeds; the Victus S fixture shows the fan mode only with experimental features on.
+- Both fixtures show the power mode and fan speeds, and the maximum fan speed (`fan.boost`) only with experimental features on.
 - HP is listed as unverified, its fan control as experimental.
 
 ## Session log
@@ -51,3 +51,11 @@ There is no admin-guide page for `hp-wmi`; read the driver of the target kernel.
   - Since October 2026 the hwmon attributes are hidden when no fan is usable (commit e931e54edb0f).
   - DMI `sys_vendor` is `HP` (older models `Hewlett-Packard`); product names look like "Victus by HP Laptop 16-d1xxx" or "OMEN by HP Gaming Laptop 16-wf1xxx" (board IDs from the driver's commit titles; the exact strings are not in the driver).
   - Decisions: map maximum/automatic to **`fan.boost`** (a toggle like MSI's Cooler Boost) instead of `fan.mode`; never offer manual mode (curves are PK-X03); experimental and never persistent (SPEC §17); the write manifest names only `pwm1_enable` under `/sys/devices/platform/hp-wmi/hwmon/`, so no other chip's fans can be written. Power modes and sensors stay generic.
+- 2026-12-04: done.
+  - Plugin `laptux/vendors/hp/` (DMI `HP`, `Hewlett-Packard`): naming with the board ID as machine type, OMEN and Victus product lines, a dashboard warning when `hp_wmi` is missing on an OMEN or Victus.
+  - `MaxFanSpeed` (`fan.boost`, experimental, never persistent) on `pwm1_enable` of the `hp` hwmon device: `0` maximum, `2` automatic; `1` (manual) is an unknown state and never written. The write manifest allows only `/sys/devices/platform/hp-wmi/hwmon/hwmon*/pwm1_enable`.
+  - The generic sensor list names the `hp` chip "HP".
+  - Fixtures `hp/victus-16-d1` (8A26) and `hp/omen-16-wf1` (8C77), synthetic; `tests/test_hp.py` (11 tests); 232 unit tests, `id.po` 460/460.
+  - Docs: `docs/vendors/hp.md`, README and README.id.md, ARCHITECTURE, CHANGELOG.
+  - Found on the way: `hp-wmi` also has `gpu_mux_mode` (July 2026) with different read and write forms; not offered yet, written down in `docs/vendors/hp.md` as a follow-up.
+  - Still unverified. Worth checking on real hardware: the exact `product_name` strings, whether maximum speed holds with the 90-second keep-alive, and `gpu_mux_mode` on an OMEN.
