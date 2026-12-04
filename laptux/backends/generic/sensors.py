@@ -20,7 +20,7 @@ _INPUT = re.compile(r"^(temp|fan)(\d+)_input$")
 CHIP_NAMES = {
     "k10temp": "CPU", "coretemp": "CPU", "zenpower": "CPU", "cpu_thermal": "CPU",
     "amdgpu": "AMD GPU", "nouveau": "NVIDIA GPU", "i915": "Intel GPU", "xe": "Intel GPU",
-    "nvme": "SSD", "acpitz": "Mainboard", "thinkpad": "ThinkPad", "iwlwifi_1": "Wi-Fi", "cros_ec": "EC",
+    "nvme": "SSD", "acpitz": "Mainboard", "thinkpad": "ThinkPad", "iwlwifi_1": "Wi-Fi", "cros_ec": "EC", "hp": "HP",
 }
 
 

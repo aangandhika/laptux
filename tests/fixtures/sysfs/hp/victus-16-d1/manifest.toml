@@ -1,0 +1,6 @@
+name = "victus-16-d1"
+vendor = "hp"
+synthetic = true
+kernel = "7.0.0-14-generic"
+source = "Hand-made from drivers/platform/x86/hp/hp-wmi.c (Linux master, December 2026); not recorded on the laptop. The board ID and the profile family come from the driver; the product name follows HP's naming in the driver's commit titles and is illustrative, like the readings."
+description = "Victus 16-d1 (board 8A26): Victus power modes through platform_profile, fans and pwm1_enable"
