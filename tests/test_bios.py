@@ -1,9 +1,13 @@
 """The read-only BIOS settings viewer (roadmap package PK-X01): /sys/class/firmware-attributes."""
 
+import contextlib
+import io
+import json
 import os
 import unittest
 from unittest import mock
 
+from laptux import cli
 from laptux.backends.generic import firmware_attributes as fa
 from laptux.core import sysfs
 from tests.helpers import FakeMachineTest
@@ -102,6 +106,54 @@ class ThinkPad(FakeMachineTest):
         self.assertEqual(len(fa.read_devices()), 2)
 
 
+class Cli(FakeMachineTest):
+    profile = "thinkpad-t14"
+
+    def run_cli(self, *args) -> str:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cli.main(["--no-color", "bios", *args]), 0)
+        return out.getvalue()
+
+    def test_text(self):
+        text = self.run_cli()
+        self.assertIn("BIOS settings (read-only)", text)
+        self.assertIn("thinklmi  Lenovo, think-lmi · 6 settings", text)
+        self.assertRegex(text, r"WakeOnLAN +ACOnly +Choice · Disable, ACOnly, ACandBattery, Enable")
+        self.assertRegex(text, r"BootOrder +NVMe0:USBHDD:PXEBOOT +Text")
+        self.assertNotIn("Password", text)
+        self.assertNotIn("only root may read", text)
+
+    def test_search(self):
+        text = self.run_cli("secure")
+        self.assertIn("SecureBoot", text)
+        self.assertNotIn("WakeOnLAN", text)
+
+    def test_json(self):
+        data = json.loads(self.run_cli("--json"))
+        (device,) = data["devices"]
+        self.assertEqual((device["name"], device["vendor"], device["pending_reboot"]), ("thinklmi", "Lenovo", False))
+        wol = next(s for s in device["settings"] if s["name"] == "WakeOnLAN")
+        self.assertEqual((wol["type"], wol["current_value"], wol["readable"]), ("enumeration", "ACOnly", True))
+        self.assertEqual(wol["choices"], ["Disable", "ACOnly", "ACandBattery", "Enable"])
+
+    def test_values_only_root_may_read(self):
+        real_read = sysfs.read
+
+        def read(path, default=None):
+            return None if path and path.endswith("current_value") else real_read(path, default)
+
+        with mock.patch.object(sysfs, "read", side_effect=read):
+            text = self.run_cli()
+        self.assertRegex(text, r"WakeOnLAN +\? ")
+        self.assertIn("only root may read: sudo laptux bios", text)
+
+    def test_listed_in_the_help(self):
+        from laptux.cli.main import help_text
+
+        self.assertIn("bios [--json] [SEARCH]", help_text())
+
+
 class GalaxyBook(FakeMachineTest):
     profile = "galaxy-book4-ultra"
 
@@ -116,6 +168,10 @@ class NoDevice(FakeMachineTest):
 
     def test_nothing(self):
         self.assertEqual(fa.read_devices(), [])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cli.main(["bios"]), 0)
+        self.assertIn("exposes no BIOS settings", out.getvalue())
 
 
 if __name__ == "__main__":
