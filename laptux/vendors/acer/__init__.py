@@ -5,6 +5,8 @@
   the generic backends handle. `devices.toml` gives the power modes Acer's names on Predator and Nitro
   (Eco, Quiet, Balanced, Performance, Turbo); `LABELS` names the health mode by what it does.
 * Maximum fan speed: `pwm1_enable`/`pwm2_enable` of the `acer` hwmon device (`backends.py`, Linux 6.19+).
+* Linuwu-Sense, the out-of-tree replacement for acer-wmi (`linuwu.py`): its battery limiter and fan
+  speed, experimental.
 
 The driver picks models by DMI product_name (`acer_quirks`). See docs/vendors/acer.md.
 """
@@ -12,9 +14,10 @@ The driver picks models by DMI product_name (`acer_quirks`). See docs/vendors/ac
 from __future__ import annotations
 
 from ...core.i18n import N_
-from ...core.manifest import BOOL, WriteRule
+from ...core.manifest import BOOL, ENUM, WriteRule
 from ...core.plugins import Vendor
 from .backends import HWMON, TurboFans
+from .linuwu import FAN_SPEED, LIMITER, BatteryLimiter, FanSpeed
 from .support import DEVICES, MODULES, checks, describe_device
 
 VENDOR = Vendor(
@@ -28,12 +31,15 @@ __all__ = ["BACKENDS", "CAPTURE", "DEVICES", "LABELS", "MODULES", "VENDOR", "WRI
            "describe_device"]
 
 BACKENDS: dict[str, list] = {
-    "fan.boost": [TurboFans],
+    "battery.charge_mode": [BatteryLimiter],
+    "fan.boost": [TurboFans, FanSpeed],
 }
 
-# Only the fan modes of the acer hwmon device under the acer-wmi platform device.
+# Only the fan modes of the acer hwmon device under the acer-wmi platform device, and the two
+# Linuwu-Sense files Laptux uses.
 WRITE_MANIFEST: tuple[WriteRule, ...] = (
-    WriteRule("fan.boost", (HWMON + "/pwm[12]_enable",), BOOL),
+    WriteRule("fan.boost", (HWMON + "/pwm[12]_enable", *FAN_SPEED), BOOL),
+    WriteRule("battery.charge_mode", LIMITER, ENUM),
 )
 
 #: Acer's battery health mode is the Long_Life charge type of acer-wmi-battery: it stops at 80%.
@@ -55,4 +61,6 @@ CAPTURE: tuple[str, ...] = (
     "/sys/class/platform-profile/platform-profile-*/profile",
     HWMON + "/name",
     HWMON + "/pwm[12]_enable",
+    *LIMITER,
+    *FAN_SPEED,
 )

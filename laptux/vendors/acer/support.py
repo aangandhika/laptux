@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ...core import devices, sysfs
+from ...core import devices, registry, sysfs
 from ...core.device import PLACEHOLDERS
 from ...core.doctor import INFO, WARN, Check, docs_url
+from ...core.features import EXPERIMENTAL
 from ...core.i18n import _
 
 DEVICES = devices.load(Path(__file__).with_name("devices.toml"))
@@ -43,6 +44,16 @@ def acer_power_modes() -> bool:
 
 def checks(dev, system, detected) -> list[Check]:
     found: list[Check] = []
+    if "linuwu_sense" in system.modules:
+        experimental = sorted(_(f.title) for f in detected.values() if f.tier == EXPERIMENTAL)
+        if experimental and not registry.experimental():
+            found.append(Check(INFO, _("More Acer settings are available"),
+                               _("Linuwu-Sense is loaded. Turn on Experimental features in Settings to use: {names}.")
+                               .format(names=", ".join(experimental)), DOCS))
+        elif experimental:
+            found.append(Check(INFO, _("Linuwu-Sense is in use"),
+                               _("It replaces acer-wmi. Its settings are experimental: {names}.")
+                               .format(names=", ".join(experimental))))
     if dev.series not in GAMING:
         return found
     if "acer_wmi" not in system.modules and "linuwu_sense" not in system.modules:
