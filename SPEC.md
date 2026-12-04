@@ -1,6 +1,6 @@
 # Laptux — Spesifikasi Proyek
 
-Disusun: 3 Desember 2026, diperbarui 3 Desember 2026 setelah Fase 1 · Pemelihara: aangandhika (GitHub) · Dokumen ini adalah sumber kebenaran tertinggi untuk proyek.
+Disusun: 3 Desember 2026, diperbarui 4 Desember 2026 setelah Fase 5 · Pemelihara: aangandhika (GitHub) · Dokumen ini adalah sumber kebenaran tertinggi untuk proyek.
 
 Kata kunci mengikuti gaya RFC 2119: **HARUS** = wajib, **SEBAIKNYA** = dianjurkan, **BOLEH** = opsional.
 
@@ -362,15 +362,15 @@ Aturan paket vendor tanpa hardware:
 ## 21. Kriteria selesai v1
 
 - [x] Kode, paket, metadata, dan dokumentasi memakai identitas §7.
-- [ ] Setiap fitur Lenovo di `docs/AUDIT.md` punya test yang lulus pada fixture.
-- [ ] Fixture generic-only menampilkan `power.profile`, `battery.charge_end_threshold`, dan `keyboard.backlight` tanpa plugin vendor.
-- [ ] Fixture MSI mainline hanya menampilkan threshold. Fixture MSI DKMS menampilkan fitur tambahan hanya bila `experimental_features = true`.
-- [ ] Test helper membuktikan penolakan untuk: fitur tidak dikenal, nilai di luar rentang, start ≥ end, nilai berbentuk path, nilai di luar pilihan hardware, serta bahwa `LAPTUX_SYSFS_ROOT` diabaikan.
-- [ ] Arsip `laptux report --capture` terbukti tidak memuat nomor seri, UUID, atau MAC.
-- [ ] Probe semua fitur pada fixture ≤ 300 ms.
-- [ ] CI lulus: lint, mypy, test, build `.deb`, install dan uninstall `.deb` di container Ubuntu 26.04, cek CRLF, dan cek mode `100755`.
-- [ ] Dari PowerShell di Windows, `tools/wsl.ps1 make test` dan `tools/wsl.ps1 make deb` berhasil.
-- [ ] `/lanjut-paket` tanpa argumen menampilkan daftar paket beserta ukuran, status, dan dependensinya.
+- [x] Setiap fitur Lenovo di `docs/AUDIT.md` punya test yang lulus pada fixture (`tests/test_lenovo_parity.py`).
+- [x] Fixture generic-only menampilkan `power.profile`, `battery.charge_end_threshold`, dan `keyboard.backlight` tanpa plugin vendor (`tests/test_features.py`).
+- [x] Fixture MSI mainline hanya menampilkan threshold. Fixture MSI DKMS menampilkan fitur tambahan hanya bila `experimental_features = true` (`tests/test_msi.py`).
+- [x] Test helper membuktikan penolakan untuk: fitur tidak dikenal, nilai di luar rentang, start ≥ end, nilai berbentuk path, nilai di luar pilihan hardware, serta bahwa `LAPTUX_SYSFS_ROOT` diabaikan (`tests/test_helper.py`).
+- [x] Arsip `laptux report --capture` terbukti tidak memuat nomor seri, UUID, atau MAC (`tests/test_report.py`).
+- [x] Probe semua fitur pada fixture ≤ 300 ms (`tests/test_fixtures.py`).
+- [x] CI lulus: lint, mypy, test, build `.deb`, install dan uninstall `.deb` di container Ubuntu 26.04, cek CRLF, dan cek mode `100755` (job container sejak Fase 5).
+- [x] Dari PowerShell di Windows, `tools/wsl.ps1 make test` dan `tools/wsl.ps1 make deb` berhasil.
+- [ ] `/lanjut-paket` tanpa argumen menampilkan daftar paket beserta ukuran, status, dan dependensinya. Tabelnya dibuat `tools/packages.py` (diuji di `tests/test_roadmap.py`); skill ini hanya bisa dijalankan pemelihara, jadi centang setelah pemelihara mencobanya.
 - [ ] Gerbang rilis (bukan gerbang merge fase): pemelihara menyelesaikan checklist uji manual di kedua laptop dengan AnduinOS 2.0.
 
 ## 22. Asumsi dan pertanyaan terbuka
@@ -414,20 +414,20 @@ Fase 0 BOLEH mengubah tooling pengembangan (`.gitattributes`, `tools/wsl.ps1`, t
 4. Pastikan test baseline tetap lulus.
 5. Repo GitHub `aangandhika/laptux`: remote lokal, deskripsi, dan topics (§7).
 
-**Fase 2 — Inti dan backend generic (`refactor/f2-core`)**
+**Fase 2 — Inti dan backend generic (`refactor/f2-core`, selesai)**
 1. `SysfsRoot`, model fitur, registry (vendor lalu generic), `write_manifest`, dan helper baru sesuai §10.
 2. Backend generic sesuai §11.1 dan konversi mode demo ke fixture.
 3. `laptux report` beserta `--capture` dan redaksi data.
 4. Lenovo tetap berfungsi di akhir fase ini (test baseline lulus).
 
-**Fase 3 — Plugin Lenovo (`refactor/f3-lenovo-plugin`)**
+**Fase 3 — Plugin Lenovo (`refactor/f3-lenovo-plugin`, selesai)**
 1. Pindahkan kode khusus Lenovo ke `vendors/lenovo/` beserta `devices.toml`.
 2. Fixture IdeaPad, ThinkPad, dan Legion, serta test paritas untuk setiap fitur di `docs/AUDIT.md`.
 
-**Fase 4 — Plugin MSI (`feat/f4-msi`)**
+**Fase 4 — Plugin MSI (`feat/f4-msi`, selesai)**
 1. Implementasi §11.3, fixture MSI mainline dan DKMS, `docs/vendors/msi.md`, dan `docs/hardware/msi.md`.
 
-**Fase 5 — Dokumentasi dan roadmap (`docs/f5-roadmap`)**
+**Fase 5 — Dokumentasi dan roadmap (`docs/f5-roadmap`, selesai)**
 1. `vendors/_template/`, CONTRIBUTING "Adding a vendor", tabel dukungan di README, issue form, dan `docs/testing/manual-checklist.md`.
 2. `docs/roadmap/README.md` dan semua file paket di §17.
 3. Uji `/lanjut-paket` tanpa argumen.
