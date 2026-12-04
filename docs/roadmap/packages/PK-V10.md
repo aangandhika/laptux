@@ -30,7 +30,7 @@ Never: `debug_method` (arbitrary WMI calls), `fan_curve_*` and `fan_custom_speed
 ## Steps
 
 - [x] Read the module's current release: node path, attribute names and value ranges, the DMI it requires, and what each `charge_mode`/`charge_limit` combination does when read back. Record it in the session log. Commit.
-- [ ] Gigabyte plugin from the template: `VENDOR` (DMI `GIGABYTE`), AERO and AORUS naming (`product_family`), product lines in `devices.toml`, a check with a docs link when the module is missing. Tests. Commit.
+- [x] Gigabyte plugin from the template: `VENDOR` (DMI `GIGABYTE`), AERO and AORUS naming (`product_family`), product lines in `devices.toml`, a check with a docs link when the module is missing. Tests. Commit.
 - [ ] Synthetic fixtures for both node paths (`aorus_laptop` and `gigabyte_laptop`). Experimental charge limit backend (writes `charge_mode` and `charge_limit` together; 100 means normal charging; never persistent) and fan mode backend; write manifest with only those files. Tests: hidden without experimental features, both paths, rejected values, `debug_method` never in the manifest. Commit.
 - [ ] A conflict check when another tool (Battery-Health-Charging, GigaCenter) manages the same attributes, if it can be detected reliably; otherwise a note in the docs. Commit.
 - [ ] `docs/vendors/gigabyte.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
