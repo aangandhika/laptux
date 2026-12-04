@@ -1624,3 +1624,60 @@ msgstr "Batas pengisian diatur oleh firmware Framework"
 
 msgid "This embedded controller has Framework's own charge limit, so the kernel's standard interface stays off. Set the limit in the BIOS setup or with framework_tool."
 msgstr "Embedded controller ini punya batas pengisian khusus Framework, jadi interface standar kernel tidak aktif. Atur batasnya di BIOS setup atau dengan framework_tool."
+
+msgid "Other tools that change these settings"
+msgstr "Aplikasi lain yang mengubah pengaturan ini"
+
+msgid "TLP also sets the power mode"
+msgstr "TLP juga mengatur mode daya"
+
+msgid "TLP changes platform_profile when the power source changes. Enable tlp-pd so that Laptux and the desktop switch TLP's profiles, or let only one tool set the power mode."
+msgstr "TLP mengubah platform_profile saat sumber daya berganti. Aktifkan tlp-pd supaya Laptux dan desktop mengganti profil TLP, atau biarkan hanya satu aplikasi yang mengatur mode daya."
+
+msgid "TuneD runs without tuned-ppd"
+msgstr "TuneD berjalan tanpa tuned-ppd"
+
+msgid "TuneD profiles can change the power mode behind Laptux's back. Install tuned-ppd so that Laptux and the desktop switch TuneD profiles, or let only one tool set the power mode."
+msgstr "Profil TuneD bisa mengubah mode daya tanpa sepengetahuan Laptux. Pasang tuned-ppd supaya Laptux dan desktop mengganti profil TuneD, atau biarkan hanya satu aplikasi yang mengatur mode daya."
+
+msgid "power-profiles-daemon and tuned-ppd are both enabled"
+msgstr "power-profiles-daemon dan tuned-ppd sama-sama aktif"
+
+msgid "Both provide the same power profiles service, and only one can run. Disable one of them."
+msgstr "Keduanya menyediakan layanan profil daya yang sama, dan hanya satu yang bisa berjalan. Nonaktifkan salah satunya."
+
+msgid "system76-power also manages power"
+msgstr "system76-power juga mengatur daya"
+
+msgid "It sets power profiles, and charge thresholds on System76 laptops. Let only one tool change them."
+msgstr "Aplikasi itu mengatur profil daya, dan batas pengisian di laptop System76. Biarkan hanya satu aplikasi yang mengubahnya."
+
+msgid "asusd also manages this laptop"
+msgstr "asusd juga mengatur laptop ini"
+
+msgid "asusd sets the charge limit and the power mode. Change them with asusctl, or stop asusd before you change them here."
+msgstr "asusd mengatur batas pengisian dan mode daya. Ubah lewat asusctl, atau hentikan asusd sebelum mengubahnya di sini."
+
+msgid "supergfxd also switches the GPU mode"
+msgstr "supergfxd juga mengganti mode GPU"
+
+msgid "Change the GPU mode with supergfxctl, or stop supergfxd before you change it here."
+msgstr "Ubah mode GPU lewat supergfxctl, atau hentikan supergfxd sebelum mengubahnya di sini."
+
+msgid "auto-cpufreq and power-profiles-daemon are both running"
+msgstr "auto-cpufreq dan power-profiles-daemon berjalan bersamaan"
+
+msgid "They override each other's CPU settings. auto-cpufreq asks to mask power-profiles-daemon; keep only one of them."
+msgstr "Keduanya saling menimpa pengaturan CPU. auto-cpufreq meminta power-profiles-daemon di-mask; pertahankan salah satunya saja."
+
+msgid "auto-cpufreq also sets the power mode"
+msgstr "auto-cpufreq juga mengatur mode daya"
+
+msgid "auto-cpufreq also controls battery charging"
+msgstr "auto-cpufreq juga mengatur pengisian baterai"
+
+msgid "Turn enable_thresholds off in /etc/auto-cpufreq.conf or let only one tool manage charging."
+msgstr "Matikan enable_thresholds di /etc/auto-cpufreq.conf atau biarkan hanya satu aplikasi yang mengatur pengisian."
+
+msgid "Remove platform_profile from /etc/auto-cpufreq.conf or let only one tool set the power mode: {lines}"
+msgstr "Hapus platform_profile dari /etc/auto-cpufreq.conf atau biarkan hanya satu aplikasi yang mengatur mode daya: {lines}"

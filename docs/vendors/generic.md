@@ -73,9 +73,29 @@ Chromebooks and Framework laptops share the ChromeOS EC drivers. `cros_charge-co
 
 `fwupdmgr get-updates --json` on the System page, for models published on LVFS.
 
-## Conflict checks
+## Conflicts with other tools
 
-`laptux doctor` warns about other tools that manage the same settings: TLP charge thresholds, GNOME's "Preserve Battery Health", GNOME battery extensions, TLP together with power-profiles-daemon. It also checks for `pkexec`, the helper and a loaded `acpi_call` module.
+Two programs that write the same setting undo each other's changes, and the setting "does not stick". `laptux/core/conflicts.py` looks for them; the warnings appear on the dashboard (with a link to this section), on the Diagnostics page, in `laptux doctor` and in `laptux status` (`--json` has a `conflicts` list).
+
+| Tool | When Laptux warns | What to do |
+|---|---|---|
+| TLP | `tlp.service` runs and `/etc/tlp.conf` or `/etc/tlp.d/*.conf` set `START/STOP_CHARGE_THRESH_BAT<n>` | Remove those settings, or let TLP manage charging |
+| TLP | `tlp.service` runs without `tlp-pd` while Laptux writes `platform_profile` (TLP 1.10+ sets it per profile by default) | Enable `tlp-pd`: it provides the power-profiles D-Bus service, and Laptux then switches TLP's profiles |
+| TLP and power-profiles-daemon | both run | Keep only one |
+| auto-cpufreq | it runs next to power-profiles-daemon, or `/etc/auto-cpufreq.conf` sets `platform_profile` or `enable_thresholds = true` | Mask power-profiles-daemon as auto-cpufreq asks, or remove those settings |
+| TuneD | `tuned.service` runs without `tuned-ppd` while Laptux writes `platform_profile` | Install `tuned-ppd`, which provides the power-profiles service |
+| power-profiles-daemon and tuned-ppd | both are enabled | Disable one: only one can own the service |
+| system76-power | `com.system76.PowerDaemon.service` runs | Let only one tool change power profiles and charge thresholds |
+| asusd | `asusd.service` runs | Change the charge limit and power mode with `asusctl`, or stop asusd |
+| supergfxd | `supergfxd.service` runs on a laptop where Laptux offers the GPU mode | Change the GPU mode with `supergfxctl`, or stop supergfxd |
+| GNOME Shell | a battery extension such as Battery-Health-Charging is installed | Use one of them for charging |
+| UPower | GNOME's "Preserve Battery Health" is on (Diagnostics only) | Fine with a charge limit; turn it off for full or fast charging |
+
+A daemon that owns the power-profiles D-Bus service (power-profiles-daemon, `tlp-pd`, `tuned-ppd`) is not a conflict by itself: Laptux changes the power mode through it. Vendor plugins add their own checks, such as MControlCenter on MSI laptops.
+
+Service states come from one `systemctl is-active` and one `systemctl is-enabled` call. On recorded laptops the demo store answers instead (`service:<unit>`, `enabled:<unit>`, `upower:ChargeThresholdEnabled`), so every check has a test.
+
+`laptux doctor` also checks for `pkexec`, the helper and a loaded `acpi_call` module.
 
 ## Checking a new machine
 

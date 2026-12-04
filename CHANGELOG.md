@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Conflicts with other tools** on the dashboard, in `laptux status` (also `--json`) and in Diagnostics: besides TLP charge thresholds, GNOME extensions and TLP with power-profiles-daemon, Laptux now recognises TLP setting the power mode without tlp-pd, auto-cpufreq (with power-profiles-daemon, `platform_profile` or charge thresholds), TuneD without tuned-ppd, power-profiles-daemon and tuned-ppd both enabled, system76-power, asusd and supergfxd, and says what to do about each. Roadmap package PK-X02.
 - **Framework plugin** (docs in `docs/vendors/framework.md`): the thresholds and charge behaviour of `cros_charge-control` (Linux 6.11+), the keyboard backlight and the EC's temperatures and fans through the standard interfaces, the EC firmware version, and a clear note when the EC keeps Framework's own charge limit (set it in the BIOS setup or with `framework_tool`). Roadmap package PK-V08.
 - Sensors of ChromeOS embedded controllers are named "EC".
 - **Huawei and HONOR plugin** for MateBook and MagicBook laptops (`huawei-wmi`, Linux 5.5+, docs in `docs/vendors/huawei.md`): start/stop charge thresholds through the standard interface and Fn Lock, with a hint when newer models need Linux 7.3 for Fn Lock. Roadmap package PK-V07.
