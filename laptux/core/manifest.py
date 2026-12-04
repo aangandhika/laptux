@@ -12,10 +12,10 @@ import fnmatch
 import os
 from dataclasses import dataclass
 
-from . import sysfs
+from . import curves, sysfs
 from .i18n import _
 
-ENUM, BOOL, INT = "enum", "bool", "int"
+ENUM, BOOL, INT, CURVE = "enum", "bool", "int", "curve"
 
 
 @dataclass(frozen=True)
@@ -24,6 +24,7 @@ class WriteRule:
     #: Glob patterns of the attribute files, written as real absolute paths (/sys/...).
     paths: tuple[str, ...] = ()
     #: ENUM: one of the choices the hardware reports. BOOL: on/off. INT: whole number in [low, high].
+    #: CURVE: a fan curve that passes laptux.core.curves.check(), its temperatures in [low, high] °C.
     values: str = ENUM
     low: int | None = None
     high: int | None = None
@@ -58,6 +59,13 @@ def check_value(feature, value) -> None:
             if rule.values == INT and (rule.low is None or value >= rule.low) and (rule.high is None or value <= rule.high):
                 return
         raise ManifestError(_("The value is out of range."))
+    if CURVE in kinds and isinstance(value, curves.Curve):
+        rule = next(rule for rule in rules if rule.values == CURVE)
+        try:
+            curves.check(value, feature.curve_size(), rule.low, rule.high)
+        except ValueError as exc:
+            raise ManifestError(str(exc)) from exc
+        return
     if ENUM in kinds and isinstance(value, str):
         if value in [choice.value for choice in feature.choices()]:
             return

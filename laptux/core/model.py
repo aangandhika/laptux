@@ -30,7 +30,17 @@ FEATURE_IDS: tuple[str, ...] = (
     "fan.boost",
     "fan.cpu_boost",
     "fan.gpu_boost",
+    "fan.cpu_curve",
+    "fan.gpu_curve",
+    "fan.mid_curve",
 )
+
+#: Fan curves per fan role (laptux.core.curves): CPU, GPU and the middle fan some ASUS laptops have.
+FAN_CURVE_IDS: tuple[str, ...] = ("fan.cpu_curve", "fan.gpu_curve", "fan.mid_curve")
+
+#: A write to the key turns these settings off in the firmware (asus-wmi drops custom fan curves when the
+#: power mode changes), so Laptux writes them after it and writes the remembered ones again (SPEC.md §16).
+REAPPLY_AFTER: dict[str, tuple[str, ...]] = {"power.profile": FAN_CURVE_IDS}
 
 #: Read-only information (no setting behind it).
 INFO_IDS: tuple[str, ...] = ("sensors.temperature", "sensors.fan_speed", "gpu.telemetry", "firmware.updates")

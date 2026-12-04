@@ -35,7 +35,7 @@ To settle in the package:
 
 ## Steps
 
-- [ ] Settle the value, its text form and the feature IDs; add them to SPEC.md §9 and the feature model, with parsing and validation in core. Tests. Commit.
+- [x] Settle the value, its text form and the feature IDs; add them to SPEC.md §9 and the feature model, with parsing and validation in core. Tests. Commit.
 - [ ] Synthetic fixtures: `asus/rog-zephyrus-g14` gains `asus_custom_fan_curve` with factory curves, and the fake D-Bus gains `xyz.ljones.FanCurves`. Tests. Commit.
 - [ ] ASUS backends through sysfs (helper, manifest, read-back) and through asusd; hands-off when asusd does not answer. Helper tests for every refusal. Commit.
 - [ ] Persistence: restore after the power mode at boot and after resume, and again after Laptux's own power mode change. Tests. Commit.
@@ -50,3 +50,8 @@ To settle in the package:
 ## Session log
 
 - 2026-12-05: package created from the PK-X03 decision (SPEC.md §16).
+- 2026-12-05: step 1. Sources read: asus-wmi.c (`fan_curve_validate`, `fan_curve_write`, `fan_curve_copy_from_buf`, `throttle_thermal_policy_write`, `asus_hotk_resume`), asusctl 6.3.8 (`asusd/src/ctrl_fancurves.rs`, `rog-profiles`). Decisions:
+  - Feature IDs `fan.cpu_curve`, `fan.gpu_curve`, `fan.mid_curve`, kind `curve`, value `laptux.core.curves.Curve`; text `firmware` or `TEMP:SPEED,…` (the CLI also takes asusctl's `30c:0%`). The widest 8-point text is 63 characters, inside the helper's 64.
+  - Checks in `curves.check()`, used by the feature and again by the manifest (`values = "curve"`, temperatures in the rule's range): point count, 0–120 °C, 0–100 %, nothing goes down, floor 20 % from 80 °C and 40 % from 90 °C (speed of the last point at or below; 0 below the first). No factory curve was found published; the floor is kept low so that the example curve in asusctl's tests (`…79c:31%,89c:49%,99c:56%,109c:58%`) passes. A hardware report with `laptux get fan.cpu_curve` would confirm it.
+  - Percent to raw: asus-wmi sends the firmware `100 × raw / 255` rounded down and shows factory values as `255 × percent / 100` rounded down, so Laptux writes `ceil(255 × percent / 100)` and reads `round(raw × 100 / 255)`; every percent survives both ways (tested).
+  - `model.REAPPLY_AFTER`: curves are written after `power.profile`; `registry.follow_ups()` gives the remembered curves to write again after a power mode write, `registry.needs_write()` lets a backend ask to be rewritten at restore (`Feature.write_again`), because asus-wmi keeps its own enabled flag and does not rewrite curves on resume.
