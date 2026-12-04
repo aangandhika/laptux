@@ -48,6 +48,22 @@ def later(seconds, func):
     GLib.timeout_add(int(seconds * 1000), lambda: (func(), False)[1])
 
 
+def when_rebuilt(seconds, func, tries=40):
+    """Like later(), but waits (up to 10 s more) until the window has its pages again.
+
+    Turning experimental features on or off and switching the language rebuild the window after a detection
+    in a worker thread; on a busy machine that takes longer than a fixed delay.
+    """
+    def attempt(left):
+        window = application.main_window
+        if left and (window is None or "settings" not in window.pages):
+            later(0.25, lambda: attempt(left - 1))
+            return
+        func()
+
+    later(seconds, lambda: attempt(tries))
+
+
 def menu_call(method, args, signature, callback):
     bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
     bus.call(application.tray.service_name, "/MenuBar", "com.canonical.dbusmenu", method,
@@ -162,7 +178,7 @@ def step5a(settings):
     check("cancelling the warning keeps them off", settings.experimental_dialog is None and not registry.experimental()
           and application.prefs["experimental_features"] is False and not settings.experimental_switch.get_active())
     settings.apply_experimental(True)  # what the warning's Turn On button does
-    later(1.5, step5b)
+    when_rebuilt(1.5, step5b)
 
 
 def step5b():
@@ -170,7 +186,7 @@ def step5b():
     check("experimental features turned on and saved", registry.experimental()
           and application.prefs["experimental_features"] is True and window.pages["settings"].experimental_switch.get_active())
     window.pages["settings"].experimental_switch.set_active(False)  # no warning to turn them off
-    later(1.5, step5c)
+    when_rebuilt(1.5, step5c)
 
 
 def step5c():
@@ -178,7 +194,7 @@ def step5c():
     check("experimental features turned off again", not registry.experimental()
           and application.prefs["experimental_features"] is False)
     window.pages["settings"].lang_row.set_selected(list(i18n.LANGUAGES).index("ja"))
-    later(1.5, step6)
+    when_rebuilt(1.5, step6)
 
 
 def step6():
