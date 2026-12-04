@@ -2,6 +2,44 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: Phase 4 (MSI plugin) finished, waiting for approval of Phase 5
+
+Branch `feat/f4-msi`. It is merged once CI passes; Phase 5 (docs and roadmap) starts only after the maintainer approves. The maintainer decided on 2026-12-04: no early Lenovo pre-release, the first release waits for v1.
+
+**Done (SPEC §11.3, §23 Phase 4)**
+
+- **Plugin** `laptux/vendors/msi/`:
+  - `__init__.py`: `VENDOR` (DMI `Micro-Star International` / `MICRO-STAR INT`, as the kernel driver matches), `BACKENDS`, `WRITE_MANIFEST` (only `msi-ec/{shift_mode,fan_mode,cooler_boost,webcam,fn_key}`), `LABELS`, `DISABLE`;
+  - `ec.py`: the msi-ec DKMS backends, all `experimental`, none persistent;
+  - `support.py`: naming (model from `product_name`, board as machine type), `MODULES`, `checks()`;
+  - `devices.toml`: MSI product lines and the MS-1583 note (EC 1583EMS1.111 needs DKMS even for the charge limit).
+- **Facts from the driver sources** (mainline `drivers/platform/x86/msi-ec.c` and MControlSuite/msi-ec main):
+  - mainline msi-ec only hooks the battery: no `/sys/devices/platform/msi-ec`;
+  - in DKMS debug mode the platform device exists for unsupported firmware, so every backend checks its own attribute;
+  - the EC stores one threshold: start is always stop − 10, stop range 10–100. The plugin hides the start threshold (`DISABLE`).
+- **Experimental features, one setting per process** (`registry.set_experimental()`): from `ui.json` `experimental_features` in the GUI and CLI, `laptux --experimental` for one command, `laptux-helper set --experimental` from callers, never in restore. Without this the helper (which resolved with experimental on) could pick the shift mode while the GUI showed `platform_profile`. SPEC §10 records the flag.
+- **GUI:** Settings → Advanced → "Experimental features" with the SPEC §14 warning (`Adw.AlertDialog`, `Adw.MessageDialog` on libadwaita 1.4), the window rebuilds like a language switch; "Experimental" badges; dashboard notices (`doctor.notices()`: vendor checks with a `url` or a warning) with "Learn more"; Fn/Windows keys and Cooler Boost on the Devices page; a toast after a value with a `warning()` (fan mode `silent`).
+- **Fixtures:** `msi/msi-mainline` (GF63 Thin 11UC, EC 16R6EMS1.104: only the stop threshold) and `msi/msi-dkms` (Katana GF66 12UE, G2_1: every experimental setting, `msiacpi::kbd_backlight`, power-profiles-daemon). Both synthetic.
+- **Tests:** `tests/test_msi.py` (30 tests). 148 unit tests, GUI smoke test 26/26, `id.po` 415/415, `.deb` contains the plugin and both fixtures.
+- **Docs:** `docs/vendors/msi.md`, `docs/hardware/msi.md` (expected behaviour of the maintainer's Katana and the test steps for AnduinOS), ARCHITECTURE, CONTRIBUTING, README, README.id.md, CHANGELOG, SPEC §10 and §11.3, CLAUDE.md.
+- **Also fixed:** the Battery page described two thresholds on laptops with only a stop threshold; the README named the demo profile `generic` instead of `generic-only`.
+
+**Notes for later**
+
+- **MSI support status:** unverified until the Katana test on AnduinOS lands in `docs/hardware/msi.md`. That test also tells whether the EC keeps experimental settings across reboots (Laptux does not restore them).
+- **Not used yet:** `webcam_block`, `super_battery`, and the msi-ec CPU/GPU temperatures and fan speeds (not hwmon; SPEC §11.1 reads hwmon only). A sensor hook for vendor plugins would bring the MSI fan speeds to the Performance page.
+- **Power mode with the switch on:** the shift mode replaces power-profiles-daemon in Laptux; GNOME's quick settings keep their own power mode. Documented in `docs/vendors/msi.md`.
+- **Phase 5:** `vendors/_template/`, CONTRIBUTING "Adding a vendor", the README support table (MSI rows are already in), the issue form, `docs/testing/manual-checklist.md`, the roadmap packages, the screenshots (MSI not shown yet). Before a release the 15 other languages need the new strings (75% now).
+
+**Verify**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 make check lint typecheck deb
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 xvfb-run -a dbus-run-session -- python3 tests/gui_smoke.py
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 python3 bin/laptux --demo-profile msi-dkms --experimental status
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/wsl.ps1 python3 bin/laptux --demo-profile msi-mainline doctor
+```
+
 ## 2026-12-03: Phase 3 (Lenovo plugin) finished, waiting for approval of Phase 4
 
 Branch `refactor/f3-lenovo-plugin`, PR #11. It is merged once CI passes; Phase 4 (MSI) starts only after the maintainer approves.
