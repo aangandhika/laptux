@@ -67,7 +67,29 @@ Chromebooks and Framework laptops share the ChromeOS EC drivers. `cros_charge-co
 
 ## Firmware attributes
 
-`/sys/class/firmware-attributes/<device>/attributes/<name>/` is the standard class for BIOS settings (`Documentation/ABI/testing/sysfs-class-firmware-attributes`). Drivers such as `samsung-galaxybook`, `think-lmi`, `dell-wmi-sysman` and `hp-bioscfg` use it. What an attribute means depends on the driver, so there is no generic feature for it: `backends/generic/firmware_attributes.py` has `FirmwareAttributeToggle` (an `enumeration` with possible values `0;1`), and vendor plugins subclass it with the device and attribute name ([Samsung](samsung.md) does). A viewer for every attribute is planned in the roadmap (PK-X01).
+`/sys/class/firmware-attributes/<device>/attributes/<name>/` is the standard class for BIOS settings (`Documentation/ABI/testing/sysfs-class-firmware-attributes`). Drivers such as `samsung-galaxybook`, `think-lmi`, `dell-wmi-sysman` and `hp-bioscfg` use it. What an attribute means depends on the driver, so there is no generic feature for it: `backends/generic/firmware_attributes.py` has `FirmwareAttributeToggle` (an `enumeration` with possible values `0;1`), and vendor plugins subclass it with the device and attribute name ([Samsung](samsung.md) does).
+
+### BIOS settings viewer
+
+`laptux bios` and the "BIOS settings" page show every setting of every device in the class, **read-only**: its name, type (choice, number, text, HP's ordered list), current value and what it accepts (`possible_values`, `min_value`/`max_value`/`scalar_increment`, `max_length`, `elements`), and whether changes wait for a restart (`pending_reboot`). The page appears only on laptops whose firmware has such a device, reads in the background (think-lmi answers every read through WMI) and has a search field; `laptux bios WORD` filters too, and `laptux bios --json` gives everything.
+
+| Device | Driver | Laptops |
+|---|---|---|
+| `thinklmi` | think-lmi | ThinkPad, ThinkCentre and other Lenovo business models |
+| `lenovo-wmi-other-<n>` | lenovo-wmi-other | Lenovo Legion models (power limits) |
+| `dell-wmi-sysman` | dell-wmi-sysman | Dell business models (Latitude, Precision, OptiPlex) |
+| `hp-bioscfg` | hp-bioscfg | HP business models (EliteBook, ProBook, ZBook) |
+| `samsung-galaxybook` | samsung-galaxybook | Samsung Galaxy Book2 and newer |
+| `asus-armoury` | asus-armoury | ASUS laptops, Linux 6.19+ |
+| `coreboot-cfr` | coreboot-cfr | Laptops with coreboot options |
+
+What the viewer leaves out:
+
+- `authentication/` (BIOS passwords and certificates) is never read.
+- Settings whose name or display name looks like a password, serial number, asset or ownership tag, UUID or CT number are skipped, and UUIDs and MAC addresses in values are replaced. The same rules apply to `laptux report --capture`, which now includes these settings.
+- think-lmi and dell-wmi-sysman let only root read `current_value`. The page says how many values that hides; `sudo laptux bios` shows them.
+
+Changing BIOS settings is not offered: it can need the BIOS admin password and can leave a machine unable to boot, so it needs its own decision in SPEC.md first. Dell and HP business models are roadmap package PK-V06.
 
 ## Firmware updates
 

@@ -2,6 +2,17 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-X01 (BIOS settings viewer) done
+
+Branch `pk/pk-x01-firmware-attributes`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-X01.md`.
+
+- **Read-only viewer** of `/sys/class/firmware-attributes`: `read_devices()` in `backends/generic/firmware_attributes.py`, `laptux bios [--json] [SEARCH]`, a "BIOS settings" page that exists only where a device does, and the settings in `report --capture`.
+- **Secrets:** `authentication/` is never read; settings named like passwords, serial numbers, asset or ownership tags, UUIDs or CT numbers are skipped everywhere; values lose UUIDs and MACs.
+- **Root-only values** (think-lmi, dell-wmi-sysman enumerations) are marked; `sudo laptux bios` shows them. No helper read and no writing yet.
+- **Fix:** background results (`run_in_thread`) now come back at default priority instead of idle.
+- 341 unit tests, GUI smoke 30/30, `id.po` 551/551.
+- **Next:** two packages remain. PK-V06 (HP and Dell business lines, M) can start now; PK-X03 (fan curves, L) needs research and an ADR first. The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-V10 (Gigabyte AERO and AORUS) done
 
 Branch `pk/pk-v10-gigabyte`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V10.md` (and `docs/research/gigabyte.md` from PK-V09).

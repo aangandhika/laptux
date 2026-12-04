@@ -219,6 +219,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 - Subperintah yang sudah ada dipertahankan dengan nama baru.
 - Subperintah yang HARUS ada: `status`, `list` (fitur, backend, tier), `get <fitur>`, `set <fitur> <nilai>` (lewat helper bila butuh root), dan `report`.
 - `status`, `list`, dan `report` mendukung `--json`.
+- `laptux bios [--json] [CARI]` (PK-X01) menampilkan pengaturan BIOS dari `/sys/class/firmware-attributes`, hanya dibaca. `authentication/` tidak pernah dibaca, dan pengaturan yang namanya mirip password, nomor seri, asset tag, ownership tag, UUID, atau CT number dilewati, juga di `report --capture`. Menulis pengaturan BIOS butuh keputusan tersendiri di SPEC.md dulu.
 - `laptux report --capture <dir>` membuat arsip `.tar.gz` berisi daftar putih path sysfs (DMI tanpa nomor seri, `power_supply/BAT*`, platform-profile, LED `kbd_backlight`, nama dan nilai hwmon, perangkat platform dari driver yang dikenal) beserta `manifest.toml`. Arsip ini HARUS tidak memuat `product_serial`, `board_serial`, `chassis_serial`, `product_uuid`, maupun alamat MAC. Pengguna diminta memeriksa isinya sebelum melampirkannya ke issue.
 
 ### 11.5 GUI

@@ -75,9 +75,11 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | Hybrid GPU status and NVIDIA telemetry | NVIDIA hybrid laptops | PCI runtime PM (never wakes the GPU) | — |
 | GPU mode (hybrid / NVIDIA / integrated) | Ubuntu family, Arch, Fedora | `prime-select` or `envycontrol` | ✔︎¹ |
 | Firmware update check | Models published on LVFS | fwupd | — |
+| BIOS settings, read-only | ThinkPad, Dell and HP business models, Galaxy Book, ASUS, coreboot | `/sys/class/firmware-attributes` | —² |
 | Diagnostics and conflict detection | Any | drivers; TLP, auto-cpufreq, TuneD, system76-power, asusd, supergfxd, Div Acer Manager Max, GNOME extensions, UPower | — |
 
 ¹ Through a small helper started with `pkexec`. You are asked for your password once every few minutes, or never with the [optional password-less rule](#security-model).
+² ThinkPad and Dell firmware let only root read the values: `sudo laptux bios` shows them.
 
 **Also included**
 
@@ -343,6 +345,7 @@ Keyboard shortcuts: <kbd>F5</kbd> or <kbd>Ctrl</kbd>+<kbd>R</kbd> refreshes and 
 | `laptux report [--json]` | Everything Laptux sees: device (without serial numbers), drivers, the backend of every setting and why others are not used, sensors and checks. Paste it into bug and hardware reports |
 | `laptux report --capture DIR` | Saves the relevant sysfs files as an archive, without serial numbers, UUIDs or MAC addresses. Check it before you attach it to an issue; it becomes a test fixture for your model |
 | `laptux doctor` | Check drivers, kernel support and conflicts |
+| `laptux bios [--json] [SEARCH]` | BIOS settings the firmware shows to Linux, read-only: type, value and accepted values. Passwords, serial numbers and asset tags are left out |
 
 **Settings**
 
@@ -549,7 +552,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, an
 
 ## Roadmap
 
-New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): HP and Dell business lines, a BIOS settings viewer and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
+New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): HP and Dell business lines and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
 
 Also planned:
 

@@ -2,7 +2,7 @@
 id: PK-X01
 title: Firmware attributes (BIOS settings) viewer
 size: M
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -26,7 +26,7 @@ Read-only first. Writing BIOS settings can require an admin password and can mak
 - [x] `laptux list --firmware` (or a `firmware` subcommand) with `--json`. Tests. Commit.
 - [x] A GUI page or section "BIOS settings", grouped by device, search by name, read-only. GUI smoke test. Commit.
 - [x] Add the class to `laptux report --capture` (values only, never `authentication/`). Tests that no secret is captured. Commit.
-- [ ] Docs (`docs/vendors/generic.md`), README, CHANGELOG, Indonesian strings. Commit.
+- [x] Docs (`docs/vendors/generic.md`), README, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
 
@@ -43,3 +43,11 @@ Read-only first. Writing BIOS settings can require an admin password and can mak
   - `authentication/`: BIOS passwords and certificates (`Admin`, `System`, HP SPM keys) with write-only password files. The viewer never reads it.
   - Who may read: `current_value` is mode 0600 on think-lmi and dell-wmi-sysman (enumerations), so only root reads ThinkPad and Dell values; 0644 on hp-bioscfg, samsung-galaxybook, asus-armoury and coreboot-cfr. Names, types and possible values are world-readable everywhere. On think-lmi every read is a WMI call.
   - Decisions: a read-only reader in `backends/generic/firmware_attributes.py`; settings whose name looks like a password, serial number, asset or ownership tag, UUID or CT number are skipped, and values go through the report's UUID and MAC scrubbing. Values that need root are marked, not fetched through the helper (that would be a new privileged read; PK-V06 decides when it needs Dell values). CLI `laptux bios [--json] [SEARCH]` (`firmware` could be mistaken for fwupd's firmware updates). A "BIOS settings" page that exists only when the laptop has such a device, read in the background, with search. The capture takes the settings' files except secrets and `authentication/`. Writing stays out of scope (SPEC.md decision first).
+- 2026-12-04: done.
+  - Reader `read_devices()` in `backends/generic/firmware_attributes.py`: devices with their settings (type, value, default, choices or elements, limits) and `pending_reboot`; names checked before any file of a setting is read; `authentication/` never read; values scrubbed; values only root may read marked. A test proves the reader never opens `authentication/` or a secret setting.
+  - CLI `laptux bios [--json] [SEARCH]` (listed in the help and SPEC.md §11.4), with "?" and a `sudo` hint for values only root may read.
+  - GUI "BIOS settings" page, only where a device exists (`Page.wanted()`), read in the background, grouped by device, with search and reload; the GUI smoke test builds it on a think-lmi device it creates (30/30).
+  - Capture: the settings' files and `pending_reboot` are in `laptux report --capture`, filtered by the same rules (`secret_path()`), never `authentication/`.
+  - Fixture: the ThinkPad T14 got a `thinklmi` device (six settings, one named like a password, an `authentication/` directory). Instead of a second fixture device, `tests/test_bios.py` adds an `hp-bioscfg` device at run time with secrets, an ordered list, an integer and a MAC address; the Galaxy Book fixture covers `samsung-galaxybook`. 15 tests; 341 unit tests, `id.po` 551/551.
+  - Found on the way: `run_in_thread` handed results back as idle callbacks, which waited for seconds while GTK kept drawing (the System page's Diagnostics too); they now run at default priority.
+  - Not done: writing BIOS settings (needs a SPEC.md decision), reading root-only values through the helper (PK-V06 decides when Dell needs them).

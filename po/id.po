@@ -1894,3 +1894,72 @@ msgstr "gigabyte-laptop-wmi sudah dimuat. Nyalakan Fitur eksperimental di Pengat
 
 msgid "It is not part of the official kernel. Its settings are experimental: {names}."
 msgstr "Modul ini bukan bagian dari kernel resmi. Pengaturannya eksperimental: {names}."
+
+msgid "Choice"
+msgstr "Pilihan"
+
+msgid "Number"
+msgstr "Angka"
+
+msgid "Text"
+msgstr "Teks"
+
+msgid "Ordered list"
+msgstr "Daftar berurutan"
+
+msgid "{low} to {high}"
+msgstr "{low} sampai {high}"
+
+msgid "up to {count} characters"
+msgstr "maksimal {count} karakter"
+
+msgid "{range}, steps of {step}"
+msgstr "{range}, kelipatan {step}"
+
+msgid "BIOS settings the firmware shows to Linux, read-only"
+msgstr "pengaturan BIOS yang diperlihatkan firmware ke Linux, hanya dibaca"
+
+msgid "This laptop's firmware exposes no BIOS settings to Linux."
+msgstr "Firmware laptop ini tidak memperlihatkan pengaturan BIOS ke Linux."
+
+msgid "BIOS settings (read-only)"
+msgstr "Pengaturan BIOS (hanya dibaca)"
+
+msgid "Values shown as “?” only root may read: sudo laptux bios"
+msgstr "Nilai bertanda “?” hanya bisa dibaca root: sudo laptux bios"
+
+msgid "only settings whose name or value contains it"
+msgstr "hanya pengaturan yang nama atau nilainya mengandung kata ini"
+
+msgid "Changes wait for a restart of the computer."
+msgstr "Perubahan menunggu komputer dimulai ulang."
+
+msgid "{source} · {count} settings"
+msgstr "{source} · {count} pengaturan"
+
+msgid "BIOS settings"
+msgstr "Pengaturan BIOS"
+
+msgid "Reading BIOS settings…"
+msgstr "Membaca pengaturan BIOS…"
+
+msgid "What the firmware shows to Linux. Laptux only reads these settings; change them in the BIOS setup."
+msgstr "Yang diperlihatkan firmware ke Linux. Laptux hanya membaca pengaturan ini; ubah di BIOS setup."
+
+msgid "Search BIOS settings"
+msgstr "Cari pengaturan BIOS"
+
+msgid "Read again"
+msgstr "Baca ulang"
+
+msgid "No BIOS settings could be read."
+msgstr "Tidak ada pengaturan BIOS yang bisa dibaca."
+
+msgid "{count} values only root may read. Run “sudo laptux bios” in a terminal to see them."
+msgstr "{count} nilai hanya bisa dibaca root. Jalankan “sudo laptux bios” di terminal untuk melihatnya."
+
+msgid "Restart pending"
+msgstr "Menunggu mulai ulang"
+
+msgid "Needs root"
+msgstr "Perlu root"
