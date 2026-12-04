@@ -21,7 +21,7 @@ Read-only first. Writing BIOS settings can require an admin password and can mak
 
 ## Steps
 
-- [ ] Read the ABI document: types (`enumeration`, `integer`, `string`, HP's `ordered-list`), the per-type files, `pending_reboot`, authentication. Record what the viewer shows. Commit.
+- [x] Read the ABI document: types (`enumeration`, `integer`, `string`, HP's `ordered-list`), the per-type files, `pending_reboot`, authentication. Record what the viewer shows. Commit.
 - [ ] `laptux/backends/generic/firmware_attributes.py`: read every device and attribute through `SysfsRoot`, skipping anything that looks like a password, serial number or asset tag. Synthetic fixture with two devices. Tests. Commit.
 - [ ] `laptux list --firmware` (or a `firmware` subcommand) with `--json`. Tests. Commit.
 - [ ] A GUI page or section "BIOS settings", grouped by device, search by name, read-only. GUI smoke test. Commit.
@@ -36,3 +36,10 @@ Read-only first. Writing BIOS settings can require an admin password and can mak
 ## Session log
 
 - 2026-12-04: package created (Phase 5).
+- 2026-12-04: started. Research on `Documentation/ABI/testing/sysfs-class-firmware-attributes` and the drivers that create devices in the class (torvalds/linux master, December 2026):
+  - Devices: `thinklmi` (think-lmi, ThinkPad and other Lenovo business machines), `lenovo-wmi-other-<n>` (Legion power limits), `dell-wmi-sysman`, `hp-bioscfg`, `samsung-galaxybook`, `asus-armoury` (Linux 6.19+) and `coreboot-cfr` (coreboot options). Each sits at `/sys/devices/virtual/firmware-attributes/<device>/`, linked from `/sys/class/firmware-attributes/<device>`.
+  - Settings: one directory per setting in `attributes/`, with the mandatory `type` and `current_value`, and optionally `default_value`, `display_name`, `display_name_language_code`. By type: `enumeration` has `possible_values` (separated by `;`), `integer` has `min_value`, `max_value`, `scalar_increment`, `string` has `min_length`, `max_length`, HP's `ordered-list` has `elements`. Dell adds `dell_modifier` and `dell_value_modifier` (rules such as `[SuppressIfNot:AutoOn=SelectDays]`). think-lmi guesses the type: `enumeration` when its possible values contain `;`, else `string`.
+  - Files directly in `attributes/`, not settings: `pending_reboot` (1 while changes wait for a restart), `reset_bios`, `save_settings` (Lenovo bulk saving), `debug_cmd` (write-only). HP also has directories without `type`, such as `Sure_Start` audit logs.
+  - `authentication/`: BIOS passwords and certificates (`Admin`, `System`, HP SPM keys) with write-only password files. The viewer never reads it.
+  - Who may read: `current_value` is mode 0600 on think-lmi and dell-wmi-sysman (enumerations), so only root reads ThinkPad and Dell values; 0644 on hp-bioscfg, samsung-galaxybook, asus-armoury and coreboot-cfr. Names, types and possible values are world-readable everywhere. On think-lmi every read is a WMI call.
+  - Decisions: a read-only reader in `backends/generic/firmware_attributes.py`; settings whose name looks like a password, serial number, asset or ownership tag, UUID or CT number are skipped, and values go through the report's UUID and MAC scrubbing. Values that need root are marked, not fetched through the helper (that would be a new privileged read; PK-V06 decides when it needs Dell values). CLI `laptux bios [--json] [SEARCH]` (`firmware` could be mistaken for fwupd's firmware updates). A "BIOS settings" page that exists only when the laptop has such a device, read in the background, with search. The capture takes the settings' files except secrets and `authentication/`. Writing stays out of scope (SPEC.md decision first).
