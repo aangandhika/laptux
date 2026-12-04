@@ -29,7 +29,7 @@ Never: `debug_method` (arbitrary WMI calls), `fan_curve_*` and `fan_custom_speed
 
 ## Steps
 
-- [ ] Read the module's current release: node path, attribute names and value ranges, the DMI it requires, and what each `charge_mode`/`charge_limit` combination does when read back. Record it in the session log. Commit.
+- [x] Read the module's current release: node path, attribute names and value ranges, the DMI it requires, and what each `charge_mode`/`charge_limit` combination does when read back. Record it in the session log. Commit.
 - [ ] Gigabyte plugin from the template: `VENDOR` (DMI `GIGABYTE`), AERO and AORUS naming (`product_family`), product lines in `devices.toml`, a check with a docs link when the module is missing. Tests. Commit.
 - [ ] Synthetic fixtures for both node paths (`aorus_laptop` and `gigabyte_laptop`). Experimental charge limit backend (writes `charge_mode` and `charge_limit` together; 100 means normal charging; never persistent) and fan mode backend; write manifest with only those files. Tests: hidden without experimental features, both paths, rejected values, `debug_method` never in the manifest. Commit.
 - [ ] A conflict check when another tool (Battery-Health-Charging, GigaCenter) manages the same attributes, if it can be detected reliably; otherwise a note in the docs. Commit.
@@ -43,3 +43,12 @@ Never: `debug_method` (arbitrary WMI calls), `fan_curve_*` and `fan_custom_speed
 ## Session log
 
 - 2026-12-04: package proposed by the PK-V09 research spike. Best started together with a hardware report from an AERO or AORUS owner.
+- 2026-12-04: started at the maintainer's request, without a hardware report. Research on gigabyte-laptop-wmi release 0.2.0 (16 July 2026, the version packaged for DKMS and COPR) and master (23 November 2026): `aorus-laptop.c`, `USAGE.md`, `HWMON.md`; GigaCenter's `README.md` and `src/daemon/server.rs`:
+  - Node: the platform device and the hwmon device take the module name. Since the rename of 6 September 2024 (0.0.3 and later) the module is `aorus_laptop` and the node `/sys/devices/platform/aorus_laptop/`; before it, `gigabyte_laptop` and `/sys/devices/platform/gigabyte_laptop/`.
+  - DMI: the module loads when `board_vendor` is exactly `GIGABYTE` and `product_family` is exactly `AERO`, `AORUS`, `GIGABYTE GAMING`, `GIGABYTE AERO` (AERO 16X) or `Intel`, or `product_name` is `Aero 14`, `P64V6` or `P64V7`. Gigabyte laptops report `sys_vendor` `GIGABYTE`.
+  - `charge_mode`: `0` normal, `1` custom; values above 1 are refused (EINVAL). `charge_limit`: 60–100, others refused; it only applies in custom mode, and not at all on the Aero 14-W/K, -W6 and -W7. Both read back what the driver read from the EC at load and what was written since, so another tool writing the EC makes them stale; `charge_limit` can read `0` when the EC reported nothing at load.
+  - `fan_mode`: `0` normal, `1` silent, `2` gaming, `3` custom, `4` auto (maximum), `5` fixed; above 5 is refused, a value that does not parse is ignored. Switching from 3–5 to 0–2 turns custom mode off in the driver. Also cached.
+  - `gpu_boost`: 0–3, meaning undocumented beyond "three modes on RTX 3000 and newer, one before": not offered.
+  - hwmon: unlabelled; `temp1` CPU, `temp2` GPU, `temp3` mainboard, `fan1` CPU, `fan2` GPU, `fan3`/`fan4` extra fans (shown only on models that have them since master); `pwm1`/`pwm2` and their `_enable` are read-only.
+  - Other tools: Battery-Health-Charging is a GNOME extension, which the conflict list already finds. GigaCenter writes the EC directly (`ec_sys` with `write_support=1`) and installs `gigacenter-daemon.service`; while it runs, the module's cached values can be wrong.
+  - Decisions: a `gigabyte` plugin matching `GIGABYTE`; experimental `battery.charge_end_threshold` (60–100; 100 writes `charge_mode` 0, anything lower writes `charge_limit` first and then `charge_mode` 1; a read of mode 0 shows 100) and experimental `fan.mode` (normal, silent, gaming; 3–5 shown as states, never written), at whichever node exists, never persistent. The manifest names only `charge_mode`, `charge_limit` and `fan_mode` at the two nodes. CPU/GPU/mainboard labels for the unlabelled hwmon channels. GigaCenter joins the conflict list. No `debug_method`, fan curves, custom speeds or GPU boost.
