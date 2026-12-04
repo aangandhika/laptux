@@ -2,7 +2,7 @@
 id: PK-V06
 title: HP and Dell business lines
 size: M
-status: todo
+status: in-progress
 depends_on: [PK-X01]
 ---
 
