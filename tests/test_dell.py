@@ -3,15 +3,18 @@
 import os
 import shutil
 import unittest
+from unittest import mock
 
 from laptux import helper
 from laptux.backends.generic.battery import ChargeTypes
 from laptux.backends.generic.power import PlatformProfile, PowerProfilesDaemon
 from laptux.backends.generic.sensors import read_sensors
-from laptux.core import devices, doctor, plugins, registry
+from laptux.core import devices, doctor, manifest, plugins, registry, report, state
 from laptux.core.device import DeviceInfo, device_info, system_info
-from laptux.core.privileged import EXIT_OK
+from laptux.core.features import RANGE, STABLE
+from laptux.core.privileged import EXIT_INVALID, EXIT_OK
 from laptux.vendors import dell
+from laptux.vendors.dell.backends import CpuFanBoost, GpuFanBoost, to_percent, to_raw
 from tests.helpers import FakeMachineTest
 from tools.extract_strings import device_strings
 
@@ -91,8 +94,90 @@ class AlienwareM16(FakeMachineTest):
         self.assertFalse([c for c in doctor.run_checks() if "alienware-wmi" in c.title])
 
 
+class FanBoost(FakeMachineTest):
+    """fan.cpu_boost and fan.gpu_boost on the m16: two CPU fans (fan1, fan3) and two GPU fans (fan2, fan4)."""
+
+    profile = "alienware-m16"
+
+    def boosts(self) -> list[str]:
+        return [self.read(f"{AWCC_M16}/fan{n}_boost") for n in (1, 2, 3, 4)]
+
+    def test_one_setting_per_fan_role(self):
+        cpu, gpu = registry.resolve("fan.cpu_boost"), registry.resolve("fan.gpu_boost")
+        self.assertIsInstance(cpu, CpuFanBoost)
+        self.assertIsInstance(gpu, GpuFanBoost)
+        for feature in (cpu, gpu):
+            self.assertEqual((feature.kind, feature.tier, feature.persist), (RANGE, STABLE, False))
+            self.assertEqual(feature.bounds(), (0, 100, 5))
+            self.assertEqual(feature.get(), 0)
+        self.assertEqual(cpu.describe_value(50), "50%")
+
+    def test_helper_writes_every_fan_of_the_role(self):
+        self.assertEqual(helper.main(["set", "fan.cpu_boost", "50"]), EXIT_OK)
+        self.assertEqual(self.boosts(), ["128", "0", "128", "0"])
+        self.assertEqual(helper.main(["set", "fan.gpu_boost", "100"]), EXIT_OK)
+        self.assertEqual(self.boosts(), ["128", "255", "128", "255"])
+        self.assertEqual(registry.resolve("fan.cpu_boost").get(), 50)
+        self.assertEqual(helper.main(["set", "fan.gpu_boost", "0"]), EXIT_OK)
+        self.assertEqual(self.boosts(), ["128", "0", "128", "0"])
+        self.assertEqual(state.load()["settings"], {})  # never restored at boot
+
+    def test_values_outside_0_to_100_are_refused(self):
+        for value in ("101", "-5", "255", "fast", "50.5"):
+            with self.subTest(value):
+                self.assertEqual(helper.main(["set", "fan.cpu_boost", value]), EXIT_INVALID)
+        self.assertEqual(self.boosts(), ["0", "0", "0", "0"])
+        feature = registry.resolve("fan.cpu_boost")
+        manifest.check_value(feature, 100)
+        for value in (101, -1, True, "50"):
+            with self.subTest(value), self.assertRaises(manifest.ManifestError):
+                manifest.check_value(feature, value)
+
+    def test_manifest_allows_only_the_alienware_wmi_device(self):
+        from laptux.helper.main import _write
+
+        feature = registry.resolve("fan.cpu_boost")
+        self.write("/sys/class/hwmon/hwmon1/fan1_boost", "0")  # coretemp, not alienware_wmi
+        self.write("/sys/class/hwmon/hwmon1/fan1_label", "CPU Fan")
+        with mock.patch("laptux.vendors.dell.backends.boost_files", return_value=[
+                self.path("/sys/class/hwmon/hwmon1/fan1_boost")]), self.assertRaises(manifest.ManifestError):
+            _write(feature, 100)
+        self.assertEqual(self.read("/sys/class/hwmon/hwmon1/fan1_boost"), "0")
+
+    def test_fans_of_one_role_that_disagree_show_the_highest(self):
+        self.write(f"{AWCC_M16}/fan3_boost", "255")  # another tool
+        self.assertEqual(registry.resolve("fan.cpu_boost").get(), 100)
+
+    def test_fan_labels_of_linux_6_16(self):
+        for number, label in ((1, "Processor Fan"), (2, "Video Fan"), (3, "Shared Fan"), (4, "Independent Fan")):
+            self.write(f"{AWCC_M16}/fan{number}_label", label)
+        self.assertEqual(helper.main(["set", "fan.cpu_boost", "100"]), EXIT_OK)
+        self.assertEqual(helper.main(["set", "fan.gpu_boost", "20"]), EXIT_OK)
+        self.assertEqual(self.boosts(), ["255", "51", "0", "0"])  # fans of other roles are left alone
+
+    def test_no_fan_of_a_role_no_setting(self):
+        for number in (2, 4):
+            self.write(f"{AWCC_M16}/fan{number}_label", "Unknown Fan")
+        self.assertIsNotNone(registry.resolve("fan.cpu_boost"))
+        self.assertIsNone(registry.resolve("fan.gpu_boost"))
+
+    def test_percent_and_driver_values(self):
+        self.assertEqual([to_percent(to_raw(p)) for p in range(101)], list(range(101)))
+        self.assertEqual((to_raw(0), to_raw(100), to_percent(300), to_percent(-1)), (0, 255, 100, 0))
+
+    def test_capture_keeps_what_the_backends_read(self):
+        files, _dirs, _links = report.collect()
+        wmi = [path for path in files if path.startswith("/sys/bus/wmi/devices/A70591CE-A997-11DA-B012-B622A1EF5492")]
+        for name in ("name", "fan1_label", "fan1_boost", "fan4_boost"):
+            self.assertTrue(any(path.endswith(f"/hwmon5/{name}") for path in wmi), name)
+
+
 class G15(FakeMachineTest):
     profile = "g15"
+
+    def test_fan_boost(self):
+        self.assertEqual(helper.main(["set", "fan.gpu_boost", "100"]), EXIT_OK)
+        self.assertEqual((self.read(f"{AWCC_G15}/fan1_boost"), self.read(f"{AWCC_G15}/fan2_boost")), ("0", "255"))
 
     def test_power_modes_behind_power_profiles_daemon(self):
         feature = registry.resolve("power.profile")
