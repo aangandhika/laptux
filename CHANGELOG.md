@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Laptux is a laptop control center for Linux.** Lenovo is supported today, and the code is being prepared for more brands.
+- **Laptux is a laptop control center for Linux.** Lenovo and MSI are supported today, and the code is being prepared for more brands.
 - **New architecture:** a hardware-independent core, generic backends for standard kernel interfaces, and vendor plugins (Lenovo first). For each setting the matching vendor plugin is tried first, then the standard interface.
 - **Setting IDs are vendor-neutral:** `keyboard.fn_lock`, `keyboard.backlight`, `usb.always_on`, `camera.power`, `fan.mode`.
 - **Charge thresholds:** the start and stop thresholds are separate settings (`battery.charge_start_threshold`, `battery.charge_end_threshold`). `laptux threshold 75-80` still sets both, in an order the kernel accepts.
@@ -24,9 +24,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The root directory of the `.deb` package had mode 0700.
 - Choosing the `custom` power mode on a Legion always failed, because the kernel only reports that mode. It is now shown as "Current mode: Custom" and no longer offered.
 - A setting whose driver disappeared now fails with a clear error instead of a Python `TypeError`.
+- The Battery page no longer says "start charging below the first value" on laptops that only have a stop threshold.
 
 ### Added
 
+- **MSI plugin** (`laptux/vendors/msi/`, docs in `docs/vendors/msi.md`) for the msi-ec driver. The charge limit works with msi-ec of the official kernel (Linux 6.4+) or the DKMS driver; MSI laptops show only "Stop charging at", because their firmware always starts charging 10% below it. With the msi-ec DKMS driver: shift modes (Eco, Comfort, Sport, Turbo), fan modes (with a warning for Silent, which stops the fans), Cooler Boost, webcam and the Fn/Windows key position, as experimental features. Diagnostics show the EC firmware version, explain a missing or limited driver with a link to the docs, and warn when MControlCenter is installed.
+- **Experimental features switch** in Settings → Advanced, with a warning first. Settings of out-of-tree drivers stay hidden until it is on, carry an "Experimental" badge and are never re-applied at boot. The CLI follows the same choice; `laptux --experimental` turns them on for one command.
+- **Notices on the dashboard:** problems the vendor plugin finds, such as a missing driver, with a "Learn more" link.
 - **Temperatures and fan speeds** from the hardware monitors (hwmon): on the Performance page (refreshed every 2 seconds while the window is open) and in `laptux status`.
 - **`laptux report`** with `--json`: the device without serial numbers, the drivers, which backend serves each setting and why the others do not, sensors and checks.
 - **`laptux report --capture DIR`**: an archive of the relevant sysfs files, without serial numbers, UUIDs or MAC addresses, ready to become a test fixture for your model.

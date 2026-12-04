@@ -5,7 +5,7 @@
 # Laptux
 
 **Laptux — laptop control center for Linux.**<br>
-Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo laptops are supported today, and more brands are on the way.
+Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo and MSI laptops are supported today, and more brands are on the way.
 
 [![CI](https://github.com/aangandhika/laptux/actions/workflows/ci.yml/badge.svg)](https://github.com/aangandhika/laptux/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
@@ -94,7 +94,13 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | IdeaPad, IdeaPad Gaming, Yoga, ThinkBook, LOQ | `ideapad_laptop` | Conservation mode, Rapid Charge (if reported), power modes, Fn Lock, Always-on USB, keyboard backlight |
 | Legion | `ideapad_laptop`, `lenovo-wmi-gamezone` | Same as above, plus `max-power` (Extreme Mode) on models that have it |
 | ThinkPad | `thinkpad_acpi` | Start/stop thresholds, charge behaviour, power modes, keyboard backlight |
+| MSI | `msi-ec` (official kernel) | Charge limit, on laptops whose EC firmware the driver knows |
+| MSI | `msi-ec` DKMS ([out-of-tree](docs/vendors/msi.md)) | Charge limit and keyboard backlight; **experimental**, after you turn them on in Settings: shift modes (Eco, Comfort, Sport, Turbo), fan modes, Cooler Boost, webcam, Fn/Windows key swap |
 | Other brands | generic power-supply class | Battery health, stop threshold where available, power modes |
+
+Lenovo and MSI support is **unverified** so far: it is built from the kernel documentation and driver code and tested on simulated laptops, not yet on real hardware. Details per brand: [Lenovo](docs/vendors/lenovo.md), [MSI](docs/vendors/msi.md), [standard interfaces](docs/vendors/generic.md).
+
+**Experimental features** use drivers that are not part of the official kernel, such as msi-ec DKMS. They stay hidden until you turn them on in Settings → Advanced (or add `--experimental` to a CLI command), carry an "Experimental" badge, and are never re-applied at boot.
 
 **Kernel versions**
 
@@ -103,6 +109,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | Conservation mode, legacy interface | 4.14 |
 | Conservation mode via the standard `charge_types` interface | 6.17 |
 | Rapid Charge | 6.19 |
+| MSI charge limit (`msi-ec`) | 6.4 |
 
 Run `laptux doctor` to see exactly what your machine supports.
 
@@ -336,6 +343,10 @@ Each setting has a short command. Run it without a value to print the current va
 | `fan` | `silent`, `standard`, `dust`, `cooling` | `fan.mode` | Older IdeaPad models. Newer ones use the power mode instead. |
 | `gpu` | `hybrid`, `nvidia`, `integrated` | `gpu.mode` | Needs `prime-select` or `envycontrol`. Applies after a restart. |
 | *(no short command)* | `auto`, `inhibit-charge`, `force-discharge` | `battery.charge_behaviour` | Use `laptux set battery.charge_behaviour VALUE`. Temporary; resets to `auto` after a reboot. |
+| *(no short command)* | `on`, `off` | `fan.boost` | MSI Cooler Boost (experimental). `laptux set fan.boost on` |
+| *(no short command)* | `left`, `right` | `keyboard.fn_win_swap` | MSI: where the Fn key sits next to the Windows key (experimental). |
+
+On MSI laptops with the msi-ec DKMS driver, `profile` takes the shift modes (`eco`, `comfort`, `sport`, `turbo`; `quiet`, `balanced` and `performance` work too) and `fan` takes `auto`, `silent`, `basic` or `advanced`. These are experimental: turn them on in Settings, or add `--experimental` before the command, for example `laptux --experimental fan auto`.
 
 The on/off switches (`conservation`, `rapid`, `fnlock`, `usb`, `camera`, `mic`) also accept `1`/`0`, `true`/`false`, `yes`/`no` and `enable`/`disable`.
 
@@ -366,8 +377,8 @@ Exit codes: `0` success, `1`/`2` warnings or errors from `doctor`, `3` invalid v
 
 ```bash
 ./bin/laptux-gui --demo                         # simulated IdeaPad Gaming 3
-./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic
-./bin/laptux --demo status
+./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms
+./bin/laptux --demo-profile msi-dkms --experimental status
 ```
 
 Demo mode never touches your real hardware.
@@ -376,7 +387,7 @@ Demo mode never touches your real hardware.
 
 | Path | Contents | Written by |
 |---|---|---|
-| `~/.config/laptux/ui.json` | Theme, language, close-to-tray, last page | the app (your user) |
+| `~/.config/laptux/ui.json` | Theme, language, close-to-tray, last page, experimental features | the app (your user) |
 | `~/.config/autostart/io.github.aangandhika.Laptux.desktop` | Start at login | the app (your user) |
 | `/var/lib/laptux/state.json` | Battery settings to re-apply at boot/resume | the helper (root) |
 | `/etc/polkit-1/rules.d/50-laptux.rules` | Optional password-less rule | the installer |
@@ -502,7 +513,7 @@ Native speakers are very welcome to review and improve these. See [docs/TRANSLAT
 
 ## Contributing
 
-Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a Lenovo laptop, because demo mode simulates five different machines.
+Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a Lenovo or MSI laptop, because demo mode simulates seven different machines.
 
 ```bash
 git clone https://github.com/aangandhika/laptux.git && cd laptux
@@ -525,6 +536,7 @@ Have an idea? [Open a feature request](https://github.com/aangandhika/laptux/iss
 ## Acknowledgements
 
 - The Linux kernel developers of `ideapad_laptop`, `thinkpad_acpi`, the power-supply class and `platform_profile`, who made all of this possible with stable, documented interfaces.
+- The [msi-ec](https://github.com/MControlSuite/msi-ec) developers, who mapped the embedded controllers of hundreds of MSI laptops.
 - [power-profiles-daemon](https://gitlab.freedesktop.org/upower/power-profiles-daemon), [UPower](https://gitlab.freedesktop.org/upower/upower) and [fwupd](https://github.com/fwupd/fwupd).
 - [LenovoLegionLinux](https://github.com/johnfanv2/LenovoLegionLinux) for pioneering Legion support on Linux.
 - Earlier community scripts that inspired the feature list: [niizam/vantage](https://github.com/niizam/vantage) and [yashbhangale/lenovo-vantage-features-for-linux](https://github.com/yashbhangale/lenovo-vantage-features-for-linux).

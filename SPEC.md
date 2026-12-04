@@ -170,6 +170,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 ## 10. Keamanan helper root
 
 - Pemanggil HANYA mengirim ID fitur dan nilai. Helper menentukan path sysfs sendiri dari manifest dan hasil probe langsung di `/sys`, karena path dari pemanggil bisa diarahkan ke file sensitif.
+- Pemanggil BOLEH menambahkan flag `--experimental` (sejak Fase 4) supaya helper memilih backend dengan aturan yang sama seperti UI atau CLI saat fitur eksperimental menyala. Flag ini tidak menambah path atau nilai yang boleh ditulis, karena backend dari tier mana pun tetap terikat manifest yang sama. Restore saat boot tidak pernah memakai flag ini, dan fitur eksperimental tidak pernah `persistent`.
 - Helper HARUS menolak path yang hasil `realpath`-nya keluar dari `/sys`.
 - Nilai `enum` HARUS divalidasi terhadap pilihan yang dibaca dari hardware. Nilai angka divalidasi terhadap rentang di manifest. Threshold baterai berupa integer 0–100 dengan start < end.
 - Helper HARUS dijalankan dengan Python mode terisolasi (`-I`), hanya memuat plugin dari direktori paket yang terpasang (milik root), dan mengabaikan semua environment variable termasuk `LAPTUX_SYSFS_ROOT`.
@@ -206,6 +207,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
   - Pilihan nilai HARUS dibaca dari atribut daftar pilihan bila driver menyediakannya. Bila tidak, pakai daftar di dokumentasi msi-ec yang diverifikasi saat implementasi.
 - Bila laptop terdeteksi MSI tetapi `/sys/devices/platform/msi-ec` tidak ada, tampilkan kartu info: driver belum dimuat atau firmware EC belum didukung, dengan tautan ke `docs/vendors/msi.md`. Dokumen itu menjelaskan beda mainline dan DKMS, cara mengecek firmware EC, dan tautan daftar dukungan. Aplikasi TIDAK memasang DKMS.
 - Bila MControlCenter terpasang, tampilkan peringatan bahwa kedua aplikasi menulis atribut yang sama.
+- **Ditemukan di Fase 4:** msi-ec (mainline dan DKMS) menyimpan satu nilai di EC, sehingga start threshold selalu stop − 10. Plugin MSI menyembunyikan `battery.charge_start_threshold` (`DISABLE`) dan hanya menawarkan stop threshold (10–100). msi-ec mainline tidak membuat `/sys/devices/platform/msi-ec`, jadi kartu info membedakan tiga keadaan: driver tidak dimuat, driver mainline (hanya threshold), dan driver DKMS yang tidak mengenali firmware EC.
 - **Katana GF66 12UE** (laptop uji pemelihara, board MS-1583) kemungkinan memakai EC `1583EMS1.111`, yang tidak dikenali msi-ec mainline. Model ini butuh msi-ec versi DKMS, bahkan untuk batas pengisian baterai. `docs/vendors/msi.md` dan `docs/hardware/msi.md` HARUS mencatat ini, beserta tautan upstream dan cara mengecek `fw_version`. Status model ini `unverified` sampai dites di AnduinOS. Aplikasi tetap tidak memasang DKMS.
 
 ### 11.4 CLI `laptux`

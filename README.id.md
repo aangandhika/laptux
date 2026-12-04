@@ -2,7 +2,7 @@
 
 > Ini ringkasan berbahasa Indonesia. Dokumentasi utama dan paling lengkap ada di [README.md](README.md) (English).
 
-**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo sudah didukung, merek lain menyusul.
+**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo dan MSI sudah didukung, merek lain menyusul.
 
 > [!NOTE]
 > Laptux adalah proyek independen dan tidak berafiliasi dengan, didukung, atau disponsori oleh Lenovo, Micro-Star International (MSI), maupun produsen laptop lainnya. Semua merek dagang adalah milik pemiliknya masing-masing.
@@ -20,6 +20,8 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 - **Baterai:** Mode Konservasi, Pengisian Cepat, batas pengisian (ThinkPad), serta info kesehatan baterai, jumlah siklus, dan daya.
 - **Performa:** mode daya Senyap / Seimbang / Performa (sama dengan Fn+Q), status dan mode GPU NVIDIA.
 - **Perangkat:** Fn Lock, USB Selalu Aktif, lampu keyboard, touchpad, kamera, mikrofon, dan mode kipas.
+- **MSI:** batas pengisian lewat driver `msi-ec`. Dengan driver msi-ec versi DKMS (di luar kernel resmi), tersedia juga shift mode (Eco, Comfort, Sport, Turbo), mode kipas, Cooler Boost, webcam, dan tukar posisi tombol Fn/Windows sebagai **fitur eksperimental**: tersembunyi sampai kamu nyalakan di Settings → Advanced (atau tambah `--experimental` di terminal), diberi badge "Experimental", dan tidak pernah dipasang ulang saat boot. Detail: [docs/vendors/msi.md](docs/vendors/msi.md).
+- **Status dukungan:** Lenovo dan MSI masih *unverified*: dibangun dari dokumentasi kernel dan kode driver, dan diuji di laptop simulasi, belum di hardware asli.
 - **Sistem:** info perangkat, cek pembaruan firmware, dan diagnostik.
 - **Ikon tray:** menutup jendela tidak menutup aplikasi; keluar lewat menu **Quit** di tray.
 - **17 bahasa**, dengan bahasa Inggris sebagai bawaan. Bahasa Indonesia tersedia di Settings → Language.
@@ -72,6 +74,10 @@ Setiap pengaturan punya perintah pendek. Jalankan tanpa nilai untuk melihat nila
 | `fan` | `silent`, `standard`, `dust`, `cooling` | Mode kipas, khusus IdeaPad lama. Model baru memakai mode daya. |
 | `gpu` | `hybrid`, `nvidia`, `integrated` | Butuh `prime-select` atau `envycontrol`. Berlaku setelah restart. |
 | *(tanpa perintah pendek)* | `auto`, `inhibit-charge`, `force-discharge` | `laptux set battery.charge_behaviour NILAI`. Sementara; kembali ke `auto` setelah reboot. |
+| *(tanpa perintah pendek)* | `on`, `off` | `laptux set fan.boost on`: Cooler Boost MSI (eksperimental). |
+| *(tanpa perintah pendek)* | `left`, `right` | `laptux set keyboard.fn_win_swap left`: posisi tombol Fn di sebelah tombol Windows, MSI (eksperimental). |
+
+Di laptop MSI dengan driver msi-ec DKMS, `profile` menerima shift mode (`eco`, `comfort`, `sport`, `turbo`; `quiet`, `balanced`, dan `performance` juga bisa) dan `fan` menerima `auto`, `silent`, `basic`, atau `advanced`. Semuanya eksperimental: nyalakan di Settings, atau tambahkan `--experimental` sebelum perintahnya, misalnya `laptux --experimental fan auto`.
 
 Saklar on/off (`conservation`, `rapid`, `fnlock`, `usb`, `camera`, `mic`) juga menerima `1`/`0`, `true`/`false`, `yes`/`no`, dan `enable`/`disable`.
 
@@ -96,7 +102,7 @@ laptux status --json            # output untuk skrip
 
 ## Ikut berkontribusi
 
-Kontribusi sangat diterima, dan kamu tidak perlu punya laptop Lenovo karena ada mode demo. Seluruh dokumentasi kontribusi memakai bahasa Inggris agar bisa dibaca semua orang:
+Kontribusi sangat diterima, dan kamu tidak perlu punya laptop Lenovo atau MSI karena ada mode demo. Seluruh dokumentasi kontribusi memakai bahasa Inggris agar bisa dibaca semua orang:
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): cara setup, standar commit, dan alur pull request
 - [docs/TRANSLATING.md](docs/TRANSLATING.md): cara memperbaiki atau menambah terjemahan
