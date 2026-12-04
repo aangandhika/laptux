@@ -103,6 +103,12 @@ class Conflicts(FakeMachineTest):
         detected["battery.charge_end_threshold"].via = "asusd.service"
         self.assertNotIn(title, {c.title for c in conflicts.find(detected)})
 
+    def test_gigacenter(self):
+        self.assertNotIn("GigaCenter also changes the charge limit and fan mode", self.titles())
+        self.activate("gigacenter-daemon.service")
+        conflict = self.titles()["GigaCenter also changes the charge limit and fan mode"]
+        self.assertEqual(conflict.features, ("battery.charge_end_threshold", "fan.mode"))
+
     def test_div_acer_manager_max(self):
         for unit in ("damx-daemon.service", "DAMX-Daemon.service"):
             with self.subTest(unit):

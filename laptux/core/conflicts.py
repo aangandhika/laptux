@@ -26,7 +26,7 @@ WARN, INFO = "warn", "info"
 UNITS = (
     "tlp.service", "tlp-pd.service", "power-profiles-daemon.service", "tuned.service", "tuned-ppd.service",
     "auto-cpufreq.service", "com.system76.PowerDaemon.service", "asusd.service", "supergfxd.service",
-    "damx-daemon.service", "DAMX-Daemon.service",
+    "damx-daemon.service", "DAMX-Daemon.service", "gigacenter-daemon.service",
 )
 AUTO_CPUFREQ_CONF = "/etc/auto-cpufreq.conf"
 
@@ -192,6 +192,11 @@ def find(detected: dict | None = None, slow: bool = True) -> list[Conflict]:
                               _("Its daemon sets the power mode, the fan speeds and the battery limiter through "
                                 "Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them "
                                 "here.")))
+    if "gigacenter-daemon.service" in active:
+        found.append(Conflict("GigaCenter", ("battery.charge_end_threshold", "fan.mode"),
+                              _("GigaCenter also changes the charge limit and fan mode"),
+                              _("It writes the embedded controller directly, so the values gigabyte-laptop-wmi and "
+                                "Laptux show can be wrong. Use one app at a time, or stop gigacenter-daemon.")))
     if "supergfxd.service" in active and _not_via(detected, ("gpu.mode",), "supergfxd.service", empty=False):
         found.append(Conflict("supergfxd", ("gpu.mode",), _("supergfxd also switches the GPU mode"),
                               _("Change the GPU mode with supergfxctl, or stop supergfxd before you change it here.")))
