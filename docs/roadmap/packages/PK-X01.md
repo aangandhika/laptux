@@ -2,7 +2,7 @@
 id: PK-X01
 title: Firmware attributes (BIOS settings) viewer
 size: M
-status: todo
+status: in-progress
 depends_on: []
 ---
 
