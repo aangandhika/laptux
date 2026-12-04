@@ -542,7 +542,7 @@ Native speakers are very welcome to review and improve these. See [docs/TRANSLAT
 
 ## Contributing
 
-Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a laptop of any of these brands, because demo mode simulates twenty-four different machines.
+Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a laptop of any of these brands, because demo mode simulates twenty-five different machines.
 
 ```bash
 git clone https://github.com/aangandhika/laptux.git && cd laptux

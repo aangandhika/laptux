@@ -21,7 +21,9 @@ Real-hardware notes for Lenovo laptops, as SPEC.md §9 requires before a model m
 
 ### Test on AnduinOS
 
-Follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–4 and 6. Then:
+**With the test kit:** `python3 tools/hardware_test.py --lang id` covers the CLI checks below and asks the rest; `--after-reboot` and `--suspend` cover the restore checks. It runs from a live session too (without installing), except the reboot checks. Its `summary.md` has the table fields above, `checks.md` the results, and the capture is in the same folder.
+
+Without the kit, follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–4 and 6. Then:
 
 1. Record the machine type, BIOS and EC versions above.
 2. `laptux report --capture ~/`, check the archive with `tar -tzvf`, and add it as `tests/fixtures/sysfs/lenovo/ideapad-gaming-3-real/` with `synthetic = false`.

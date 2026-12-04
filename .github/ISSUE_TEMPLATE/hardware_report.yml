@@ -7,6 +7,10 @@ body:
     attributes:
       value: |
         Thank you! Reports from real machines are how we build the compatibility list.
+
+        The quickest way: run `python3 tools/hardware_test.py` from a checkout of Laptux (or download that one
+        file), answer its questions, and attach the `.tar.gz` it writes. It leaves out serial numbers, UUIDs and
+        MAC addresses, and puts every setting back as it was.
   - type: input
     id: model
     attributes:
