@@ -31,7 +31,7 @@ The battery health mode needs no new code: the generic `ChargeTypes` backend han
 - [x] Acer plugin from the template: `VENDOR` (DMI `Acer`), naming, product lines (Predator, Nitro, Helios) in `devices.toml`, Acer wording for the health mode if Acer names it differently. Commit.
 - [x] Synthetic fixtures `acer/predator-helios-16` and `acer/nitro-5`. Test. Commit.
 - [x] Maximum fan speed through the mainline `pwm1_enable`/`pwm2_enable` of the `acer` hwmon device (stable). Tests. Commit. (Added after the research: the driver gained fan control in Linux 6.19.)
-- [ ] Linuwu-Sense: list its sysfs attributes and decide which become experimental backends (or none). Record it; implement only what is clearly documented. Tests. Commit.
+- [x] Linuwu-Sense: list its sysfs attributes and decide which become experimental backends (or none). Record it; implement only what is clearly documented. Tests. Commit.
 - [ ] `docs/vendors/acer.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when

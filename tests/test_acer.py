@@ -3,6 +3,7 @@
 import os
 import shutil
 import unittest
+from unittest import mock
 
 from laptux import helper
 from laptux.backends.generic.battery import ChargeTypes
@@ -10,10 +11,11 @@ from laptux.backends.generic.power import PlatformProfile, PowerProfilesDaemon
 from laptux.backends.generic.sensors import read_sensors
 from laptux.core import doctor, manifest, plugins, registry, report, state
 from laptux.core.device import DeviceInfo, device_info
-from laptux.core.features import STABLE
-from laptux.core.privileged import EXIT_INVALID, EXIT_OK
+from laptux.core.features import EXPERIMENTAL, STABLE
+from laptux.core.privileged import EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED
 from laptux.vendors import acer
 from laptux.vendors.acer.backends import TurboFans
+from laptux.vendors.acer.linuwu import BatteryLimiter, FanSpeed
 from tests.helpers import FakeMachineTest
 
 ACER_HWMON = "/sys/devices/platform/acer-wmi/hwmon/hwmon5"  # nitro-5
@@ -178,6 +180,76 @@ class PredatorHelios16(FakeMachineTest):
 
     def test_no_charging_mode_without_experimental_features(self):
         self.assertIsNone(registry.resolve("battery.charge_mode"))
+        self.assertIsNone(registry.resolve("fan.boost"))
+
+
+class Linuwu(FakeMachineTest):
+    """The two Linuwu-Sense settings Laptux uses: experimental, never restored at boot."""
+
+    profile = "predator-helios-16"
+
+    def test_battery_limiter(self):
+        feature = registry.resolve("battery.charge_mode", experimental=True)
+        self.assertIsInstance(feature, BatteryLimiter)
+        self.assertEqual((feature.tier, feature.persist), (EXPERIMENTAL, False))
+        self.assertEqual([(c.value, c.label) for c in feature.choices()],
+                         [("standard", "Standard"), ("conservation", "Limit to 80%")])
+        self.assertEqual(feature.get(), "standard")
+        self.assertEqual(helper.main(["set", "battery.charge_mode", "conservation"]), EXIT_UNSUPPORTED)  # switch off
+        self.assertEqual(helper.main(["set", "--experimental", "battery.charge_mode", "conservation"]), EXIT_OK)
+        self.assertEqual(self.read(f"{SENSE}/battery_limiter"), "1")
+        self.assertEqual(helper.main(["set", "--experimental", "battery.charge_mode", "standard"]), EXIT_OK)
+        self.assertEqual(self.read(f"{SENSE}/battery_limiter"), "0")
+        self.assertEqual(helper.main(["set", "--experimental", "battery.charge_mode", "rapid"]), EXIT_INVALID)
+        self.assertEqual(state.load()["settings"], {})
+
+    def test_limiter_steps_aside_for_the_standard_interface(self):
+        self.write("/sys/class/power_supply/BAT1/charge_types", "[Standard] Long_Life")  # acer-wmi-battery, 7.4
+        self.assertIsInstance(registry.resolve("battery.charge_mode", experimental=True), ChargeTypes)
+
+    def test_fan_speed(self):
+        feature = registry.resolve("fan.boost", experimental=True)
+        self.assertIsInstance(feature, FanSpeed)
+        self.assertEqual((feature.tier, feature.persist, feature.get()), (EXPERIMENTAL, False, False))
+        self.assertEqual(helper.main(["set", "--experimental", "fan.boost", "on"]), EXIT_OK)
+        self.assertEqual(self.read(f"{SENSE}/fan_speed"), "100,100")
+        self.assertIs(feature.get(), True)
+        self.assertEqual(helper.main(["set", "--experimental", "fan.boost", "off"]), EXIT_OK)
+        self.assertEqual(self.read(f"{SENSE}/fan_speed"), "0,0")
+        self.write(f"{SENSE}/fan_speed", "50,70")  # custom speeds from another tool
+        self.assertIsNone(feature.get())
+
+    def test_nothing_without_the_module(self):
+        shutil.rmtree(self.path("/sys/module/linuwu_sense"))
+        self.assertIsNone(registry.resolve("battery.charge_mode", experimental=True))
+        self.assertIsNone(registry.resolve("fan.boost", experimental=True))
+
+    def test_nitro_sense_group(self):
+        shutil.move(self.path(SENSE), self.path("/sys/devices/platform/acer-wmi/nitro_sense"))
+        self.assertEqual(helper.main(["set", "--experimental", "fan.boost", "on"]), EXIT_OK)
+        self.assertEqual(self.read("/sys/devices/platform/acer-wmi/nitro_sense/fan_speed"), "100,100")
+
+    def test_manifest_allows_only_the_two_files(self):
+        from laptux.helper.main import _write
+
+        feature = registry.resolve("fan.boost", experimental=True)
+        with mock.patch("laptux.vendors.acer.linuwu.attribute",
+                        return_value=self.path(f"{SENSE}/battery_calibration")), self.assertRaises(manifest.ManifestError):
+            _write(feature, True)
+        self.assertEqual(self.read(f"{SENSE}/battery_calibration"), "0")
+
+    def test_diagnostics_point_to_experimental_features(self):
+        titles = [c.title for c in doctor.notices()]
+        self.assertIn("More Acer settings are available", titles)
+        registry.set_experimental(True)
+        checks = {c.title: c for c in doctor.run_checks()}
+        self.assertIn("Maximum fan speed", checks["Linuwu-Sense is in use"].detail)
+
+    def test_capture(self):
+        files, _dirs, _links = report.collect()
+        for name in ("battery_limiter", "fan_speed"):
+            self.assertIn(f"{SENSE}/{name}", files)
+        self.assertNotIn(f"{SENSE}/battery_calibration", files)
 
 
 if __name__ == "__main__":
