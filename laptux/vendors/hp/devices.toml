@@ -1,0 +1,16 @@
+# HP model data for Laptux. The format is described in laptux/core/devices.py.
+#
+# HP puts the model in DMI product_name ("Victus by HP Laptop 16-d1xxx") and a board ID in
+# board_name ("8A26"); the hp-wmi driver chooses power modes and fan control by that board ID.
+# Add a [[device]] only with what you verified on the laptop itself, and mention the source in
+# your pull request.
+
+[[series]]
+id = "omen"
+label = "OMEN"
+keywords = ["omen"]
+
+[[series]]
+id = "victus"
+label = "Victus"
+keywords = ["victus"]
