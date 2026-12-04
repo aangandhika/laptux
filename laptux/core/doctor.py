@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 
-import glob
 import os
-import re
 from dataclasses import dataclass
 
 from .. import DOCS
 from ..backends.generic.power_supply import battery_dirs
-from . import paths, plugins, registry, sysfs
-from .commands import output, which
+from . import conflicts, paths, plugins, registry, sysfs
+from .commands import which
 from .device import device_info, system_info
 from .i18n import _
 from .model import END_THRESHOLD
@@ -46,6 +44,10 @@ def vendor_checks(dev, sysinfo, detected: dict) -> list[Check]:
     return found
 
 
+def conflict_checks(found: list[conflicts.Conflict]) -> list[Check]:
+    return [Check(c.level, c.title, c.detail) for c in found]
+
+
 def notices() -> list[Check]:
     """Vendor checks worth a card on the dashboard: problems, and anything the user should read about.
 
@@ -54,47 +56,6 @@ def notices() -> list[Check]:
     dev = device_info()
     detected = {f.id: f for f in registry.detect(experimental=True)}
     return [check for check in vendor_checks(dev, system_info(), detected) if check.level in (WARN, ERROR) or check.url]
-
-
-def _systemd_active(unit: str) -> bool:
-    return output(["systemctl", "is-active", unit], timeout=3) == "active"
-
-
-def _tlp_charge_settings() -> list[str]:
-    hits = []
-    for conf in ["/etc/tlp.conf", *sorted(glob.glob("/etc/tlp.d/*.conf"))]:
-        try:
-            with open(conf, encoding="utf-8", errors="replace") as handle:
-                for line in handle:
-                    line = line.strip()
-                    if re.match(r"^(START|STOP)_CHARGE_THRESH_BAT\d+\s*=", line):
-                        hits.append(f"{os.path.basename(conf)}: {line}")
-        except OSError:
-            continue
-    return hits
-
-
-def _upower_threshold_enabled() -> bool | None:
-    devices = output(["busctl", "--system", "call", "org.freedesktop.UPower", "/org/freedesktop/UPower",
-                      "org.freedesktop.UPower", "EnumerateDevices"], timeout=3) or ""
-    for obj in re.findall(r'"(/org/freedesktop/UPower/devices/battery_[^"]+)"', devices):
-        text = output(["busctl", "--system", "get-property", "org.freedesktop.UPower", obj,
-                       "org.freedesktop.UPower.Device", "ChargeThresholdEnabled"], timeout=3)
-        if text:
-            return text.strip().endswith("true")
-    return None
-
-
-def _conflicting_extensions() -> list[str]:
-    names = ("Battery-Health-Charging", "battery-health-charging", "ideapad", "conservation",
-             "preserve-battery-health", "batterythreshold", "thinkpad-battery-threshold")
-    found = []
-    for base in (os.path.expanduser("~/.local/share/gnome-shell/extensions"), "/usr/share/gnome-shell/extensions"):
-        for entry in sorted(glob.glob(os.path.join(base, "*"))):
-            lowered = os.path.basename(entry).lower()
-            if any(n.lower() in lowered for n in names):
-                found.append(os.path.basename(entry))
-    return found
 
 
 def run_checks() -> list[Check]:
@@ -132,22 +93,9 @@ def run_checks() -> list[Check]:
 
     checks.extend(vendor_checks(dev, sysinfo, detected))
 
+    checks.extend(conflict_checks(conflicts.find(detected)))
+
     if not sysfs.is_fake():
-        tlp_hits = _tlp_charge_settings()
-        if tlp_hits and _systemd_active("tlp.service"):
-            checks.append(Check(WARN, _("TLP also controls battery charging"),
-                                _("Remove these TLP settings or let only one tool manage charging: {lines}")
-                                .format(lines="; ".join(tlp_hits))))
-        if _upower_threshold_enabled():
-            checks.append(Check(INFO, _("GNOME “Preserve Battery Health” is on"),
-                                _("UPower applies it at startup. That is fine with a charge limit, but if you want "
-                                  "full or fast charging here, turn it off in Settings → Power.")))
-        extensions = _conflicting_extensions()
-        if extensions:
-            checks.append(Check(WARN, _("Battery extensions may fight over the same setting"), ", ".join(extensions)))
-        if _systemd_active("tlp.service") and _systemd_active("power-profiles-daemon.service"):
-            checks.append(Check(WARN, _("TLP and power-profiles-daemon are both running"),
-                                _("They override each other. Keep only one of them enabled.")))
         if not which("pkexec"):
             checks.append(Check(ERROR, _("pkexec is missing"), _("Install the pkexec / polkit package.")))
         if not os.path.exists(paths.HELPER):

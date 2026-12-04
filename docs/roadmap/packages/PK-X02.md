@@ -2,7 +2,7 @@
 id: PK-X02
 title: Conflicts with other tools
 size: S
-status: todo
+status: in-progress
 depends_on: []
 ---
 
@@ -29,7 +29,7 @@ Already detected in v1: TLP charge thresholds (with `tlp.service` active), TLP t
 
 ## Steps
 
-- [ ] Move the existing conflict checks into one place (`core/conflicts.py`) with a common shape (tool, what it changes, how to fix). No behaviour change; tests. Commit.
+- [x] Move the existing conflict checks into one place (`core/conflicts.py`) with a common shape (tool, what it changes, how to fix). No behaviour change; tests. Commit.
 - [ ] Add the tools in the table, each with a test using a fixture file or demo value. Commit.
 - [ ] Show conflicts on the dashboard (`doctor.notices()`) and in `laptux status`. Tests and GUI smoke test. Commit.
 - [ ] Docs (`docs/vendors/generic.md`), README troubleshooting, CHANGELOG, Indonesian strings. Commit.
@@ -42,3 +42,10 @@ Already detected in v1: TLP charge thresholds (with `tlp.service` active), TLP t
 ## Session log
 
 - 2026-12-04: package created (Phase 5).
+- 2026-12-04: started. The tools, read in their repositories the same day:
+  - **TLP** (linrunner/TLP, 1.11.0 of 2026-11-12): since 1.10 it has profiles (`TLP_PROFILE_AC/BAT`, `PRF`/`BAL`/`SAV`), and its defaults set `platform_profile` per profile (`PLATFORM_PROFILE_ON_PRF/BAL/SAV`; formerly `PLATFORM_PROFILE_ON_AC/BAT`). Charge thresholds are `START_CHARGE_THRESH_BAT<n>`/`STOP_CHARGE_THRESH_BAT<n>`. **tlp-pd** (`tlp-pd.service`) owns the D-Bus names `org.freedesktop.UPower.PowerProfiles` and `net.hadess.PowerProfiles`, the ones power-profiles-daemon owns: with tlp-pd running, Laptux's power mode goes through TLP and does not conflict.
+  - **auto-cpufreq** (AdnanHodzic/auto-cpufreq): `auto-cpufreq.service`, configuration `/etc/auto-cpufreq.conf` with `[charger]`/`[battery]` sections. `platform_profile = …` (with `enforce_platform_profile`, which keeps restoring it) and `enable_thresholds = true` with `start_threshold`/`stop_threshold`. Its README asks to mask power-profiles-daemon.
+  - **TuneD** (redhat-performance/tuned): `tuned.service` conflicts in systemd with TLP, auto-cpufreq and power-profiles-daemon. `tuned-ppd.service` owns the same D-Bus names as power-profiles-daemon.
+  - **system76-power** (pop-os/system76-power): `com.system76.PowerDaemon.service` (alias `system76-power.service`), bus name `com.system76.PowerDaemon`.
+  - **asusd / supergfxd** (asusctl): `asusd.service`, `supergfxd.service`.
+- 2026-12-04: step 1 done. `laptux/core/conflicts.py` holds the four existing checks (TLP thresholds, UPower "Preserve Battery Health", GNOME battery extensions, TLP with power-profiles-daemon) with the same wording. Service states come from one `systemctl is-active` call; files are read through `SysfsRoot`; on recorded laptops the demo store answers (`service:<unit>`, `upower:ChargeThresholdEnabled`), so the checks are now tested on fixtures. MControlCenter stays in the MSI plugin (core has no brand names).
