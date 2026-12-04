@@ -89,6 +89,7 @@ Two programs that write the same setting undo each other's changes, and the sett
 | asusd | `asusd.service` runs and Laptux changes the charge limit or power mode without it (on ASUS laptops Laptux goes through asusd, see [asus.md](asus.md)) | Change the charge limit and power mode with `asusctl`, or stop asusd |
 | supergfxd | `supergfxd.service` runs and Laptux switches the GPU mode without it (on ASUS laptops Laptux goes through supergfxd) | Change the GPU mode with `supergfxctl`, or stop supergfxd |
 | Div Acer Manager Max | `damx-daemon.service` (or the older `DAMX-Daemon.service`) runs | Use one app for the power mode, fans and battery limiter of Acer laptops with Linuwu-Sense |
+| GigaCenter | `gigacenter-daemon.service` runs | It writes the embedded controller of Gigabyte laptops directly; use one app for the charge limit and fan mode |
 | GNOME Shell | a battery extension such as Battery-Health-Charging is installed | Use one of them for charging |
 | UPower | GNOME's "Preserve Battery Health" is on (Diagnostics only) | Fine with a charge limit; turn it off for full or fast charging |
 

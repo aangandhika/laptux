@@ -2,6 +2,8 @@
 
 Roadmap package PK-V09, December 2026. A research spike: what Linux can control on Gigabyte laptops today, and whether Laptux should support them. No real hardware was used; every claim below comes from the kernel source, the projects' repositories and their documentation, read on 2026-12-04.
 
+**Follow-up:** the proposal below was implemented the same day in [PK-V10](../roadmap/packages/PK-V10.md); see [docs/vendors/gigabyte.md](../vendors/gigabyte.md).
+
 ## Summary
 
 - **The official kernel has no Gigabyte laptop driver.** A Gigabyte laptop gets only what any laptop gets: battery status, power-profiles-daemon and the usual CPU, GPU and SSD sensors. No charge limit, no firmware power or fan modes.

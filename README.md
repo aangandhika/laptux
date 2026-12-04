@@ -5,7 +5,7 @@
 # Laptux
 
 **Laptux — laptop control center for Linux.**<br>
-Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework, HP OMEN and Victus, Dell Alienware and G, Acer Predator and Nitro, and ASUS laptops are supported today, and more brands are on the way.
+Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework, HP OMEN and Victus, Dell Alienware and G, Acer Predator and Nitro, ASUS, and Gigabyte AERO and AORUS laptops are supported today, and more brands are on the way.
 
 [![CI](https://github.com/aangandhika/laptux/actions/workflows/ci.yml/badge.svg)](https://github.com/aangandhika/laptux/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
@@ -103,6 +103,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | [Dell](docs/vendors/dell.md) | Alienware, Dell G | `alienware-wmi` (Linux 6.16+), `dell-laptop` | Power modes with G-Mode, temperatures and fans, CPU and GPU fan boost; charging modes and thresholds where the firmware offers them | unverified |
 | [Acer](docs/vendors/acer.md) | Predator, Nitro | `acer-wmi`, `acer-wmi-battery` (Linux 7.4) | Power modes with Acer's names (Eco to Turbo), temperatures and fans, maximum fan speed (Linux 6.19+), the 80% battery health mode; **experimental**: Linuwu-Sense battery limiter and fan speed | unverified |
 | [ASUS](docs/vendors/asus.md) | ROG, TUF, Zenbook, Vivobook | asusd and supergfxd over D-Bus when they run, else `asus-wmi` | Charge limit, power modes and GPU mode through asusd and supergfxd; without them charge limit, power modes, keyboard backlight and fans. Everything else stays with asusctl | unverified |
+| [Gigabyte](docs/vendors/gigabyte.md) | AERO, AORUS | none in the official kernel; gigabyte-laptop-wmi (out of tree) | Temperatures and fans; **experimental**: charge limit and fan mode | unverified |
 | [Any brand](docs/vendors/generic.md) | | standard kernel interfaces | Battery health, charge thresholds or modes where the driver offers them, power modes, keyboard backlight, temperatures and fans | depends on the driver |
 
 What the support levels mean:
@@ -111,7 +112,7 @@ What the support levels mean:
 - **unverified:** built from the kernel documentation and the driver code, and tested on simulated laptops only. Your [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) can change that.
 - **experimental:** uses a driver that is not part of the official kernel; see below.
 
-More brands (Gigabyte, HP and Dell business lines) are planned as work packages in the [roadmap](docs/roadmap/README.md). Missing your laptop? Send a [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+More brands (HP and Dell business lines) are planned as work packages in the [roadmap](docs/roadmap/README.md). Missing your laptop? Send a [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 **Experimental features** use drivers that are not part of the official kernel, such as msi-ec DKMS. They stay hidden until you turn them on in Settings → Advanced (or add `--experimental` to a CLI command), carry an "Experimental" badge, and are never re-applied at boot.
 
@@ -359,7 +360,7 @@ Each setting has a short command. Run it without a value to print the current va
 | `touchpad` | `on`, `off`, `auto` | `input.touchpad` | `auto` turns the touchpad off while a mouse is connected (GNOME). |
 | `camera` | `on`, `off` | `camera.power` | Hardware camera switch, on models that have one. |
 | `mic` | `on`, `off` | `audio.mic_mute` | `on` means muted. |
-| `fan` | `silent`, `standard`, `dust`, `cooling` | `fan.mode` | Older IdeaPad models. Newer ones use the power mode instead. |
+| `fan` | `silent`, `standard`, `dust`, `cooling` | `fan.mode` | Older IdeaPad models. Newer ones use the power mode instead. Gigabyte AERO and AORUS (experimental): `normal`, `silent`, `gaming`. |
 | `gpu` | `hybrid`, `nvidia`, `integrated` | `gpu.mode` | Needs `prime-select` or `envycontrol`. Applies after a restart. |
 | *(no short command)* | `auto`, `inhibit-charge`, `force-discharge` | `battery.charge_behaviour` | Use `laptux set battery.charge_behaviour VALUE`. Temporary; resets to `auto` after a reboot. |
 | *(no short command)* | `on`, `off` | `fan.boost` | Maximum fan speed: Acer Turbo fan mode; MSI Cooler Boost, HP and Linuwu-Sense (experimental). `laptux set fan.boost on` |
@@ -399,7 +400,7 @@ Exit codes: `0` success, `1`/`2` warnings or errors from `doctor`, `3` invalid v
 
 ```bash
 ./bin/laptux-gui --demo                         # simulated IdeaPad Gaming 3
-./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms, galaxy-book4-ultra, matebook-14, magicbook-x16, laptop-13-amd, laptop-12th-gen, victus-16-d1, omen-16-wf1, alienware-m16, g15, nitro-5, predator-helios-16, rog-zephyrus-g14, vivobook
+./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms, galaxy-book4-ultra, matebook-14, magicbook-x16, laptop-13-amd, laptop-12th-gen, victus-16-d1, omen-16-wf1, alienware-m16, g15, nitro-5, predator-helios-16, rog-zephyrus-g14, vivobook, aorus-16x, aero-15
 ./bin/laptux --demo-profile msi-dkms --experimental status
 ```
 
@@ -536,7 +537,7 @@ Native speakers are very welcome to review and improve these. See [docs/TRANSLAT
 
 ## Contributing
 
-Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a laptop of any of these brands, because demo mode simulates twenty different machines.
+Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a laptop of any of these brands, because demo mode simulates twenty-two different machines.
 
 ```bash
 git clone https://github.com/aangandhika/laptux.git && cd laptux
@@ -548,7 +549,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, an
 
 ## Roadmap
 
-New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): HP and Dell business lines, Gigabyte AERO and AORUS (experimental), a BIOS settings viewer and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
+New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): HP and Dell business lines, a BIOS settings viewer and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
 
 Also planned:
 

@@ -2,6 +2,15 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-V10 (Gigabyte AERO and AORUS) done
+
+Branch `pk/pk-v10-gigabyte`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V10.md` (and `docs/research/gigabyte.md` from PK-V09).
+
+- **Plugin** `laptux/vendors/gigabyte/`: naming and product lines; with the out-of-tree gigabyte-laptop-wmi, an experimental charge limit (60–100%) and fan mode (normal, silent, gaming) at either node (`aorus_laptop`, older `gigabyte_laptop`). Only `charge_mode`, `charge_limit` and `fan_mode` are in the manifest; never `debug_method`.
+- **Generic:** labels for the module's hwmon channels; GigaCenter in the conflict list; the Charge thresholds group shows the Experimental badge and the backend's range.
+- **Fixtures** `gigabyte/aorus-16x`, `gigabyte/aero-15` (synthetic). 326 unit tests, `id.po` 528/528.
+- **Next:** three packages remain. `python3 tools/packages.py` suggests PK-X01 (BIOS settings viewer, size M), which PK-V06 waits for; PK-X03 (fan curves, L) needs research and an ADR first. The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-V05 (ASUS) done
 
 Branch `pk/pk-v05-asus`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V05.md`.
