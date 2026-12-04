@@ -62,7 +62,7 @@ Both are synthetic. `tests/test_framework.py` covers naming, the generic backend
 
 ## Not implemented (yet)
 
-- Fan control: `cros_ec_hwmon` offers PWM control on ECs that support it; software fan curves are roadmap package PK-X03.
+- Fan control: `cros_ec_hwmon` offers PWM control on ECs that support it; fan curves through it are roadmap package PK-X08.
 - Framework's own charge-limit command, input modules, the LED matrix and other `framework_tool` features: Laptux talks only to kernel interfaces.
 
 ## Checking a new machine

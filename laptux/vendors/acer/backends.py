@@ -2,8 +2,8 @@
 
 Since Linux 6.19, acer-wmi gives the models with fan control `pwm1_enable` (CPU fan) and `pwm2_enable`
 (GPU fan): `0` is the Turbo fan mode (full speed), `1` a custom speed from `pwm1`/`pwm2`, `2`
-automatic. Laptux offers Turbo or automatic for both fans as `fan.boost`. Custom speeds would need a fan
-curve (roadmap PK-X03), so they are shown as an unknown state and never written. Standard hwmon
+automatic. Laptux offers Turbo or automatic for both fans as `fan.boost`. Custom speeds come with fan
+curves (roadmap PK-X10), so they are shown as an unknown state and never written. Standard hwmon
 attributes of a mainline driver: stable.
 """
 

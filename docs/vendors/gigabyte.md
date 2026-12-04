@@ -45,7 +45,7 @@ Versions before the rename read back custom mode as `4` (the raw register), so a
 | `0` | "Normal": the firmware's own fan speeds |
 | `1` | "Silent": quieter fans |
 | `2` | "Gaming": faster fans for long, heavy loads |
-| `3` custom, `4` auto maximum, `5` fixed | Shown when another tool chose them, never written: they need a fan curve or a fixed speed (roadmap PK-X03) |
+| `3` custom, `4` auto maximum, `5` fixed | Shown when another tool chose them, never written: they need a fan curve (roadmap PK-X06) or a fixed speed |
 
 Switching from one of the last three back to normal, silent or gaming turns the module's custom fan mode off. The `fan` shortcut of the CLI takes `normal`, `silent` and `gaming` here (`laptux --experimental fan gaming`).
 
@@ -54,7 +54,7 @@ Switching from one of the last three back to normal, silent or gaming turns the 
 The write manifest names only `charge_mode`, `charge_limit` and `fan_mode`, at either node. Laptux never touches:
 
 - `debug_method`: it calls arbitrary WMI methods, the raw firmware access SPEC.md §10 forbids;
-- `fan_curve_index`, `fan_curve_data`, `fan_custom_speed`: software fan curves are PK-X03, and the custom speed changed its range between versions;
+- `fan_curve_index`, `fan_curve_data`, `fan_custom_speed`: fan curves are roadmap package PK-X06, and the custom speed changed its range between versions;
 - `gpu_boost`: its values are not documented well enough yet;
 - the read-only `fan_pwm`, `battery_cycle`, `light_sensor`, `power_on_time` and USB charging toggles.
 

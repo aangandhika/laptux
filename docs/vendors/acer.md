@@ -60,7 +60,7 @@ The hwmon device `acer` lives under the platform device: `/sys/devices/platform/
 | `1` | Custom speed from `pwm1`/`pwm2` | Shown as an unknown state, never written |
 | `2` | Automatic | "Maximum fan speed" off |
 
-Laptux writes both fans. When they are in different modes, or one runs a custom speed set by another tool, the switch shows an unknown state. Custom speeds would need a fan curve, which is roadmap package PK-X03. The write manifest names only `pwm1_enable` and `pwm2_enable` under `/sys/devices/platform/acer-wmi/hwmon/`, so Laptux cannot change the fans of another chip. The switch is not restored at boot.
+Laptux writes both fans. When they are in different modes, or one runs a custom speed set by another tool, the switch shows an unknown state. Custom speeds come with fan curves: roadmap packages PK-X07 (the fan curve service) and PK-X10 (Acer). The write manifest names only `pwm1_enable` and `pwm2_enable` under `/sys/devices/platform/acer-wmi/hwmon/`, so Laptux cannot change the fans of another chip. The switch is not restored at boot.
 
 The hwmon channels have no labels in the driver, but the numbering is fixed: `temp1` CPU, `temp2` GPU, `temp3` a third sensor the driver calls "external temperature 2", `fan1` CPU fan, `fan2` GPU fan. The generic sensor list shows them as "Acer · CPU", "Acer · GPU", "Acer · 3", "Acer · CPU fan" and "Acer · GPU fan".
 
@@ -98,7 +98,7 @@ Both are synthetic. `tests/test_acer.py` covers naming, Acer's names for the mod
 
 ## Not implemented (yet)
 
-- Custom fan speeds and curves: PK-X03.
+- Custom fan speeds and curves: roadmap packages PK-X07 and PK-X10.
 - Keyboard lighting: four-zone RGB through Linuwu-Sense, or a HID device on some 2025 and later models.
 - USB charging while off, LCD overdrive and the boot animation of Linuwu-Sense.
 

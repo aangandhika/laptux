@@ -34,7 +34,7 @@ A kernel module by Albert Tang ([repository](https://github.com/tangalbert919/gi
 | `charge_limit` | 60–100, only applied in custom mode (not on Aero 14-W/K, -W6, -W7) | `battery.charge_end_threshold` (experimental) |
 | `fan_mode` | `0` normal, `1` silent, `2` gaming, `3` custom, `4` auto, `5` fixed | `fan.mode` (experimental): normal, silent, gaming |
 | `fan_custom_speed` | 0–229 since 0.2.0 (25–100 in steps of 5 before) | No: the range changed between versions |
-| `fan_curve_index`, `fan_curve_data` | 15 editable curve points | No: software fan curves are PK-X03 |
+| `fan_curve_index`, `fan_curve_data` | 15 editable curve points | Not yet: fan curves are roadmap package PK-X06 |
 | `gpu_boost` | NVIDIA Dynamic Boost on/off (three modes on RTX 3000 and newer) | Later, once its values are documented |
 | `fan_pwm`, `battery_cycle`, `light_sensor`, `power_on_time`, `usb_charge_s3_toggle`, `usb_charge_s4_toggle`, `has_dgpu_ejector` | Read-only | Diagnostics at most |
 | `debug_method` | Calls arbitrary WMI methods | **Never.** It is the kind of raw access SPEC.md §10 forbids. |
