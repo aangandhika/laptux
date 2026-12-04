@@ -2,7 +2,7 @@
 
 > Ini ringkasan berbahasa Indonesia. Dokumentasi utama dan paling lengkap ada di [README.md](README.md) (English).
 
-**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework, HP OMEN dan Victus, Dell Alienware dan seri G, Acer Predator dan Nitro, serta ASUS sudah didukung, merek lain menyusul.
+**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework, HP OMEN dan Victus, Dell Alienware dan seri G, Acer Predator dan Nitro, ASUS, serta Gigabyte AERO dan AORUS sudah didukung, merek lain menyusul.
 
 > [!NOTE]
 > Laptux adalah proyek independen dan tidak berafiliasi dengan, didukung, atau disponsori oleh Lenovo, Micro-Star International (MSI), maupun produsen laptop lainnya. Semua merek dagang adalah milik pemiliknya masing-masing.
@@ -41,13 +41,14 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 | Dell | Alienware, Dell G | `alienware-wmi` (Linux 6.16+), `dell-laptop` | Mode daya dengan G-Mode, suhu dan kipas, boost kipas CPU dan GPU; mode dan batas pengisian bila firmware menyediakan | unverified |
 | Acer | Predator, Nitro | `acer-wmi`, `acer-wmi-battery` (Linux 7.4) | Mode daya dengan nama Acer (Eco sampai Turbo), suhu dan kipas, kipas maksimal (Linux 6.19+), mode kesehatan baterai 80%; **eksperimental**: battery limiter dan kecepatan kipas Linuwu-Sense | unverified |
 | ASUS | ROG, TUF, Zenbook, Vivobook | asusd dan supergfxd lewat D-Bus bila berjalan, selain itu `asus-wmi` | Batas pengisian, mode daya, dan mode GPU lewat asusd dan supergfxd; tanpa keduanya batas pengisian, mode daya, lampu keyboard, dan kipas. Sisanya tetap di asusctl | unverified |
+| Gigabyte | AERO, AORUS | tidak ada di kernel resmi; gigabyte-laptop-wmi (di luar kernel) | Suhu dan kipas; **eksperimental**: batas pengisian dan mode kipas | unverified |
 | Merek lain | | interface kernel standar | Kesehatan baterai, batas pengisian bila driver menyediakan, mode daya, lampu keyboard, suhu dan kipas | tergantung driver |
 
 - **verified:** sudah diuji di laptop asli dan ada laporannya di [docs/hardware/](docs/hardware/README.md). Belum ada; IdeaPad Gaming 3 dan Katana GF66 milik pemelihara jadi yang pertama sebelum rilis.
 - **unverified:** dibangun dari dokumentasi kernel dan kode driver, baru diuji di laptop simulasi.
 - **eksperimental:** memakai driver yang bukan bagian dari kernel resmi.
 
-Merek lain (Gigabyte, HP dan Dell lini bisnis) direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+Merek lain (HP dan Dell lini bisnis) direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 ## Instalasi singkat
 
@@ -93,7 +94,7 @@ Setiap pengaturan punya perintah pendek. Jalankan tanpa nilai untuk melihat nila
 | `touchpad` | `on`, `off`, `auto` | `auto` mematikan touchpad selama mouse tersambung (GNOME). |
 | `camera` | `on`, `off` | Saklar kamera di level hardware, pada model yang punya. |
 | `mic` | `on`, `off` | `on` artinya mikrofon dibisukan. |
-| `fan` | `silent`, `standard`, `dust`, `cooling` | Mode kipas, khusus IdeaPad lama. Model baru memakai mode daya. |
+| `fan` | `silent`, `standard`, `dust`, `cooling` | Mode kipas, khusus IdeaPad lama. Model baru memakai mode daya. Gigabyte AERO dan AORUS (eksperimental): `normal`, `silent`, `gaming`. |
 | `gpu` | `hybrid`, `nvidia`, `integrated` | Butuh `prime-select` atau `envycontrol`. Berlaku setelah restart. |
 | *(tanpa perintah pendek)* | `auto`, `inhibit-charge`, `force-discharge` | `laptux set battery.charge_behaviour NILAI`. Sementara; kembali ke `auto` setelah reboot. |
 | *(tanpa perintah pendek)* | `on`, `off` | `laptux set fan.boost on`: kipas maksimal, yaitu mode kipas Turbo Acer; Cooler Boost MSI, HP, dan Linuwu-Sense (eksperimental). |

@@ -2,7 +2,7 @@
 id: PK-V10
 title: Gigabyte AERO and AORUS
 size: M
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -33,7 +33,7 @@ Never: `debug_method` (arbitrary WMI calls), `fan_curve_*` and `fan_custom_speed
 - [x] Gigabyte plugin from the template: `VENDOR` (DMI `GIGABYTE`), AERO and AORUS naming (`product_family`), product lines in `devices.toml`, a check with a docs link when the module is missing. Tests. Commit.
 - [x] Synthetic fixtures for both node paths (`aorus_laptop` and `gigabyte_laptop`). Experimental charge limit backend (writes `charge_mode` and `charge_limit` together; 100 means normal charging; never persistent) and fan mode backend; write manifest with only those files. Tests: hidden without experimental features, both paths, rejected values, `debug_method` never in the manifest. Commit.
 - [x] A conflict check when another tool (Battery-Health-Charging, GigaCenter) manages the same attributes, if it can be detected reliably; otherwise a note in the docs. Commit.
-- [ ] `docs/vendors/gigabyte.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
+- [x] `docs/vendors/gigabyte.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
 
@@ -52,3 +52,9 @@ Never: `debug_method` (arbitrary WMI calls), `fan_curve_*` and `fan_custom_speed
   - hwmon: unlabelled; `temp1` CPU, `temp2` GPU, `temp3` mainboard, `fan1` CPU, `fan2` GPU, `fan3`/`fan4` extra fans (shown only on models that have them since master); `pwm1`/`pwm2` and their `_enable` are read-only.
   - Other tools: Battery-Health-Charging is a GNOME extension, which the conflict list already finds. GigaCenter writes the EC directly (`ec_sys` with `write_support=1`) and installs `gigacenter-daemon.service`; while it runs, the module's cached values can be wrong.
   - Decisions: a `gigabyte` plugin matching `GIGABYTE`; experimental `battery.charge_end_threshold` (60–100; 100 writes `charge_mode` 0, anything lower writes `charge_limit` first and then `charge_mode` 1; a read of mode 0 shows 100) and experimental `fan.mode` (normal, silent, gaming; 3–5 shown as states, never written), at whichever node exists, never persistent. The manifest names only `charge_mode`, `charge_limit` and `fan_mode` at the two nodes. CPU/GPU/mainboard labels for the unlabelled hwmon channels. GigaCenter joins the conflict list. No `debug_method`, fan curves, custom speeds or GPU boost.
+- 2026-12-04: done.
+  - Plugin `laptux/vendors/gigabyte/` (DMI `GIGABYTE`): the product name as model ("Gigabyte" added where it is missing), AORUS, AERO and Gigabyte Gaming product lines from `product_family`, a dashboard note with a docs link when gigabyte-laptop-wmi is missing on those lines, and the usual experimental hints (like msi-ec DKMS) when it is loaded.
+  - `ChargeLimit` (`battery.charge_end_threshold`, 60–100) and `FanMode` (`fan.mode`: normal, silent, gaming; custom, auto maximum and fixed are states), experimental and never persistent, at `aorus_laptop` or `gigabyte_laptop`. Found on the way: versions before the rename read back custom charge mode as `4`, so any non-zero mode is custom. The manifest names only the three files at both nodes; a test checks that no vendor manifest names `debug_method`, the fan curve, the custom speed or `gpu_boost`.
+  - Generic: CPU, GPU and mainboard labels for the module's unlabelled hwmon channels. GigaCenter (`gigacenter-daemon.service`, direct EC writes) joins the conflict list; Battery-Health-Charging was already found as a GNOME battery extension. The Charge thresholds group now shows the Experimental badge and spins only through the backend's range.
+  - Fixtures `gigabyte/aorus-16x` (0.2.0) and `gigabyte/aero-15` (before the rename), synthetic. `tests/test_gigabyte.py` (14 tests); 326 unit tests, `id.po` 528/528. Screenshots of the Battery and Devices pages checked with experimental features on.
+  - Still unverified, and started without the hardware report this file asked for. Worth checking on a real AERO or AORUS: the DMI strings, whether the charge limit holds after a restart, and that the fan modes match Gigabyte Control Center's.

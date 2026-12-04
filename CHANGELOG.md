@@ -26,9 +26,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A setting whose driver disappeared now fails with a clear error instead of a Python `TypeError`.
 - The Battery page no longer says "start charging below the first value" on laptops that only have a stop threshold.
 - Two sensors with the same label (two SSDs, two fans) showed as one row on the Performance page. Such labels are now numbered.
+- The Charge thresholds group showed no Experimental badge for an experimental backend, and let the stop threshold go below what the backend accepts.
 
 ### Added
 
+- **Gigabyte plugin** for AERO, AORUS and Gigabyte Gaming laptops (docs in `docs/vendors/gigabyte.md`). The official kernel has no driver for them; with the out-of-tree gigabyte-laptop-wmi module, Laptux offers its charge limit (60–100%) and fan mode (normal, silent, gaming) as experimental settings, at either of the module's node paths, and shows its sensors labelled CPU, GPU and mainboard. A note with a link points to the module on laptops without it. Roadmap package PK-V10.
+- Conflicts: GigaCenter, whose daemon writes the embedded controller of Gigabyte laptops directly.
 - **ASUS plugin** for ROG, TUF, Zenbook and Vivobook laptops (docs in `docs/vendors/asus.md`). When asusd and supergfxd run, Laptux changes the charge limit and the power mode through asusd and the GPU mode through supergfxd, over D-Bus and without a password; it never writes the files they own, also when it cannot reach them, and says why. Without them, `asus-wmi` works through the generic backends. Everything else stays with asusctl. Roadmap package PK-V05.
 - Conflicts: asusd and supergfxd are no longer reported for settings Laptux changes through them.
 - **Acer plugin** for Predator and Nitro laptops (`acer-wmi`, docs in `docs/vendors/acer.md`): power modes through the standard interfaces with PredatorSense's names (Eco, Quiet, Balanced, Performance, Turbo), temperatures and fans labelled CPU and GPU, a **Maximum fan speed** switch on the Turbo fan mode of `pwm1_enable`/`pwm2_enable` (Linux 6.19+), and the 80% battery health mode of `acer-wmi-battery` (Linux 7.4) as "Limit to 80%". With the out-of-tree Linuwu-Sense module, its battery limiter and fan speed are offered as experimental settings. Roadmap package PK-V04.

@@ -1843,3 +1843,54 @@ msgstr "Kurva kipas, lampu keyboard, panel overdrive, dan batas daya laptop ROG 
 
 msgid "Laptux cannot reach {daemon}"
 msgstr "Laptux tidak bisa menghubungi {daemon}"
+
+msgid "GigaCenter also changes the charge limit and fan mode"
+msgstr "GigaCenter juga mengubah batas pengisian dan mode kipas"
+
+msgid "It writes the embedded controller directly, so the values gigabyte-laptop-wmi and Laptux show can be wrong. Use one app at a time, or stop gigacenter-daemon."
+msgstr "GigaCenter menulis langsung ke embedded controller, jadi nilai yang ditampilkan gigabyte-laptop-wmi dan Laptux bisa salah. Pakai satu aplikasi saja, atau hentikan gigacenter-daemon."
+
+msgid "Fan behaviour of the embedded controller, through gigabyte-laptop-wmi."
+msgstr "Perilaku kipas dari embedded controller, lewat gigabyte-laptop-wmi."
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "The firmware's own fan speeds."
+msgstr "Kecepatan kipas bawaan firmware."
+
+msgid "Quieter fans; the laptop may run slower when it gets warm."
+msgstr "Kipas lebih pelan; laptop bisa melambat saat panas."
+
+msgid "Gaming"
+msgstr "Gaming"
+
+msgid "Faster fans for long, heavy loads."
+msgstr "Kipas lebih kencang untuk beban berat yang lama."
+
+msgid "Custom curve"
+msgstr "Kurva kustom"
+
+msgid "Auto maximum"
+msgstr "Maksimum otomatis"
+
+msgid "Fixed speed"
+msgstr "Kecepatan tetap"
+
+msgid "More Gigabyte settings are available"
+msgstr "Ada pengaturan Gigabyte tambahan"
+
+msgid "gigabyte-laptop-wmi adds more settings"
+msgstr "gigabyte-laptop-wmi menambah pengaturan"
+
+msgid "AERO and AORUS laptops have no driver in the official kernel. The out-of-tree module gigabyte-laptop-wmi adds a charge limit and fan modes, which Laptux offers as experimental settings."
+msgstr "Laptop AERO dan AORUS tidak punya driver di kernel resmi. Modul gigabyte-laptop-wmi di luar kernel menambah batas pengisian dan mode kipas, yang ditawarkan Laptux sebagai pengaturan eksperimental."
+
+msgid "gigabyte-laptop-wmi is in use"
+msgstr "gigabyte-laptop-wmi sedang dipakai"
+
+msgid "gigabyte-laptop-wmi is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "gigabyte-laptop-wmi sudah dimuat. Nyalakan Fitur eksperimental di Pengaturan untuk memakai: {names}."
+
+msgid "It is not part of the official kernel. Its settings are experimental: {names}."
+msgstr "Modul ini bukan bagian dari kernel resmi. Pengaturannya eksperimental: {names}."
