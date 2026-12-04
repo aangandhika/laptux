@@ -2,7 +2,7 @@
 id: PK-V04
 title: Acer Predator and Nitro
 size: M
-status: todo
+status: in-progress
 depends_on: []
 ---
 
