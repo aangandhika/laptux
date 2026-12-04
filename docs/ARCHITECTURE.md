@@ -171,6 +171,8 @@ GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, w
 | `tests/test_registry.py` | Vendor backends before generic ones, the experimental tier, `explain()`, feature IDs, the plugin import rule, vendor and generic labels |
 | `tests/test_lenovo.py` | Lenovo naming, product lines, `devices.toml` (notes, disabled features, per-model labels), Lenovo diagnostics, a laptop without a plugin |
 | `tests/test_lenovo_parity.py` | Every setting of `docs/AUDIT.md` §5 on the Lenovo fixtures: backend, root, restore, value, write, CLI shortcut; the command backends against tool output outside demo mode |
+| `tests/test_template.py` | `vendors/_template` is never loaded by itself, and works as a plugin when loaded on purpose |
+| `tests/test_roadmap.py` | The roadmap package files: front matter, sections, dependencies, the index, the table of `tools/packages.py` |
 | `tests/test_msi.py` | msi-ec mainline (charge limit only) and DKMS (extra settings only with experimental features on), choices from the driver, the helper with and without `--experimental`, the write manifest, restore, the CLI switch and preference, diagnostics, capture without the debug files |
 | `tests/test_helper.py` | Every refusal of SPEC.md §10 (unknown feature, range, start ≥ stop, path-like values, values the hardware does not offer, symlinks out of `/sys`, writes outside the manifest, the environment root, isolated Python, trusted commands), persistence and restore |
 | `tests/test_sysfs.py` | `SysfsRoot`, `LAPTUX_SYSFS_ROOT` for users and not for root, `inside_sys()` |

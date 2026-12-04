@@ -97,8 +97,8 @@ data/                    desktop file, AppStream, icon, polkit, systemd units
 po/                      translations (*.po) and the template (laptux.pot)
 packaging/               .deb build script, Arch PKGBUILD, RPM spec
 tests/                   unit tests, GUI smoke test, fake tray host
-tools/                   developer scripts (string extraction)
-docs/                    architecture, hardware interfaces, translating, releasing
+tools/                   developer scripts (strings, screenshots, roadmap table, WSL wrapper)
+docs/                    architecture, vendors/, hardware/, roadmap/, testing/, translating, releasing
 ```
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how these fit together.

@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Diagnostics:** `laptux doctor --report` is now `laptux report`.
 - **Lenovo is a plugin.** Lenovo naming, kernel modules and diagnostics moved out of the core into `laptux/vendors/lenovo/`. Lenovo's own names ("Conservation mode", "Rapid Charge", the Fn+Q and Fn+Space hints) now only appear on Lenovo laptops; other brands see "Long life" and "Fast charging".
 - The About dialog, the Settings page and the README carry a disclaimer: Laptux is not affiliated with any laptop manufacturer.
-- Python 3.11 or newer is required (was 3.9). CI tests Python 3.11 to 3.15 and runs mypy.
+- Python 3.11 or newer is required (was 3.9). CI tests Python 3.11 to 3.15 and runs mypy, and builds, installs and removes the `.deb` in an Ubuntu 26.04 container.
 - Translations: Indonesian must be complete for a change to be merged. Other languages may lag behind and fall back to English until a release (`make check-release`).
 
 ### Fixed
@@ -30,6 +30,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **MSI plugin** (`laptux/vendors/msi/`, docs in `docs/vendors/msi.md`) for the msi-ec driver. The charge limit works with msi-ec of the official kernel (Linux 6.4+) or the DKMS driver; MSI laptops show only "Stop charging at", because their firmware always starts charging 10% below it. With the msi-ec DKMS driver: shift modes (Eco, Comfort, Sport, Turbo), fan modes (with a warning for Silent, which stops the fans), Cooler Boost, webcam and the Fn/Windows key position, as experimental features. Diagnostics show the EC firmware version, explain a missing or limited driver with a link to the docs, and warn when MControlCenter is installed.
 - **Experimental features switch** in Settings → Advanced, with a warning first. Settings of out-of-tree drivers stay hidden until it is on, carry an "Experimental" badge and are never re-applied at boot. The CLI follows the same choice; `laptux --experimental` turns them on for one command.
+- **Roadmap:** `docs/roadmap/` with twelve work packages for more brands (Samsung, HP, Dell, Acer, ASUS, Huawei, Framework, Gigabyte) and cross-cutting features (BIOS settings viewer, conflict detection, software fan curves), each with its kernel sources and steps. `tools/packages.py` lists them.
+- **For contributors:** a working vendor plugin template (`laptux/vendors/_template/`), a vendor page template, an "Adding a vendor" guide in CONTRIBUTING.md, and a "Device support request" issue form.
+- **Manual test checklist** (`docs/testing/manual-checklist.md`) for the release, and `docs/hardware/` for real-hardware reports.
+- The README's support table shows the support level of every brand (verified, unverified or experimental).
 - **Notices on the dashboard:** problems the vendor plugin finds, such as a missing driver, with a "Learn more" link.
 - **Temperatures and fan speeds** from the hardware monitors (hwmon): on the Performance page (refreshed every 2 seconds while the window is open) and in `laptux status`.
 - **`laptux report`** with `--json`: the device without serial numbers, the drivers, which backend serves each setting and why the others do not, sensors and checks.
