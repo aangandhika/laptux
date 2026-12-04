@@ -122,6 +122,11 @@ class ThroughTheDaemons(FakeMachineTest):
         self.assertEqual(helper.main(["set", END_THRESHOLD, "60"]), EXIT_INVALID)  # not a root setting here
         self.assertEqual(self.read(SYSFS_LIMIT), "80")
 
+    def test_diagnostics_point_to_asusctl(self):
+        checks = {c.title: c for c in doctor.run_checks()}
+        self.assertIn("AniMe", checks["Some ASUS settings stay with asusctl"].detail)
+        self.assertNotIn("Some ASUS settings stay with asusctl", [c.title for c in doctor.notices()])
+
     def test_no_conflict_when_laptux_goes_through_them(self):
         titles = {c.title for c in conflicts.find({f.id: f for f in registry.detect()})}
         self.assertNotIn("asusd also manages this laptop", titles)
@@ -180,6 +185,12 @@ class RogZephyrusG14(FakeMachineTest):
         dev = device_info()
         self.assertEqual((dev.vendor_id, dev.series, dev.machine_type, dev.display_name),
                          ("asus", "rog", "GA403UV", "ASUS ROG Zephyrus G14 GA403UV"))
+
+    def test_without_asusctl(self):
+        DemoStore.set("service:asusd.service", "inactive")
+        data = {k: v for k, v in DemoStore.load().items() if not k.startswith("dbus:xyz")}
+        self.write("/demo/state.json", json.dumps(data))
+        self.assertIn("asusctl offers more ASUS settings", [c.title for c in doctor.run_checks()])
 
     def test_missing_driver_shows_on_the_dashboard(self):
         shutil.rmtree(self.path("/sys/module/asus_wmi"))

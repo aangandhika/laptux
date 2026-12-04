@@ -86,8 +86,8 @@ Two programs that write the same setting undo each other's changes, and the sett
 | TuneD | `tuned.service` runs without `tuned-ppd` while Laptux writes `platform_profile` | Install `tuned-ppd`, which provides the power-profiles service |
 | power-profiles-daemon and tuned-ppd | both are enabled | Disable one: only one can own the service |
 | system76-power | `com.system76.PowerDaemon.service` runs | Let only one tool change power profiles and charge thresholds |
-| asusd | `asusd.service` runs | Change the charge limit and power mode with `asusctl`, or stop asusd |
-| supergfxd | `supergfxd.service` runs on a laptop where Laptux offers the GPU mode | Change the GPU mode with `supergfxctl`, or stop supergfxd |
+| asusd | `asusd.service` runs and Laptux changes the charge limit or power mode without it (on ASUS laptops Laptux goes through asusd, see [asus.md](asus.md)) | Change the charge limit and power mode with `asusctl`, or stop asusd |
+| supergfxd | `supergfxd.service` runs and Laptux switches the GPU mode without it (on ASUS laptops Laptux goes through supergfxd) | Change the GPU mode with `supergfxctl`, or stop supergfxd |
 | Div Acer Manager Max | `damx-daemon.service` (or the older `DAMX-Daemon.service`) runs | Use one app for the power mode, fans and battery limiter of Acer laptops with Linuwu-Sense |
 | GNOME Shell | a battery extension such as Battery-Health-Charging is installed | Use one of them for charging |
 | UPower | GNOME's "Preserve Battery Health" is on (Diagnostics only) | Fine with a charge limit; turn it off for full or fast charging |

@@ -1777,3 +1777,69 @@ msgstr "Linuwu-Sense sudah dimuat. Nyalakan Fitur eksperimental di Pengaturan un
 
 msgid "It replaces acer-wmi. Its settings are experimental: {names}."
 msgstr "Modul ini menggantikan acer-wmi. Pengaturannya eksperimental: {names}."
+
+msgid "Log out and back in to finish switching the GPU mode."
+msgstr "Keluar lalu masuk lagi untuk menyelesaikan pergantian mode GPU."
+
+msgid "Restart the computer to finish switching the GPU mode."
+msgstr "Mulai ulang komputer untuk menyelesaikan pergantian mode GPU."
+
+msgid "Switch to Integrated first, then to this mode."
+msgstr "Pindah ke Integrated dulu, baru ke mode ini."
+
+msgid "Turn the external GPU off first."
+msgstr "Matikan GPU eksternal dulu."
+
+msgid "Switched by supergfxd. Some changes need you to log out or restart."
+msgstr "Diganti oleh supergfxd. Beberapa perubahan perlu keluar sesi atau mulai ulang."
+
+msgid "Hybrid without modeset"
+msgstr "Hybrid tanpa modeset"
+
+msgid "Like Hybrid, for systems that boot with nvidia-drm.modeset=0."
+msgstr "Seperti Hybrid, untuk sistem yang boot dengan nvidia-drm.modeset=0."
+
+msgid "VFIO"
+msgstr "VFIO"
+
+msgid "The NVIDIA GPU is handed to a virtual machine."
+msgstr "GPU NVIDIA diserahkan ke mesin virtual."
+
+msgid "External GPU"
+msgstr "GPU eksternal"
+
+msgid "Uses the ASUS XG Mobile external GPU."
+msgstr "Memakai GPU eksternal ASUS XG Mobile."
+
+msgid "Discrete GPU (MUX)"
+msgstr "GPU diskrit (MUX)"
+
+msgid "The NVIDIA GPU drives the display through the MUX switch. Change it in asusctl or the firmware."
+msgstr "GPU NVIDIA menggerakkan layar lewat saklar MUX. Ubah di asusctl atau firmware."
+
+msgid "Laptux cannot reach {daemon}, which manages this setting. Change it with {tool}, or see the ASUS page of the documentation."
+msgstr "Laptux tidak bisa menghubungi {daemon}, yang mengatur pengaturan ini. Ubah dengan {tool}, atau baca halaman ASUS di dokumentasi."
+
+msgid "The charge limit and power modes of ASUS laptops come from it."
+msgstr "Batas pengisian dan mode daya laptop ASUS berasal dari driver ini."
+
+msgid "Some ASUS settings stay with asusctl"
+msgstr "Sebagian pengaturan ASUS tetap di asusctl"
+
+msgid "Laptux changes the charge limit and the power mode through asusd. Keyboard lighting, fan curves, panel overdrive, power limits and the AniMe display stay with asusctl and ROG Control Center."
+msgstr "Laptux mengubah batas pengisian dan mode daya lewat asusd. Lampu keyboard, kurva kipas, panel overdrive, batas daya, dan layar AniMe tetap diatur asusctl dan ROG Control Center."
+
+msgid "asusd manages the charge limit and the power mode, so Laptux leaves them alone. Laptux needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or wheel."
+msgstr "asusd mengatur batas pengisian dan mode daya, jadi Laptux tidak menyentuhnya. Laptux butuh asusctl 6.1 atau lebih baru, dan akunmu harus ada di salah satu grup adm, sudo, users, atau wheel."
+
+msgid "supergfxd switches the GPU mode, so Laptux leaves it alone. Your user must be in one of the groups adm, sudo, users or wheel."
+msgstr "supergfxd mengganti mode GPU, jadi Laptux tidak menyentuhnya. Akunmu harus ada di salah satu grup adm, sudo, users, atau wheel."
+
+msgid "asusctl offers more ASUS settings"
+msgstr "asusctl menyediakan lebih banyak pengaturan ASUS"
+
+msgid "Fan curves, keyboard lighting, panel overdrive and power limits of ROG and TUF laptops are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it."
+msgstr "Kurva kipas, lampu keyboard, panel overdrive, dan batas daya laptop ROG dan TUF ada di asusctl (asus-linux.org). Bila asusctl berjalan, Laptux mengubah pengaturannya lewat asusctl."
+
+msgid "Laptux cannot reach {daemon}"
+msgstr "Laptux tidak bisa menghubungi {daemon}"

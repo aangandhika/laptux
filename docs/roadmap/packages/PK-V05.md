@@ -2,7 +2,7 @@
 id: PK-V05
 title: ASUS
 size: M
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -31,7 +31,7 @@ ASUS laptops already have a strong Linux tool set: `asusd`/`asusctl` and `superg
 - [x] ASUS plugin from the template: `VENDOR` (DMI `ASUSTeK COMPUTER INC.`), naming, product lines (ROG, TUF, Zenbook, Vivobook). Commit.
 - [x] D-Bus backends (`CommandFeature`) for charge limit, power mode and GPU mode when asusd or supergfxd is active, tried before the generic ones. Demo values in the fixture's `[demo]` table. Tests with and without the daemons. Commit.
 - [x] Synthetic fixtures `asus/rog-zephyrus-g14` (with asusd demo values) and `asus/vivobook` (generic only). Test. Commit.
-- [ ] A diagnostics check that points to asusctl for what Laptux leaves to it. `docs/vendors/asus.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
+- [x] A diagnostics check that points to asusctl for what Laptux leaves to it. `docs/vendors/asus.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
 
@@ -48,3 +48,11 @@ ASUS laptops already have a strong Linux tool set: `asusd`/`asusctl` and `superg
   - Access: both D-Bus policies let members of the groups `adm`, `sudo`, `users` and `wheel` call them, so Laptux talks to them as the user, without pkexec. `busctl --system get-property|set-property|call` covers every call, as the power-profiles-daemon backend already does.
   - The asus-wmi sysfs attributes asusd owns: `charge_control_end_threshold` of the battery and `platform_profile` (plus fan curves, PPT and the armoury attributes, which Laptux does not offer). supergfxd owns the GPU mode (it switches drivers and the dGPU, which conflicts with prime-select and envycontrol).
   - Decisions: three D-Bus backends in the ASUS plugin, tried before the generic ones: charge limit and power mode through asusd, GPU mode through supergfxd. Not persistent (the daemons restore their own settings) and unprivileged. When asusd or supergfxd is active or enabled but Laptux cannot reach it, the backend still claims the setting, shows it as unknown and refuses changes with a hint, so the generic backends never write what the daemon owns (also at boot, before the daemon starts). Tests run against a small fake D-Bus in the demo store (`dbus:<service>:<member>` = busctl output), so the parsing is tested too. The conflict list stops warning about asusd and supergfxd when Laptux goes through them. The asus-armoury attributes stay with asusctl until PK-X01.
+- 2026-12-04: done.
+  - Plugin `laptux/vendors/asus/` (DMI `ASUSTeK COMPUTER INC.`): naming without the repeated board name and `_ASUSLaptop` ("ASUS ROG Zephyrus G14 GA403UV"), board name as machine type, ROG, TUF Gaming, Zenbook and Vivobook product lines, a dashboard warning when `asus_wmi` is missing on ROG or TUF.
+  - D-Bus backends (`backends.py`, `dbus.py`): `AsusdChargeLimit` (20–100), `AsusdPowerProfile` and `SupergfxdMode` (with supergfxd's answer to `SetMode` as the message after a switch). They subclass the generic features for their wording, not `CommandFeature`: their demo values live in a small fake D-Bus (`dbus:<bus>:<member>` = busctl's text), so the parsing runs in the tests too. Unprivileged and never persistent.
+  - Hands off: while asusd or supergfxd is active or enabled but does not answer, the backend keeps the setting, shows no value and refuses changes with a hint; the generic backends never get it, also when the restore service runs before the daemon starts. Diagnostics warn with the reason (asusctl older than 6.1, or the user's groups).
+  - Generic: `Feature.via` names the daemon a backend goes through, and the conflict list no longer reports asusd or supergfxd for those settings. The `asus` hwmon chip is named "ASUS".
+  - Fixtures `asus/rog-zephyrus-g14` (asusd, supergfxd and power-profiles-daemon in the demo store) and `asus/vivobook` (generic only), synthetic. `tests/test_asus.py` (18 tests); 311 unit tests, `id.po` 511/511. Screenshots of the Battery and Performance pages checked on the Zephyrus.
+  - Still unverified. Worth checking on real hardware: the busctl text of each property on asusctl 6.3, that a user in the `users` or `sudo` group may set them, and supergfxd's answer when switching between Hybrid and Integrated.
+  - Not done: the asus-armoury attributes (PK-X01 decides on showing them), Aura lighting, fan curves, AniMe and Slash: asusctl.
