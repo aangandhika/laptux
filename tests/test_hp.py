@@ -1,15 +1,18 @@
 """HP plugin (PK-V02): OMEN and Victus laptops through the hp-wmi driver."""
 
+import os
 import shutil
 import unittest
 
 from laptux import helper
 from laptux.backends.generic.power import PlatformProfile, PowerProfilesDaemon
 from laptux.backends.generic.sensors import read_sensors
-from laptux.core import doctor, plugins, registry
+from laptux.core import doctor, manifest, plugins, registry, state
 from laptux.core.device import DeviceInfo, device_info
-from laptux.core.privileged import EXIT_OK
+from laptux.core.features import EXPERIMENTAL
+from laptux.core.privileged import EXIT_INVALID, EXIT_OK, EXIT_UNSUPPORTED
 from laptux.vendors import hp
+from laptux.vendors.hp.backends import MaxFanSpeed
 from tests.helpers import FakeMachineTest
 
 
@@ -57,6 +60,50 @@ class Victus16(FakeMachineTest):
         shutil.rmtree(self.path("/sys/module/hp_wmi"))
         notice = next(c for c in doctor.notices() if "hp-wmi" in c.title)
         self.assertTrue(notice.url.endswith("docs/vendors/hp.md"))
+
+
+PWM = "/sys/devices/platform/hp-wmi/hwmon/hwmon4/pwm1_enable"
+
+
+class MaximumFanSpeed(FakeMachineTest):
+    profile = "omen-16-wf1"
+
+    def test_experimental_only(self):
+        self.assertIsNone(registry.resolve("fan.boost"))
+        feature = registry.resolve("fan.boost", experimental=True)
+        self.assertIsInstance(feature, MaxFanSpeed)
+        self.assertEqual(feature.tier, EXPERIMENTAL)
+        self.assertIs(feature.get(), False)
+
+    def test_helper_writes_maximum_and_automatic(self):
+        self.assertEqual(helper.main(["set", "fan.boost", "on"]), EXIT_UNSUPPORTED)  # switch off
+        self.assertEqual(helper.main(["set", "--experimental", "fan.boost", "on"]), EXIT_OK)
+        self.assertEqual(self.read(PWM), "0")
+        self.assertEqual(helper.main(["set", "--experimental", "fan.boost", "off"]), EXIT_OK)
+        self.assertEqual(self.read(PWM), "2")
+        self.assertEqual(helper.main(["set", "--experimental", "fan.boost", "1"]), EXIT_OK)  # "1" means on here
+        self.assertEqual(self.read(PWM), "0")
+        self.assertEqual(helper.main(["set", "--experimental", "fan.boost", "manual"]), EXIT_INVALID)
+        self.assertEqual(state.load()["settings"], {})
+
+    def test_manual_mode_is_an_unknown_state(self):
+        self.write(PWM, "1")  # another tool chose manual speeds
+        feature = registry.resolve("fan.boost", experimental=True)
+        self.assertIsNotNone(feature)
+        self.assertIsNone(feature.get())
+
+    def test_no_fans_no_setting(self):
+        os.unlink(self.path(PWM))  # the driver hides pwm1_enable when no fan is usable
+        self.assertIsNone(registry.resolve("fan.boost", experimental=True))
+
+    def test_manifest_allows_only_the_hp_device(self):
+        from laptux.helper.main import _write
+
+        feature = registry.resolve("fan.boost", experimental=True)
+        self.write("/sys/class/hwmon/hwmon1/pwm1_enable", "2")
+        feature._attr = lambda: self.path("/sys/class/hwmon/hwmon1/pwm1_enable")  # coretemp, not hp
+        with self.assertRaises(manifest.ManifestError):
+            _write(feature, True)
 
 
 class Omen16(FakeMachineTest):
