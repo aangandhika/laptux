@@ -77,6 +77,25 @@ DEVICE_DRIVERS = {
     "asus-armoury": ("ASUS", "asus-armoury"),
     "coreboot-cfr": ("coreboot", "coreboot-cfr"),
 }
+#: Groups for the viewer, checked in this order against the letters of a setting's name and display name.
+#: Short words that hide inside others ("lan" in "balanced", "lid" in "valid") are left out.
+GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("security", N_("Security"), ("secure", "security", "tpm", "intrusion", "absolute", "computrace", "encryption",
+                                  "smartcard")),
+    ("boot", N_("Boot"), ("boot", "legacy", "uefi", "pxe", "oprom")),
+    ("virtualization", N_("Virtualization"), ("virtual", "vtfor", "vtd", "iommu", "svm")),
+    ("network", N_("Network"), ("wakeonlan", "wakeonwlan", "wlan", "wifi", "wireless", "wwan", "bluetooth", "network",
+                                "ethernet", "hbma")),
+    ("devices", N_("Ports and devices"), ("usb", "thunderbolt", "camera", "microphone", "audio", "speaker", "keyboard",
+                                          "kbd", "backlight", "backlit", "touchpad", "fingerprint", "display", "panel",
+                                          "numlock", "mouse", "cardreader")),
+    ("power", N_("Battery and power"), ("battery", "batt", "charge", "charging", "acpower", "acpwr", "power", "sleep",
+                                        "hibernat", "lidswitch", "fan", "thermal")),
+)
+OTHER = ("other", N_("Other"))
+GROUP_TITLES = {group_id: title for group_id, title, _words in (*GROUPS, (*OTHER, ()))}
+GROUP_ORDER = [group_id for group_id, _title, _words in GROUPS] + [OTHER[0]]
+
 TYPE_NAMES = {
     "enumeration": N_("Choice"),
     "integer": N_("Number"),
@@ -110,10 +129,20 @@ class FirmwareSetting:
     step: int | None = None
     min_length: int | None = None
     max_length: int | None = None
+    group: str = OTHER[0]
+    #: A vendor's own words for raw values (plugin BIOS_SETTINGS), as (raw, label) pairs.
+    labels: tuple[tuple[str, str], ...] = ()
 
     @property
     def readable(self) -> bool:
         return self.current is not None
+
+    def label(self, raw: str | None) -> str:
+        """A value as the viewer shows it: the vendor's words where it has some."""
+        if raw is None:
+            return ""
+        names = dict(self.labels)
+        return _(names[raw]) if raw in names else raw
 
 
 @dataclass(frozen=True)
@@ -140,7 +169,26 @@ def _int(text: str | None) -> int | None:
         return None
 
 
-def _setting(directory: str) -> FirmwareSetting | None:
+def group_of(name: str, display: str) -> str:
+    keys = [re.sub(r"[^a-z]", "", text.casefold()) for text in (name, display)]
+    for group_id, _title, words in GROUPS:
+        if any(word in key for word in words for key in keys):
+            return group_id
+    return OTHER[0]
+
+
+def vendor_hints(device: str) -> dict:
+    """BIOS_SETTINGS of every vendor plugin for this device (its name without the -<n> suffix)."""
+    from ...core import plugins  # late: the plugins import this package
+
+    base = re.sub(r"-\d+$", "", device)
+    hints: dict = {}
+    for plugin in plugins.vendor_plugins():
+        hints.update(getattr(plugin, "BIOS_SETTINGS", {}).get(base, {}))
+    return hints
+
+
+def _setting(directory: str, hints: dict | None = None) -> FirmwareSetting | None:
     from ...core.report import scrub  # late: the report imports the registry, which imports this package
 
     def read(name: str) -> str | None:
@@ -160,6 +208,7 @@ def _setting(directory: str) -> FirmwareSetting | None:
     if current is None and not sysfs.exists(current_path):
         current = ""
     default = read("default_value")
+    hint = (hints or {}).get(name, {})
     return FirmwareSetting(
         name=name, display_name=display, type=kind,
         current=None if current is None else scrub(current),
@@ -169,6 +218,8 @@ def _setting(directory: str) -> FirmwareSetting | None:
         minimum=_int(read("min_value") or read("lower_bound")), maximum=_int(read("max_value") or read("upper_bound")),
         step=_int(read("scalar_increment")),
         min_length=_int(read("min_length")), max_length=_int(read("max_length")),
+        group=hint.get("group") or group_of(name, display),
+        labels=tuple(hint.get("values", {}).items()),
     )
 
 
@@ -198,7 +249,7 @@ def type_name(setting: FirmwareSetting) -> str:
 def limits(setting: FirmwareSetting) -> str:
     """What the setting accepts, in words: its options, range or length."""
     if setting.choices:
-        return ", ".join(setting.choices)
+        return ", ".join(setting.label(choice) for choice in setting.choices)
     if setting.minimum is not None and setting.maximum is not None:
         text = _("{low} to {high}").format(low=setting.minimum, high=setting.maximum)
         return text if not setting.step or setting.step == 1 else _("{range}, steps of {step}").format(
@@ -208,10 +259,23 @@ def limits(setting: FirmwareSetting) -> str:
     return ""
 
 
+def details(setting: FirmwareSetting) -> str:
+    """Type, what the setting accepts and, where it helps, the default: one line under its name."""
+    parts = [type_name(setting), limits(setting)]
+    if setting.default and (not setting.readable or setting.current != setting.default):
+        parts.append(_("default {value}").format(value=setting.label(setting.default)))
+    return " · ".join(part for part in parts if part)
+
+
+def group_title(group_id: str) -> str:
+    return _(GROUP_TITLES.get(group_id, OTHER[1]))
+
+
 def matches(setting: FirmwareSetting, search: str) -> bool:
     text = search.strip().casefold()
     return not text or any(text in (part or "").casefold()
-                           for part in (setting.name, setting.display_name, setting.current))
+                           for part in (setting.name, setting.display_name, setting.current,
+                                        setting.label(setting.current)))
 
 
 def device_driver(name: str) -> tuple[str, str]:
@@ -227,8 +291,10 @@ def read_devices() -> list[FirmwareDevice]:
         name = os.path.basename(device_dir)
         attributes = os.path.join(device_dir, "attributes")
         found = sysfs.glob(f"{FIRMWARE_ATTRIBUTES}/{name}/attributes/*")
-        settings = [s for s in (_setting(d) for d in found if os.path.isdir(d)) if s]
-        settings.sort(key=lambda s: s.display_name.casefold())
+        hints = vendor_hints(name)
+        settings = [s for s in (_setting(d, hints) for d in found if os.path.isdir(d)) if s]
+        settings.sort(key=lambda s: (GROUP_ORDER.index(s.group) if s.group in GROUP_ORDER else len(GROUP_ORDER),
+                                     s.display_name.casefold()))
         vendor, driver = device_driver(name)
         pending = sysfs.read(os.path.join(attributes, "pending_reboot")) == "1"
         devices.append(FirmwareDevice(name, vendor, driver, pending, tuple(settings)))

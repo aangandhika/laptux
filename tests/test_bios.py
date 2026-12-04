@@ -45,12 +45,14 @@ class ThinkPad(FakeMachineTest):
         device = self.device()
         self.assertEqual((device.vendor, device.driver, device.pending_reboot), ("Lenovo", "think-lmi", False))
         names = [s.name for s in device.settings]
-        self.assertEqual(names, ["BootMode", "BootOrder", "IntelVirtualizationTechnology", "SecureBoot",
-                                 "USBPortAccess", "WakeOnLAN"])  # PasswordCountExceededError is left out
-        wol = device.settings[-1]
+        self.assertEqual(sorted(names), ["BootMode", "BootOrder", "IntelVirtualizationTechnology", "SecureBoot",
+                                         "USBPortAccess", "WakeOnLAN"])  # PasswordCountExceededError is left out
+        self.assertEqual([s.group for s in device.settings],  # sorted by group, then by name
+                         ["security", "boot", "boot", "virtualization", "network", "devices"])
+        wol = next(s for s in device.settings if s.name == "WakeOnLAN")
         self.assertEqual((wol.type, wol.current, wol.choices), ("enumeration", "ACOnly",
                                                                 ("Disable", "ACOnly", "ACandBattery", "Enable")))
-        self.assertEqual(device.settings[1].type, "string")
+        self.assertEqual(next(s for s in device.settings if s.name == "BootOrder").type, "string")
 
     def test_values_only_root_may_read(self):
         real_read = sysfs.read
@@ -192,10 +194,55 @@ class Capture(FakeMachineTest):
                          "<mac removed>")
 
 
+class Groups(unittest.TestCase):
+    def test_keywords(self):
+        cases = {
+            "SecureBoot": "security", "TPM State": "security", "UEFI Boot Order": "boot", "LegacyOrom": "boot",
+            "Virtualization Technology (VTx)": "virtualization", "VtForDirectIo": "virtualization",
+            "WakeOnLan": "network", "Wake On LAN": "network", "EthernetLANAccess": "network",
+            "KbdBacklightTimeoutAc": "devices", "Backlit keyboard timeout": "devices", "USBPortAccess": "devices",
+            "Num Lock State at Power-On": "devices", "PrimaryBattChargeCfg": "power", "Fast Charge": "power",
+            "AcPwrRcvry": "power", "BlockSleep": "power", "Fan Always on while on AC Power": "power",
+            "Save Custom Defaults": "other", "OS Recovery Agent URL": "other", "Thermal Balanced Mode": "power",
+        }
+        for name, group in cases.items():
+            with self.subTest(name):
+                self.assertEqual(fa.group_of(name, name), group)
+
+
 class Latitude7440(FakeMachineTest):
     """dell-wmi-sysman (PK-V06); values as root reads them."""
 
     profile = "latitude-7440"
+
+    def test_groups_words_and_defaults(self):
+        (device,) = fa.read_devices()
+        by_name = {s.name: s for s in device.settings}
+        self.assertEqual({s.group for s in device.settings},
+                         {"security", "virtualization", "network", "devices", "power"})
+        charge = by_name["PrimaryBattChargeCfg"]
+        self.assertIn("Primarily AC use", fa.limits(charge))  # Dell's PrimAcUse, from the plugin's BIOS_SETTINGS
+        self.assertEqual(by_name["WakeOnLan"].label("LanWithPxeBoot"), "LAN with PXE boot")
+        self.assertIn("default 90", fa.details(by_name["CustomChargeStop"]))  # current 80
+        self.assertNotIn("default", fa.details(by_name["SecureBoot"]))  # current is the default
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["--no-color", "bios"])
+        text = out.getvalue()
+        self.assertRegex(text, r"Battery and power\n +AC Power Recovery")
+        self.assertIn("Primarily AC use", text)
+
+    def test_default_when_only_root_may_read(self):
+        real_read = sysfs.read
+
+        def read(path, default=None):
+            return None if path and path.endswith("current_value") else real_read(path, default)
+
+        with mock.patch.object(sysfs, "read", side_effect=read):
+            (device,) = fa.read_devices()
+        charge = next(s for s in device.settings if s.name == "PrimaryBattChargeCfg")
+        self.assertFalse(charge.readable)
+        self.assertTrue(fa.details(charge).endswith("default Adaptive"))
 
     def test_settings(self):
         (device,) = fa.read_devices()

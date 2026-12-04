@@ -31,7 +31,7 @@ VENDOR = Vendor(
     min_kernel=None,  # for example "6.10" when the driver attribute first appeared
 )
 
-__all__ = ["BACKENDS", "DEVICES", "DISABLE", "LABELS", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks",
+__all__ = ["BACKENDS", "BIOS_SETTINGS", "DEVICES", "DISABLE", "LABELS", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks",
            "describe_device"]
 
 #: Feature ID (laptux/core/model.py) -> backend classes, tried before the generic ones.
@@ -51,3 +51,10 @@ LABELS: dict[str, dict] = {}
 
 #: Feature IDs no laptop of this brand should offer, even when a generic backend finds them.
 DISABLE: tuple[str, ...] = ()
+
+#: Words and groups for the BIOS settings of a firmware-attributes device in the read-only viewer
+#: (laptux/backends/generic/firmware_attributes.py), keyed by device and setting name, for example:
+#:     "dell-wmi-sysman": {"PrimaryBattChargeCfg": {"values": {"PrimAcUse": N_("Primarily AC use")}},
+#:                         "SomeSetting": {"group": "power"}},
+#: Groups: security, boot, virtualization, network, devices, power, other.
+BIOS_SETTINGS: dict[str, dict[str, dict]] = {}

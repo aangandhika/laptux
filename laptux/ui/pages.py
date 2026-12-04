@@ -870,6 +870,7 @@ class BiosPage(Page):
     def build(self) -> None:
         self.rows: list[tuple[Adw.ActionRow, firmware_attributes.FirmwareSetting]] = []
         self.groups: list[Adw.PreferencesGroup] = []
+        self.group_rows: list[tuple[Adw.PreferencesGroup, list[Adw.ActionRow]]] = []
         top = Adw.PreferencesGroup(description=_("What the firmware shows to Linux. Laptux only reads these "
                                                  "settings; change them in the BIOS setup."))
         self.search = Gtk.SearchEntry(placeholder_text=_("Search BIOS settings"), hexpand=True)
@@ -894,7 +895,7 @@ class BiosPage(Page):
     def _show(self, devices, error) -> None:
         for group in [*self.groups, self.status]:
             self.remove(group)
-        self.groups, self.rows = [], []
+        self.groups, self.rows, self.group_rows = [], [], []
         if error is not None or not devices:
             self.status = self.empty_group("", _("No BIOS settings could be read."))
             self.add(self.status)
@@ -905,27 +906,40 @@ class BiosPage(Page):
         self.status = Adw.PreferencesGroup(description=text, visible=bool(text))
         self.add(self.status)
         for device in devices:
-            source = ", ".join(part for part in (device.vendor, device.driver) if part)
-            group = Adw.PreferencesGroup(title=device.name, description=source)
-            if device.pending_reboot:
-                group.set_header_suffix(pill(_("Restart pending"), "warn"))
-            for setting in device.settings:
-                detail = " · ".join(part for part in (firmware_attributes.type_name(setting),
-                                                       firmware_attributes.limits(setting)) if part)
-                subtitle = detail if setting.display_name == setting.name else f"{setting.name} · {detail}"
-                row, _label = info_row(GLib.markup_escape_text(setting.display_name),
-                                       (setting.current or "—") if setting.readable else
-                                       _("Needs root"), GLib.markup_escape_text(subtitle))
-                group.add(row)
-                self.rows.append((row, setting))
-            self.add(group)
-            self.groups.append(group)
+            source = " · ".join(part for part in (device.vendor, device.driver) if part)
+            if device.name != device.driver:
+                source = f"{source} ({device.name})"
+            first = True
+            for group_id in firmware_attributes.GROUP_ORDER:
+                settings = [s for s in device.settings if s.group == group_id]
+                if not settings:
+                    continue
+                group = Adw.PreferencesGroup(title=firmware_attributes.group_title(group_id),
+                                             description=source if first else "")
+                if first and device.pending_reboot:
+                    group.set_header_suffix(pill(_("Restart pending"), "warn"))
+                first = False
+                rows = []
+                for setting in settings:
+                    detail = firmware_attributes.details(setting)
+                    subtitle = detail if setting.display_name == setting.name else f"{setting.name} · {detail}"
+                    value = (setting.label(setting.current) or "—") if setting.readable else _("Needs root")
+                    row, _label = info_row(GLib.markup_escape_text(setting.display_name), value,
+                                           GLib.markup_escape_text(subtitle))
+                    group.add(row)
+                    rows.append(row)
+                    self.rows.append((row, setting))
+                self.add(group)
+                self.groups.append(group)
+                self.group_rows.append((group, rows))
         self._on_search(self.search)
 
     def _on_search(self, entry) -> None:
         text = entry.get_text()
         for row, setting in self.rows:
             row.set_visible(firmware_attributes.matches(setting, text))
+        for group, rows in self.group_rows:
+            group.set_visible(any(row.get_visible() for row in rows))
 
 
 PAGES = [DashboardPage, BatteryPage, PerformancePage, DevicesPage, SystemPage, BiosPage, SettingsPage]
