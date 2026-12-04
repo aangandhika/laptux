@@ -9,7 +9,7 @@ from unittest import mock
 
 from laptux import cli
 from laptux.backends.generic import firmware_attributes as fa
-from laptux.core import sysfs
+from laptux.core import report, sysfs
 from tests.helpers import FakeMachineTest
 
 THINKLMI = "/sys/devices/virtual/firmware-attributes/thinklmi"
@@ -152,6 +152,44 @@ class Cli(FakeMachineTest):
         from laptux.cli.main import help_text
 
         self.assertIn("bios [--json] [SEARCH]", help_text())
+
+
+class Capture(FakeMachineTest):
+    """laptux report --capture: the settings' files, never authentication/ or a secret."""
+
+    profile = "thinkpad-t14"
+    BASE = "/sys/class/firmware-attributes/thinklmi"
+
+    def test_settings_are_captured(self):
+        files, _dirs, _links = report.collect()
+        self.assertEqual(files[f"{self.BASE}/attributes/WakeOnLAN/current_value"], "ACOnly")
+        self.assertEqual(files[f"{self.BASE}/attributes/WakeOnLAN/possible_values"], "Disable;ACOnly;ACandBattery;Enable")
+        self.assertEqual(files[f"{self.BASE}/attributes/pending_reboot"], "0")
+        self.assertFalse([path for path in files if "PasswordCount" in path or "authentication" in path])
+
+    def test_no_secret_is_captured(self):
+        attrs = "/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes"
+        secrets = {"Serial Number": "5CD1234XYZ", "Asset Tracking Number": "IT-0042", "Ownership Tag": "ACME"}
+        for name, value in secrets.items():
+            self.write(f"{attrs}/{name}/type", "string")
+            self.write(f"{attrs}/{name}/current_value", value)
+        self.write(f"{attrs}/Hidden/type", "string")
+        self.write(f"{attrs}/Hidden/display_name", "System Board CT Number")  # a secret by its display name
+        self.write(f"{attrs}/Hidden/current_value", "PCTAB12345")
+        self.write(f"{attrs}/Boot Delay/type", "integer")
+        self.write(f"{attrs}/Boot Delay/current_value", "5")
+        self.write(f"{attrs}/Network Address/type", "string")
+        self.write(f"{attrs}/Network Address/current_value", "AA:BB:CC:DD:EE:FF")
+        self.write("/sys/devices/virtual/firmware-attributes/hp-bioscfg/authentication/Setup Password/is_enabled", "1")
+        os.symlink(self.path("/sys/devices/virtual/firmware-attributes/hp-bioscfg"),
+                   self.path("/sys/class/firmware-attributes/hp-bioscfg"))
+        files, _dirs, _links = report.collect()
+        text = "\n".join(f"{path} = {value}" for path, value in files.items())
+        for value in (*secrets.values(), "PCTAB12345", "AA:BB:CC:DD:EE:FF", "Setup Password"):
+            self.assertNotIn(value, text)
+        self.assertEqual(files["/sys/class/firmware-attributes/hp-bioscfg/attributes/Boot Delay/current_value"], "5")
+        self.assertEqual(files["/sys/class/firmware-attributes/hp-bioscfg/attributes/Network Address/current_value"],
+                         "<mac removed>")
 
 
 class GalaxyBook(FakeMachineTest):

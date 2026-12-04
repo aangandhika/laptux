@@ -17,6 +17,7 @@ import re
 import tarfile
 
 from .. import ISSUES, __version__
+from ..backends.generic import firmware_attributes
 from ..backends.generic.sensors import read_sensors
 from . import doctor, fixtures, plugins, registry, sysfs
 from .device import device_info, known_modules, system_info
@@ -44,6 +45,9 @@ PATTERNS = (
        "/sys/bus/pci/devices/*/boot_vga", "/sys/bus/pci/devices/*/power_state",
        "/sys/bus/pci/devices/*/power/runtime_status",
        "/proc/sys/kernel/osrelease"]
+    # BIOS settings (PK-X01): never authentication/ and never a setting named like a secret, see collect().
+    + ["/sys/class/firmware-attributes/*/attributes/pending_reboot"]
+    + [f"/sys/class/firmware-attributes/*/attributes/*/{field}" for field in firmware_attributes.FIELDS]
 )
 #: Never read, whatever the pattern says.
 SECRET_NAMES = {"serial", "serial_number", "product_serial", "board_serial", "chassis_serial", "product_uuid",
@@ -75,7 +79,8 @@ def collect() -> tuple[dict, list, dict]:
     for pattern in patterns():
         for real in sysfs.glob(pattern):
             name = os.path.basename(real)
-            if name in SECRET_NAMES or "/debug/" in real or not os.path.isfile(real):
+            if (name in SECRET_NAMES or "/debug/" in real or not os.path.isfile(real)
+                    or firmware_attributes.secret_path(real)):
                 continue
             try:
                 with open(real, encoding="utf-8", errors="replace") as handle:

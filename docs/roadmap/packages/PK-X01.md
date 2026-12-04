@@ -25,7 +25,7 @@ Read-only first. Writing BIOS settings can require an admin password and can mak
 - [x] `laptux/backends/generic/firmware_attributes.py`: read every device and attribute through `SysfsRoot`, skipping anything that looks like a password, serial number or asset tag. Synthetic fixture with two devices. Tests. Commit.
 - [x] `laptux list --firmware` (or a `firmware` subcommand) with `--json`. Tests. Commit.
 - [x] A GUI page or section "BIOS settings", grouped by device, search by name, read-only. GUI smoke test. Commit.
-- [ ] Add the class to `laptux report --capture` (values only, never `authentication/`). Tests that no secret is captured. Commit.
+- [x] Add the class to `laptux report --capture` (values only, never `authentication/`). Tests that no secret is captured. Commit.
 - [ ] Docs (`docs/vendors/generic.md`), README, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
