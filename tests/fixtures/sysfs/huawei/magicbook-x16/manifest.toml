@@ -1,0 +1,6 @@
+name = "magicbook-x16"
+description = "HONOR MagicBook X16 2025 (GOH-X) with huawei-wmi on Linux 7.0: thresholds, no Fn Lock attribute"
+vendor = "huawei"
+synthetic = true
+source = "Hand-made from the huawei-wmi driver (Linux master, December 2026); not recorded on the laptop. GOH-X and the HONOR vendor come from a kernel audio quirk (sound/soc/amd/yc/acp6x-mach.c) and public dmidecode outputs of other MagicBooks; whether this model's firmware answers the threshold and Fn Lock calls is not known. Readings are illustrative."
+kernel = "7.0.0-14-generic"

@@ -1,0 +1,127 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/amdgpu",
+  "/sys/module/amdgpu",
+  "/sys/module/huawei_wmi",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="AnduinOS"
+PRETTY_NAME="AnduinOS 2.0.6"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="GXTP7863:00 27C6:01E0 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="Huawei WMI hotkeys"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 1
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 2
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 3
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 4
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 5
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 6
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 7
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 8
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 9
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 10
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+processor	: 11
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+
+'''
+"/proc/meminfo" = '''
+MemTotal:       16091544 kB
+MemFree:        6000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.0.0-14-generic"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0x15bf"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x1002"
+"/sys/class/dmi/id/board_vendor" = "HONOR"
+"/sys/class/dmi/id/product_family" = "HONOR MagicBook"
+"/sys/class/dmi/id/product_name" = "GOH-X"
+"/sys/class/dmi/id/sys_vendor" = "HONOR"
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "44000"
+"/sys/class/hwmon/hwmon1/name" = "nvme"
+"/sys/class/hwmon/hwmon1/temp1_input" = "35850"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Composite"
+"/sys/class/hwmon/hwmon2/name" = "k10temp"
+"/sys/class/hwmon/hwmon2/temp1_input" = "52125"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Tctl"
+"/sys/class/power_supply/ADP1/online" = "1"
+"/sys/class/power_supply/ADP1/type" = "Mains"
+"/sys/class/power_supply/BAT0/capacity" = "70"
+"/sys/class/power_supply/BAT0/charge_control_end_threshold" = "70"
+"/sys/class/power_supply/BAT0/charge_control_start_threshold" = "40"
+"/sys/class/power_supply/BAT0/cycle_count" = "0"
+"/sys/class/power_supply/BAT0/energy_full" = "68400000"
+"/sys/class/power_supply/BAT0/energy_full_design" = "70000000"
+"/sys/class/power_supply/BAT0/energy_now" = "47900000"
+"/sys/class/power_supply/BAT0/manufacturer" = "HONOR"
+"/sys/class/power_supply/BAT0/model_name" = "Li-poly battery"
+"/sys/class/power_supply/BAT0/power_now" = "0"
+"/sys/class/power_supply/BAT0/present" = "1"
+"/sys/class/power_supply/BAT0/status" = "Not charging"
+"/sys/class/power_supply/BAT0/technology" = "Li-poly"
+"/sys/class/power_supply/BAT0/type" = "Battery"
+"/sys/class/power_supply/BAT0/voltage_min_design" = "15280000"
+"/sys/class/power_supply/BAT0/voltage_now" = "16100000"
+"/sys/devices/platform/huawei-wmi/charge_control_thresholds" = "40 70"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+1002  Advanced Micro Devices, Inc. [AMD/ATI]
+	15bf  Phoenix1
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/amdgpu"
+
+[demo]
+"power.profile" = "balanced"
+"power.profile:choices" = "power-saver balanced performance"
