@@ -36,7 +36,16 @@ class Packages(unittest.TestCase):
     def test_dependencies(self):
         depends = {p["id"]: p["depends_on"] for p in self.packages}
         self.assertEqual(depends["PK-V06"], ["PK-X01"])
-        self.assertEqual(sum(len(d) for d in depends.values()), 1)
+        # The fan curve packages from the PK-X03 decision (SPEC.md §16).
+        self.assertEqual(depends["PK-X05"], ["PK-X04"])
+        self.assertEqual(depends["PK-X06"], ["PK-X04"])
+        self.assertEqual(depends["PK-X07"], ["PK-X04", "PK-X05"])
+        for package_id in ("PK-X08", "PK-X09", "PK-X10", "PK-X11", "PK-X12"):
+            self.assertEqual(depends[package_id], ["PK-X07"], package_id)
+        self.assertEqual(sum(len(d) for d in depends.values()), 10)
+        for package_id, needs in depends.items():  # every dependency is a package
+            for other in needs:
+                self.assertIn(other, depends, package_id)
 
     def test_problems_are_reported(self):
         broken = [dict(self.packages[0], size="XL", status="maybe", depends_on=["PK-Z99"], sections=["Scope"])]

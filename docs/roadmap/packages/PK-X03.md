@@ -2,7 +2,7 @@
 id: PK-X03
 title: Software fan curves
 size: L
-status: blocked
+status: done
 depends_on: []
 ---
 
@@ -29,7 +29,7 @@ Questions the decision has to answer:
 
 - [x] Survey: interfaces per vendor, existing tools and their failure modes. Write `docs/research/fan-curves.md`. Commit.
 - [x] Architecture decision in SPEC.md §16 (daemon or not, safety model), as a proposal for the maintainer. Commit. **Stop and wait for approval.**
-- [ ] Only after approval: split the remaining work into new packages (for example the daemon, the GUI curve editor, one package per vendor interface) and add them to the roadmap. Commit.
+- [x] Only after approval: split the remaining work into new packages (for example the daemon, the GUI curve editor, one package per vendor interface) and add them to the roadmap. Commit.
 
 ## Done when
 
@@ -45,3 +45,4 @@ Questions the decision has to answer:
   - The scope's guesses corrected: Dell has a boost on top of the firmware curve, not a manual speed; msi-ec's `advanced` mode runs a table stored in the EC that the driver cannot change, so MSI gets no curve.
   - fancontrol restores the fans on signals and read or write errors, but not after SIGKILL or a crash. NBFC-Linux writes EC registers directly (forbidden, SPEC §10).
 - 2026-12-05: decision proposed in SPEC.md §16 ("USULAN PK-X03"): stage 1 writes firmware-held curves once through the helper (ASUS stable, or through asusd; Gigabyte experimental), no daemon; stage 2, only after a separate approval, a systemd service for loop-only interfaces that runs only while a curve is on, with `ExecStopPost=` handing fans back to the firmware, `WatchdogSec=`, suspend handling, sensor and ceiling checks, the ThinkPad watchdog and the conflict list. Status `blocked`: **waiting for the maintainer to approve or reject**. No code until then; the old "no system daemon" decision stays in force meanwhile.
+- 2026-12-05: **the maintainer approved both stages** ("setuju tahap 1 dan 2"). SPEC.md §16 now records the decision, and the work is split into PK-X04 to PK-X12 (SPEC §17, `docs/roadmap/README.md`): stage 1 is PK-X04 (curve model and ASUS), PK-X05 (GUI editor) and PK-X06 (Gigabyte, experimental); stage 2 is PK-X07 (the service and its safety model) and one package per loop interface, PK-X08 Framework, PK-X09 Lenovo Legion, PK-X10 Acer, PK-X11 ThinkPad and PK-X12 HP, which stays `blocked` until an HP hardware report exists. Vendor pages and backend comments that pointed at PK-X03 now name the package for their interface. Package done.
