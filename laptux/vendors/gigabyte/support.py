@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ...core import devices
+from ...core import devices, registry
 from ...core.device import PLACEHOLDERS
 from ...core.doctor import INFO, Check, docs_url
+from ...core.features import EXPERIMENTAL
 from ...core.i18n import _
 
 DEVICES = devices.load(Path(__file__).with_name("devices.toml"))
@@ -41,7 +42,17 @@ def module_loaded(system) -> bool:
 
 def checks(dev, system, detected) -> list[Check]:
     found: list[Check] = []
-    if dev.series in LINES and not module_loaded(system):
+    if module_loaded(system):
+        experimental = sorted(_(f.title) for f in detected.values() if f.tier == EXPERIMENTAL)
+        if experimental and not registry.experimental():
+            found.append(Check(INFO, _("More Gigabyte settings are available"),
+                               _("gigabyte-laptop-wmi is loaded. Turn on Experimental features in Settings to use: "
+                                 "{names}.").format(names=", ".join(experimental)), DOCS))
+        elif experimental:
+            found.append(Check(INFO, _("gigabyte-laptop-wmi is in use"),
+                               _("It is not part of the official kernel. Its settings are experimental: {names}.")
+                               .format(names=", ".join(experimental))))
+    elif dev.series in LINES:
         found.append(Check(INFO, _("gigabyte-laptop-wmi adds more settings"),
                            _("AERO and AORUS laptops have no driver in the official kernel. The out-of-tree module "
                              "gigabyte-laptop-wmi adds a charge limit and fan modes, which Laptux offers as "
