@@ -32,5 +32,5 @@ WRITE_MANIFEST: tuple[WriteRule, ...] = (
     WriteRule("fan.boost", (HWMON + "/pwm1_enable",), BOOL),
 )
 
-#: Extra files for `laptux report --capture`.
-CAPTURE: tuple[str, ...] = (HWMON + "/pwm1_enable",)
+#: Extra files for `laptux report --capture`: what the backend reads, where it reads it.
+CAPTURE: tuple[str, ...] = (HWMON + "/name", HWMON + "/pwm1_enable")
