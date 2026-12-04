@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-V04 (Acer Predator and Nitro) done
+
+Branch `pk/pk-v04-acer`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V04.md`.
+
+- **Plugin** `laptux/vendors/acer/` for `acer-wmi` and `acer-wmi-battery` (Linux 7.4): power modes, sensors and the 80% health mode stay generic, with Acer's names (Eco, Quiet, Balanced, Performance, Turbo; "Limit to 80%"). The `acer` hwmon channels get CPU/GPU labels in the generic sensor list.
+- **Maximum fan speed** (`fan.boost`, stable) on the Turbo fan mode of `pwm1_enable`/`pwm2_enable` (Linux 6.19+); custom speeds are never written.
+- **Linuwu-Sense** (out-of-tree replacement for acer-wmi): its `battery_limiter` and `fan_speed` as experimental `battery.charge_mode` and `fan.boost`. Its other attributes are listed in `docs/vendors/acer.md` and not offered. Div Acer Manager Max joins the conflict list.
+- **Fixtures** `acer/nitro-5`, `acer/predator-helios-16` (synthetic). 292 unit tests, `id.po` 489/489.
+- **Next:** `python3 tools/packages.py` suggests PK-V05 (ASUS, size M). The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-V03 (Dell Alienware and G series) done
 
 Branch `pk/pk-v03-dell`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V03.md`.

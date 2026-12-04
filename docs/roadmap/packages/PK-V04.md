@@ -2,7 +2,7 @@
 id: PK-V04
 title: Acer Predator and Nitro
 size: M
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -32,11 +32,11 @@ The battery health mode needs no new code: the generic `ChargeTypes` backend han
 - [x] Synthetic fixtures `acer/predator-helios-16` and `acer/nitro-5`. Test. Commit.
 - [x] Maximum fan speed through the mainline `pwm1_enable`/`pwm2_enable` of the `acer` hwmon device (stable). Tests. Commit. (Added after the research: the driver gained fan control in Linux 6.19.)
 - [x] Linuwu-Sense: list its sysfs attributes and decide which become experimental backends (or none). Record it; implement only what is clearly documented. Tests. Commit.
-- [ ] `docs/vendors/acer.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
+- [x] `docs/vendors/acer.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
 
-- Both fixtures show the power mode and sensors. The Nitro 5 shows the battery health mode and the maximum fan speed through mainline interfaces; the Predator, which runs Linuwu-Sense, shows its battery limiter and fan speed only with experimental features on. (Changed after the research: the mainline battery driver does not list the Predator Helios 16 PH16-71.)
+- Both fixtures show the power mode and sensors. The Nitro 5 shows the battery health mode and the maximum fan speed through mainline interfaces; the Predator, which runs Linuwu-Sense, shows its battery limiter and fan speed only with experimental features on. (Changed after the research: the mainline battery driver lists neither Predator Helios 16, PH16-71 nor PH16-72, and the fixture uses the PH16-72, which Linuwu-Sense lists.)
 - Acer is listed as unverified; any Linuwu-Sense setting as experimental.
 
 ## Session log
@@ -51,3 +51,11 @@ The battery health mode needs no new code: the generic `ChargeTypes` backend han
   - Linuwu-Sense (GPL-3.0, DKMS, active): a fork of `acer-wmi` that blacklists the in-kernel module and takes over its platform device. It keeps `platform_profile` and an `acer` hwmon device (temperatures and fans, no `pwm`) and adds a group `predator_sense` or `nitro_sense` under `/sys/devices/platform/acer-wmi/` (README path: `/sys/module/linuwu_sense/drivers/platform:acer-wmi/acer-wmi/...`): `battery_limiter` (0/1, 80%, read back from the firmware), `fan_speed` (`CPU,GPU`, 0 = automatic, 1–100 = percent, read back from the module's cache), `battery_calibration`, `usb_charging` (0/10/20/30), `lcd_override`, `boot_animation_sound`, `backlight_timeout`, plus `turbo_sense/turbo_state` and the four-zone keyboard RGB. Some models read their profile through an EC shared-memory window inside the module.
   - Div Acer Manager Max (DAMX) is a GUI with a daemon (`damx-daemon.service`, formerly `DAMX-Daemon.service`) on top of Linuwu-Sense that sets the same power modes, fans and battery limiter.
   - Decisions: power modes, sensors and the battery health mode stay generic. Acer names (Eco, Performance, Turbo, Battery health mode) come from `devices.toml` for Predator and Nitro, and the `acer` sensors get CPU/GPU labels in the generic sensor list. Mainline `pwm*_enable` becomes a stable `fan.boost` (Turbo fans or automatic, custom speeds never written). From Linuwu-Sense only `battery_limiter` (experimental `battery.charge_mode`, stepping aside for the standard `charge_types`) and `fan_speed` (experimental `fan.boost`: `100,100` or `0,0`); the other attributes have no feature ID (LCD overdrive, boot sound, keyboard timeout, RGB), would be a different setting (USB charging levels) or run a long full discharge (calibration). DAMX joins the conflict list.
+- 2026-12-04: done.
+  - Plugin `laptux/vendors/acer/` (DMI `Acer`): naming ("Nitro AN515-58" becomes "Acer Nitro AN515-58"), Predator and Nitro product lines, PredatorSense names for the five power modes on both lines (`devices.toml`, also for power-profiles-daemon's power-saver), "Limit to 80%" for the Long_Life charge type (`LABELS`), a dashboard warning when neither `acer_wmi` nor `linuwu_sense` is loaded on a Predator or Nitro, and a Diagnostics note when the driver registered no power modes.
+  - `TurboFans` (`fan.boost`, stable, not persistent) on `pwm1_enable`/`pwm2_enable` of the `acer` hwmon device: `0` Turbo, `2` automatic, `1` custom or mixed modes are an unknown state and never written. The manifest allows only those files under `/sys/devices/platform/acer-wmi/hwmon/`.
+  - Linuwu-Sense, experimental and never persistent: `BatteryLimiter` (`battery.charge_mode`, steps aside for the standard `charge_types`) and `FanSpeed` (`fan.boost`, `100,100` or `0,0`), both found only while `/sys/module/linuwu_sense` exists, in `predator_sense` or `nitro_sense`. Diagnostics point to Experimental features when the module is loaded, like the msi-ec DKMS check.
+  - Generic: the `acer` hwmon channels get CPU and GPU labels (`CHANNEL_LABELS`, fixed numbering in the driver); Div Acer Manager Max (`damx-daemon.service`, older `DAMX-Daemon.service`) joins the conflict list.
+  - Fixtures `acer/nitro-5` (Linux 7.4-rc5, power-profiles-daemon, fan control, health mode) and `acer/predator-helios-16` (PH16-72 with Linuwu-Sense), synthetic. `tests/test_acer.py` (29 tests); 292 unit tests, `id.po` 489/489. Screenshots of the dashboard, Performance, Devices and Battery pages checked on both fixtures, the Predator also with experimental features on.
+  - Still unverified. Worth checking on real hardware: whether `pwm*_enable` reads back the Turbo key's fan mode, the profile list Linuwu-Sense reports per model, and that Long_Life really stops at 80% on Nitro and Predator models.
+  - Not done: USB charging while off, LCD overdrive, boot animation and keyboard RGB of Linuwu-Sense (no Laptux setting); custom fan speeds (PK-X03).
