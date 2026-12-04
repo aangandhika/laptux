@@ -1,0 +1,14 @@
+# Real-hardware reports
+
+What Laptux did on real laptops. A vendor or model may be marked `verified` only with a report here (SPEC.md §9); everything else is `unverified`, built from kernel documentation, driver code and synthetic fixtures.
+
+| File | Laptops | Status |
+|---|---|---|
+| [lenovo.md](lenovo.md) | IdeaPad Gaming 3 15ACH6 (the maintainer's) | unverified: not tested on Linux yet |
+| [msi.md](msi.md) | Katana GF66 12UE (the maintainer's) | unverified: not tested on Linux yet |
+
+A report lists the model, BIOS and EC versions, the distribution and kernel, which settings work, and what failed, following [docs/testing/manual-checklist.md](../testing/manual-checklist.md). Attach the fixture from `laptux report --capture` when you can.
+
+Never write serial numbers, UUIDs, MAC addresses or asset tags here.
+
+Not the maintainer? Use the [hardware report form](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml); maintainers copy confirmed reports into these files.

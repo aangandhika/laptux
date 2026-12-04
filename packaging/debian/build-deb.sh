@@ -33,8 +33,8 @@ Description: Laptop control center for Linux
  A community-made control center for laptops on Linux. It reads and changes
  battery charge limits (Conservation mode, Rapid Charge, start/stop thresholds),
  power modes, keyboard backlight, Fn Lock, Always-on USB and hybrid GPU mode,
- and shows battery health and diagnostics. Lenovo laptops are supported today;
- more brands follow. Not affiliated with any laptop manufacturer.
+ and shows battery health and diagnostics. Lenovo and MSI laptops are supported
+ today; more brands follow. Not affiliated with any laptop manufacturer.
 CONTROL
 
 cat > "$STAGE/DEBIAN/postinst" <<'SCRIPT'
