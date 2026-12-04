@@ -13,10 +13,10 @@ from gi.repository import Gio, GLib, GObject
 from ..backends.generic.gpu import list_gpus, nvidia_telemetry
 from ..backends.generic.power_supply import ac_online, batteries
 from ..backends.generic.sensors import read_sensors
-from ..core import privileged, registry, state, sysfs
+from ..core import doctor, privileged, registry, state, sysfs
 from ..core.commands import CommandError
 from ..core.device import device_info, system_info
-from ..core.features import Feature
+from ..core.features import EXPERIMENTAL, Feature
 from ..core.i18n import _
 
 
@@ -56,6 +56,10 @@ class Controller(GObject.Object):
         self._refreshing = False
         self.sensors: list = []
         self.explained: dict[str, list[tuple[str, str]]] = {}
+        #: Vendor checks for the dashboard (laptux.core.doctor.notices).
+        self.notices: list = []
+        #: Experimental settings this laptop offers, whether or not they are turned on.
+        self.experimental_features: list[Feature] = []
         self._reading_sensors = False
 
     # -- detection & refresh ----------------------------------------------
@@ -63,11 +67,13 @@ class Controller(GObject.Object):
         def work():
             found = {f.id: f for f in registry.detect()}
             explained = {fid: registry.explain(fid) for fid in registry.FEATURE_IDS}
-            return found, device_info(), system_info(), explained
+            experimental = [f for f in registry.detect(experimental=True) if f.tier == EXPERIMENTAL]
+            return found, device_info(), system_info(), explained, doctor.notices(), experimental
 
         def done(result, error):
             if result:
-                self.features, self.device, self.system, self.explained = result
+                (self.features, self.device, self.system, self.explained, self.notices,
+                 self.experimental_features) = result
             self._read_into_self(self._read_all(full=True))
             self.emit("detected")
 

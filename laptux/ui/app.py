@@ -15,7 +15,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
 
 from .. import APP_ID, APP_NAME, HOMEPAGE, ISSUES, __version__  # noqa: E402
-from ..core import demo, i18n, paths  # noqa: E402
+from ..core import demo, i18n, paths, registry  # noqa: E402
 from ..core import prefs as ui_prefs  # noqa: E402
 
 MIN_ADW_MINOR = 4
@@ -52,6 +52,7 @@ class Application(Adw.Application):
         self.start_page = start_page
         self.start_hidden = hidden
         self.prefs = ui_prefs.load()
+        registry.set_experimental(self.prefs.get("experimental_features") is True)
         # Command-line overrides apply to this run only and are never saved.
         self.theme_override = theme
         self.scheme_override = scheme
@@ -153,13 +154,24 @@ class Application(Adw.Application):
 
     def switch_language(self, code: str) -> None:
         """Save the language and rebuild the window in it, without restarting."""
-        from .window import MainWindow
-
         self.prefs["language"] = code
         ui_prefs.save(self.prefs)
         apply_language(code)
+        self.rebuild_window("settings")
+
+    def set_experimental(self, enabled: bool) -> None:
+        """Save the choice and detect the features again with or without the experimental ones."""
+        self.prefs["experimental_features"] = bool(enabled)
+        ui_prefs.save(self.prefs)
+        registry.set_experimental(enabled)
+        self.rebuild_window("settings")
+
+    def rebuild_window(self, page: str) -> None:
+        """Replace the main window with a freshly built one that shows `page`."""
+        from .window import MainWindow
+
         old = self.main_window
-        window = MainWindow(self, "settings")
+        window = MainWindow(self, page)
         if old is not None:
             window.set_default_size(old.get_width(), old.get_height())
             if old.is_maximized():
