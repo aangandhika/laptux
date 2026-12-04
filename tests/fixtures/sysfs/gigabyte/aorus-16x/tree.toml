@@ -1,0 +1,118 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/bus/pci/drivers/nvidia",
+  "/sys/module/aorus_laptop",
+  "/sys/module/i915",
+  "/sys/module/nvidia",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Fedora Linux"
+PRETTY_NAME="Fedora Linux 45 (Workstation Edition)"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="GXTP5420:00 27C6:0F95 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i9-14900HX
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i9-14900HX
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i9-14900HX
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i9-14900HX
+'''
+"/proc/meminfo" = '''
+MemTotal:       32654321 kB
+MemFree:        20500000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.3.4-200.fc45.x86_64"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0xa788"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/bus/pci/devices/0000:01:00.0/boot_vga" = "0"
+"/sys/bus/pci/devices/0000:01:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:01:00.0/device" = "0x2860"
+"/sys/bus/pci/devices/0000:01:00.0/power/runtime_status" = "suspended"
+"/sys/bus/pci/devices/0000:01:00.0/power_state" = "D3cold"
+"/sys/bus/pci/devices/0000:01:00.0/vendor" = "0x10de"
+"/sys/class/dmi/id/product_family" = "AORUS"
+"/sys/class/dmi/id/product_name" = "AORUS 16X ASG"
+"/sys/class/dmi/id/sys_vendor" = "GIGABYTE"
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "46000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "60000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "38850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/power_supply/ADP1/online" = "1"
+"/sys/class/power_supply/ADP1/type" = "Mains"
+"/sys/class/power_supply/BAT0/capacity" = "80"
+"/sys/class/power_supply/BAT0/cycle_count" = "0"
+"/sys/class/power_supply/BAT0/energy_full" = "96200000"
+"/sys/class/power_supply/BAT0/energy_full_design" = "99000000"
+"/sys/class/power_supply/BAT0/energy_now" = "77000000"
+"/sys/class/power_supply/BAT0/manufacturer" = "GIGABYTE"
+"/sys/class/power_supply/BAT0/model_name" = "Standard"
+"/sys/class/power_supply/BAT0/power_now" = "0"
+"/sys/class/power_supply/BAT0/present" = "1"
+"/sys/class/power_supply/BAT0/status" = "Not charging"
+"/sys/class/power_supply/BAT0/technology" = "Li-ion"
+"/sys/class/power_supply/BAT0/type" = "Battery"
+"/sys/class/power_supply/BAT0/voltage_min_design" = "15200000"
+"/sys/class/power_supply/BAT0/voltage_now" = "16600000"
+"/sys/devices/platform/aorus_laptop/battery_cycle" = "37"
+"/sys/devices/platform/aorus_laptop/charge_limit" = "80"
+"/sys/devices/platform/aorus_laptop/charge_mode" = "1"
+"/sys/devices/platform/aorus_laptop/debug_method" = "0"
+"/sys/devices/platform/aorus_laptop/fan_curve_data" = "0"
+"/sys/devices/platform/aorus_laptop/fan_curve_index" = "0"
+"/sys/devices/platform/aorus_laptop/fan_custom_speed" = "128"
+"/sys/devices/platform/aorus_laptop/fan_mode" = "0"
+"/sys/devices/platform/aorus_laptop/gpu_boost" = "1"
+"/sys/devices/platform/aorus_laptop/hwmon/hwmon5/fan1_input" = "3100"
+"/sys/devices/platform/aorus_laptop/hwmon/hwmon5/fan2_input" = "2900"
+"/sys/devices/platform/aorus_laptop/hwmon/hwmon5/name" = "aorus_laptop"
+"/sys/devices/platform/aorus_laptop/hwmon/hwmon5/pwm1" = "96"
+"/sys/devices/platform/aorus_laptop/hwmon/hwmon5/pwm1_enable" = "2"
+"/sys/devices/platform/aorus_laptop/hwmon/hwmon5/pwm2" = "90"
+"/sys/devices/platform/aorus_laptop/hwmon/hwmon5/pwm2_enable" = "2"
+"/sys/devices/platform/aorus_laptop/hwmon/hwmon5/temp1_input" = "61000"
+"/sys/devices/platform/aorus_laptop/hwmon/hwmon5/temp2_input" = "50000"
+"/sys/devices/platform/aorus_laptop/hwmon/hwmon5/temp3_input" = "44000"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+10de  NVIDIA Corporation
+	2860  AD106M [GeForce RTX 4070 Max-Q / Mobile]
+8086  Intel Corporation
+	a788  Raptor Lake-S UHD Graphics
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/bus/pci/devices/0000:01:00.0/driver" = "/sys/bus/pci/drivers/nvidia"
+"/sys/class/hwmon/hwmon5" = "/sys/devices/platform/aorus_laptop/hwmon/hwmon5"
+
+[demo]
+"power.profile" = "balanced"
+"power.profile:choices" = "power-saver balanced performance"

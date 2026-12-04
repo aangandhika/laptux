@@ -1,0 +1,6 @@
+name = "aorus-16x"
+vendor = "gigabyte"
+synthetic = true
+kernel = "7.3.4-200.fc45.x86_64"
+source = "Hand-made from gigabyte-laptop-wmi 0.2.0 (github.com/tangalbert919/gigabyte-laptop-wmi: aorus-laptop.c, USAGE.md, HWMON.md, July 2026); not recorded on the laptop. The product name and family follow Gigabyte's DMI pattern; the readings are illustrative."
+description = "AORUS 16X with gigabyte-laptop-wmi 0.2.0 at /sys/devices/platform/aorus_laptop: experimental charge limit and fan mode, sensors"

@@ -1,0 +1,102 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/bus/pci/drivers/nvidia",
+  "/sys/module/gigabyte_laptop",
+  "/sys/module/i915",
+  "/sys/module/nvidia",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Ubuntu"
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="SYNA7DB5:01 06CB:CD41 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz
+'''
+"/proc/meminfo" = '''
+MemTotal:       16123456 kB
+MemFree:        9000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "6.8.0-90-generic"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0x9bc4"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/bus/pci/devices/0000:01:00.0/boot_vga" = "0"
+"/sys/bus/pci/devices/0000:01:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:01:00.0/device" = "0x249d"
+"/sys/bus/pci/devices/0000:01:00.0/power/runtime_status" = "suspended"
+"/sys/bus/pci/devices/0000:01:00.0/power_state" = "D3cold"
+"/sys/bus/pci/devices/0000:01:00.0/vendor" = "0x10de"
+"/sys/class/dmi/id/product_family" = "AERO"
+"/sys/class/dmi/id/product_name" = "AERO 15 XC"
+"/sys/class/dmi/id/sys_vendor" = "GIGABYTE"
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "45000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "57000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/power_supply/AC/online" = "1"
+"/sys/class/power_supply/AC/type" = "Mains"
+"/sys/class/power_supply/BAT0/capacity" = "80"
+"/sys/class/power_supply/BAT0/cycle_count" = "0"
+"/sys/class/power_supply/BAT0/energy_full" = "90100000"
+"/sys/class/power_supply/BAT0/energy_full_design" = "99000000"
+"/sys/class/power_supply/BAT0/energy_now" = "72100000"
+"/sys/class/power_supply/BAT0/manufacturer" = "GIGABYTE"
+"/sys/class/power_supply/BAT0/model_name" = "Standard"
+"/sys/class/power_supply/BAT0/power_now" = "0"
+"/sys/class/power_supply/BAT0/present" = "1"
+"/sys/class/power_supply/BAT0/status" = "Not charging"
+"/sys/class/power_supply/BAT0/technology" = "Li-ion"
+"/sys/class/power_supply/BAT0/type" = "Battery"
+"/sys/class/power_supply/BAT0/voltage_min_design" = "15200000"
+"/sys/class/power_supply/BAT0/voltage_now" = "16500000"
+"/sys/devices/platform/gigabyte_laptop/charge_limit" = "80"
+"/sys/devices/platform/gigabyte_laptop/charge_mode" = "4"
+"/sys/devices/platform/gigabyte_laptop/fan_custom_speed" = "50"
+"/sys/devices/platform/gigabyte_laptop/fan_mode" = "1"
+"/sys/devices/platform/gigabyte_laptop/hwmon/hwmon4/fan1_input" = "1900"
+"/sys/devices/platform/gigabyte_laptop/hwmon/hwmon4/fan2_input" = "1700"
+"/sys/devices/platform/gigabyte_laptop/hwmon/hwmon4/name" = "gigabyte_laptop"
+"/sys/devices/platform/gigabyte_laptop/hwmon/hwmon4/temp1_input" = "58000"
+"/sys/devices/platform/gigabyte_laptop/hwmon/hwmon4/temp2_input" = "47000"
+"/sys/devices/platform/gigabyte_laptop/hwmon/hwmon4/temp3_input" = "41000"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+10de  NVIDIA Corporation
+	249d  GA104M [GeForce RTX 3070 Mobile / Max-Q]
+8086  Intel Corporation
+	9bc4  CometLake-H GT2 [UHD Graphics]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/bus/pci/devices/0000:01:00.0/driver" = "/sys/bus/pci/drivers/nvidia"
+"/sys/class/hwmon/hwmon4" = "/sys/devices/platform/gigabyte_laptop/hwmon/hwmon4"

@@ -1,0 +1,6 @@
+name = "aero-15"
+vendor = "gigabyte"
+synthetic = true
+kernel = "6.8.0-90-generic"
+source = "Hand-made from gigabyte-laptop-wmi as of August 2024, before its rename (gigabyte-laptop.c at commit 4a01059); not recorded on the laptop. The product name and family follow Gigabyte's DMI pattern; the readings are illustrative. charge_mode reads 4: that version stored the raw register value at load."
+description = "AERO 15 XC with the older gigabyte-laptop-wmi at /sys/devices/platform/gigabyte_laptop: experimental charge limit and fan mode, sensors"
