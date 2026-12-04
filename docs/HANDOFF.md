@@ -2,6 +2,15 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-V09 (Gigabyte and AORUS research spike) done
+
+Branch `pk/pk-v09-gigabyte`, at the maintainer's request. A report, no code: [docs/research/gigabyte.md](research/gigabyte.md).
+
+- **Mainline:** no Gigabyte laptop driver. `gigabyte-wmi` is a desktop mainboard temperature driver; laptops report DMI `sys_vendor` `GIGABYTE` (i8042 quirks). A Gigabyte laptop gets only the generic features.
+- **Out of tree:** gigabyte-laptop-wmi (tangalbert919, GPL-2.0, maintained, not upstream) covers AERO, AORUS and 2025+ Gigabyte Gaming laptops: `charge_mode`/`charge_limit` (60–100), `fan_mode` 0–5, hwmon sensors, GPU boost, and a `debug_method` attribute that must never be used. The GNOME extension Battery-Health-Charging already drives its charge attributes.
+- **Proposal:** new package **PK-V10** (Gigabyte AERO and AORUS, M): experimental charge limit and fan mode on that module, like msi-ec DKMS. Added to SPEC.md §17, the roadmap index and `docs/roadmap/packages/PK-V10.md`. `tests/test_roadmap.py` now reads the package list from SPEC.md §17.
+- **Next:** `python3 tools/packages.py` suggests PK-X02 (conflicts with other tools, size S), the last small package; the vendor packages left are size M. The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-V08 (Framework) done
 
 Branch `pk/pk-v08-framework`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V08.md`.
