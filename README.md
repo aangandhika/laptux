@@ -101,8 +101,8 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | [Samsung](docs/vendors/samsung.md) | Galaxy Book2 and newer | `samsung-galaxybook` (Linux 6.15+) | Power modes (Silent, Quiet, Optimized, High performance), charge limit, keyboard backlight, USB charging while off, power on when the lid opens, blocking the camera and microphone | unverified |
 | [Huawei, HONOR](docs/vendors/huawei.md) | MateBook, MagicBook | `huawei-wmi` (Linux 5.5+) | Start/stop charge thresholds, Fn Lock (newer models: Linux 7.3+) | unverified |
 | [Framework](docs/vendors/framework.md) | Laptop 12, 13, 16 | ChromeOS EC (`cros_charge-control`, `cros_ec_hwmon`; Linux 6.11+) | Start/stop thresholds and charge behaviour where the EC offers the standard interface (otherwise the charge limit stays in the BIOS setup), keyboard backlight, EC temperatures and fans | unverified |
-| [HP](docs/vendors/hp.md) | OMEN, Victus | `hp-wmi` | Power modes per board (cool, quiet, low-power, balanced, performance), fan speeds; **experimental**: maximum fan speed | unverified |
-| [Dell](docs/vendors/dell.md) | Alienware, Dell G | `alienware-wmi` (Linux 6.16+), `dell-laptop` | Power modes with G-Mode, temperatures and fans, CPU and GPU fan boost; charging modes and thresholds where the firmware offers them | unverified |
+| [HP](docs/vendors/hp.md) | OMEN, Victus; EliteBook, ProBook, ZBook | `hp-wmi`; `hp-bioscfg` | Power modes per board (cool, quiet, low-power, balanced, performance), fan speeds; **experimental**: maximum fan speed. Business models: BIOS settings, read-only | unverified |
+| [Dell](docs/vendors/dell.md) | Alienware, Dell G; Latitude, Precision | `alienware-wmi` (Linux 6.16+), `dell-laptop`; `dell-wmi-sysman` | Power modes with G-Mode, temperatures and fans, CPU and GPU fan boost; charging modes and thresholds where the firmware offers them. Business models: BIOS settings, read-only | unverified |
 | [Acer](docs/vendors/acer.md) | Predator, Nitro | `acer-wmi`, `acer-wmi-battery` (Linux 7.4) | Power modes with Acer's names (Eco to Turbo), temperatures and fans, maximum fan speed (Linux 6.19+), the 80% battery health mode; **experimental**: Linuwu-Sense battery limiter and fan speed | unverified |
 | [ASUS](docs/vendors/asus.md) | ROG, TUF, Zenbook, Vivobook | asusd and supergfxd over D-Bus when they run, else `asus-wmi` | Charge limit, power modes and GPU mode through asusd and supergfxd; without them charge limit, power modes, keyboard backlight and fans. Everything else stays with asusctl | unverified |
 | [Gigabyte](docs/vendors/gigabyte.md) | AERO, AORUS | none in the official kernel; gigabyte-laptop-wmi (out of tree) | Temperatures and fans; **experimental**: charge limit and fan mode | unverified |
@@ -114,7 +114,7 @@ What the support levels mean:
 - **unverified:** built from the kernel documentation and the driver code, and tested on simulated laptops only. Your [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) can change that.
 - **experimental:** uses a driver that is not part of the official kernel; see below.
 
-More brands (HP and Dell business lines) are planned as work packages in the [roadmap](docs/roadmap/README.md). Missing your laptop? Send a [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+More cross-cutting features are planned as work packages in the [roadmap](docs/roadmap/README.md). Missing your laptop? Send a [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 **Experimental features** use drivers that are not part of the official kernel, such as msi-ec DKMS. They stay hidden until you turn them on in Settings → Advanced (or add `--experimental` to a CLI command), carry an "Experimental" badge, and are never re-applied at boot.
 
@@ -403,7 +403,7 @@ Exit codes: `0` success, `1`/`2` warnings or errors from `doctor`, `3` invalid v
 
 ```bash
 ./bin/laptux-gui --demo                         # simulated IdeaPad Gaming 3
-./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms, galaxy-book4-ultra, matebook-14, magicbook-x16, laptop-13-amd, laptop-12th-gen, victus-16-d1, omen-16-wf1, alienware-m16, g15, nitro-5, predator-helios-16, rog-zephyrus-g14, vivobook, aorus-16x, aero-15
+./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms, galaxy-book4-ultra, matebook-14, magicbook-x16, laptop-13-amd, laptop-12th-gen, victus-16-d1, omen-16-wf1, alienware-m16, g15, nitro-5, predator-helios-16, rog-zephyrus-g14, vivobook, aorus-16x, aero-15, latitude-7440, elitebook-840
 ./bin/laptux --demo-profile msi-dkms --experimental status
 ```
 
@@ -540,7 +540,7 @@ Native speakers are very welcome to review and improve these. See [docs/TRANSLAT
 
 ## Contributing
 
-Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a laptop of any of these brands, because demo mode simulates twenty-two different machines.
+Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a laptop of any of these brands, because demo mode simulates twenty-four different machines.
 
 ```bash
 git clone https://github.com/aangandhika/laptux.git && cd laptux
@@ -552,7 +552,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, an
 
 ## Roadmap
 
-New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): HP and Dell business lines and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
+New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
 
 Also planned:
 

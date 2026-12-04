@@ -192,7 +192,7 @@ A vendor plugin gives a laptop brand what the standard interfaces do not cover. 
    - `VENDOR`: the DMI `sys_vendor` prefixes (`cat /sys/class/dmi/id/sys_vendor`; use the values the kernel driver matches), the kernel modules and the minimum kernel.
    - `BACKENDS`: feature ID → backend classes. Use the IDs in `laptux/core/model.py`; a new ID needs an entry in SPEC.md §9 first.
    - `WRITE_MANIFEST`: one rule per file a backend writes, with the accepted values. The helper refuses everything else.
-   - `LABELS` for the brand's own wording, `DISABLE` for generic features this brand must never offer.
+   - `LABELS` for the brand's own wording, `DISABLE` for generic features this brand must never offer, `BIOS_SETTINGS` for words and groups of the brand's BIOS settings in the read-only viewer.
 4. **Write the backends** in `backends.py` (see "Adding hardware support" above for the rules). Attributes of out-of-tree drivers get `tier = EXPERIMENTAL` and stay non-persistent: users see them only after turning on Experimental features.
 5. **Naming and diagnostics** in `support.py`: `describe_device()` (which DMI field holds the model), `MODULES`, and `checks()` for problems such as a driver that is not loaded. Give a check a `url` to your docs page and it also shows on the dashboard. List the driver's own sysfs files in `CAPTURE` so that `laptux report --capture` records them. Settings in `/sys/class/firmware-attributes` can subclass the generic `FirmwareAttributeToggle` (see the Samsung plugin).
 6. **Per-model data** in `devices.toml`: product lines (`[[series]]`) and only the models you verified (`[[device]]`).

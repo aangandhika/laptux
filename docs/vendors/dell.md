@@ -1,6 +1,6 @@
 # Dell
 
-The Dell plugin lives in `laptux/vendors/dell/`. It is used when the DMI `sys_vendor` is `Dell Inc.` or `Alienware`. It covers Alienware and Dell G gaming laptops through the mainline **`alienware-wmi`** driver, which speaks the same firmware interface as Alienware Command Center (AWCC). Power modes (with G-Mode), temperatures and fan speeds use standard interfaces that the [generic backends](generic.md) handle. The plugin adds a fan boost for the CPU and GPU fans, naming and a driver check. On other Dell laptops the battery charging modes of `dell-laptop` work through the generic backends as well. BIOS settings of the business lines (Latitude, Precision) are roadmap package PK-V06.
+The Dell plugin lives in `laptux/vendors/dell/`. It is used when the DMI `sys_vendor` is `Dell Inc.` or `Alienware`. It covers Alienware and Dell G gaming laptops through the mainline **`alienware-wmi`** driver, which speaks the same firmware interface as Alienware Command Center (AWCC). Power modes (with G-Mode), temperatures and fan speeds use standard interfaces that the [generic backends](generic.md) handle. The plugin adds a fan boost for the CPU and GPU fans, naming and a driver check. On other Dell laptops the battery charging modes of `dell-laptop` work through the generic backends as well. On the business lines (Latitude, Precision, OptiPlex) Laptux shows the BIOS settings of `dell-wmi-sysman`, read-only (see below).
 
 **Support status: unverified.** The `dell/alienware-m16` and `dell/g15` fixtures are synthetic, and `docs/hardware/` has no report from a real Dell laptop yet. A [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) from your model helps.
 
@@ -98,7 +98,21 @@ Both are synthetic. `tests/test_dell.py` covers naming, the G-Mode models, the p
 - Fan curves: PK-X03.
 - Keyboard and logo lighting (AlienFX): a USB controller on most models, not a kernel interface Laptux uses.
 - Overclocking and the driver's debugfs files.
-- BIOS settings of the business lines (`dell-wmi-sysman`): PK-V06.
+- Changing BIOS settings, and reading root-only BIOS values without `sudo`.
+
+## Business models: BIOS settings
+
+Latitude, Precision and OptiPlex models expose their BIOS settings through `dell-wmi-sysman` at `/sys/class/firmware-attributes/dell-wmi-sysman/`. Laptux shows them **read-only** in `laptux bios` and on the BIOS settings page ([generic viewer](generic.md#bios-settings-viewer)), sorted into groups: battery and power (`PrimaryBattChargeCfg`, `CustomChargeStart`, `CustomChargeStop`, `AdvBatteryChargeCfg`, `AcPwrRcvry`, `BlockSleep`), ports and devices (`KbdBacklightTimeoutAc`, `UsbPowerShare`), network (`WakeOnLan`), security (`SecureBoot`, `TpmSecurity`) and virtualization.
+
+What is specific to Dell:
+
+- Names are short (`PrimaryBattChargeCfg`); Laptux shows `display_name` ("Primary Battery Charge Configuration") with the name below it.
+- Some value names are abbreviations. The plugin's `BIOS_SETTINGS` gives them words: `PrimAcUse` is "Primarily AC use", the `WakeOnLan` values "LAN only", "LAN with PXE boot", "WLAN only", "LAN or WLAN", `AcPwrRcvry`'s `Last` "Last state". Other values show as Dell names them.
+- **Only root can read the current values** (`current_value` is mode 0600 for every type). As a user Laptux shows names, options, ranges and the default value, and says how many values are hidden; `sudo laptux bios` shows them all. Reading them through the helper would need its own polkit action, because the helper's prompt says "change"; that is left for later.
+- The asset tag (`Asset`) is skipped, and `authentication/` is never read.
+- `dell_modifier` and `dell_value_modifier` (rules such as `[SuppressIfNot:PrimaryBattChargeCfg=Custom]`) are not shown yet.
+
+The battery charge configuration is also a setting you can change: `dell-laptop` (Linux 6.12+) offers the same charge modes as `charge_types`, and the start/stop thresholds, which the [generic backends](generic.md) handle (see Battery charging above). The `dell/latitude-7440` fixture (synthetic) has both, with the BIOS values as root reads them.
 
 ## Checking a new machine
 
