@@ -1,0 +1,207 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/bus/pci/drivers/nvidia",
+  "/sys/module/hp_wmi",
+  "/sys/module/i915",
+  "/sys/module/nvidia",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Arch Linux"
+PRETTY_NAME="Arch Linux"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="SYNA32D9:00 06CB:CE7E Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="HP WMI hotkeys"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 4
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 5
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 6
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 7
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 8
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 9
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 10
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 11
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 12
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 13
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 14
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 15
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 16
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 17
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 18
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 19
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 20
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 21
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 22
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 23
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 24
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 25
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 26
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+processor	: 27
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i7-14700HX
+
+'''
+"/proc/meminfo" = '''
+MemTotal:       16123456 kB
+MemFree:        6000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.3.2-arch1-1"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0x46a6"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/bus/pci/devices/0000:01:00.0/boot_vga" = "0"
+"/sys/bus/pci/devices/0000:01:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:01:00.0/device" = "0x25a2"
+"/sys/bus/pci/devices/0000:01:00.0/power/runtime_status" = "suspended"
+"/sys/bus/pci/devices/0000:01:00.0/power_state" = "D3cold"
+"/sys/bus/pci/devices/0000:01:00.0/vendor" = "0x10de"
+"/sys/class/dmi/id/board_name" = "8C77"
+"/sys/class/dmi/id/product_name" = "OMEN by HP Gaming Laptop 16-wf1xxx"
+"/sys/class/dmi/id/sys_vendor" = "HP"
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "45000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "57000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "38850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/power_supply/ACAD/online" = "1"
+"/sys/class/power_supply/ACAD/type" = "Mains"
+"/sys/class/power_supply/BAT0/capacity" = "93"
+"/sys/class/power_supply/BAT0/cycle_count" = "0"
+"/sys/class/power_supply/BAT0/energy_full" = "68300000"
+"/sys/class/power_supply/BAT0/energy_full_design" = "70070000"
+"/sys/class/power_supply/BAT0/energy_now" = "63500000"
+"/sys/class/power_supply/BAT0/manufacturer" = "HP"
+"/sys/class/power_supply/BAT0/model_name" = "Primary"
+"/sys/class/power_supply/BAT0/power_now" = "6200000"
+"/sys/class/power_supply/BAT0/present" = "1"
+"/sys/class/power_supply/BAT0/status" = "Charging"
+"/sys/class/power_supply/BAT0/technology" = "Li-ion"
+"/sys/class/power_supply/BAT0/type" = "Battery"
+"/sys/class/power_supply/BAT0/voltage_min_design" = "15400000"
+"/sys/class/power_supply/BAT0/voltage_now" = "17100000"
+"/sys/devices/platform/hp-wmi/hwmon/hwmon4/fan1_input" = "2600"
+"/sys/devices/platform/hp-wmi/hwmon/hwmon4/fan2_input" = "2400"
+"/sys/devices/platform/hp-wmi/hwmon/hwmon4/name" = "hp"
+"/sys/devices/platform/hp-wmi/hwmon/hwmon4/pwm1_enable" = "2"
+"/sys/devices/platform/hp-wmi/hwmon/hwmon4/pwm1_input" = "102"
+"/sys/devices/platform/hp-wmi/hwmon/hwmon4/pwm2_input" = "94"
+"/sys/firmware/acpi/platform_profile" = "balanced"
+"/sys/firmware/acpi/platform_profile_choices" = "low-power balanced performance"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+10de  NVIDIA Corporation
+	25a2  GA107M [GeForce RTX 3050 Mobile]
+8086  Intel Corporation
+	46a6  Alder Lake-P GT2 [Iris Xe Graphics]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/bus/pci/devices/0000:01:00.0/driver" = "/sys/bus/pci/drivers/nvidia"
+"/sys/class/hwmon/hwmon4" = "/sys/devices/platform/hp-wmi/hwmon/hwmon4"
+
+[demo]
+"power.profile" = "balanced"
+"power.profile:choices" = "power-saver balanced performance"
