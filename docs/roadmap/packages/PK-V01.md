@@ -31,9 +31,9 @@ Out of scope: the camera lens cover and anything the driver does not expose.
 
 ## Steps
 
-- [ ] Read the driver for the target kernel and confirm the table above (attribute names, value formats, which models get which attribute). Record the result in the session log. Commit.
+- [x] Read the driver for the target kernel and confirm the table above (attribute names, value formats, which models get which attribute). Record the result in the session log. Commit.
 - [ ] Copy `laptux/vendors/_template/` to `laptux/vendors/samsung/`: `VENDOR` (DMI `SAMSUNG ELECTRONICS CO., LTD.`, to be confirmed in the driver's DMI table), naming in `support.py`, product lines in `devices.toml`. Tests pass. Commit.
-- [ ] Synthetic fixture `tests/fixtures/sysfs/samsung/galaxy-book4-pro/` with the attributes above. The generic backends find the power mode, the stop threshold and the keyboard backlight. Test. Commit.
+- [ ] Synthetic fixture `tests/fixtures/sysfs/samsung/galaxy-book4-ultra/` with the attributes above. The generic backends find the power mode, the stop threshold and the keyboard backlight. Test. Commit.
 - [ ] Backends for the firmware attributes (`/sys/class/firmware-attributes/samsung-galaxybook/attributes/<name>/current_value`), write manifest rules, new feature IDs in `core/model.py` if needed. Tests for reading, writing and rejected values. Commit.
 - [ ] `docs/vendors/samsung.md` (from `docs/vendors/_template.md`), README and README.id.md support table, CHANGELOG, Indonesian strings. `make check lint typecheck`. Commit.
 
@@ -45,3 +45,11 @@ Out of scope: the camera lens cover and anything the driver does not expose.
 ## Session log
 
 - 2026-12-04: package created (Phase 5).
+- 2026-12-04: started. Research on `drivers/platform/x86/samsung-galaxybook.c` and its documentation (torvalds/linux master, December 2026):
+  - The driver exists since **Linux 6.15** (absent in v6.14). It binds to the ACPI devices `SAM0426` to `SAM0430`, not to DMI. Module `samsung_galaxybook`. Every feature is probed at load, so a model may lack some of them.
+  - DMI `sys_vendor` is `SAMSUNG ELECTRONICS CO., LTD.` (the value `samsung-laptop.c` matches). A public `dmidecode` of a Galaxy Book4 Ultra shows `product_name` = `960XGL` and family `Galaxy Book4 Ultra` (forum.manjaro.org, "6.15 stable not resolving Galaxy Book hardware issues"): the model name is in `product_family`, the model code in `product_name`.
+  - Power modes through `platform_profile`, mapped per model: Silent → `low-power`, Quiet → `quiet`, Optimized → `balanced`, High performance → `performance`. Fn+F11 cycles them. A model with both `low-power` and `quiet` would show two "Quiet" buttons with the generic labels, so the plugin uses Samsung's names.
+  - Charge limit: only `charge_control_end_threshold` on the battery (a `power_supply` extension, values 1–100; 100 turns it off). Samsung's Windows apps call it "Battery Saver" and use 50, 60, 70, 80 or 90. Some models turn the limit off when given less than 30.
+  - Keyboard backlight: LED `samsung-galaxybook::kbd_backlight`, `max_brightness` 3; Fn+F9 cycles it and the driver reports the change.
+  - Firmware attributes under `/sys/class/firmware-attributes/samsung-galaxybook/attributes/`: `power_on_lid_open`, `usb_charging`, `block_recording`. Each has `type` (`enumeration`), `current_value` (`0`/`1`, written with kstrtobool), `default_value` (`0`), `possible_values` (`0;1`), `display_name` and `display_name_language_code`. `block_recording` blocks the camera and the microphone (Fn+F10 toggles it).
+  - Decisions: `usb_charging` → `usb.always_on`; new IDs `power.on_lid_open` and `privacy.block_recording` (SPEC §9). Firmware attributes are a standard kernel class, so all three are `stable`; the firmware keeps them, so none is `persist`. The fixture becomes `samsung/galaxy-book4-ultra` (the model with public DMI data) instead of `galaxy-book4-pro`.
