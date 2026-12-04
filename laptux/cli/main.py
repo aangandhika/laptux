@@ -9,6 +9,7 @@ import sys
 import textwrap
 
 from .. import __version__
+from ..backends.generic import firmware_attributes
 from ..backends.generic.battery import CHARGE_MODE_TEXT, describe_thresholds, parse_thresholds
 from ..backends.generic.gpu import list_gpus
 from ..backends.generic.power_supply import ac_online, batteries
@@ -402,6 +403,50 @@ def cmd_doctor(args, style: Style) -> int:
     return worst
 
 
+def bios_dicts(search: str = "") -> list[dict]:
+    devices = []
+    for device in firmware_attributes.read_devices():
+        settings = [{
+            "name": s.name, "display_name": s.display_name, "type": s.type, "current_value": s.current,
+            "readable": s.readable, "default_value": s.default, "choices": list(s.choices), "min": s.minimum,
+            "max": s.maximum, "step": s.step, "min_length": s.min_length, "max_length": s.max_length,
+        } for s in device.settings if firmware_attributes.matches(s, search)]
+        devices.append({"name": device.name, "vendor": device.vendor, "driver": device.driver,
+                        "pending_reboot": device.pending_reboot, "settings": settings})
+    return devices
+
+
+def cmd_bios(args, style: Style) -> int:
+    if args.json:
+        print(json.dumps({"devices": bios_dicts(args.search or "")}, indent=2, ensure_ascii=False))
+        return 0
+    devices = firmware_attributes.read_devices()
+    if not devices:
+        print(_("This laptop's firmware exposes no BIOS settings to Linux."))
+        return 0
+    print(style.bold(_("BIOS settings (read-only)")))
+    hidden = False
+    for device in devices:
+        shown = [s for s in device.settings if firmware_attributes.matches(s, args.search or "")]
+        source = ", ".join(part for part in (device.vendor, device.driver) if part)
+        print()
+        print(style.bold(device.name) + "  " + style.dim(_("{source} · {count} settings").format(
+            source=source, count=len(device.settings))))
+        width = max((len(s.display_name) for s in shown), default=0) + 2
+        for setting in shown:
+            value = setting.current if setting.readable else "?"
+            hidden = hidden or not setting.readable
+            detail = " · ".join(part for part in (firmware_attributes.type_name(setting),
+                                                   firmware_attributes.limits(setting)) if part)
+            print(f"  {setting.display_name:<{width}} {value or '—'}   " + style.dim(detail))
+        if device.pending_reboot:
+            print("  " + _("Changes wait for a restart of the computer."))
+    if hidden:
+        print()
+        print(_("Values shown as “?” only root may read: sudo laptux bios"))
+    return 0
+
+
 def cmd_info(args, style: Style) -> int:
     dev, info = device_info(), system_info()
     rows = [
@@ -448,6 +493,7 @@ def help_text() -> str:
         ("set ID VALUE", _("change one setting")),
         ("report [--json] [--capture DIR]", _("everything Laptux sees, for bug and hardware reports")),
         ("doctor", _("check drivers and conflicts")),
+        ("bios [--json] [SEARCH]", _("BIOS settings the firmware shows to Linux, read-only")),
     ]
     settings = [(f"{name} {values}", _shortcut_line(title, note)) for name, values, title, note in SHORTCUT_HELP]
     others = [(f"set {fid} VALUE", f"{_(title)}: {values}") for fid, values, title in OTHER_SETTINGS_HELP]
@@ -510,6 +556,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--capture", metavar="DIR",
                    help=_("save the allowed sysfs files as an archive in DIR, without serial numbers, UUIDs or "
                           "MAC addresses"))
+    p = add("bios", _("BIOS settings the firmware shows to Linux, read-only"), "[--json] [SEARCH]")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("search", nargs="?", metavar="SEARCH", help=_("only settings whose name or value contains it"))
     p = add("doctor", _("check drivers and conflicts"))
     p.add_argument("--report", action="store_true", help=argparse.SUPPRESS)  # same as `laptux report`
     shortcut_help = {name: (values, title, note) for name, values, title, note in SHORTCUT_HELP}
@@ -541,7 +590,7 @@ def main(argv: list[str] | None = None) -> int:
     if command == "status" and not hasattr(args, "json"):
         args.json = False
     handlers = {"status": cmd_status, "list": cmd_list, "battery": cmd_battery, "info": cmd_info,
-                "get": cmd_get, "set": cmd_set, "report": cmd_report, "doctor": cmd_doctor}
+                "get": cmd_get, "set": cmd_set, "report": cmd_report, "doctor": cmd_doctor, "bios": cmd_bios}
     try:
         if command in SHORTCUTS:
             return cmd_shortcut(args, style)

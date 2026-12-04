@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 
 from ...core import sysfs
 from ...core.features import TOGGLE, Feature
-from ...core.i18n import N_
+from ...core.i18n import N_, _
 
 FIRMWARE_ATTRIBUTES = "/sys/class/firmware-attributes"
 
@@ -168,6 +168,29 @@ def _setting(directory: str) -> FirmwareSetting | None:
         minimum=_int(read("min_value")), maximum=_int(read("max_value")), step=_int(read("scalar_increment")),
         min_length=_int(read("min_length")), max_length=_int(read("max_length")),
     )
+
+
+def type_name(setting: FirmwareSetting) -> str:
+    return _(TYPE_NAMES[setting.type]) if setting.type in TYPE_NAMES else setting.type
+
+
+def limits(setting: FirmwareSetting) -> str:
+    """What the setting accepts, in words: its options, range or length."""
+    if setting.choices:
+        return ", ".join(setting.choices)
+    if setting.minimum is not None and setting.maximum is not None:
+        text = _("{low} to {high}").format(low=setting.minimum, high=setting.maximum)
+        return text if not setting.step or setting.step == 1 else _("{range}, steps of {step}").format(
+            range=text, step=setting.step)
+    if setting.max_length:
+        return _("up to {count} characters").format(count=setting.max_length)
+    return ""
+
+
+def matches(setting: FirmwareSetting, search: str) -> bool:
+    text = search.strip().casefold()
+    return not text or any(text in (part or "").casefold()
+                           for part in (setting.name, setting.display_name, setting.current))
 
 
 def device_driver(name: str) -> tuple[str, str]:
