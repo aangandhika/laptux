@@ -1,18 +1,27 @@
 """Samsung plugin (PK-V01): Galaxy Books through the samsung-galaxybook driver."""
 
+import contextlib
+import io
 import os
 import shutil
+import tarfile
+import tempfile
 import unittest
 
-from laptux import helper
+from laptux import cli, helper
 from laptux.backends.generic.devices import KbdBacklightSysfs
 from laptux.backends.generic.power import PlatformProfile
-from laptux.core import doctor, plugins, registry
+from laptux.core import doctor, manifest, plugins, registry, report, state
 from laptux.core.device import DeviceInfo, device_info
+from laptux.core.features import STABLE
 from laptux.core.model import END_THRESHOLD, START_THRESHOLD
-from laptux.core.privileged import EXIT_OK
+from laptux.core.privileged import EXIT_INVALID, EXIT_OK
 from laptux.vendors import samsung
 from tests.helpers import FakeMachineTest
+
+FW = "/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes"
+FIRMWARE_SETTINGS = {"usb.always_on": "usb_charging", "power.on_lid_open": "power_on_lid_open",
+                     "privacy.block_recording": "block_recording"}
 
 
 def galaxy_book(**fields) -> DeviceInfo:
@@ -78,6 +87,63 @@ class GalaxyBook4Ultra(FakeMachineTest):
         self.assertEqual(notice.level, doctor.WARN)
         self.assertTrue(notice.url.endswith("docs/vendors/samsung.md"))
         self.assertTrue(os.path.isdir(self.path("/sys/class/firmware-attributes/samsung-galaxybook/attributes")))
+
+
+class FirmwareSettings(FakeMachineTest):
+    profile = "galaxy-book4-ultra"
+
+    def test_detected_stable_and_not_restored(self):
+        found = {f.id: f for f in registry.detect()}
+        for feature_id in FIRMWARE_SETTINGS:
+            self.assertEqual(found[feature_id].tier, STABLE, feature_id)
+            self.assertFalse(found[feature_id].persist, feature_id)
+        self.assertIs(found["usb.always_on"].get(), True)
+        self.assertIs(found["power.on_lid_open"].get(), True)
+        self.assertIs(found["privacy.block_recording"].get(), False)
+
+    def test_helper_writes_through_the_class_symlink(self):
+        self.assertEqual(helper.main(["set", "privacy.block_recording", "on", "usb.always_on", "off"]), EXIT_OK)
+        self.assertEqual(self.read(f"{FW}/block_recording/current_value"), "1")
+        self.assertEqual(self.read(f"{FW}/usb_charging/current_value"), "0")
+        self.assertEqual(state.load()["settings"], {})  # the firmware keeps them
+
+    def test_helper_rejects_other_values(self):
+        for value in ("2", "maybe", "../../type"):
+            self.assertEqual(helper.main(["set", "power.on_lid_open", value]), EXIT_INVALID, value)
+        self.assertEqual(self.read(f"{FW}/power_on_lid_open/current_value"), "1")
+
+    def test_only_on_off_attributes_are_used(self):
+        self.write(f"{FW}/power_on_lid_open/possible_values", "0;1;2")
+        self.write(f"{FW}/usb_charging/type", "integer")
+        ids = {f.id for f in registry.detect()}
+        self.assertNotIn("power.on_lid_open", ids)
+        self.assertNotIn("usb.always_on", ids)
+
+    def test_manifest_guards_every_write(self):
+        from laptux.helper.main import _write
+
+        feature = registry.resolve("power.on_lid_open")
+        feature._field = lambda field: self.path(f"{FW}/usb_charging/{field}")  # a backend gone wrong
+        with self.assertRaises(manifest.ManifestError):
+            _write(feature, False)
+
+    def test_cli(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(cli.main(["--no-color", "set", "privacy.block_recording", "on"]), 0)
+        self.assertIn("Block camera and microphone: On", out.getvalue())
+        self.assertIn("power.on_lid_open", cli.build_parser().format_help())
+
+    def test_capture_keeps_the_firmware_attributes(self):
+        out = tempfile.mkdtemp(prefix="laptux-capture-")
+        try:
+            with tarfile.open(report.capture(out)) as archive:
+                tree = next(archive.extractfile(m).read().decode() for m in archive.getmembers()
+                            if m.name.endswith("tree.toml"))
+        finally:
+            shutil.rmtree(out, ignore_errors=True)
+        self.assertIn("/sys/class/firmware-attributes/samsung-galaxybook/attributes/block_recording/current_value", tree)
+        self.assertIn("/sys/module/samsung_galaxybook", tree)
 
 
 if __name__ == "__main__":

@@ -473,8 +473,8 @@ class DevicesPage(Page):
     GROUPS = [
         (N_("Keyboard"), ["keyboard.fn_lock", "keyboard.backlight", "keyboard.fn_win_swap"]),
         (N_("Touchpad"), ["input.touchpad"]),
-        (N_("Power and ports"), ["usb.always_on"]),
-        (N_("Privacy"), ["camera.power", "audio.mic_mute"]),
+        (N_("Power and ports"), ["usb.always_on", "power.on_lid_open"]),
+        (N_("Privacy"), ["camera.power", "privacy.block_recording", "audio.mic_mute"]),
         (N_("Cooling"), ["fan.mode", "fan.boost"]),
     ]
 

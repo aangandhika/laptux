@@ -40,7 +40,6 @@ PATTERNS = (
        "/sys/class/hwmon/hwmon*/name", "/sys/class/hwmon/hwmon*/temp*_input", "/sys/class/hwmon/hwmon*/temp*_label",
        "/sys/class/hwmon/hwmon*/fan*_input", "/sys/class/hwmon/hwmon*/fan*_label",
        "/sys/class/hwmon/hwmon*/pwm[0-9]", "/sys/class/hwmon/hwmon*/pwm[0-9]_enable",
-       "/sys/bus/platform/devices/VPC2004:*/*", "/sys/devices/platform/msi-ec/*", "/sys/devices/platform/msi-ec/*/*",
        "/sys/bus/pci/devices/*/class", "/sys/bus/pci/devices/*/vendor", "/sys/bus/pci/devices/*/device",
        "/sys/bus/pci/devices/*/boot_vga", "/sys/bus/pci/devices/*/power_state",
        "/sys/bus/pci/devices/*/power/runtime_status",
@@ -65,10 +64,15 @@ def _virtual(real_path: str) -> str:
     return "/" + os.path.relpath(real_path, root.root).replace(os.sep, "/")
 
 
+def patterns() -> list[str]:
+    """The generic allow-list plus the files every vendor plugin adds (`CAPTURE`)."""
+    return list(PATTERNS) + [pattern for plugin in plugins.vendor_plugins() for pattern in getattr(plugin, "CAPTURE", ())]
+
+
 def collect() -> tuple[dict, list, dict]:
     """(files, dirs, links) for the allow-listed part of this machine."""
     files: dict[str, str] = {}
-    for pattern in PATTERNS:
+    for pattern in patterns():
         for real in sysfs.glob(pattern):
             name = os.path.basename(real)
             if name in SECRET_NAMES or "/debug/" in real or not os.path.isfile(real):

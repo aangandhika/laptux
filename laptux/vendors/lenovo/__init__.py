@@ -19,7 +19,8 @@ VENDOR = Vendor(
     modules=("ideapad_laptop", "thinkpad_acpi", "lenovo_wmi_gamezone"),
 )
 
-__all__ = ["BACKENDS", "DEVICES", "LABELS", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks", "describe_device"]
+__all__ = ["BACKENDS", "CAPTURE", "DEVICES", "LABELS", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks",
+           "describe_device"]
 
 BACKENDS: dict[str, list] = {
     "battery.charge_mode": [IdeapadConservationLegacy],
@@ -46,6 +47,9 @@ LABELS: dict[str, dict] = {
 }
 
 VPC = "/sys/bus/platform/devices/VPC2004:*/"
+
+#: Extra files for `laptux report --capture`.
+CAPTURE: tuple[str, ...] = (VPC + "*",)
 
 WRITE_MANIFEST: tuple[WriteRule, ...] = (
     WriteRule("battery.charge_mode", (VPC + "conservation_mode",), ENUM),

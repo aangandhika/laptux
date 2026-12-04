@@ -31,7 +31,7 @@ VENDOR = Vendor(
     min_kernel="6.4",
 )
 
-__all__ = ["BACKENDS", "DEVICES", "DISABLE", "LABELS", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks",
+__all__ = ["BACKENDS", "CAPTURE", "DEVICES", "DISABLE", "LABELS", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks",
            "describe_device"]
 
 BACKENDS: dict[str, list] = {
@@ -48,6 +48,9 @@ DISABLE: tuple[str, ...] = (START_THRESHOLD,)
 LABELS: dict[str, dict] = {
     END_THRESHOLD: {"subtitle": N_("Percent. MSI firmware starts charging again 10% below this limit.")},
 }
+
+#: Extra files for `laptux report --capture` (the report never reads the debug/ attributes).
+CAPTURE: tuple[str, ...] = (MSI_EC + "/*", MSI_EC + "/*/*")
 
 WRITE_MANIFEST: tuple[WriteRule, ...] = (
     WriteRule("power.profile", (MSI_EC + "/shift_mode",), ENUM),
