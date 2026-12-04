@@ -1,0 +1,183 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/bus/pci/drivers/nvidia",
+  "/sys/module/i915",
+  "/sys/module/msi_ec",
+  "/sys/module/nvidia",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="AnduinOS"
+PRETTY_NAME="AnduinOS 2.0.6"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="MSFT0001:00 06CB:CE2D Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 4
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 5
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 6
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 7
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 8
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 9
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 10
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 11
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 12
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 13
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 14
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+processor	: 15
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i7-12650H
+
+'''
+"/proc/meminfo" = '''
+MemTotal:       16083224 kB
+MemFree:        5000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.0.0-14-generic"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0x46a3"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/bus/pci/devices/0000:01:00.0/boot_vga" = "0"
+"/sys/bus/pci/devices/0000:01:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:01:00.0/device" = "0x2520"
+"/sys/bus/pci/devices/0000:01:00.0/power/runtime_status" = "suspended"
+"/sys/bus/pci/devices/0000:01:00.0/power_state" = "D3cold"
+"/sys/bus/pci/devices/0000:01:00.0/vendor" = "0x10de"
+"/sys/class/dmi/id/bios_date" = "09/08/2025"
+"/sys/class/dmi/id/bios_vendor" = "American Megatrends International, LLC."
+"/sys/class/dmi/id/bios_version" = "E1583IMS.112"
+"/sys/class/dmi/id/board_name" = "MS-1583"
+"/sys/class/dmi/id/board_version" = "REV:1.0"
+"/sys/class/dmi/id/product_family" = "GF"
+"/sys/class/dmi/id/product_name" = "Katana GF66 12UE"
+"/sys/class/dmi/id/product_sku" = "1583.1"
+"/sys/class/dmi/id/product_version" = "REV:1.0"
+"/sys/class/dmi/id/sys_vendor" = "Micro-Star International Co., Ltd."
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "48000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "56000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "39850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/leds/msiacpi::kbd_backlight/brightness" = "2"
+"/sys/class/leds/msiacpi::kbd_backlight/max_brightness" = "3"
+"/sys/class/power_supply/ADP1/online" = "1"
+"/sys/class/power_supply/ADP1/type" = "Mains"
+"/sys/class/power_supply/BAT1/capacity" = "64"
+"/sys/class/power_supply/BAT1/charge_control_end_threshold" = "80"
+"/sys/class/power_supply/BAT1/charge_control_start_threshold" = "70"
+"/sys/class/power_supply/BAT1/cycle_count" = "0"
+"/sys/class/power_supply/BAT1/energy_full" = "50300000"
+"/sys/class/power_supply/BAT1/energy_full_design" = "53500000"
+"/sys/class/power_supply/BAT1/energy_now" = "32200000"
+"/sys/class/power_supply/BAT1/manufacturer" = "MSI Corp."
+"/sys/class/power_supply/BAT1/model_name" = "BIF0_9"
+"/sys/class/power_supply/BAT1/power_now" = "21400000"
+"/sys/class/power_supply/BAT1/present" = "1"
+"/sys/class/power_supply/BAT1/status" = "Charging"
+"/sys/class/power_supply/BAT1/technology" = "Li-ion"
+"/sys/class/power_supply/BAT1/type" = "Battery"
+"/sys/class/power_supply/BAT1/voltage_min_design" = "11400000"
+"/sys/class/power_supply/BAT1/voltage_now" = "12650000"
+"/sys/devices/platform/msi-ec/available_fan_modes" = '''
+auto
+silent
+advanced
+'''
+"/sys/devices/platform/msi-ec/available_shift_modes" = '''
+turbo
+eco
+comfort
+'''
+"/sys/devices/platform/msi-ec/cooler_boost" = "off"
+"/sys/devices/platform/msi-ec/cpu/realtime_fan_speed" = "36"
+"/sys/devices/platform/msi-ec/cpu/realtime_temperature" = "56"
+"/sys/devices/platform/msi-ec/fan_mode" = "auto"
+"/sys/devices/platform/msi-ec/fn_key" = "left"
+"/sys/devices/platform/msi-ec/fw_version" = "1583EMS1.111"
+"/sys/devices/platform/msi-ec/gpu/realtime_fan_speed" = "0"
+"/sys/devices/platform/msi-ec/gpu/realtime_temperature" = "44"
+"/sys/devices/platform/msi-ec/shift_mode" = "comfort"
+"/sys/devices/platform/msi-ec/super_battery" = "off"
+"/sys/devices/platform/msi-ec/webcam" = "on"
+"/sys/devices/platform/msi-ec/webcam_block" = "off"
+"/sys/devices/platform/msi-ec/win_key" = "right"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+10de  NVIDIA Corporation
+	2520  GA106M [GeForce RTX 3060 Mobile / Max-Q]
+	25a2  GA107M [GeForce RTX 3050 Mobile]
+8086  Intel Corporation
+	46a3  Alder Lake-P GT1 [UHD Graphics]
+	9a49  TigerLake-LP GT2 [Iris Xe Graphics]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/bus/pci/devices/0000:01:00.0/driver" = "/sys/bus/pci/drivers/nvidia"
+
+[demo]
+"power.profile" = "balanced"
+"power.profile:choices" = "power-saver balanced performance"
