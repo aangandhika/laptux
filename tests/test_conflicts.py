@@ -92,6 +92,15 @@ class Conflicts(FakeMachineTest):
         self.assertIn("asusctl", found["asusd also manages this laptop"].detail)
         self.assertNotIn("supergfxd also switches the GPU mode", found)  # no GPU mode on this laptop
 
+    def test_div_acer_manager_max(self):
+        for unit in ("damx-daemon.service", "DAMX-Daemon.service"):
+            with self.subTest(unit):
+                DemoStore.set(f"service:{unit}", "active")
+                conflict = self.titles()["Div Acer Manager Max also manages this laptop"]
+                self.assertEqual(conflict.features, ("power.profile", "fan.boost", "battery.charge_mode"))
+                DemoStore.set(f"service:{unit}", "inactive")
+        self.assertNotIn("Div Acer Manager Max also manages this laptop", self.titles())
+
     def test_every_conflict_names_a_tool_and_features(self):
         self.write("/etc/tlp.conf", "STOP_CHARGE_THRESH_BAT0=80\n")
         self.write("/etc/auto-cpufreq.conf", "platform_profile = performance\nenable_thresholds = true\n")
