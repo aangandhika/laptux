@@ -1,0 +1,6 @@
+name = "galaxy-book4-ultra"
+description = "Galaxy Book4 Ultra with samsung-galaxybook: four power modes, stop threshold, keyboard backlight, firmware settings"
+vendor = "samsung"
+synthetic = true
+source = "Hand-made from the samsung-galaxybook driver and its documentation (Linux master, December 2026); not recorded on the laptop. DMI product_name and family as in a public dmidecode of this model (forum.manjaro.org). The four power modes are every mapping the driver documents; real models may offer fewer. Readings are illustrative."
+kernel = "6.17.10-300.fc43.x86_64"

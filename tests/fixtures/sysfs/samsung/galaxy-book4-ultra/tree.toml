@@ -1,0 +1,183 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/module/i915",
+  "/sys/module/samsung_galaxybook",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Fedora Linux"
+PRETTY_NAME="Fedora Linux 43 (Workstation Edition)"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="ELAN0001:00 04F3:3140 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="Samsung Galaxy Book Lens Cover"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 4
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 5
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 6
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 7
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 8
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 9
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 10
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 11
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 12
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 13
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 14
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 15
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 16
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 17
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 18
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 19
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 20
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+processor	: 21
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) Ultra 7 155H
+
+'''
+"/proc/meminfo" = '''
+MemTotal:       32214120 kB
+MemFree:        9000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "6.17.10-300.fc43.x86_64"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0x7d55"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/class/dmi/id/product_family" = "Galaxy Book4 Ultra"
+"/sys/class/dmi/id/product_name" = "960XGL"
+"/sys/class/dmi/id/sys_vendor" = "SAMSUNG ELECTRONICS CO., LTD."
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "45000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "51000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "36850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/leds/samsung-galaxybook::kbd_backlight/brightness" = "1"
+"/sys/class/leds/samsung-galaxybook::kbd_backlight/max_brightness" = "3"
+"/sys/class/power_supply/ADP1/online" = "1"
+"/sys/class/power_supply/ADP1/type" = "Mains"
+"/sys/class/power_supply/BAT1/capacity" = "80"
+"/sys/class/power_supply/BAT1/charge_control_end_threshold" = "80"
+"/sys/class/power_supply/BAT1/cycle_count" = "0"
+"/sys/class/power_supply/BAT1/energy_full" = "73900000"
+"/sys/class/power_supply/BAT1/energy_full_design" = "76000000"
+"/sys/class/power_supply/BAT1/energy_now" = "59100000"
+"/sys/class/power_supply/BAT1/manufacturer" = "SAMSUNG Electronics"
+"/sys/class/power_supply/BAT1/model_name" = "SAMSUNG Battery"
+"/sys/class/power_supply/BAT1/power_now" = "0"
+"/sys/class/power_supply/BAT1/present" = "1"
+"/sys/class/power_supply/BAT1/status" = "Not charging"
+"/sys/class/power_supply/BAT1/technology" = "Li-ion"
+"/sys/class/power_supply/BAT1/type" = "Battery"
+"/sys/class/power_supply/BAT1/voltage_min_design" = "15480000"
+"/sys/class/power_supply/BAT1/voltage_now" = "16320000"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/block_recording/current_value" = "0"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/block_recording/default_value" = "0"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/block_recording/display_name" = "Block Recording"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/block_recording/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/block_recording/possible_values" = "0;1"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/block_recording/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/power_on_lid_open/current_value" = "1"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/power_on_lid_open/default_value" = "0"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/power_on_lid_open/display_name" = "Power On Lid Open"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/power_on_lid_open/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/power_on_lid_open/possible_values" = "0;1"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/power_on_lid_open/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/usb_charging/current_value" = "1"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/usb_charging/default_value" = "0"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/usb_charging/display_name" = "USB Charging"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/usb_charging/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/usb_charging/possible_values" = "0;1"
+"/sys/devices/virtual/firmware-attributes/samsung-galaxybook/attributes/usb_charging/type" = "enumeration"
+"/sys/firmware/acpi/platform_profile" = "balanced"
+"/sys/firmware/acpi/platform_profile_choices" = "low-power quiet balanced performance"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+8086  Intel Corporation
+	7d55  Meteor Lake-P [Intel Arc Graphics]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/class/firmware-attributes/samsung-galaxybook" = "/sys/devices/virtual/firmware-attributes/samsung-galaxybook"
