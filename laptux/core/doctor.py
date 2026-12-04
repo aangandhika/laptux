@@ -7,6 +7,7 @@ import os
 import re
 from dataclasses import dataclass
 
+from .. import DOCS
 from ..backends.generic.power_supply import battery_dirs
 from . import paths, plugins, registry, sysfs
 from .commands import output, which
@@ -22,6 +23,37 @@ class Check:
     level: str
     title: str
     detail: str = ""
+    #: Where to read more. Vendor checks with a link also show on the dashboard (`notices`).
+    url: str = ""
+
+
+def docs_url(page: str) -> str:
+    """The web address of a page in docs/, for example docs_url("vendors/msi.md")."""
+    return f"{DOCS}/{page}"
+
+
+def vendor_checks(dev, sysinfo, detected: dict) -> list[Check]:
+    """What the matching vendor plugins know: their own checks, then notes about this model (devices.toml)."""
+    found: list[Check] = []
+    for plugin in plugins.matching(dev.vendor):
+        plugin_checks = getattr(plugin, "checks", None)
+        if plugin_checks is not None:
+            found.extend(plugin_checks(dev, sysinfo, detected))
+        data = getattr(plugin, "DEVICES", None)
+        for device in data.devices_for(dev) if data is not None else []:
+            for note in device.notes:
+                found.append(Check(INFO, _("About the {model}").format(model=device.name), _(note)))
+    return found
+
+
+def notices() -> list[Check]:
+    """Vendor checks worth a card on the dashboard: problems, and anything the user should read about.
+
+    Cheap enough for the GUI start-up: no external tools run.
+    """
+    dev = device_info()
+    detected = {f.id: f for f in registry.detect(experimental=True)}
+    return [check for check in vendor_checks(dev, system_info(), detected) if check.level in (WARN, ERROR) or check.url]
 
 
 def _systemd_active(unit: str) -> bool:
@@ -98,15 +130,7 @@ def run_checks() -> list[Check]:
         checks.append(Check(INFO, _("No power mode interface found"),
                             _("Install power-profiles-daemon or check the platform_profile driver.")))
 
-    # What the vendor plugins know: their own checks, then notes about this model (devices.toml).
-    for plugin in vendors:
-        vendor_checks = getattr(plugin, "checks", None)
-        if vendor_checks is not None:
-            checks.extend(vendor_checks(dev, sysinfo, detected))
-        data = getattr(plugin, "DEVICES", None)
-        for device in data.devices_for(dev) if data is not None else []:
-            for note in device.notes:
-                checks.append(Check(INFO, _("About the {model}").format(model=device.name), _(note)))
+    checks.extend(vendor_checks(dev, sysinfo, detected))
 
     if not sysfs.is_fake():
         tlp_hits = _tlp_charge_settings()

@@ -1,12 +1,15 @@
 """The privileged helper (SPEC.md §10).
 
-    laptux-helper set <feature-id> <value> [<feature-id> <value> ...]
+    laptux-helper set [--experimental] <feature-id> <value> [<feature-id> <value> ...]
     laptux-helper restore [--wait SECONDS]
     laptux-helper set-restore on|off
 
 It runs as root through pkexec, the restore service and the sleep hook. The rules:
 
-* The caller passes feature IDs and values only, never a path.
+* The caller passes feature IDs and values only, never a path. `--experimental` makes the helper pick
+  backends the way the caller does when experimental features are on; it adds no path, because every
+  backend of every tier is bound by the same write manifests.
+* Restore never writes experimental settings: they are not persistent.
 * Values are checked by the feature (against what the hardware reports) and by the write manifests
   of the generic backends and the installed vendor plugins (`laptux.core.manifest`).
 * Every sysfs write must match the manifest rule of its feature, and its real location must stay
@@ -39,7 +42,8 @@ def _log(message: str) -> None:
 
 
 def _usage() -> int:
-    _log("usage: set <feature> <value> [<feature> <value> ...] | restore [--wait SECONDS] | set-restore on|off")
+    _log("usage: set [--experimental] <feature> <value> [<feature> <value> ...] | restore [--wait SECONDS] "
+         "| set-restore on|off")
     return EXIT_USAGE
 
 
@@ -100,6 +104,7 @@ def cmd_set(pairs: list[tuple[str, str]]) -> int:
 
 
 def cmd_restore(wait: float = 0.0) -> int:
+    registry.set_experimental(False)
     data = state.load()
     if not data.get("restore", True) or not data["settings"]:
         return EXIT_OK
@@ -152,8 +157,13 @@ def main(argv: list[str] | None = None) -> int:
     if not args:
         return _usage()
     command, rest = args[0], args[1:]
-    if command == "set" and rest and len(rest) % 2 == 0:
-        return cmd_set(list(zip(rest[0::2], rest[1::2], strict=True)))
+    if command == "set":
+        experimental = bool(rest) and rest[0] == "--experimental"
+        pairs = rest[1:] if experimental else rest
+        if not pairs or len(pairs) % 2:
+            return _usage()
+        registry.set_experimental(experimental)
+        return cmd_set(list(zip(pairs[0::2], pairs[1::2], strict=True)))
     if command == "restore":
         wait = 0.0
         if len(rest) == 2 and rest[0] == "--wait":

@@ -57,6 +57,8 @@ SHORTCUT_HELP = [
 # Settings without a shortcut, changed with `laptux set ID VALUE`.
 OTHER_SETTINGS_HELP = [
     ("battery.charge_behaviour", "auto|inhibit-charge|force-discharge", N_("Charge behaviour")),
+    ("fan.boost", "on|off", N_("Fan boost")),
+    ("keyboard.fn_win_swap", "left|right", N_("Fn key position")),
 ]
 EXAMPLES = [
     "laptux conservation on",
@@ -247,7 +249,10 @@ def _resolve(feature_id: str, style: Style):
         print(_("Known settings: {ids}").format(ids=", ".join(registry.FEATURE_IDS)), file=sys.stderr)
         return None
     feature = registry.resolve(feature_id)
-    if feature is None:
+    if feature is None and not registry.experimental() and registry.resolve(feature_id, experimental=True):
+        print(style.yellow(_("{id} is an experimental setting on this machine. Turn on Experimental features in "
+                             "Settings, or add --experimental.").format(id=feature_id)), file=sys.stderr)
+    elif feature is None:
         print(style.yellow(_("{id} is not supported on this machine.").format(id=feature_id)), file=sys.stderr)
     return feature
 
@@ -275,6 +280,9 @@ def apply_value(feature, raw: str, style: Style) -> int:
     print(f"{_(feature.title)}: {style.green(feature.describe_value(value))}")
     if feature.needs_reboot:
         print(style.yellow(_("Restart the computer to apply this change.")))
+    warning = feature.warning(value)
+    if warning:
+        print(style.yellow(warning))
     return 0
 
 
@@ -376,6 +384,8 @@ def cmd_doctor(args, style: Style) -> int:
         print(f"{marks[check.level]} {check.title}")
         if check.detail:
             print("   " + style.dim(check.detail))
+        if check.url:
+            print("   " + style.dim(check.url))
         worst = max(worst, {"ok": 0, "info": 0, "warn": 1, "error": 2}[check.level])
     return worst
 
@@ -461,6 +471,9 @@ def build_parser() -> argparse.ArgumentParser:
                         help=_("interface language: {codes} (default: the one chosen in the app, otherwise English)")
                         .format(codes=", ".join(i18n.LANGUAGES)))
     parser.add_argument("--no-color", action="store_true", help=_("disable colors"))
+    parser.add_argument("--experimental", action="store_true",
+                        help=_("also use experimental settings (drivers outside the official kernel) for this "
+                               "command; by default the choice made in the app's Settings applies"))
     # The command list is written by hand in help_text(), so argparse's own listing is hidden.
     sub = parser.add_subparsers(dest="command", metavar="COMMAND", help=argparse.SUPPRESS)
 
@@ -511,6 +524,7 @@ def main(argv: list[str] | None = None) -> int:
         if profile not in demo.PROFILES:
             parser.error(_("unknown demo profile {name}").format(name=profile))
         demo.activate(profile, reset=args.demo_reset)
+    registry.set_experimental(args.experimental or prefs.experimental())
     command = args.command or "status"
     if command == "status" and not hasattr(args, "json"):
         args.json = False

@@ -49,8 +49,13 @@ def helper_command(*args: str) -> list[str]:
     return [pkexec, paths.HELPER, *args]
 
 
+def _set_args() -> list[str]:
+    # The helper must pick the same backends as this process (laptux.core.registry).
+    return ["set", "--experimental"] if registry.experimental() else ["set"]
+
+
 def set_command(feature: Feature, value) -> list[str]:
-    return helper_command("set", feature.id, feature.to_str(value))
+    return helper_command(*_set_args(), feature.id, feature.to_str(value))
 
 
 def set_many_command(items: Sequence[tuple[Feature, object]]) -> list[str]:
@@ -58,7 +63,7 @@ def set_many_command(items: Sequence[tuple[Feature, object]]) -> list[str]:
     args: list[str] = []
     for feature, value in items:
         args += [feature.id, feature.to_str(value)]
-    return helper_command("set", *args)
+    return helper_command(*_set_args(), *args)
 
 
 def explain_exit(code: int, stderr: str) -> str:

@@ -9,7 +9,10 @@ Every package `laptux/vendors/<id>/` (except names starting with `_`) is a plugi
 * optionally `LABELS`: feature ID -> {"title": ..., "subtitle": ..., "choices": {value: (label, description)}},
   the vendor's own wording, which replaces the generic one (for example "Conservation mode");
 * optionally `DEVICES` (`laptux.core.devices`), `MODULES` (kernel module -> description),
-  `describe_device(info)` and `checks(device, system, detected)`.
+  `describe_device(info)` and `checks(device, system, detected)` (a list of `laptux.core.doctor.Check`;
+  give a check a `url` when the user should read more, and it also shows on the dashboard);
+* optionally `DISABLE`: feature IDs hidden on every laptop of this vendor, for example a value the
+  firmware derives from another one (`disable` in devices.toml does the same for single models).
 
 Plugins import only from `laptux.core` and `laptux.backends.generic`, never from another vendor.
 Plugins are only loaded from the installed package directory, which the helper relies on.

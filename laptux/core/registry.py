@@ -2,6 +2,11 @@
 
 For every feature ID the registry tries the backends of the vendor plugins that match the laptop's
 DMI first, then the generic backends, and uses the first one that is available.
+
+Backends of tier `experimental` are skipped unless experimental features are on (SPEC.md §9). That
+choice is made once per process: the GUI and the CLI take it from the user's preferences
+(`laptux.core.prefs`), the helper from its `--experimental` option. Every part of one process
+therefore picks the same backend for an ID.
 """
 
 from __future__ import annotations
@@ -13,6 +18,22 @@ from .features import EXPERIMENTAL, Choice, Feature
 from .i18n import _
 
 FEATURE_IDS = model.FEATURE_IDS
+
+_experimental = False
+
+
+def set_experimental(enabled: bool) -> None:
+    """Turn experimental backends on or off for this process."""
+    global _experimental
+    _experimental = bool(enabled)
+
+
+def experimental() -> bool:
+    return _experimental
+
+
+def _wanted(value: bool | None) -> bool:
+    return _experimental if value is None else value
 
 
 def candidates(feature_id: str) -> list[type[Feature]]:
@@ -51,16 +72,20 @@ def _models(feature_id: str):
 
 
 def disabled(feature_id: str) -> bool:
-    """devices.toml can hide a feature on models where it is known not to work."""
+    """A vendor plugin (`DISABLE`) or devices.toml (per model) can hide a feature where it does not work."""
+    if any(feature_id in getattr(plugin, "DISABLE", ()) for plugin in plugins.matching(device_info().vendor)):
+        return True
     return any(feature_id in entry.disable for entry in _models(feature_id))
 
 
-def resolve(feature_id: str, experimental: bool = True) -> Feature | None:
+def resolve(feature_id: str, experimental: bool | None = None) -> Feature | None:
+    """The backend this laptop uses for `feature_id`, or None. `experimental` overrides the process setting."""
     if disabled(feature_id):
         return None
+    allow_experimental = _wanted(experimental)
     for backend in candidates(feature_id):
         feature = backend()
-        if feature.tier == EXPERIMENTAL and not experimental:
+        if feature.tier == EXPERIMENTAL and not allow_experimental:
             continue
         try:
             if not feature.available():
@@ -87,7 +112,7 @@ def choice_label(feature: Feature | None, value: str, default: str) -> str:
     return default
 
 
-def detect(experimental: bool = False) -> list[Feature]:
+def detect(experimental: bool | None = None) -> list[Feature]:
     """All features available on this machine, in display order."""
     found = []
     for feature_id in FEATURE_IDS:
@@ -97,10 +122,11 @@ def detect(experimental: bool = False) -> list[Feature]:
     return found
 
 
-def explain(feature_id: str) -> list[tuple[str, str]]:
+def explain(feature_id: str, experimental: bool | None = None) -> list[tuple[str, str]]:
     """(backend, status) for every candidate: for the Diagnostics page and `laptux report`."""
     rows = []
     chosen = False
+    allow_experimental = _wanted(experimental)
     if disabled(feature_id):
         return [(backend().backend, "disabled for this model") for backend in candidates(feature_id)]
     for backend in candidates(feature_id):
@@ -110,7 +136,9 @@ def explain(feature_id: str) -> list[tuple[str, str]]:
         except Exception as exc:  # noqa: BLE001
             rows.append((feature.backend, f"error: {exc}"))
             continue
-        if available and not chosen:
+        if available and feature.tier == EXPERIMENTAL and not allow_experimental:
+            rows.append((feature.backend, "experimental, turned off"))
+        elif available and not chosen:
             rows.append((feature.backend, "used"))
             chosen = True
         elif available:

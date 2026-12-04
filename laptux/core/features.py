@@ -91,6 +91,10 @@ class Feature:
     def aliases(self) -> dict[str, str]:
         return {}
 
+    def warning(self, value) -> str:
+        """A caution shown after this value is applied (e.g. a fan mode that stops the fans), or ""."""
+        return ""
+
     # -- shared helpers ---------------------------------------------------
     def parse(self, raw):
         """Validate and normalise user input. Raises ValueError."""
