@@ -28,7 +28,7 @@ Research first. Framework laptops use a ChromeOS-style embedded controller (`cro
 ## Steps
 
 - [x] Read the drivers for the target kernel: which Framework models and EC firmware versions support charge control, the keyboard backlight LED name, fan sensors. Record it. Commit.
-- [ ] Synthetic fixtures `framework/laptop-13-amd` (standard charge control) and `framework/laptop-12th-gen` (Framework's own charge limit). If the generic backends cover everything, a plugin is only needed for naming and notes: decide and record it. Tests. Commit.
+- [x] Synthetic fixtures `framework/laptop-13-amd` (standard charge control) and `framework/laptop-12th-gen` (Framework's own charge limit). If the generic backends cover everything, a plugin is only needed for naming and notes: decide and record it. Tests. Commit.
 - [ ] `docs/vendors/framework.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when

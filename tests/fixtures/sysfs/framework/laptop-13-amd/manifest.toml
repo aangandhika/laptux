@@ -1,0 +1,6 @@
+name = "laptop-13-amd"
+description = "Framework Laptop 13 (AMD) with the standard ChromeOS EC charge control: thresholds and charge behaviour"
+vendor = "framework"
+synthetic = true
+source = "Hand-made from cros_ec_lpc.c, cros_charge-control.c, cros_ec_hwmon.c and cros_kbd_led_backlight.c (Linux master, December 2026); not recorded on the laptop. It models an EC with EC_CMD_CHARGE_CONTROL v3 and without Framework's own charge-limit command, or cros_charge_control loaded with probe_with_fwk_charge_control. product_name, the EC version, the sensor labels and readings are illustrative."
+kernel = "6.17.10-300.fc43.x86_64"

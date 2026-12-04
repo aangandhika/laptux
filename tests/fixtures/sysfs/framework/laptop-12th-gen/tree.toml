@@ -1,0 +1,152 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/module/cros_ec_hwmon",
+  "/sys/module/cros_ec_lpcs",
+  "/sys/module/cros_kbd_led_backlight",
+  "/sys/module/i915",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Ubuntu"
+PRETTY_NAME="Ubuntu 26.04 LTS"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="PIXA3854:00 093A:0274 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 4
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 5
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 6
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 7
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 8
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 9
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 10
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 11
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 12
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 13
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 14
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 15
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+'''
+"/proc/meminfo" = '''
+MemTotal:       16112340 kB
+MemFree:        6000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.0.0-14-generic"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0x46a6"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/class/chromeos/cros_ec/version" = '''
+RO version:    hx30_v0.0.1
+RW version:    hx30_v0.0.1
+Firmware copy: RW
+'''
+"/sys/class/dmi/id/product_name" = "Laptop (12th Gen Intel Core)"
+"/sys/class/dmi/id/sys_vendor" = "Framework"
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "41000"
+"/sys/class/hwmon/hwmon1/fan1_input" = "2280"
+"/sys/class/hwmon/hwmon1/name" = "cros_ec"
+"/sys/class/hwmon/hwmon1/temp1_input" = "39850"
+"/sys/class/hwmon/hwmon1/temp1_label" = "local_f75303@4d"
+"/sys/class/hwmon/hwmon1/temp2_input" = "46850"
+"/sys/class/hwmon/hwmon1/temp2_label" = "cpu_f75303@4d"
+"/sys/class/hwmon/hwmon1/temp3_input" = "40850"
+"/sys/class/hwmon/hwmon1/temp3_label" = "ddr_f75303@4d"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "36850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/hwmon/hwmon3/name" = "coretemp"
+"/sys/class/hwmon/hwmon3/temp1_input" = "49000"
+"/sys/class/hwmon/hwmon3/temp1_label" = "Package id 0"
+"/sys/class/leds/chromeos::kbd_backlight/brightness" = "30"
+"/sys/class/leds/chromeos::kbd_backlight/max_brightness" = "100"
+"/sys/class/power_supply/ACAD/online" = "1"
+"/sys/class/power_supply/ACAD/type" = "Mains"
+"/sys/class/power_supply/BAT1/capacity" = "80"
+"/sys/class/power_supply/BAT1/cycle_count" = "212"
+"/sys/class/power_supply/BAT1/energy_full" = "53100000"
+"/sys/class/power_supply/BAT1/energy_full_design" = "55000000"
+"/sys/class/power_supply/BAT1/energy_now" = "42500000"
+"/sys/class/power_supply/BAT1/manufacturer" = "Framework"
+"/sys/class/power_supply/BAT1/model_name" = "Framework Battery"
+"/sys/class/power_supply/BAT1/power_now" = "0"
+"/sys/class/power_supply/BAT1/present" = "1"
+"/sys/class/power_supply/BAT1/status" = "Not charging"
+"/sys/class/power_supply/BAT1/technology" = "Li-ion"
+"/sys/class/power_supply/BAT1/type" = "Battery"
+"/sys/class/power_supply/BAT1/voltage_min_design" = "15400000"
+"/sys/class/power_supply/BAT1/voltage_now" = "16500000"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+8086  Intel Corporation
+	46a6  Alder Lake-P GT2 [Iris Xe Graphics]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+
+[demo]
+"power.profile" = "balanced"
+"power.profile:choices" = "power-saver balanced performance"

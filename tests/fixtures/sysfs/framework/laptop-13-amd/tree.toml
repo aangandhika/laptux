@@ -1,0 +1,157 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/amdgpu",
+  "/sys/module/amdgpu",
+  "/sys/module/cros_charge_control",
+  "/sys/module/cros_ec_hwmon",
+  "/sys/module/cros_ec_lpcs",
+  "/sys/module/cros_kbd_led_backlight",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Fedora Linux"
+PRETTY_NAME="Fedora Linux 43 (Workstation Edition)"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="PIXA3854:00 093A:0274 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 1
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 2
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 3
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 4
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 5
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 6
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 7
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 8
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 9
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 10
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 11
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 12
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 13
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 14
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+processor	: 15
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7840U w/ Radeon 780M Graphics
+
+'''
+"/proc/meminfo" = '''
+MemTotal:       32111204 kB
+MemFree:        9000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "6.17.10-300.fc43.x86_64"
+"/sys/bus/pci/devices/0000:c1:00.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:c1:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:c1:00.0/device" = "0x15bf"
+"/sys/bus/pci/devices/0000:c1:00.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:c1:00.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:c1:00.0/vendor" = "0x1002"
+"/sys/class/chromeos/cros_ec/version" = '''
+RO version:    azalea_v3.4.0
+RW version:    azalea_v3.4.0
+Firmware copy: RW
+'''
+"/sys/class/dmi/id/product_family" = "Laptop"
+"/sys/class/dmi/id/product_name" = "Laptop 13 (AMD Ryzen 7040Series)"
+"/sys/class/dmi/id/sys_vendor" = "Framework"
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "41000"
+"/sys/class/hwmon/hwmon1/fan1_input" = "2280"
+"/sys/class/hwmon/hwmon1/name" = "cros_ec"
+"/sys/class/hwmon/hwmon1/temp1_input" = "39850"
+"/sys/class/hwmon/hwmon1/temp1_label" = "local_f75303@4d"
+"/sys/class/hwmon/hwmon1/temp2_input" = "46850"
+"/sys/class/hwmon/hwmon1/temp2_label" = "cpu_f75303@4d"
+"/sys/class/hwmon/hwmon1/temp3_input" = "40850"
+"/sys/class/hwmon/hwmon1/temp3_label" = "ddr_f75303@4d"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "36850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/hwmon/hwmon3/name" = "k10temp"
+"/sys/class/hwmon/hwmon3/temp1_input" = "48250"
+"/sys/class/hwmon/hwmon3/temp1_label" = "Tctl"
+"/sys/class/leds/chromeos::kbd_backlight/brightness" = "30"
+"/sys/class/leds/chromeos::kbd_backlight/max_brightness" = "100"
+"/sys/class/power_supply/ACAD/online" = "1"
+"/sys/class/power_supply/ACAD/type" = "Mains"
+"/sys/class/power_supply/BAT1/capacity" = "80"
+"/sys/class/power_supply/BAT1/charge_behaviour" = "[auto] inhibit-charge force-discharge"
+"/sys/class/power_supply/BAT1/charge_control_end_threshold" = "80"
+"/sys/class/power_supply/BAT1/charge_control_start_threshold" = "75"
+"/sys/class/power_supply/BAT1/cycle_count" = "212"
+"/sys/class/power_supply/BAT1/energy_full" = "58600000"
+"/sys/class/power_supply/BAT1/energy_full_design" = "61000000"
+"/sys/class/power_supply/BAT1/energy_now" = "46900000"
+"/sys/class/power_supply/BAT1/manufacturer" = "Framework"
+"/sys/class/power_supply/BAT1/model_name" = "Framework Battery"
+"/sys/class/power_supply/BAT1/power_now" = "0"
+"/sys/class/power_supply/BAT1/present" = "1"
+"/sys/class/power_supply/BAT1/status" = "Not charging"
+"/sys/class/power_supply/BAT1/technology" = "Li-ion"
+"/sys/class/power_supply/BAT1/type" = "Battery"
+"/sys/class/power_supply/BAT1/voltage_min_design" = "15480000"
+"/sys/class/power_supply/BAT1/voltage_now" = "16700000"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+1002  Advanced Micro Devices, Inc. [AMD/ATI]
+	15bf  Phoenix1
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:c1:00.0/driver" = "/sys/bus/pci/drivers/amdgpu"
+
+[demo]
+"power.profile" = "balanced"
+"power.profile:choices" = "power-saver balanced performance"

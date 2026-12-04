@@ -1,0 +1,6 @@
+name = "laptop-12th-gen"
+description = "Framework Laptop (12th Gen Intel Core) whose EC keeps Framework's own charge limit: no standard thresholds"
+vendor = "framework"
+synthetic = true
+source = "Hand-made from the ChromeOS EC drivers (Linux master, December 2026); not recorded on the laptop. product_name is the one cros_ec_lpc.c matches. It models an EC with Framework's own charge-limit command, where cros_charge_control does not load. The EC version, sensor labels and readings are illustrative."
+kernel = "7.0.0-14-generic"
