@@ -27,8 +27,9 @@ PROFILE_TEXT = {
 }
 _ORDER = ["low-power", "quiet", "power-saver", "cool", "balanced", "balanced-performance",
           "performance", "max-power", "custom"]
-#: Some drivers (alienware-wmi) offer both "low-power" and "quiet": then "low-power" gets its own name.
-LOW_POWER_BESIDE_QUIET = (N_("Low power"), N_("Lowest power draw; slower than Quiet. Best on battery."))
+#: Some drivers (alienware-wmi) offer both "low-power" and "quiet": then each gets its own name.
+LOW_POWER_BESIDE_QUIET = (N_("Low power"), N_("The lowest power draw; slower. Best on battery."))
+QUIET_BESIDE_LOW_POWER = (N_("Quiet"), N_("Keeps the fans quiet with moderate power limits."))
 
 
 def profile_choice(value: str) -> Choice:
@@ -136,8 +137,10 @@ class PlatformProfile(_ProfileBase):
 
     def choices(self) -> list[Choice]:
         values = self._values()
-        both = "low-power" in values and "quiet" in values
-        return [Choice(v, *LOW_POWER_BESIDE_QUIET) if both and v == "low-power" else profile_choice(v) for v in values]
+        if "low-power" in values and "quiet" in values:
+            both = {"low-power": LOW_POWER_BESIDE_QUIET, "quiet": QUIET_BESIDE_LOW_POWER}
+            return [Choice(v, *both[v]) if v in both else profile_choice(v) for v in values]
+        return [profile_choice(v) for v in values]
 
     def set(self, value) -> None:
         sysfs.write(self._attr(), value)
