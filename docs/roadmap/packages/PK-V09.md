@@ -2,7 +2,7 @@
 id: PK-V09
 title: Gigabyte and AORUS (research spike)
 size: S
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -23,7 +23,7 @@ Known so far: the mainline `gigabyte-wmi` driver only reports temperatures throu
 
 - [x] Check `gigabyte-wmi` for laptop DMI matches and whether any mainline driver covers Gigabyte or AORUS laptops. Commit the notes.
 - [x] Search for out-of-tree drivers and user reports (charge limit, power modes, fans). Record sources and findings. Commit.
-- [ ] Write `docs/research/gigabyte.md`: what works, what does not, and a proposal (a new package file, or "not now"). Commit.
+- [x] Write `docs/research/gigabyte.md`: what works, what does not, and a proposal (a new package file, or "not now"). Commit.
 
 ## Done when
 
@@ -47,3 +47,4 @@ Known so far: the mainline `gigabyte-wmi` driver only reports temperatures throu
     Packaged in Fedora COPR (ethernium/aorus-laptop, dpratt/aorus-laptop). Not submitted upstream.
   - **Battery-Health-Charging** (GNOME extension, maniacx) drives `charge_mode` and `charge_limit` at either path.
   - **GigaCenter** (Rust CLI, fan mode and battery threshold, only the AORUS 16X 2024 tested, last push 2026-07-23), **alfc** (fan control with a browser UI for the AORUS 15/15G, last push 2025-02-05), **aeroctl** (2020, stale), **AeroControlCenter** (Aero 15 Classic). Older approaches write EC registers through `ec_sys` (p37-ec projects), which SPEC §10 forbids.
+- 2026-12-04: done. `docs/research/gigabyte.md` summarises the findings with sources. Proposal: package **PK-V10** (Gigabyte AERO and AORUS, size M), a plugin whose charge limit and fan mode use gigabyte-laptop-wmi and are all experimental, like msi-ec DKMS; never `debug_method` or fan curves. Added to SPEC.md §17 and the roadmap index. Best started with a hardware report from an AERO or AORUS owner.
