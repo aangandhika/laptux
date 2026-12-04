@@ -131,8 +131,13 @@ def step5(window):
     check("a warning comes before experimental features turn on",
           settings.experimental_dialog is not None and not settings.experimental_switch.get_active()
           and not registry.experimental())
-    settings.experimental_dialog.close()  # same as Cancel
-    check("cancelling the warning keeps them off", settings.experimental_dialog is None and not registry.experimental())
+    settings.experimental_dialog.close()  # same as Cancel; older libadwaita answers after the close animation
+    later(1.0, lambda: step5a(settings))
+
+
+def step5a(settings):
+    check("cancelling the warning keeps them off", settings.experimental_dialog is None and not registry.experimental()
+          and application.prefs["experimental_features"] is False)
     settings.apply_experimental(True)  # what the warning's Turn On button does
     later(1.5, step5b)
 
