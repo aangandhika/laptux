@@ -1,0 +1,21 @@
+# Gigabyte model data for Laptux. The format is described in laptux/core/devices.py.
+#
+# Gigabyte laptops report DMI sys_vendor "GIGABYTE" and their line in product_family: "AERO", "AORUS",
+# "GIGABYTE AERO" (AERO 16X) or "GIGABYTE GAMING". gigabyte-laptop-wmi loads on exactly these families
+# (aorus-laptop.c, gigabyte_laptop_allowlist). Add a [[device]] only with what you verified on the
+# laptop itself, and mention the source in your pull request.
+
+[[series]]
+id = "aorus"
+label = "AORUS"
+keywords = ["aorus"]
+
+[[series]]
+id = "aero"
+label = "AERO"
+keywords = ["aero"]
+
+[[series]]
+id = "gaming"
+label = "Gigabyte Gaming"
+keywords = ["gigabyte gaming"]
