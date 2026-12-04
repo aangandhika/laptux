@@ -8,10 +8,12 @@ from laptux import helper
 from laptux.backends.generic.battery import ChargeTypes
 from laptux.backends.generic.power import PlatformProfile, PowerProfilesDaemon
 from laptux.backends.generic.sensors import read_sensors
-from laptux.core import doctor, plugins, registry
+from laptux.core import doctor, manifest, plugins, registry, report, state
 from laptux.core.device import DeviceInfo, device_info
-from laptux.core.privileged import EXIT_OK
+from laptux.core.features import STABLE
+from laptux.core.privileged import EXIT_INVALID, EXIT_OK
 from laptux.vendors import acer
+from laptux.vendors.acer.backends import TurboFans
 from tests.helpers import FakeMachineTest
 
 ACER_HWMON = "/sys/devices/platform/acer-wmi/hwmon/hwmon5"  # nitro-5
@@ -94,6 +96,61 @@ class Nitro5(FakeMachineTest):
         check = {c.title: c for c in doctor.run_checks()}["No power modes from acer-wmi"]
         self.assertEqual(check.level, doctor.INFO)
         self.assertNotIn(check.title, [c.title for c in doctor.notices()])
+
+
+class TurboFanMode(FakeMachineTest):
+    """fan.boost on pwm1_enable/pwm2_enable of the acer hwmon device (Linux 6.19+)."""
+
+    profile = "nitro-5"
+
+    def enables(self) -> tuple[str, str]:
+        return self.read(f"{ACER_HWMON}/pwm1_enable"), self.read(f"{ACER_HWMON}/pwm2_enable")
+
+    def test_stable_and_not_persistent(self):
+        feature = registry.resolve("fan.boost")
+        self.assertIsInstance(feature, TurboFans)
+        self.assertEqual((feature.tier, feature.persist), (STABLE, False))
+        self.assertIs(feature.get(), False)
+
+    def test_helper_writes_turbo_and_automatic_on_both_fans(self):
+        self.assertEqual(helper.main(["set", "fan.boost", "on"]), EXIT_OK)
+        self.assertEqual(self.enables(), ("0", "0"))
+        self.assertIs(registry.resolve("fan.boost").get(), True)
+        self.assertEqual(helper.main(["set", "fan.boost", "off"]), EXIT_OK)
+        self.assertEqual(self.enables(), ("2", "2"))
+        self.assertEqual(helper.main(["set", "fan.boost", "custom"]), EXIT_INVALID)
+        self.assertEqual(state.load()["settings"], {})
+
+    def test_custom_speeds_and_mixed_modes_are_unknown(self):
+        self.write(f"{ACER_HWMON}/pwm1_enable", "1")  # custom speed, set by another tool
+        self.assertIsNone(registry.resolve("fan.boost").get())
+        self.write(f"{ACER_HWMON}/pwm1_enable", "0")
+        self.assertIsNone(registry.resolve("fan.boost").get())  # CPU fan Turbo, GPU fan automatic
+
+    def test_one_fan(self):
+        os.unlink(self.path(f"{ACER_HWMON}/pwm2_enable"))  # the firmware reports one fan only
+        self.assertEqual(helper.main(["set", "fan.boost", "on"]), EXIT_OK)
+        self.assertEqual(self.read(f"{ACER_HWMON}/pwm1_enable"), "0")
+
+    def test_no_fan_control_no_setting(self):
+        for name in ("pwm1_enable", "pwm2_enable"):
+            os.unlink(self.path(f"{ACER_HWMON}/{name}"))
+        self.assertIsNone(registry.resolve("fan.boost"))
+
+    def test_manifest_allows_only_the_acer_device(self):
+        from laptux.helper.main import _write
+
+        feature = registry.resolve("fan.boost")
+        self.write("/sys/class/hwmon/hwmon1/pwm1_enable", "2")  # coretemp, not acer
+        feature._attrs = lambda: [self.path("/sys/class/hwmon/hwmon1/pwm1_enable")]
+        with self.assertRaises(manifest.ManifestError):
+            _write(feature, True)
+        self.assertEqual(self.read("/sys/class/hwmon/hwmon1/pwm1_enable"), "2")
+
+    def test_capture_keeps_what_the_backend_reads(self):
+        files, _dirs, _links = report.collect()
+        for name in ("name", "pwm1_enable", "pwm2_enable"):
+            self.assertIn(f"{ACER_HWMON}/{name}", files)
 
 
 class PredatorHelios16(FakeMachineTest):
