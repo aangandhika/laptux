@@ -112,21 +112,43 @@ def take_shot(spec: dict, path: str) -> int:
         settings.set_property("gtk-font-name", UI_FONT)
         settings.set_property("gtk-enable-animations", False)
 
+    attempts = {"left": 20}
+
     def capture():
-        window = application.main_window
-        width, height = window.get_width(), window.get_height()
-        snapshot = Gtk.Snapshot.new()
-        Gtk.WidgetPaintable.new(window).snapshot(snapshot, width, height)
-        node = snapshot.to_node()
-        texture = window.get_renderer().render_texture(node, Graphene.Rect().init(0, 0, width, height))
-        texture.save_to_png(path)
-        # The window is a little smaller than its default size: GTK keeps a margin for the resize border.
-        result["ok"] = width > 0 and height > 0
+        # A window that is not drawn yet gives no render node: try again shortly. Any other error must
+        # still end the run, or the process would wait forever (an exception here is only logged).
+        try:
+            window = application.main_window
+            width, height = window.get_width(), window.get_height()
+            snapshot = Gtk.Snapshot.new()
+            Gtk.WidgetPaintable.new(window).snapshot(snapshot, width, height)
+            node = snapshot.to_node()
+            renderer = window.get_renderer()
+            if node is None or renderer is None or width <= 0 or height <= 0:
+                attempts["left"] -= 1
+                if attempts["left"] > 0:
+                    return True  # called again by the timeout
+                print(f"screenshot {path}: the window was never drawn", file=sys.stderr)
+            else:
+                texture = renderer.render_texture(node, Graphene.Rect().init(0, 0, width, height))
+                texture.save_to_png(path)
+                # The window is a little smaller than its default size: GTK keeps a margin for the resize border.
+                result["ok"] = True
+        except Exception as exc:  # noqa: BLE001 - report and stop instead of hanging
+            print(f"screenshot {path}: {exc}", file=sys.stderr)
         application.quit()
         return False
 
+    def first_capture():
+        if capture():
+            GLib.timeout_add(500, capture)
+        return False
+
+    def start_capture(_app):
+        GLib.timeout_add(2500, first_capture)
+
     application.connect("startup", on_startup)
-    application.connect("activate", lambda _app: GLib.timeout_add(2500, capture))
+    application.connect("activate", start_capture)
     application.run([sys.argv[0]])
     return 0 if result["ok"] else 1
 
