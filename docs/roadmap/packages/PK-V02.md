@@ -33,7 +33,7 @@ There is no admin-guide page for `hp-wmi`; read the driver of the target kernel.
 - [x] Read `hp-wmi.c` for the target kernel: which boards get which thermal profiles, which get `pwm1_enable`, and the meaning of each `pwm1_enable` value. Record it in the session log. Commit.
 - [x] HP plugin from the template: `VENDOR` (DMI `HP`), naming, product lines (OMEN, Victus) in `devices.toml`. Commit.
 - [x] Synthetic fixtures `hp/victus-16-d1` (board 8A26, Victus profiles) and `hp/omen-16-wf1` (board 8C77, board-data profiles with manual fan control in the driver). The generic power mode and fan sensors work on both. Test. Commit.
-- [ ] Experimental `fan.boost` backend on `pwm1_enable` (maximum or automatic; no manual PWM), write manifest limited to the `hp-wmi` hwmon device. Tests: hidden without experimental features, rejected values. Commit.
+- [x] Experimental `fan.boost` backend on `pwm1_enable` (maximum or automatic; no manual PWM), write manifest limited to the `hp-wmi` hwmon device. Tests: hidden without experimental features, rejected values. Commit.
 - [ ] `docs/vendors/hp.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when

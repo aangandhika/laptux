@@ -9,8 +9,9 @@ The driver tells models apart by DMI `board_name` (such as `8A26`). See docs/ven
 
 from __future__ import annotations
 
-from ...core.manifest import WriteRule
+from ...core.manifest import BOOL, WriteRule
 from ...core.plugins import Vendor
+from .backends import HWMON, MaxFanSpeed
 from .support import DEVICES, MODULES, checks, describe_device
 
 VENDOR = Vendor(
@@ -20,8 +21,16 @@ VENDOR = Vendor(
     modules=("hp_wmi",),
 )
 
-__all__ = ["BACKENDS", "DEVICES", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks", "describe_device"]
+__all__ = ["BACKENDS", "CAPTURE", "DEVICES", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks", "describe_device"]
 
-BACKENDS: dict[str, list] = {}
+BACKENDS: dict[str, list] = {
+    "fan.boost": [MaxFanSpeed],
+}
 
-WRITE_MANIFEST: tuple[WriteRule, ...] = ()
+# Only the hp-wmi hwmon device: the fans of no other chip can be written.
+WRITE_MANIFEST: tuple[WriteRule, ...] = (
+    WriteRule("fan.boost", (HWMON + "/pwm1_enable",), BOOL),
+)
+
+#: Extra files for `laptux report --capture`.
+CAPTURE: tuple[str, ...] = (HWMON + "/pwm1_enable",)
