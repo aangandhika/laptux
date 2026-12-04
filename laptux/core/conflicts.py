@@ -3,9 +3,12 @@
 Two programs that write one setting undo each other's changes, and the user sees a setting that
 "does not stick". Each check names the tool, the feature IDs both touch and what to do about it.
 
-Everything is read through `laptux.core.sysfs` (configuration files) and one `systemctl is-active`
-call, so the checks also run on recorded laptops: there the service states come from the demo
-store (`service:<unit>` = `active`) and UPower's state from `upower:ChargeThresholdEnabled`.
+Everything is read through `laptux.core.sysfs` (configuration files) and two `systemctl` calls
+(`is-active`, `is-enabled`), so the checks also run on recorded laptops: there the demo store answers
+(`service:<unit>` = `active`, `enabled:<unit>` = `enabled`, `upower:ChargeThresholdEnabled`).
+
+A daemon that owns the power-profiles D-Bus service (power-profiles-daemon, tlp-pd, tuned-ppd) is
+not a conflict by itself: Laptux then changes the power mode through it.
 """
 
 from __future__ import annotations
@@ -21,8 +24,10 @@ from .i18n import _
 WARN, INFO = "warn", "info"
 
 UNITS = (
-    "tlp.service", "power-profiles-daemon.service",
+    "tlp.service", "tlp-pd.service", "power-profiles-daemon.service", "tuned.service", "tuned-ppd.service",
+    "auto-cpufreq.service", "com.system76.PowerDaemon.service", "asusd.service", "supergfxd.service",
 )
+AUTO_CPUFREQ_CONF = "/etc/auto-cpufreq.conf"
 
 
 @dataclass(frozen=True)
@@ -36,12 +41,13 @@ class Conflict:
     level: str = WARN
 
 
-def unit_states(units=UNITS) -> dict[str, str]:
-    """`systemctl is-active` for every unit at once ("active", "inactive", "failed", ... or "unknown")."""
+def unit_states(units=UNITS, verb: str = "is-active") -> dict[str, str]:
+    """`systemctl is-active` (or `is-enabled`) for every unit at once; "unknown" when systemctl fails."""
     if sysfs.is_fake():
-        return {unit: str(DemoStore.get(f"service:{unit}", "inactive")) for unit in units}
+        key, default = ("service", "inactive") if verb == "is-active" else ("enabled", "disabled")
+        return {unit: str(DemoStore.get(f"{key}:{unit}", default)) for unit in units}
     try:
-        lines = run(["systemctl", "is-active", *units], timeout=3, check=False).stdout.split()
+        lines = run(["systemctl", verb, *units], timeout=3, check=False).stdout.split()
     except CommandError:
         lines = []
     return {unit: lines[i] if i < len(lines) else "unknown" for i, unit in enumerate(units)}
@@ -93,6 +99,14 @@ def _conflicting_extensions() -> list[str]:
 
 THRESHOLDS = ("battery.charge_start_threshold", "battery.charge_end_threshold")
 CHARGING = ("battery.charge_mode", *THRESHOLDS)
+POWER = ("power.profile",)
+
+
+def _writes_platform_profile(detected: dict) -> bool:
+    """Laptux sets the power mode through /sys/firmware/acpi/platform_profile itself (no profiles daemon)."""
+    from ..backends.generic.power import PlatformProfile
+
+    return isinstance(detected.get("power.profile"), PlatformProfile)
 
 
 def find(detected: dict | None = None, slow: bool = True) -> list[Conflict]:
@@ -116,6 +130,51 @@ def find(detected: dict | None = None, slow: bool = True) -> list[Conflict]:
         found.append(Conflict("GNOME Shell", CHARGING, _("Battery extensions may fight over the same setting"),
                               ", ".join(extensions)))
     if {"tlp.service", "power-profiles-daemon.service"} <= active:
-        found.append(Conflict("TLP", ("power.profile",), _("TLP and power-profiles-daemon are both running"),
+        found.append(Conflict("TLP", POWER, _("TLP and power-profiles-daemon are both running"),
                               _("They override each other. Keep only one of them enabled.")))
+    if "tlp.service" in active and "tlp-pd.service" not in active and _writes_platform_profile(detected):
+        found.append(Conflict("TLP", POWER, _("TLP also sets the power mode"),
+                              _("TLP changes platform_profile when the power source changes. Enable tlp-pd so that "
+                                "Laptux and the desktop switch TLP's profiles, or let only one tool set the power "
+                                "mode.")))
+
+    if "auto-cpufreq.service" in active:
+        conf = [sysfs.path(AUTO_CPUFREQ_CONF)]
+        if "power-profiles-daemon.service" in active:
+            found.append(Conflict("auto-cpufreq", POWER, _("auto-cpufreq and power-profiles-daemon are both running"),
+                                  _("They override each other's CPU settings. auto-cpufreq asks to mask "
+                                    "power-profiles-daemon; keep only one of them.")))
+        profile_lines = _config_lines(conf, r"^platform_profile\s*=")
+        if profile_lines:
+            found.append(Conflict("auto-cpufreq", POWER, _("auto-cpufreq also sets the power mode"),
+                                  _("Remove platform_profile from /etc/auto-cpufreq.conf or let only one tool set the "
+                                    "power mode: {lines}").format(lines="; ".join(profile_lines))))
+        threshold_lines = _config_lines(conf, r"^enable_thresholds\s*=\s*true")
+        if threshold_lines:
+            found.append(Conflict("auto-cpufreq", THRESHOLDS, _("auto-cpufreq also controls battery charging"),
+                                  _("Turn enable_thresholds off in /etc/auto-cpufreq.conf or let only one tool manage "
+                                    "charging.")))
+
+    if "tuned.service" in active and "tuned-ppd.service" not in active and _writes_platform_profile(detected):
+        found.append(Conflict("TuneD", POWER, _("TuneD runs without tuned-ppd"),
+                              _("TuneD profiles can change the power mode behind Laptux's back. Install tuned-ppd so "
+                                "that Laptux and the desktop switch TuneD profiles, or let only one tool set the power "
+                                "mode.")))
+    enabled = unit_states(("power-profiles-daemon.service", "tuned-ppd.service"), "is-enabled")
+    if all(state == "enabled" for state in enabled.values()):
+        found.append(Conflict("TuneD", POWER, _("power-profiles-daemon and tuned-ppd are both enabled"),
+                              _("Both provide the same power profiles service, and only one can run. Disable one of "
+                                "them.")))
+
+    if "com.system76.PowerDaemon.service" in active:
+        found.append(Conflict("system76-power", (*POWER, *THRESHOLDS), _("system76-power also manages power"),
+                              _("It sets power profiles, and charge thresholds on System76 laptops. Let only one tool "
+                                "change them.")))
+    if "asusd.service" in active:
+        found.append(Conflict("asusd", (*POWER, *THRESHOLDS), _("asusd also manages this laptop"),
+                              _("asusd sets the charge limit and the power mode. Change them with asusctl, or stop "
+                                "asusd before you change them here.")))
+    if "supergfxd.service" in active and "gpu.mode" in detected:
+        found.append(Conflict("supergfxd", ("gpu.mode",), _("supergfxd also switches the GPU mode"),
+                              _("Change the GPU mode with supergfxctl, or stop supergfxd before you change it here.")))
     return found

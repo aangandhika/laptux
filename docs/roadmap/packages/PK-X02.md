@@ -30,7 +30,7 @@ Already detected in v1: TLP charge thresholds (with `tlp.service` active), TLP t
 ## Steps
 
 - [x] Move the existing conflict checks into one place (`core/conflicts.py`) with a common shape (tool, what it changes, how to fix). No behaviour change; tests. Commit.
-- [ ] Add the tools in the table, each with a test using a fixture file or demo value. Commit.
+- [x] Add the tools in the table, each with a test using a fixture file or demo value. Commit.
 - [ ] Show conflicts on the dashboard (`doctor.notices()`) and in `laptux status`. Tests and GUI smoke test. Commit.
 - [ ] Docs (`docs/vendors/generic.md`), README troubleshooting, CHANGELOG, Indonesian strings. Commit.
 
