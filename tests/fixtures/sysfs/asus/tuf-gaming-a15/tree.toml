@@ -1,0 +1,149 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/amdgpu",
+  "/sys/bus/pci/drivers/nvidia",
+  "/sys/module/amdgpu",
+  "/sys/module/asus_nb_wmi",
+  "/sys/module/asus_wmi",
+  "/sys/module/nvidia",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Ubuntu"
+PRETTY_NAME="Ubuntu 26.04 LTS"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="ASUP1208:00 093A:3011 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="Asus WMI hotkeys"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7735HS with Radeon Graphics
+
+processor	: 1
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7735HS with Radeon Graphics
+
+processor	: 2
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7735HS with Radeon Graphics
+
+processor	: 3
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7735HS with Radeon Graphics
+'''
+"/proc/meminfo" = '''
+MemTotal:       32654321 kB
+MemFree:        22000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.0.0-14-generic"
+"/sys/bus/pci/devices/0000:01:00.0/boot_vga" = "0"
+"/sys/bus/pci/devices/0000:01:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:01:00.0/device" = "0x28a0"
+"/sys/bus/pci/devices/0000:01:00.0/power/runtime_status" = "suspended"
+"/sys/bus/pci/devices/0000:01:00.0/power_state" = "D3cold"
+"/sys/bus/pci/devices/0000:01:00.0/vendor" = "0x10de"
+"/sys/bus/pci/devices/0000:65:00.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:65:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:65:00.0/device" = "0x1681"
+"/sys/bus/pci/devices/0000:65:00.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:65:00.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:65:00.0/vendor" = "0x1002"
+"/sys/class/dmi/id/board_name" = "FA507NV"
+"/sys/class/dmi/id/product_family" = "ASUS TUF Gaming A15"
+"/sys/class/dmi/id/product_name" = "ASUS TUF Gaming A15 FA507NV_FA507NV"
+"/sys/class/dmi/id/sys_vendor" = "ASUSTeK COMPUTER INC."
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "47000"
+"/sys/class/hwmon/hwmon1/name" = "k10temp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "58125"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Tctl"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "38850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/leds/asus::kbd_backlight/brightness" = "2"
+"/sys/class/leds/asus::kbd_backlight/max_brightness" = "3"
+"/sys/class/platform-profile/platform-profile-0/choices" = "quiet balanced performance"
+"/sys/class/platform-profile/platform-profile-0/name" = "asus-wmi"
+"/sys/class/platform-profile/platform-profile-0/profile" = "balanced"
+"/sys/class/power_supply/AC0/online" = "1"
+"/sys/class/power_supply/AC0/type" = "Mains"
+"/sys/class/power_supply/BAT0/capacity" = "70"
+"/sys/class/power_supply/BAT0/charge_control_end_threshold" = "100"
+"/sys/class/power_supply/BAT0/cycle_count" = "118"
+"/sys/class/power_supply/BAT0/energy_full" = "88100000"
+"/sys/class/power_supply/BAT0/energy_full_design" = "90000000"
+"/sys/class/power_supply/BAT0/energy_now" = "61700000"
+"/sys/class/power_supply/BAT0/manufacturer" = "ASUSTeK"
+"/sys/class/power_supply/BAT0/model_name" = "ASUS Battery"
+"/sys/class/power_supply/BAT0/power_now" = "24600000"
+"/sys/class/power_supply/BAT0/present" = "1"
+"/sys/class/power_supply/BAT0/status" = "Charging"
+"/sys/class/power_supply/BAT0/technology" = "Li-poly"
+"/sys/class/power_supply/BAT0/type" = "Battery"
+"/sys/class/power_supply/BAT0/voltage_min_design" = "15480000"
+"/sys/class/power_supply/BAT0/voltage_now" = "16700000"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5/fan1_input" = "2300"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5/fan1_label" = "cpu_fan"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5/fan2_input" = "2100"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5/fan2_label" = "gpu_fan"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5/name" = "asus"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/name" = "asus_custom_fan_curve"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point1_pwm" = "0"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point1_temp" = "39"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point2_pwm" = "0"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point2_temp" = "49"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point3_pwm" = "25"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point3_temp" = "59"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point4_pwm" = "51"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point4_temp" = "69"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point5_pwm" = "76"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point5_temp" = "79"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point6_pwm" = "114"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point6_temp" = "89"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point7_pwm" = "153"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point7_temp" = "99"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point8_pwm" = "191"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_auto_point8_temp" = "109"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm1_enable" = "2"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point1_pwm" = "0"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point1_temp" = "39"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point2_pwm" = "0"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point2_temp" = "49"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point3_pwm" = "38"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point3_temp" = "59"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point4_pwm" = "63"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point4_temp" = "69"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point5_pwm" = "89"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point5_temp" = "79"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point6_pwm" = "127"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point6_temp" = "89"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point7_pwm" = "165"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point7_temp" = "99"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point8_pwm" = "204"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_auto_point8_temp" = "109"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6/pwm2_enable" = "2"
+"/sys/firmware/acpi/platform_profile" = "balanced"
+"/sys/firmware/acpi/platform_profile_choices" = "quiet balanced performance"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+1002  Advanced Micro Devices, Inc. [AMD/ATI]
+	1681  Rembrandt [Radeon 680M]
+10de  NVIDIA Corporation
+	28a0  AD107M [GeForce RTX 4060 Max-Q / Mobile]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:01:00.0/driver" = "/sys/bus/pci/drivers/nvidia"
+"/sys/bus/pci/devices/0000:65:00.0/driver" = "/sys/bus/pci/drivers/amdgpu"
+"/sys/class/hwmon/hwmon5" = "/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5"
+"/sys/class/hwmon/hwmon6" = "/sys/devices/platform/asus-nb-wmi/hwmon/hwmon6"
