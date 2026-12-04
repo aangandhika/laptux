@@ -2,7 +2,7 @@
 
 > Ini ringkasan berbahasa Indonesia. Dokumentasi utama dan paling lengkap ada di [README.md](README.md) (English).
 
-**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework, HP OMEN dan Victus, serta Dell Alienware dan seri G sudah didukung, merek lain menyusul.
+**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework, HP OMEN dan Victus, Dell Alienware dan seri G, serta Acer Predator dan Nitro sudah didukung, merek lain menyusul.
 
 > [!NOTE]
 > Laptux adalah proyek independen dan tidak berafiliasi dengan, didukung, atau disponsori oleh Lenovo, Micro-Star International (MSI), maupun produsen laptop lainnya. Semua merek dagang adalah milik pemiliknya masing-masing.
@@ -39,13 +39,14 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 | Framework | Laptop 12, 13, 16 | ChromeOS EC (`cros_charge-control`, `cros_ec_hwmon`; Linux 6.11+) | Batas mulai/berhenti dan charge behaviour bila EC menyediakan interface standar (kalau tidak, batas pengisian diatur di BIOS setup), lampu keyboard, suhu dan kipas dari EC | unverified |
 | HP | OMEN, Victus | `hp-wmi` | Mode daya per board (cool, quiet, low-power, balanced, performance), kecepatan kipas; **eksperimental**: kipas maksimal | unverified |
 | Dell | Alienware, Dell G | `alienware-wmi` (Linux 6.16+), `dell-laptop` | Mode daya dengan G-Mode, suhu dan kipas, boost kipas CPU dan GPU; mode dan batas pengisian bila firmware menyediakan | unverified |
+| Acer | Predator, Nitro | `acer-wmi`, `acer-wmi-battery` (Linux 7.4) | Mode daya dengan nama Acer (Eco sampai Turbo), suhu dan kipas, kipas maksimal (Linux 6.19+), mode kesehatan baterai 80%; **eksperimental**: battery limiter dan kecepatan kipas Linuwu-Sense | unverified |
 | Merek lain | | interface kernel standar | Kesehatan baterai, batas pengisian bila driver menyediakan, mode daya, lampu keyboard, suhu dan kipas | tergantung driver |
 
 - **verified:** sudah diuji di laptop asli dan ada laporannya di [docs/hardware/](docs/hardware/README.md). Belum ada; IdeaPad Gaming 3 dan Katana GF66 milik pemelihara jadi yang pertama sebelum rilis.
 - **unverified:** dibangun dari dokumentasi kernel dan kode driver, baru diuji di laptop simulasi.
 - **eksperimental:** memakai driver yang bukan bagian dari kernel resmi.
 
-Merek lain (Acer, ASUS, Gigabyte, HP dan Dell lini bisnis) direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+Merek lain (ASUS, Gigabyte, HP dan Dell lini bisnis) direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 ## Instalasi singkat
 
@@ -94,7 +95,7 @@ Setiap pengaturan punya perintah pendek. Jalankan tanpa nilai untuk melihat nila
 | `fan` | `silent`, `standard`, `dust`, `cooling` | Mode kipas, khusus IdeaPad lama. Model baru memakai mode daya. |
 | `gpu` | `hybrid`, `nvidia`, `integrated` | Butuh `prime-select` atau `envycontrol`. Berlaku setelah restart. |
 | *(tanpa perintah pendek)* | `auto`, `inhibit-charge`, `force-discharge` | `laptux set battery.charge_behaviour NILAI`. Sementara; kembali ke `auto` setelah reboot. |
-| *(tanpa perintah pendek)* | `on`, `off` | `laptux set fan.boost on`: Cooler Boost MSI, kipas maksimal HP (keduanya eksperimental). |
+| *(tanpa perintah pendek)* | `on`, `off` | `laptux set fan.boost on`: kipas maksimal, yaitu mode kipas Turbo Acer; Cooler Boost MSI, HP, dan Linuwu-Sense (eksperimental). |
 | *(tanpa perintah pendek)* | `0` sampai `100` (persen) | `laptux set fan.cpu_boost 50` atau `fan.gpu_boost`: Dell Alienware dan seri G, menambah kecepatan kipas CPU atau GPU di atas kurva firmware; `100` berarti kecepatan penuh. |
 | *(tanpa perintah pendek)* | `left`, `right` | `laptux set keyboard.fn_win_swap left`: posisi tombol Fn di sebelah tombol Windows, MSI (eksperimental). |
 | *(tanpa perintah pendek)* | `on`, `off` | `laptux set power.on_lid_open on`: Samsung Galaxy Book menyala saat lid dibuka. |

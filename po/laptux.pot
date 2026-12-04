@@ -658,103 +658,111 @@ msgstr ""
 msgid "Devices"
 msgstr ""
 
-#: laptux/core/conflicts.py:121
+#: laptux/core/conflicts.py:122
 msgid "TLP also controls battery charging"
 msgstr ""
 
-#: laptux/core/conflicts.py:122
+#: laptux/core/conflicts.py:123
 msgid "Remove these TLP settings or let only one tool manage charging: {lines}"
 msgstr ""
 
-#: laptux/core/conflicts.py:125
+#: laptux/core/conflicts.py:126
 msgid "GNOME “Preserve Battery Health” is on"
 msgstr ""
 
-#: laptux/core/conflicts.py:126
+#: laptux/core/conflicts.py:127
 msgid "UPower applies it at startup. That is fine with a charge limit, but if you want full or fast charging here, turn it off in Settings → Power."
 msgstr ""
 
-#: laptux/core/conflicts.py:130
+#: laptux/core/conflicts.py:131
 msgid "Battery extensions may fight over the same setting"
 msgstr ""
 
-#: laptux/core/conflicts.py:133
+#: laptux/core/conflicts.py:134
 msgid "TLP and power-profiles-daemon are both running"
 msgstr ""
 
-#: laptux/core/conflicts.py:134
+#: laptux/core/conflicts.py:135
 msgid "They override each other. Keep only one of them enabled."
 msgstr ""
 
-#: laptux/core/conflicts.py:136
+#: laptux/core/conflicts.py:137
 msgid "TLP also sets the power mode"
 msgstr ""
 
-#: laptux/core/conflicts.py:137
+#: laptux/core/conflicts.py:138
 msgid "TLP changes platform_profile when the power source changes. Enable tlp-pd so that Laptux and the desktop switch TLP's profiles, or let only one tool set the power mode."
 msgstr ""
 
-#: laptux/core/conflicts.py:144
+#: laptux/core/conflicts.py:145
 msgid "auto-cpufreq and power-profiles-daemon are both running"
 msgstr ""
 
-#: laptux/core/conflicts.py:145
+#: laptux/core/conflicts.py:146
 msgid "They override each other's CPU settings. auto-cpufreq asks to mask power-profiles-daemon; keep only one of them."
 msgstr ""
 
-#: laptux/core/conflicts.py:149
+#: laptux/core/conflicts.py:150
 msgid "auto-cpufreq also sets the power mode"
 msgstr ""
 
-#: laptux/core/conflicts.py:150
+#: laptux/core/conflicts.py:151
 msgid "Remove platform_profile from /etc/auto-cpufreq.conf or let only one tool set the power mode: {lines}"
 msgstr ""
 
-#: laptux/core/conflicts.py:154
+#: laptux/core/conflicts.py:155
 msgid "auto-cpufreq also controls battery charging"
 msgstr ""
 
-#: laptux/core/conflicts.py:155
+#: laptux/core/conflicts.py:156
 msgid "Turn enable_thresholds off in /etc/auto-cpufreq.conf or let only one tool manage charging."
 msgstr ""
 
-#: laptux/core/conflicts.py:159
+#: laptux/core/conflicts.py:160
 msgid "TuneD runs without tuned-ppd"
 msgstr ""
 
-#: laptux/core/conflicts.py:160
+#: laptux/core/conflicts.py:161
 msgid "TuneD profiles can change the power mode behind Laptux's back. Install tuned-ppd so that Laptux and the desktop switch TuneD profiles, or let only one tool set the power mode."
 msgstr ""
 
-#: laptux/core/conflicts.py:165
+#: laptux/core/conflicts.py:166
 msgid "power-profiles-daemon and tuned-ppd are both enabled"
 msgstr ""
 
-#: laptux/core/conflicts.py:166
+#: laptux/core/conflicts.py:167
 msgid "Both provide the same power profiles service, and only one can run. Disable one of them."
 msgstr ""
 
-#: laptux/core/conflicts.py:170
+#: laptux/core/conflicts.py:171
 msgid "system76-power also manages power"
 msgstr ""
 
-#: laptux/core/conflicts.py:171
+#: laptux/core/conflicts.py:172
 msgid "It sets power profiles, and charge thresholds on System76 laptops. Let only one tool change them."
 msgstr ""
 
-#: laptux/core/conflicts.py:174
+#: laptux/core/conflicts.py:175
 msgid "asusd also manages this laptop"
 msgstr ""
 
-#: laptux/core/conflicts.py:175
+#: laptux/core/conflicts.py:176
 msgid "asusd sets the charge limit and the power mode. Change them with asusctl, or stop asusd before you change them here."
 msgstr ""
 
-#: laptux/core/conflicts.py:178
+#: laptux/core/conflicts.py:180
+msgid "Div Acer Manager Max also manages this laptop"
+msgstr ""
+
+#: laptux/core/conflicts.py:181
+msgid "Its daemon sets the power mode, the fan speeds and the battery limiter through Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them here."
+msgstr ""
+
+#: laptux/core/conflicts.py:185
 msgid "supergfxd also switches the GPU mode"
 msgstr ""
 
-#: laptux/core/conflicts.py:179
+#: laptux/core/conflicts.py:186
 msgid "Change the GPU mode with supergfxctl, or stop supergfxd before you change it here."
 msgstr ""
 
@@ -1490,6 +1498,74 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
+#: laptux/vendors/acer/__init__.py:49
+msgid "Limit to 80%"
+msgstr ""
+
+#: laptux/vendors/acer/__init__.py:50
+msgid "Acer's battery health mode: stops charging at 80% to make the battery last longer. Best if you keep the charger connected all day."
+msgstr ""
+
+#: laptux/vendors/acer/backends.py:35 laptux/vendors/acer/linuwu.py:69 laptux/vendors/hp/backends.py:34
+msgid "Maximum fan speed"
+msgstr ""
+
+#: laptux/vendors/acer/backends.py:36 laptux/vendors/acer/linuwu.py:70 laptux/vendors/hp/backends.py:35
+msgid "Runs the fans at full speed. Loud. Turn it off to give control back to the firmware."
+msgstr ""
+
+#: laptux/vendors/acer/devices.toml laptux/vendors/acer/devices.toml laptux/vendors/msi/ec.py:115
+msgid "Eco"
+msgstr ""
+
+#: laptux/vendors/acer/devices.toml laptux/vendors/acer/devices.toml
+msgid "Lowest power draw and fan noise. Best on battery."
+msgstr ""
+
+#: laptux/vendors/acer/devices.toml
+msgid "More power than Balanced, with faster fans."
+msgstr ""
+
+#: laptux/vendors/acer/devices.toml laptux/vendors/msi/ec.py:118
+msgid "Turbo"
+msgstr ""
+
+#: laptux/vendors/acer/devices.toml
+msgid "Maximum CPU and GPU power with fast fans. Loud; best when plugged in."
+msgstr ""
+
+#: laptux/vendors/acer/support.py:50
+msgid "More Acer settings are available"
+msgstr ""
+
+#: laptux/vendors/acer/support.py:51
+msgid "Linuwu-Sense is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr ""
+
+#: laptux/vendors/acer/support.py:54
+msgid "Linuwu-Sense is in use"
+msgstr ""
+
+#: laptux/vendors/acer/support.py:55
+msgid "It replaces acer-wmi. Its settings are experimental: {names}."
+msgstr ""
+
+#: laptux/vendors/acer/support.py:60 laptux/vendors/dell/support.py:53 laptux/vendors/framework/support.py:55
+msgid "The {driver} driver is not loaded"
+msgstr ""
+
+#: laptux/vendors/acer/support.py:61
+msgid "Power modes, fan readings and fan control of Predator and Nitro laptops come from it."
+msgstr ""
+
+#: laptux/vendors/acer/support.py:64
+msgid "No power modes from acer-wmi"
+msgstr ""
+
+#: laptux/vendors/acer/support.py:65
+msgid "The driver offers them only on the models it lists, and a newer kernel may add yours. The Acer page of the documentation explains the module option predator_v4."
+msgstr ""
+
 #: laptux/vendors/dell/backends.py:106
 msgid "Raises the GPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
 msgstr ""
@@ -1508,10 +1584,6 @@ msgstr ""
 
 #: laptux/vendors/dell/devices.toml
 msgid "Dell's G-Mode: the highest power limits and fast fans. Loud; best when plugged in."
-msgstr ""
-
-#: laptux/vendors/dell/support.py:53 laptux/vendors/framework/support.py:55 laptux/vendors/hp/support.py:39
-msgid "The {driver} driver is not loaded"
 msgstr ""
 
 #: laptux/vendors/dell/support.py:54
@@ -1544,14 +1616,6 @@ msgstr ""
 
 #: laptux/vendors/framework/support.py:65
 msgid "This embedded controller has Framework's own charge limit, so the kernel's standard interface stays off. Set the limit in the BIOS setup or with framework_tool."
-msgstr ""
-
-#: laptux/vendors/hp/backends.py:34
-msgid "Maximum fan speed"
-msgstr ""
-
-#: laptux/vendors/hp/backends.py:35
-msgid "Runs the fans at full speed. Loud. Turn it off to give control back to the firmware."
 msgstr ""
 
 #: laptux/vendors/hp/support.py:40
@@ -1699,10 +1763,6 @@ msgid "With recent BIOS versions (E1583IMS.112) this board reports EC firmware 1
 msgstr ""
 
 #: laptux/vendors/msi/ec.py:115
-msgid "Eco"
-msgstr ""
-
-#: laptux/vendors/msi/ec.py:115
 msgid "Lowest clock speeds and power draw. Best on battery."
 msgstr ""
 
@@ -1720,10 +1780,6 @@ msgstr ""
 
 #: laptux/vendors/msi/ec.py:117
 msgid "Full clock speeds for demanding work."
-msgstr ""
-
-#: laptux/vendors/msi/ec.py:118
-msgid "Turbo"
 msgstr ""
 
 #: laptux/vendors/msi/ec.py:118

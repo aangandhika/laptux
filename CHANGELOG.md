@@ -29,6 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Acer plugin** for Predator and Nitro laptops (`acer-wmi`, docs in `docs/vendors/acer.md`): power modes through the standard interfaces with PredatorSense's names (Eco, Quiet, Balanced, Performance, Turbo), temperatures and fans labelled CPU and GPU, a **Maximum fan speed** switch on the Turbo fan mode of `pwm1_enable`/`pwm2_enable` (Linux 6.19+), and the 80% battery health mode of `acer-wmi-battery` (Linux 7.4) as "Limit to 80%". With the out-of-tree Linuwu-Sense module, its battery limiter and fan speed are offered as experimental settings. Roadmap package PK-V04.
+- Conflicts: Div Acer Manager Max, whose daemon sets the same Acer settings through Linuwu-Sense.
 - **Dell plugin** for Alienware and Dell G laptops (`alienware-wmi`, docs in `docs/vendors/dell.md`): power modes through the standard interfaces, with the performance mode named **G-Mode** on the models where the driver turns G-Mode on, temperatures and fans (shown as "Dell"), and a **CPU and GPU fan boost** in percent (`fan.cpu_boost`, `fan.gpu_boost`) on the Devices page, applied with one password prompt. The charging modes and thresholds of `dell-laptop` work through the generic backends. Roadmap package PK-V03.
 - When a driver offers both a low-power and a quiet mode, they are called "Low power" and "Quiet" instead of "Quiet" twice.
 - `devices.toml` match fields take a list of patterns, and model labels in it are translated like notes.

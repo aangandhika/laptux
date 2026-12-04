@@ -36,9 +36,9 @@ flowchart LR
 
 A **feature** is one setting the user sees, with a vendor-neutral id such as `battery.charge_mode`, `power.profile` or `keyboard.fn_lock` (all of them in `core/model.py`). A **backend** is one way to implement it on some hardware or software stack.
 
-| Feature id | Lenovo plugin (`vendors/lenovo/`) | MSI plugin (`vendors/msi/`, all experimental) | Other plugins (`vendors/samsung/`, `huawei/`, `hp/`, `dell/`) | Generic (`backends/generic/`) |
+| Feature id | Lenovo plugin (`vendors/lenovo/`) | MSI plugin (`vendors/msi/`, all experimental) | Other plugins (`vendors/samsung/`, `huawei/`, `hp/`, `dell/`, `acer/`) | Generic (`backends/generic/`) |
 |---|---|---|---|---|
-| `battery.charge_mode` | `IdeapadConservationLegacy` (`conservation_mode`, steps aside when `charge_types` exists) | | | `ChargeTypes` (`charge_types`) |
+| `battery.charge_mode` | `IdeapadConservationLegacy` (`conservation_mode`, steps aside when `charge_types` exists) | | Acer `BatteryLimiter` (Linuwu-Sense `battery_limiter`, experimental, steps aside when `charge_types` exists) | `ChargeTypes` (`charge_types`) |
 | `battery.charge_start_threshold` | | hidden (`DISABLE`: stop − 10) | | `ChargeStartThreshold` |
 | `battery.charge_end_threshold` | | | | `ChargeEndThreshold` |
 | `battery.charge_behaviour` | | | | `ChargeBehaviour` |
@@ -54,7 +54,7 @@ A **feature** is one setting the user sees, with a vendor-neutral id such as `ba
 | `privacy.block_recording` | | | Samsung `BlockRecording` (firmware attribute) | |
 | `audio.mic_mute` | | | | `MicMute` |
 | `fan.mode` | `FanMode` | `FanMode` (`msi-ec/fan_mode`) | | |
-| `fan.boost` | | `CoolerBoost` (`msi-ec/cooler_boost`) | HP `MaxFanSpeed` (`hp` hwmon `pwm1_enable`, experimental) | |
+| `fan.boost` | | `CoolerBoost` (`msi-ec/cooler_boost`) | HP `MaxFanSpeed` (`hp` hwmon `pwm1_enable`, experimental); Acer `TurboFans` (`acer` hwmon `pwm1_enable`/`pwm2_enable`), `FanSpeed` (Linuwu-Sense `fan_speed`, experimental) | |
 | `fan.cpu_boost`, `fan.gpu_boost` | | | Dell `CpuFanBoost`, `GpuFanBoost` (`alienware_wmi` hwmon `fan<N>_boost`, percent per fan role) | |
 
 The Samsung backends subclass the generic `FirmwareAttributeToggle` (`backends/generic/firmware_attributes.py`), which handles on/off attributes of `/sys/class/firmware-attributes`.
@@ -181,6 +181,7 @@ GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, w
 | `tests/test_roadmap.py` | The roadmap package files: front matter, sections, dependencies, the index, the table of `tools/packages.py` |
 | `tests/test_conflicts.py` | Every conflicting tool on a recorded laptop (service states and files from the fixture), the `systemctl` calls, the dashboard notices and `laptux status` |
 | `tests/test_framework.py` | Framework naming, the generic backends with and without the standard charge control, EC sensors and firmware version, diagnostics, capture |
+| `tests/test_acer.py` | Acer naming, Acer's names for the power modes and the health mode, sensors, the maximum fan speed (helper, unknown states, manifest limited to the acer-wmi hwmon device), Linuwu-Sense (experimental only, stepping aside, manifest, diagnostics), driver checks, capture |
 | `tests/test_dell.py` | Dell naming, the G-Mode models in `devices.toml` (a list of patterns), power modes, sensors and charging through the generic backends, the CPU and GPU fan boost (helper, range, manifest limited to the alienware-wmi device, fan labels of Linux 6.16), diagnostics, capture |
 | `tests/test_hp.py` | HP naming, power modes and fans through the generic backends, the experimental maximum fan speed (helper, manual state, manifest limited to the hp-wmi device) |
 | `tests/test_huawei.py` | Huawei and HONOR naming, thresholds through the helper, Fn Lock (undefined state, manifest), diagnostics, capture |

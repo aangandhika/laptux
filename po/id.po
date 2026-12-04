@@ -1735,3 +1735,45 @@ msgstr "alienware-wmi tidak menyediakan mode daya atau tambahan kipas"
 
 msgid "The driver offers them only on the models it lists. Kernels before 6.18 list single models; newer ones match whole product lines: Alienware m, x, Aurora and Area-51, and Dell G15, G16, G3 and G5."
 msgstr "Driver ini hanya menyediakannya untuk model yang ada di daftarnya. Kernel sebelum 6.18 mendaftar model satu per satu; kernel yang lebih baru mencakup seluruh lini produk: Alienware m, x, Aurora, dan Area-51, serta Dell G15, G16, G3, dan G5."
+
+msgid "Div Acer Manager Max also manages this laptop"
+msgstr "Div Acer Manager Max juga mengatur laptop ini"
+
+msgid "Its daemon sets the power mode, the fan speeds and the battery limiter through Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them here."
+msgstr "Daemon-nya mengatur mode daya, kecepatan kipas, dan pembatas baterai lewat Linuwu-Sense. Pakai satu aplikasi saja, atau hentikan damx-daemon sebelum mengubahnya di sini."
+
+msgid "Limit to 80%"
+msgstr "Batasi sampai 80%"
+
+msgid "Acer's battery health mode: stops charging at 80% to make the battery last longer. Best if you keep the charger connected all day."
+msgstr "Mode kesehatan baterai Acer: berhenti mengisi di 80% agar baterai lebih awet. Terbaik bila charger tersambung sepanjang hari."
+
+msgid "Lowest power draw and fan noise. Best on battery."
+msgstr "Konsumsi daya dan suara kipas paling kecil. Terbaik saat memakai baterai."
+
+msgid "More power than Balanced, with faster fans."
+msgstr "Daya lebih besar daripada Seimbang, dengan kipas lebih kencang."
+
+msgid "Maximum CPU and GPU power with fast fans. Loud; best when plugged in."
+msgstr "Daya CPU dan GPU maksimum dengan kipas kencang. Berisik; terbaik saat adaptor tersambung."
+
+msgid "Power modes, fan readings and fan control of Predator and Nitro laptops come from it."
+msgstr "Mode daya, pembacaan kipas, dan kendali kipas laptop Predator dan Nitro berasal dari driver ini."
+
+msgid "More Acer settings are available"
+msgstr "Ada pengaturan Acer tambahan"
+
+msgid "No power modes from acer-wmi"
+msgstr "acer-wmi tidak menyediakan mode daya"
+
+msgid "The driver offers them only on the models it lists, and a newer kernel may add yours. The Acer page of the documentation explains the module option predator_v4."
+msgstr "Driver ini hanya menyediakannya untuk model yang ada di daftarnya, dan kernel yang lebih baru mungkin menambahkan modelmu. Halaman Acer di dokumentasi menjelaskan opsi modul predator_v4."
+
+msgid "Linuwu-Sense is in use"
+msgstr "Linuwu-Sense sedang dipakai"
+
+msgid "Linuwu-Sense is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "Linuwu-Sense sudah dimuat. Nyalakan Fitur eksperimental di Pengaturan untuk memakai: {names}."
+
+msgid "It replaces acer-wmi. Its settings are experimental: {names}."
+msgstr "Modul ini menggantikan acer-wmi. Pengaturannya eksperimental: {names}."
