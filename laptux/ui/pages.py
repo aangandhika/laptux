@@ -115,6 +115,7 @@ class DashboardPage(Page):
         hero.append(text)
         hero_group.add(hero)
         self.add(hero_group)
+        self.notice_titles = [check.title for check in c.notices]
         if c.notices:
             self.add(self._notice_group(c.notices))
 

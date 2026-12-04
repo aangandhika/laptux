@@ -23,6 +23,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Gio, GLib  # noqa: E402
 
 from laptux.core import demo, i18n, registry, sysfs  # noqa: E402
+from laptux.core.commands import DemoStore  # noqa: E402
 from laptux.ui import app as app_module  # noqa: E402
 from laptux.ui.tray import ID_CONSERVATION, ID_QUIT, ID_RAPID  # noqa: E402
 from laptux.ui.widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding  # noqa: E402
@@ -31,6 +32,8 @@ host = subprocess.Popen([sys.executable, os.path.join(HERE, "fake_tray_host.py")
 assert host.stdout.readline().strip() == "ready"
 
 root = demo.activate("ideapad-gaming-3", reset=True)
+for unit in ("tlp.service", "power-profiles-daemon.service"):  # another tool on the same setting (PK-X02)
+    DemoStore.set(f"service:{unit}", "active")
 charge_types = os.path.join(root, "sys/class/power_supply/BAT0/charge_types")
 results = []
 
@@ -62,6 +65,8 @@ def step1():
     check("all pages built", set(window.pages) == {"dashboard", "battery", "performance", "devices", "system", "settings"})
     check("English by default", window.content_page.get_title() == "My device")
     check("tray registered with the tray host", application.tray_active())
+    check("conflicting tools shown on the dashboard",
+          "TLP and power-profiles-daemon are both running" in window.pages["dashboard"].notice_titles)
     battery = window.pages["battery"]
     radio = next(b for b in battery.bindings if isinstance(b, ChoiceGroupBinding) and b.feature_id == "battery.charge_mode")
     radio.checks["rapid"].set_active(True)
@@ -87,8 +92,6 @@ def step2(window):
 
 
 def step3(window):
-    from laptux.core.commands import DemoStore
-
     check("power mode stored", DemoStore.get("power.profile") == "performance")
     check("theme saved", application.prefs["theme"] == "nord")
     modes = next(b for b in window.pages["dashboard"].bindings if isinstance(b, ModeButtonsBinding))

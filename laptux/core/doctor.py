@@ -44,18 +44,23 @@ def vendor_checks(dev, sysinfo, detected: dict) -> list[Check]:
     return found
 
 
+CONFLICTS_URL = "vendors/generic.md#conflicts-with-other-tools"
+
+
 def conflict_checks(found: list[conflicts.Conflict]) -> list[Check]:
-    return [Check(c.level, c.title, c.detail) for c in found]
+    return [Check(c.level, c.title, c.detail, docs_url(CONFLICTS_URL) if c.level == WARN else "") for c in found]
 
 
 def notices() -> list[Check]:
-    """Vendor checks worth a card on the dashboard: problems, and anything the user should read about.
+    """Checks worth a card on the dashboard: vendor problems, anything the user should read about, and
+    other tools that change the same settings.
 
-    Cheap enough for the GUI start-up: no external tools run.
+    Cheap enough for the GUI start-up: two systemctl calls, no D-Bus queries.
     """
     dev = device_info()
     detected = {f.id: f for f in registry.detect(experimental=True)}
-    return [check for check in vendor_checks(dev, system_info(), detected) if check.level in (WARN, ERROR) or check.url]
+    found = [check for check in vendor_checks(dev, system_info(), detected) if check.level in (WARN, ERROR) or check.url]
+    return found + [c for c in conflict_checks(conflicts.find(detected, slow=False)) if c.level == WARN]
 
 
 def run_checks() -> list[Check]:

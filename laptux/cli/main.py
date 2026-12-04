@@ -13,7 +13,7 @@ from ..backends.generic.battery import CHARGE_MODE_TEXT, describe_thresholds, pa
 from ..backends.generic.gpu import list_gpus
 from ..backends.generic.power_supply import ac_online, batteries
 from ..backends.generic.sensors import read_sensors
-from ..core import demo, doctor, i18n, prefs, privileged, registry, report, sysfs
+from ..core import conflicts, demo, doctor, i18n, prefs, privileged, registry, report, sysfs
 from ..core.commands import CommandError
 from ..core.device import device_info, system_info
 from ..core.features import RANGE
@@ -134,6 +134,7 @@ def battery_dicts() -> list[dict]:
 
 def cmd_status(args, style: Style) -> int:
     detected = registry.detect()
+    found = conflicts.find({f.id: f for f in detected}, slow=False)
     if args.json:
         dev = device_info()
         print(json.dumps({
@@ -142,6 +143,8 @@ def cmd_status(args, style: Style) -> int:
             "batteries": battery_dicts(),
             "features": [feature_dict(f) for f in detected],
             "sensors": sensor_dicts(),
+            "conflicts": [{"tool": c.tool, "title": c.title, "detail": c.detail, "features": list(c.features),
+                           "level": c.level} for c in found],
         }, indent=2, ensure_ascii=False))
         return 0
 
@@ -185,6 +188,11 @@ def cmd_status(args, style: Style) -> int:
         column = max(len(r.label) for r in readings) + 2
         for reading in readings:
             print(f"  {reading.label:<{column}} {reading.text()}")
+    if found:
+        print(style.bold(_("Other tools that change these settings")))
+        for conflict in found:
+            print("  " + style.yellow("⚠ " + conflict.title))
+            print("    " + style.dim(conflict.detail))
     return 0
 
 

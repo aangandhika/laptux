@@ -1,10 +1,14 @@
 """Other tools that change the same settings (roadmap package PK-X02)."""
 
+import contextlib
+import io
+import json
 import os
 import subprocess
 import unittest
 from unittest import mock
 
+from laptux import cli
 from laptux.core import conflicts, doctor, registry, sysfs
 from laptux.core.commands import CommandError, DemoStore
 from tests.helpers import FakeMachineTest
@@ -103,6 +107,44 @@ class Conflicts(FakeMachineTest):
         self.activate("tlp.service", "power-profiles-daemon.service")
         checks = {c.title: c for c in doctor.run_checks()}
         self.assertEqual(checks["TLP and power-profiles-daemon are both running"].level, doctor.WARN)
+
+
+class Shown(FakeMachineTest):
+    """Conflicts on the dashboard (doctor.notices) and in `laptux status`."""
+
+    profile = "generic-only"
+    TITLE = "TLP and power-profiles-daemon are both running"
+
+    def setUp(self):
+        super().setUp()
+        for unit in ("tlp.service", "power-profiles-daemon.service"):
+            DemoStore.set(f"service:{unit}", "active")
+        DemoStore.set("upower:ChargeThresholdEnabled", "true")
+
+    def status(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cli.main(["--no-color", "status", *args]), 0)
+        return out.getvalue()
+
+    def test_dashboard(self):
+        notices = {c.title: c for c in doctor.notices()}
+        self.assertTrue(notices[self.TITLE].url.endswith("generic.md#conflicts-with-other-tools"))
+        self.assertNotIn("GNOME “Preserve Battery Health” is on", notices)  # information only, and slow
+
+    def test_status_text(self):
+        text = self.status()
+        self.assertIn("Other tools that change these settings", text)
+        self.assertIn("⚠ " + self.TITLE, text)
+
+    def test_status_json(self):
+        data = json.loads(self.status("--json"))
+        conflict = next(c for c in data["conflicts"] if c["title"] == self.TITLE)
+        self.assertEqual((conflict["tool"], conflict["level"], conflict["features"]), ("TLP", "warn", ["power.profile"]))
+
+    def test_nothing_on_a_clean_machine(self):
+        DemoStore.set("service:tlp.service", "inactive")
+        self.assertNotIn("Other tools that change these settings", self.status())
 
 
 class GpuModeConflict(FakeMachineTest):
