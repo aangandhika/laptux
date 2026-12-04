@@ -2,7 +2,7 @@
 id: PK-X04
 title: Fan curve model and ASUS firmware curves
 size: M
-status: todo
+status: in-progress
 depends_on: []
 ---
 
