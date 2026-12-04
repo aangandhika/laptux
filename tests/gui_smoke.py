@@ -25,6 +25,7 @@ from gi.repository import Gio, GLib  # noqa: E402
 from laptux.core import demo, i18n, registry, sysfs  # noqa: E402
 from laptux.core.commands import DemoStore  # noqa: E402
 from laptux.ui import app as app_module  # noqa: E402
+from laptux.ui.pages import BiosPage  # noqa: E402
 from laptux.ui.tray import ID_CONSERVATION, ID_QUIT, ID_RAPID  # noqa: E402
 from laptux.ui.widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding  # noqa: E402
 
@@ -88,10 +89,27 @@ def step2(window):
     for page_id in window.pages:
         window.show_page(page_id)
     window.pages["settings"].flow.get_child_at_index(6).activate()  # Nord
-    later(1.0, lambda: step3(window))
+    # BIOS settings (PK-X01): this laptop has none, so give it a think-lmi device and build the page aside.
+    attributes = os.path.join(root, "sys/devices/virtual/firmware-attributes/thinklmi/attributes")
+    for name, value, possible in (("WakeOnLAN", "ACOnly", "Disable;ACOnly;Enable"), ("SecureBoot", "Enable", "Disable;Enable"),
+                                  ("PasswordCountExceededError", "Enable", "Disable;Enable")):
+        os.makedirs(os.path.join(attributes, name))
+        for field, text in (("type", "enumeration"), ("current_value", value), ("possible_values", possible)):
+            with open(os.path.join(attributes, name, field), "w") as handle:
+                handle.write(text)
+    os.makedirs(os.path.join(root, "sys/class/firmware-attributes"))
+    os.symlink(os.path.dirname(attributes), os.path.join(root, "sys/class/firmware-attributes/thinklmi"))
+    check("BIOS settings page only where the firmware has settings", "bios" not in window.pages and BiosPage.wanted())
+    bios = BiosPage(window)
+    later(1.0, lambda: step3(window, bios))
 
 
-def step3(window):
+def step3(window, bios):
+    check("BIOS settings read in the background, without the password one",
+          sorted(s.name for _row, s in bios.rows) == ["SecureBoot", "WakeOnLAN"])
+    bios.search.set_text("secure")
+    bios._on_search(bios.search)
+    check("BIOS settings search", [s.name for row, s in bios.rows if row.get_visible()] == ["SecureBoot"])
     check("power mode stored", DemoStore.get("power.profile") == "performance")
     check("theme saved", application.prefs["theme"] == "nord")
     modes = next(b for b in window.pages["dashboard"].bindings if isinstance(b, ModeButtonsBinding))
