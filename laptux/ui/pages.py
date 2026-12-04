@@ -289,6 +289,9 @@ class BatteryPage(Page):
             description = (_("Start charging below the first value and stop at the second.")
                            if self.has(START_THRESHOLD) else _("Charging stops at this level while plugged in."))
             group = Adw.PreferencesGroup(title=_("Charge thresholds"), description=description)
+            badge = experimental_badge(self.controller.features.get(END_THRESHOLD))
+            if badge is not None:
+                group.set_header_suffix(badge)
             self.keep(binding_for(self, END_THRESHOLD, group))
             self.add(group)
             any_control = True

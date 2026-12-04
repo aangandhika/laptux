@@ -191,9 +191,10 @@ class ThresholdBinding(Binding):
             self.start_row.set_title(_("Start charging below"))
             self.start_row.set_subtitle(_("Percent"))
             group.add(self.start_row)
-        self.end_row = Adw.SpinRow.new_with_range(1, 100, 1)
-        self.end_row.set_title(_("Stop charging at"))
         end = self.controller.features[END_THRESHOLD]
+        low, high, _step = end.bounds()  # some backends take a narrower range (asusd: 20-100)
+        self.end_row = Adw.SpinRow.new_with_range(max(low, 1), high, 1)
+        self.end_row.set_title(_("Stop charging at"))
         self.end_row.set_subtitle(_(end.subtitle) if end.subtitle else _("Percent"))  # vendor wording, if any
         group.add(self.end_row)
 
