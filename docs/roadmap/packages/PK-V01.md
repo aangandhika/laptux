@@ -2,7 +2,7 @@
 id: PK-V01
 title: Samsung Galaxy Book
 size: S
-status: todo
+status: in-progress
 depends_on: []
 ---
 
