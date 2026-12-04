@@ -476,7 +476,7 @@ class DevicesPage(Page):
         (N_("Touchpad"), ["input.touchpad"]),
         (N_("Power and ports"), ["usb.always_on", "power.on_lid_open"]),
         (N_("Privacy"), ["camera.power", "privacy.block_recording", "audio.mic_mute"]),
-        (N_("Cooling"), ["fan.mode", "fan.boost"]),
+        (N_("Cooling"), ["fan.mode", "fan.boost", "fan.cpu_boost", "fan.gpu_boost"]),
     ]
 
     def build(self) -> None:

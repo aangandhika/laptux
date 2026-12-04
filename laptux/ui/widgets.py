@@ -264,6 +264,76 @@ class ThresholdBinding(Binding):
         self.controller.apply_many(values, done)
 
 
+FAN_BOOST_IDS = ("fan.cpu_boost", "fan.gpu_boost")
+
+
+class FanBoostBinding(Binding):
+    """The boost of each fan role (percent): edited together and applied at once, with one password prompt."""
+
+    def __init__(self, page, group: Adw.PreferencesGroup):
+        self.ids = [fid for fid in FAN_BOOST_IDS if fid in page.controller.features]
+        super().__init__(page, self.ids[0])
+        self.rows: dict[str, Adw.SpinRow] = {}
+        for fid in self.ids:
+            feature = self.controller.features[fid]
+            low, high, step = feature.bounds()
+            row = Adw.SpinRow.new_with_range(low, high, step)
+            row.set_title(_(feature.title))
+            row.set_subtitle(_(feature.subtitle))
+            group.add(row)
+            self.rows[fid] = row
+
+        self.presets_row = Adw.ActionRow(title=_("Presets"))
+        box = Gtk.Box(spacing=6, valign=Gtk.Align.CENTER)
+        for label, value in ((_("Off"), 0), (_("Medium"), 50), (_("Full speed"), 100)):
+            button = Gtk.Button(label=label)
+            button.connect("clicked", self._on_preset, value)
+            box.append(button)
+        self.presets_row.add_suffix(box)
+        group.add(self.presets_row)
+
+        self.apply_row = Adw.ActionRow(title=_("Apply fan boost"))
+        self.apply_button = Gtk.Button(label=_("Apply"), valign=Gtk.Align.CENTER)
+        self.apply_button.add_css_class("suggested-action")
+        self.apply_button.connect("clicked", self._on_apply)
+        self.apply_row.add_suffix(self.apply_button)
+        group.add(self.apply_row)
+        self.sync()
+
+    def widgets(self):
+        return [*self.rows.values(), self.presets_row, self.apply_row]
+
+    def sync(self) -> None:
+        if set(self.ids) & self.controller.busy:
+            return
+        self._syncing = True
+        try:
+            for fid, row in self.rows.items():
+                value = self.controller.values.get(fid)
+                if value is not None:
+                    row.set_value(value)
+        finally:
+            self._syncing = False
+
+    def _on_preset(self, _button, value) -> None:
+        for row in self.rows.values():
+            row.set_value(value)
+
+    def _on_apply(self, _button) -> None:
+        values = {fid: int(row.get_value()) for fid, row in self.rows.items()}
+        self.set_busy(True)
+
+        def done(ok, message):
+            self.set_busy(False)
+            if not ok:
+                self.page.window.toast(message or _("Could not change this setting."))
+            self.sync()
+            for fid in self.ids:
+                self.page.window.on_value_changed(fid)
+
+        self.controller.apply_many(values, done)
+
+
 def profile_icon(value: str) -> str:
     if value in ("low-power", "quiet", "power-saver", "cool", "eco"):
         return "power-profile-power-saver-symbolic"
@@ -370,6 +440,11 @@ def binding_for(page, feature_id: str, group: Adw.PreferencesGroup):
         group.add(binding.row)
     elif feature_id == END_THRESHOLD:
         binding = ThresholdBinding(page, group)
+    elif feature_id in FAN_BOOST_IDS:
+        present = [fid for fid in FAN_BOOST_IDS if fid in page.controller.features]
+        if feature_id != present[0]:
+            return None  # the first fan role's binding edits them all
+        binding = FanBoostBinding(page, group)
     else:
         return None
     return binding
