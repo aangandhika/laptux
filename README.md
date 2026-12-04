@@ -5,7 +5,7 @@
 # Laptux
 
 **Laptux — laptop control center for Linux.**<br>
-Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook and Framework laptops are supported today, and more brands are on the way.
+Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework and HP OMEN and Victus laptops are supported today, and more brands are on the way.
 
 [![CI](https://github.com/aangandhika/laptux/actions/workflows/ci.yml/badge.svg)](https://github.com/aangandhika/laptux/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
@@ -99,6 +99,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | [Samsung](docs/vendors/samsung.md) | Galaxy Book2 and newer | `samsung-galaxybook` (Linux 6.15+) | Power modes (Silent, Quiet, Optimized, High performance), charge limit, keyboard backlight, USB charging while off, power on when the lid opens, blocking the camera and microphone | unverified |
 | [Huawei, HONOR](docs/vendors/huawei.md) | MateBook, MagicBook | `huawei-wmi` (Linux 5.5+) | Start/stop charge thresholds, Fn Lock (newer models: Linux 7.3+) | unverified |
 | [Framework](docs/vendors/framework.md) | Laptop 12, 13, 16 | ChromeOS EC (`cros_charge-control`, `cros_ec_hwmon`; Linux 6.11+) | Start/stop thresholds and charge behaviour where the EC offers the standard interface (otherwise the charge limit stays in the BIOS setup), keyboard backlight, EC temperatures and fans | unverified |
+| [HP](docs/vendors/hp.md) | OMEN, Victus | `hp-wmi` | Power modes per board (cool, quiet, low-power, balanced, performance), fan speeds; **experimental**: maximum fan speed | unverified |
 | [Any brand](docs/vendors/generic.md) | | standard kernel interfaces | Battery health, charge thresholds or modes where the driver offers them, power modes, keyboard backlight, temperatures and fans | depends on the driver |
 
 What the support levels mean:
@@ -107,7 +108,7 @@ What the support levels mean:
 - **unverified:** built from the kernel documentation and the driver code, and tested on simulated laptops only. Your [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) can change that.
 - **experimental:** uses a driver that is not part of the official kernel; see below.
 
-More brands (HP, Dell, Acer, ASUS, Gigabyte) are planned as work packages in the [roadmap](docs/roadmap/README.md). Missing your laptop? Send a [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+More brands (Dell, Acer, ASUS, Gigabyte, HP business lines) are planned as work packages in the [roadmap](docs/roadmap/README.md). Missing your laptop? Send a [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 **Experimental features** use drivers that are not part of the official kernel, such as msi-ec DKMS. They stay hidden until you turn them on in Settings → Advanced (or add `--experimental` to a CLI command), carry an "Experimental" badge, and are never re-applied at boot.
 
@@ -394,7 +395,7 @@ Exit codes: `0` success, `1`/`2` warnings or errors from `doctor`, `3` invalid v
 
 ```bash
 ./bin/laptux-gui --demo                         # simulated IdeaPad Gaming 3
-./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms, galaxy-book4-ultra, matebook-14, magicbook-x16, laptop-13-amd, laptop-12th-gen
+./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms, galaxy-book4-ultra, matebook-14, magicbook-x16, laptop-13-amd, laptop-12th-gen, victus-16-d1, omen-16-wf1
 ./bin/laptux --demo-profile msi-dkms --experimental status
 ```
 
@@ -531,7 +532,7 @@ Native speakers are very welcome to review and improve these. See [docs/TRANSLAT
 
 ## Contributing
 
-Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a Lenovo, MSI, Samsung, Huawei or Framework laptop, because demo mode simulates twelve different machines.
+Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a laptop of any of these brands, because demo mode simulates fourteen different machines.
 
 ```bash
 git clone https://github.com/aangandhika/laptux.git && cd laptux
@@ -543,7 +544,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, an
 
 ## Roadmap
 
-New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): HP OMEN and Victus, Dell Alienware, Acer Predator and Nitro, ASUS, HP and Dell business lines, Gigabyte AERO and AORUS (experimental), a BIOS settings viewer, conflict detection and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
+New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): Dell Alienware, Acer Predator and Nitro, ASUS, HP and Dell business lines, Gigabyte AERO and AORUS (experimental), a BIOS settings viewer and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
 
 Also planned:
 

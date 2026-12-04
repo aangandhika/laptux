@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-V02 (HP OMEN and Victus) done
+
+Branch `pk/pk-v02-hp`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V02.md`.
+
+- **Plugin** `laptux/vendors/hp/` for `hp-wmi`: power modes (per board family: cool, quiet, low-power, balanced, performance) and fan speeds stay generic; the plugin adds naming (board ID as machine type), OMEN and Victus product lines and a driver check.
+- **Maximum fan speed** (`fan.boost`, experimental per SPEC §17, never persistent) on `pwm1_enable` of the `hp` hwmon device: `0` maximum, `2` automatic, `1` manual shown as unknown and never written. The manifest allows only the hp-wmi hwmon device.
+- **Found:** `hp-wmi` has `gpu_mux_mode` since July 2026 with different read and write forms; documented as a follow-up, not offered.
+- **Fixtures** `hp/victus-16-d1`, `hp/omen-16-wf1` (synthetic). 232 unit tests, `id.po` 460/460.
+- **Next:** `python3 tools/packages.py` suggests PK-V03 (Dell Alienware and G series, size M). The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-X02 (conflicts with other tools) done
 
 Branch `pk/pk-x02-conflicts`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-X02.md`.

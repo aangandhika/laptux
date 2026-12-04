@@ -1462,7 +1462,7 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#: laptux/vendors/framework/support.py:55 laptux/vendors/huawei/support.py:45 laptux/vendors/samsung/support.py:37
+#: laptux/vendors/framework/support.py:55 laptux/vendors/hp/support.py:39 laptux/vendors/huawei/support.py:45
 msgid "The {driver} driver is not loaded"
 msgstr ""
 
@@ -1484,6 +1484,18 @@ msgstr ""
 
 #: laptux/vendors/framework/support.py:65
 msgid "This embedded controller has Framework's own charge limit, so the kernel's standard interface stays off. Set the limit in the BIOS setup or with framework_tool."
+msgstr ""
+
+#: laptux/vendors/hp/backends.py:34
+msgid "Maximum fan speed"
+msgstr ""
+
+#: laptux/vendors/hp/backends.py:35
+msgid "Runs the fans at full speed. Loud. Turn it off to give control back to the firmware."
+msgstr ""
+
+#: laptux/vendors/hp/support.py:40
+msgid "Power modes and fan readings of OMEN and Victus laptops come from it."
 msgstr ""
 
 #: laptux/vendors/huawei/backends.py:23

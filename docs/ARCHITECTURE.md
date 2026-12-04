@@ -36,7 +36,7 @@ flowchart LR
 
 A **feature** is one setting the user sees, with a vendor-neutral id such as `battery.charge_mode`, `power.profile` or `keyboard.fn_lock` (all of them in `core/model.py`). A **backend** is one way to implement it on some hardware or software stack.
 
-| Feature id | Lenovo plugin (`vendors/lenovo/`) | MSI plugin (`vendors/msi/`, all experimental) | Samsung and Huawei plugins (`vendors/samsung/`, `vendors/huawei/`) | Generic (`backends/generic/`) |
+| Feature id | Lenovo plugin (`vendors/lenovo/`) | MSI plugin (`vendors/msi/`, all experimental) | Other plugins (`vendors/samsung/`, `huawei/`, `hp/`) | Generic (`backends/generic/`) |
 |---|---|---|---|---|
 | `battery.charge_mode` | `IdeapadConservationLegacy` (`conservation_mode`, steps aside when `charge_types` exists) | | | `ChargeTypes` (`charge_types`) |
 | `battery.charge_start_threshold` | | hidden (`DISABLE`: stop − 10) | | `ChargeStartThreshold` |
@@ -54,7 +54,7 @@ A **feature** is one setting the user sees, with a vendor-neutral id such as `ba
 | `privacy.block_recording` | | | Samsung `BlockRecording` (firmware attribute) | |
 | `audio.mic_mute` | | | | `MicMute` |
 | `fan.mode` | `FanMode` | `FanMode` (`msi-ec/fan_mode`) | | |
-| `fan.boost` | | `CoolerBoost` (`msi-ec/cooler_boost`) | | |
+| `fan.boost` | | `CoolerBoost` (`msi-ec/cooler_boost`) | HP `MaxFanSpeed` (`hp` hwmon `pwm1_enable`, experimental) | |
 
 The Samsung backends subclass the generic `FirmwareAttributeToggle` (`backends/generic/firmware_attributes.py`), which handles on/off attributes of `/sys/class/firmware-attributes`.
 
@@ -180,6 +180,7 @@ GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, w
 | `tests/test_roadmap.py` | The roadmap package files: front matter, sections, dependencies, the index, the table of `tools/packages.py` |
 | `tests/test_conflicts.py` | Every conflicting tool on a recorded laptop (service states and files from the fixture), the `systemctl` calls, the dashboard notices and `laptux status` |
 | `tests/test_framework.py` | Framework naming, the generic backends with and without the standard charge control, EC sensors and firmware version, diagnostics, capture |
+| `tests/test_hp.py` | HP naming, power modes and fans through the generic backends, the experimental maximum fan speed (helper, manual state, manifest limited to the hp-wmi device) |
 | `tests/test_huawei.py` | Huawei and HONOR naming, thresholds through the helper, Fn Lock (undefined state, manifest), diagnostics, capture |
 | `tests/test_samsung.py` | Galaxy Book naming, Samsung wording, the firmware attributes (read, write through the helper, rejected values, other types, the manifest), CLI, diagnostics, capture |
 | `tests/test_msi.py` | msi-ec mainline (charge limit only) and DKMS (extra settings only with experimental features on), choices from the driver, the helper with and without `--experimental`, the write manifest, restore, the CLI switch and preference, diagnostics, capture without the debug files |

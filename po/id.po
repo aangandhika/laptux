@@ -1681,3 +1681,12 @@ msgstr "Matikan enable_thresholds di /etc/auto-cpufreq.conf atau biarkan hanya s
 
 msgid "Remove platform_profile from /etc/auto-cpufreq.conf or let only one tool set the power mode: {lines}"
 msgstr "Hapus platform_profile dari /etc/auto-cpufreq.conf atau biarkan hanya satu aplikasi yang mengatur mode daya: {lines}"
+
+msgid "Maximum fan speed"
+msgstr "Kecepatan kipas maksimal"
+
+msgid "Runs the fans at full speed. Loud. Turn it off to give control back to the firmware."
+msgstr "Memutar kipas dengan kecepatan penuh. Berisik. Matikan untuk mengembalikan kendali ke firmware."
+
+msgid "Power modes and fan readings of OMEN and Victus laptops come from it."
+msgstr "Mode daya dan pembacaan kipas laptop OMEN dan Victus berasal dari driver ini."
