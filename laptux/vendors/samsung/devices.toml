@@ -1,0 +1,11 @@
+# Samsung model data for Laptux. The format is described in laptux/core/devices.py.
+#
+# Galaxy Books put the model in DMI product_family ("Galaxy Book4 Ultra") and the model code in
+# product_name ("960XGL"). The samsung-galaxybook driver binds to the ACPI devices SAM0426 to
+# SAM0430 and probes every feature, so models differ in what they offer. Add a [[device]] only
+# with what you verified on the laptop itself, and mention the source in your pull request.
+
+[[series]]
+id = "galaxybook"
+label = "Galaxy Book"
+keywords = ["galaxy book", "galaxybook"]
