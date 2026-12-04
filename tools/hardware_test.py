@@ -171,7 +171,7 @@ class Test:
 
     def record(self, section: str, title: str, status: str, note: str = "") -> None:
         self.results.append((section, title, status, scrub(note)))
-        print(f"  {MARK[status]} {title}" + (f": {note}" if note else ""), flush=True)
+        print(f"  {MARK[status]} {title}" + (f" — {note}" if note else ""), flush=True)
 
     def _vendor(self) -> str:
         name = (self.read("/sys/class/dmi/id/sys_vendor") or "").lower()
@@ -695,7 +695,7 @@ class Test:
             for title, status, note in items:
                 box = "[x]" if status == PASS else "[ ]"
                 extra = {FAIL: " FAIL", SKIP: " skipped", INFO: " info"}.get(status, "")
-                lines.append(f"- {box}{extra} {title}" + (f": {note}" if note else ""))
+                lines.append(f"- {box}{extra} {title}" + (f" — {note}" if note else ""))
             lines.append("")
         self.write("checks.md", "\n".join(lines))
         counts = {status: sum(1 for r in self.results if r[2] == status) for status in (PASS, FAIL, SKIP, INFO)}
@@ -707,7 +707,7 @@ class Test:
         summary += [f"| Kernel | `{self.read('/proc/sys/kernel/osrelease')}` |",
                     f"| Live session | {'yes' if self.live else 'no'} |", "",
                     f"Checks: {counts[PASS]} passed, {counts[FAIL]} failed, {counts[SKIP]} skipped.", ""]
-        summary += [f"- FAIL {section}: {title}" + (f": {note}" if note else "")
+        summary += [f"- FAIL {section}: {title}" + (f" — {note}" if note else "")
                     for section, title, status, note in self.results if status == FAIL]
         self.write("summary.md", "\n".join(summary))
         archive = self.folder + ".tar.gz"
