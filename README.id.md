@@ -21,11 +21,26 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 - **Performa:** mode daya Senyap / Seimbang / Performa (sama dengan Fn+Q), status dan mode GPU NVIDIA.
 - **Perangkat:** Fn Lock, USB Selalu Aktif, lampu keyboard, touchpad, kamera, mikrofon, dan mode kipas.
 - **MSI:** batas pengisian lewat driver `msi-ec`. Dengan driver msi-ec versi DKMS (di luar kernel resmi), tersedia juga shift mode (Eco, Comfort, Sport, Turbo), mode kipas, Cooler Boost, webcam, dan tukar posisi tombol Fn/Windows sebagai **fitur eksperimental**: tersembunyi sampai kamu nyalakan di Settings → Advanced (atau tambah `--experimental` di terminal), diberi badge "Experimental", dan tidak pernah dipasang ulang saat boot. Detail: [docs/vendors/msi.md](docs/vendors/msi.md).
-- **Status dukungan:** Lenovo dan MSI masih *unverified*: dibangun dari dokumentasi kernel dan kode driver, dan diuji di laptop simulasi, belum di hardware asli.
 - **Sistem:** info perangkat, cek pembaruan firmware, dan diagnostik.
 - **Ikon tray:** menutup jendela tidak menutup aplikasi; keluar lewat menu **Quit** di tray.
 - **17 bahasa**, dengan bahasa Inggris sebagai bawaan. Bahasa Indonesia tersedia di Settings → Language.
 - **9 tema warna** dan mode terang/gelap.
+
+## Dukungan perangkat
+
+| Merek | Seri | Driver kernel | Yang didapat | Dukungan |
+|---|---|---|---|---|
+| Lenovo | IdeaPad, IdeaPad Gaming, Yoga, ThinkBook, LOQ, Legion | `ideapad_laptop`, `lenovo-wmi-gamezone` | Mode Konservasi, Pengisian Cepat, mode daya, Fn Lock, USB Selalu Aktif, lampu keyboard | unverified |
+| Lenovo | ThinkPad | `thinkpad_acpi` | Batas mulai/berhenti mengisi, charge behaviour, mode daya, lampu keyboard | unverified |
+| MSI | laptop yang firmware EC-nya dikenal driver | `msi-ec` (kernel resmi) | Batas pengisian | unverified |
+| MSI | laptop yang firmware EC-nya dikenal driver | `msi-ec` DKMS (di luar kernel resmi) | Batas pengisian dan lampu keyboard; setelah dinyalakan di Settings: shift mode, mode kipas, Cooler Boost, webcam, tukar tombol Fn/Windows | unverified; pengaturan tambahan **eksperimental** |
+| Merek lain | | interface kernel standar | Kesehatan baterai, batas pengisian bila driver menyediakan, mode daya, lampu keyboard, suhu dan kipas | tergantung driver |
+
+- **verified:** sudah diuji di laptop asli dan ada laporannya di [docs/hardware/](docs/hardware/README.md). Belum ada; IdeaPad Gaming 3 dan Katana GF66 milik pemelihara jadi yang pertama sebelum rilis.
+- **unverified:** dibangun dari dokumentasi kernel dan kode driver, baru diuji di laptop simulasi.
+- **eksperimental:** memakai driver yang bukan bagian dari kernel resmi.
+
+Merek lain (Samsung, HP, Dell, Acer, ASUS, Huawei, Framework, Gigabyte) direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 ## Instalasi singkat
 
