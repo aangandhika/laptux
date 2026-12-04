@@ -36,23 +36,33 @@ flowchart LR
 
 A **feature** is one setting the user sees, with a vendor-neutral id such as `battery.charge_mode`, `power.profile` or `keyboard.fn_lock` (all of them in `core/model.py`). A **backend** is one way to implement it on some hardware or software stack.
 
-| Feature id | Lenovo plugin (`vendors/lenovo/`) | Generic (`backends/generic/`) |
-|---|---|---|
-| `battery.charge_mode` | `IdeapadConservationLegacy` (`conservation_mode`, steps aside when `charge_types` exists) | `ChargeTypes` (`charge_types`) |
-| `battery.charge_start_threshold` | | `ChargeStartThreshold` |
-| `battery.charge_end_threshold` | | `ChargeEndThreshold` |
-| `battery.charge_behaviour` | | `ChargeBehaviour` |
-| `power.profile` | | `PowerProfilesDaemon` (D-Bus), `PlatformProfile` (sysfs) |
-| `gpu.mode` | | `PrimeSelect`, `EnvyControl` |
-| `keyboard.fn_lock` | `FnLock` | |
-| `keyboard.backlight` | | `KbdBacklightUPower`, `KbdBacklightSysfs` |
-| `input.touchpad` | `TouchpadEC` | `GnomeTouchpad` |
-| `usb.always_on` | `AlwaysOnUsb` | |
-| `camera.power` | `CameraPower` | |
-| `audio.mic_mute` | | `MicMute` |
-| `fan.mode` | `FanMode` | |
+| Feature id | Lenovo plugin (`vendors/lenovo/`) | MSI plugin (`vendors/msi/`, all experimental) | Generic (`backends/generic/`) |
+|---|---|---|---|
+| `battery.charge_mode` | `IdeapadConservationLegacy` (`conservation_mode`, steps aside when `charge_types` exists) | | `ChargeTypes` (`charge_types`) |
+| `battery.charge_start_threshold` | | hidden (`DISABLE`: stop − 10) | `ChargeStartThreshold` |
+| `battery.charge_end_threshold` | | | `ChargeEndThreshold` |
+| `battery.charge_behaviour` | | | `ChargeBehaviour` |
+| `power.profile` | | `ShiftMode` (`msi-ec/shift_mode`) | `PowerProfilesDaemon` (D-Bus), `PlatformProfile` (sysfs) |
+| `gpu.mode` | | | `PrimeSelect`, `EnvyControl` |
+| `keyboard.fn_lock` | `FnLock` | | |
+| `keyboard.backlight` | | | `KbdBacklightUPower`, `KbdBacklightSysfs` |
+| `keyboard.fn_win_swap` | | `FnKeyPosition` (`msi-ec/fn_key`) | |
+| `input.touchpad` | `TouchpadEC` | | `GnomeTouchpad` |
+| `usb.always_on` | `AlwaysOnUsb` | | |
+| `camera.power` | `CameraPower` | `Webcam` (`msi-ec/webcam`) | |
+| `audio.mic_mute` | | | `MicMute` |
+| `fan.mode` | `FanMode` | `FanMode` (`msi-ec/fan_mode`) | |
+| `fan.boost` | | `CoolerBoost` (`msi-ec/cooler_boost`) | |
 
-`registry.resolve(id)` tries the plugins whose `VENDOR` matches the DMI `sys_vendor` first, then the generic backends, and returns the first one whose `available()` is true. `registry.detect()` returns all available features; tier `experimental` ones only when the user turned them on. The UI and the CLI never know which backend they are talking to.
+`registry.resolve(id)` tries the plugins whose `VENDOR` matches the DMI `sys_vendor` first, then the generic backends, and returns the first one whose `available()` is true. `registry.detect()` returns all available features. The UI and the CLI never know which backend they are talking to.
+
+Backends of tier `experimental` are skipped unless experimental features are on. That choice is one setting per process (`registry.set_experimental()`), so every part of a process picks the same backend for an ID:
+
+- the GUI and the CLI take it from `~/.config/laptux/ui.json` (`experimental_features`, switched in Settings → Advanced after a warning); `laptux --experimental` turns it on for one command;
+- callers pass it to the helper as `laptux-helper set --experimental ...`;
+- the restore service never turns it on, so experimental settings are never written at boot.
+
+On an MSI laptop with the msi-ec DKMS driver, for example, `power.profile` is power-profiles-daemon with the switch off and the EC's shift mode with it on.
 
 The two charge thresholds are separate features, but the kernel rejects a start at or above the stop. `registry.check_thresholds()` and `registry.write_order()` validate and order them, for the CLI, the GUI, the helper and the restore service alike.
 
@@ -82,9 +92,10 @@ Every package `laptux/vendors/<id>/` is a plugin (`core/plugins.py`). Core code 
 | `DEVICES` | | Per-model data from the plugin's `devices.toml` (`core/devices.py`): product lines, notes, features to hide, per-model wording |
 | `MODULES` | | Kernel modules to list in `laptux report` |
 | `describe_device(info)` | | Model name, machine type, product line and display name from DMI |
-| `checks(device, system, detected)` | | Extra hints for `laptux doctor` and the Diagnostics page |
+| `DISABLE` | | Feature IDs hidden on every laptop of this vendor (MSI: the start threshold, which the firmware derives from the stop threshold) |
+| `checks(device, system, detected)` | | Extra hints for `laptux doctor` and the Diagnostics page. A check with a `url` (or a warning) also shows as a card on the dashboard (`doctor.notices()`), for example "The msi-ec driver is not loaded". |
 
-`registry.resolve()` applies them in this order: a feature that `devices.toml` disables for this model is not offered at all, then `LABELS`, then the per-model labels. `registry.explain()` reports a disabled feature as "disabled for this model". `device.device_info()` asks the plugin how to name the laptop, and `doctor.run_checks()` adds the plugin's checks and the model notes to the generic ones.
+`registry.resolve()` applies them in this order: a feature that the plugin's `DISABLE` or `devices.toml` (for this model) hides is not offered at all, then `LABELS`, then the per-model labels. `registry.explain()` reports a hidden feature as "disabled for this model", and an experimental backend while the switch is off as "experimental, turned off". `device.device_info()` asks the plugin how to name the laptop, and `doctor.run_checks()` adds the plugin's checks and the model notes to the generic ones.
 
 `docs/vendors/<id>.md` documents each plugin, and [docs/vendors/generic.md](vendors/generic.md) the generic backends.
 
@@ -111,14 +122,14 @@ This is how the unit tests and `--demo` run without hardware or root.
 `privileged.needs_helper(feature)` decides how a value is applied:
 
 - Unprivileged features are applied directly as the user. For example, power-profiles-daemon must be called as the user so that GNOME and KDE stay in sync, and gsettings must change the user's own settings.
-- Privileged features run `pkexec laptux-helper set <id> <value> [<id> <value> ...]`. Several settings go in one call, so there is one password prompt. The GUI does this in a background thread, so the window never freezes while polkit asks for a password.
+- Privileged features run `pkexec laptux-helper set [--experimental] <id> <value> [<id> <value> ...]`. Several settings go in one call, so there is one password prompt. The GUI does this in a background thread, so the window never freezes while polkit asks for a password.
 - When already root, or in demo mode, the logic runs in-process.
 
 The helper (`laptux/helper/`, SPEC.md §10):
 
 1. Uses the real `/` whatever the environment says (`LAPTUX_SYSFS_ROOT` is ignored). The launcher runs `python3 -I` and loads code only from the installed, root-owned directory.
 2. Checks every ID and value against strict regular expressions. A value can never be a path.
-3. Resolves the feature through the registry and refuses unprivileged ones.
+3. Resolves the feature through the registry and refuses unprivileged ones. `--experimental` lets it pick experimental backends, as the caller does; it adds no path, since every backend is bound by the same manifests.
 4. Validates the value with `Feature.parse()` (against the choices the hardware reports) and with the **write manifests** (`laptux/core/manifest.py`) of the generic backends and the installed vendor plugins. A manifest rule lists where the feature may write under `/sys` and which values it accepts (an enum from the hardware, on/off, or a number range).
 5. Checks that the charge thresholds keep start < stop, and orders the writes.
 6. Writes inside a guard (`sysfs.guarded()`): every path must match the feature's manifest rule, segment by segment, and its real location (after symlinks) must stay inside `/sys`. External tools run only if the manifest lists them, from system directories, without a shell and with a clean environment.
@@ -128,7 +139,7 @@ Every refusal has a test in `tests/test_helper.py`.
 
 ### Restore
 
-`laptux-restore.service` runs `laptux-helper restore --wait 20` at boot, and `/usr/lib/systemd/system-sleep/laptux` runs it after resume. The helper re-applies only persistent, privileged settings whose current value differs. It waits for drivers that load late.
+`laptux-restore.service` runs `laptux-helper restore --wait 20` at boot, and `/usr/lib/systemd/system-sleep/laptux` runs it after resume. The helper re-applies only persistent, privileged settings whose current value differs. It waits for drivers that load late. Experimental backends are never persistent and restore never selects them.
 
 ## The GUI
 
@@ -160,6 +171,7 @@ GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, w
 | `tests/test_registry.py` | Vendor backends before generic ones, the experimental tier, `explain()`, feature IDs, the plugin import rule, vendor and generic labels |
 | `tests/test_lenovo.py` | Lenovo naming, product lines, `devices.toml` (notes, disabled features, per-model labels), Lenovo diagnostics, a laptop without a plugin |
 | `tests/test_lenovo_parity.py` | Every setting of `docs/AUDIT.md` §5 on the Lenovo fixtures: backend, root, restore, value, write, CLI shortcut; the command backends against tool output outside demo mode |
+| `tests/test_msi.py` | msi-ec mainline (charge limit only) and DKMS (extra settings only with experimental features on), choices from the driver, the helper with and without `--experimental`, the write manifest, restore, the CLI switch and preference, diagnostics, capture without the debug files |
 | `tests/test_helper.py` | Every refusal of SPEC.md §10 (unknown feature, range, start ≥ stop, path-like values, values the hardware does not offer, symlinks out of `/sys`, writes outside the manifest, the environment root, isolated Python, trusted commands), persistence and restore |
 | `tests/test_sysfs.py` | `SysfsRoot`, `LAPTUX_SYSFS_ROOT` for users and not for root, `inside_sys()` |
 | `tests/test_fixtures.py` | Fixture manifests, no serial number, UUID or MAC address, probing every fixture in under 300 ms |

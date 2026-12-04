@@ -46,7 +46,7 @@ On Windows prefix each with `powershell -NoProfile -ExecutionPolicy Bypass -File
 - Registry order: matching vendor backend first, then generic.
 - Vendor plugins import only from `core` and `backends.generic`, never from another vendor.
 - All sysfs access goes through `SysfsRoot`.
-- Privileged helper: the caller passes a feature ID and a value only, never a path. The helper resolves paths from manifests, keeps them inside `/sys`, validates values against hardware-reported choices, runs Python with `-I`, ignores environment variables and never uses `shell=True`.
+- Privileged helper: the caller passes feature IDs and values only (plus `--experimental`, which only picks backends), never a path. The helper resolves paths from manifests, keeps them inside `/sys`, validates values against hardware-reported choices, runs Python with `-I`, ignores environment variables and never uses `shell=True`.
 - Never: raw EC writes, `acpi_call`, MSR/undervolt, loading or building kernel modules, telemetry.
 - Tier follows the interface, not the driver. Attributes that exist only in an out-of-tree driver (e.g. `/sys/devices/platform/msi-ec/*`) are `tier = "experimental"` and stay hidden until the user enables experimental features. Standard attributes such as `power_supply` thresholds stay `stable` even when an out-of-tree module provides them.
 - Never mark a vendor or model `verified` without a real-hardware report in `docs/hardware/`. Synthetic fixtures carry `synthetic = true`.
