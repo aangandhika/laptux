@@ -1,0 +1,16 @@
+# Huawei and HONOR model data for Laptux. The format is described in laptux/core/devices.py.
+#
+# The huawei-wmi driver binds to Huawei's WMI interface, which HONOR laptops share. Some models
+# put the marketing name in DMI product_name ("HUAWEI MateBook X"), others only a model code
+# ("FLMH-XX", "GOH-X") with the line in product_family ("HONOR MagicBook"). Add a [[device]]
+# only with what you verified on the laptop itself, and mention the source in your pull request.
+
+[[series]]
+id = "matebook"
+label = "MateBook"
+keywords = ["matebook"]
+
+[[series]]
+id = "magicbook"
+label = "MagicBook"
+keywords = ["magicbook"]

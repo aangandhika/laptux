@@ -1,0 +1,6 @@
+name = "matebook-14"
+description = "MateBook 14 2024 (FLMH-XX) with huawei-wmi on Linux 7.3: start/stop thresholds and Fn Lock"
+vendor = "huawei"
+synthetic = true
+source = "Hand-made from the huawei-wmi driver (Linux master, December 2026); not recorded on the laptop. The model code FLMH-XX is the one in the commit that added the ACPI Fn Lock methods (e8e52a2b5437); product_family, battery names and readings are illustrative."
+kernel = "7.3.2-arch1-1"
