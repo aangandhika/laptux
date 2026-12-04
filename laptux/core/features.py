@@ -59,6 +59,9 @@ class Feature:
     volatile: bool = True
     #: SPEC.md §9: the interface decides the tier, not where the driver comes from.
     tier: str = STABLE
+    #: The systemd unit of a daemon this backend changes the setting through (such as asusd.service).
+    #: That daemon is then no conflict for this setting (laptux.core.conflicts).
+    via: str = ""
 
     @property
     def area(self) -> str:
