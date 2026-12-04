@@ -27,7 +27,8 @@ def run_in_thread(work, done=None):
         except Exception as exc:  # noqa: BLE001
             result, error = None, exc
         if done:
-            GLib.idle_add(lambda: (done(result, error), False)[1])
+            # Default priority, not idle: while GTK keeps drawing, idle callbacks can wait a long time.
+            GLib.idle_add(lambda: (done(result, error), False)[1], priority=GLib.PRIORITY_DEFAULT)
 
     threading.Thread(target=target, daemon=True).start()
 
