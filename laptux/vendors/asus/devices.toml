@@ -1,0 +1,26 @@
+# ASUS model data for Laptux. The format is described in laptux/core/devices.py.
+#
+# ASUS laptops report DMI sys_vendor "ASUSTeK COMPUTER INC." and a product_name that repeats the
+# board name, such as "ROG Zephyrus G14 GA403UV_GA403UV" or "Vivobook_ASUSLaptop X1502ZA_X1502ZA";
+# board_name holds the model code ("GA403UV"). Add a [[device]] only with what you verified on the
+# laptop itself, and mention the source in your pull request.
+
+[[series]]
+id = "rog"
+label = "ROG"
+keywords = ["rog ", "republic of gamers"]
+
+[[series]]
+id = "tuf"
+label = "TUF Gaming"
+keywords = ["tuf "]
+
+[[series]]
+id = "zenbook"
+label = "Zenbook"
+keywords = ["zenbook"]
+
+[[series]]
+id = "vivobook"
+label = "Vivobook"
+keywords = ["vivobook"]
