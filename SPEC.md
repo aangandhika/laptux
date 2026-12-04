@@ -290,6 +290,17 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 - **Fitur yang memakai atribut khusus modul out-of-tree hanya tier eksperimental, dan aplikasi tidak memasang modul kernel.** Atribut standar kernel tetap stable walaupun disediakan modul out-of-tree (§9). Ditolak: installer DKMS bawaan, karena berisiko dengan Secure Boot dan pembaruan kernel, dan menambah beban dukungan.
 - **Tanpa Flatpak di v1.** Alasan: helper root, polkit, dan unit systemd harus dipasang di host.
 - **ASUS (roadmap): backend D-Bus ke asusd dan supergfxd bila terpasang.** Ditolak: menulis sysfs ASUS sendiri ketika asusd aktif, karena dua program akan berebut menulis atribut yang sama.
+- **USULAN PK-X03, menunggu keputusan pemelihara: fan curve dalam dua tahap.** Riset: `docs/research/fan-curves.md`. Selama belum disetujui, keputusan "tanpa daemon sistem" di atas tetap berlaku.
+  - **Tahap 1, tanpa daemon: kurva yang dijalankan firmware.** Titik kurva ditulis sekali lewat helper dengan aturan manifest dan validasi yang sama seperti pengaturan lain: kurva custom ASUS lewat `asus-wmi` (stable), atau lewat `xyz.ljones.FanCurves` bila asusd aktif, dan tabel kurva Gigabyte lewat gigabyte-laptop-wmi (eksperimental, setelah formatnya dicek). Kurva ASUS tanpa asusd adalah fitur `persistent`: unit restore memasangnya setelah mode daya saat boot dan setelah resume (§11.6), karena ganti mode daya mematikan kurva custom. Laptux HARUS menolak kurva yang suhunya atau kecepatannya turun, dan kurva di bawah batas bawah pada suhu tinggi. Kembali ke kurva firmware selalu bisa dengan satu klik.
+  - **Tahap 2, hanya dengan persetujuan terpisah: service kecil untuk interface yang butuh loop** (HP mode manual, Acer, Framework, Lenovo `fanX_target`, ThinkPad). Service systemd ini hanya berjalan selama pengguna menyalakan kurva, bukan daemon permanen dan bukan service D-Bus. Ia membaca file kurva milik root yang ditulis helper setelah validasi, mencari kipas dan sensor dari manifest, dan tidak pernah menerima path dari pengguna. Model keamanannya:
+    - `ExecStopPost=` mengembalikan setiap kipas ke firmware (`pwmN_enable` otomatis, `fanX_target` 0) setiap kali service berhenti, termasuk saat crash atau gagal start.
+    - `WatchdogSec=` dengan ping `WATCHDOG=1`: loop yang macet dibunuh, kipas dikembalikan lewat `ExecStopPost=`, lalu `Restart=` menyalakannya lagi.
+    - Sebelum suspend kipas kembali ke firmware; setelah resume service mulai dari awal.
+    - Sensor yang gagal dibaca, suhu di atas batas, atau nilai yang tidak diterima driver mengembalikan kipas ke firmware dan menghentikan kontrol sampai pengguna menyalakan kurva lagi.
+    - Di ThinkPad, watchdog `fan_watchdog` milik `thinkpad_acpi` dipasang.
+    - Service menolak berjalan bila fancontrol, CoolerControl, NBFC, atau thinkfan aktif (§17, PK-X02).
+  - **Ditolak:** daemon root permanen; menulis embedded controller langsung seperti NBFC (§10); loop di proses GUI atau tray, karena berhenti saat pengguna logout atau aplikasi crash; kurva di board HP tanpa laporan hardware.
+  - **Bila disetujui,** pekerjaan dipecah menjadi paket roadmap baru: kurva firmware ASUS dengan editor kurva di GUI dan CLI (M), kurva Gigabyte (S, eksperimental), lalu, hanya setelah persetujuan terpisah, service loop (L) dan satu paket kecil per interface loop.
 
 ## 17. Roadmap vendor dan alur "sisa kuota mingguan"
 
