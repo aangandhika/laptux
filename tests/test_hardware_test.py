@@ -98,7 +98,7 @@ class IdeaPad(KitTest):
         state.remember("keyboard.fn_lock", "on")  # not what the laptop has now
         _folder, checks = self.run_kit("--after-reboot")
         self.assertIn("- [x] battery.charge_mode = conservation", checks)
-        self.assertIn("FAIL keyboard.fn_lock = on: now 'off'", checks)
+        self.assertIn("FAIL keyboard.fn_lock = on — now 'off'", checks)
 
 
 class KatanaWithDkms(KitTest):
