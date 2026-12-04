@@ -2,14 +2,14 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
-## 2026-12-05: PK-X03 (software fan curves) waiting for the maintainer's decision
+## 2026-12-05: PK-X03 (software fan curves) done: decision approved, packages PK-X04 to PK-X12
 
-Branch `pk/pk-x03-fan-curves`, at the maintainer's request. Research only, no code.
+Branch `pk/pk-x03-fan-curves`, at the maintainer's request. Research and a decision, no code.
 
-- **Survey:** `docs/research/fan-curves.md`. ASUS (mainline) and Gigabyte (out of tree) let the firmware run a curve that software writes once; HP, Acer, Framework, Lenovo `fanX_target` and ThinkPad only take a speed, so a curve there needs a loop, and after a crash every one of them except the ThinkPad keeps the last speed. MSI's driver has no curve interface.
-- **Proposal** in SPEC.md §16 ("USULAN PK-X03"): stage 1 without a daemon (firmware-held curves through the helper or asusd, with validation and the restore unit); stage 2 only after a separate approval (a systemd service that runs only while a curve is on, with `ExecStopPost=`, `WatchdogSec=`, suspend handling, sensor and ceiling checks, the ThinkPad watchdog and the conflict list).
-- **Status:** the package is `blocked` until the maintainer approves or rejects. The PR stays a draft and is not merged before that, because it changes SPEC.md. Meanwhile the old "no system daemon" decision stays in force.
-- **Next:** if approved, merge the PR, set the decision from "USULAN" to a decision in §16, add the follow-up packages to SPEC §17 and `docs/roadmap/` (step 3), and set the package to `done`. If rejected, record that in §16 and the package log instead. The release gate from the Phase 5 entry still waits for the maintainer.
+- **Survey:** `docs/research/fan-curves.md`. ASUS (mainline) and Gigabyte (out of tree) let the firmware run a curve that software writes once; HP, Acer, Framework, Lenovo `fanX_target` and ThinkPad only take a speed, so a curve there needs a loop, and after a crash every one of them except the ThinkPad keeps the last speed. MSI's driver has no curve interface; Dell has only the boost.
+- **Decision** in SPEC.md §16, **both stages approved by the maintainer** ("setuju tahap 1 dan 2"): stage 1 without a daemon (firmware-held curves through the helper or asusd, validated, restored after the power mode); stage 2 a systemd service that runs only while a curve is on, with `ExecStopPost=` hand-back, `WatchdogSec=`, suspend handling, sensor and ceiling checks, the ThinkPad watchdog and the conflict list. Everything else stays without a system daemon.
+- **New packages** (SPEC §17, `docs/roadmap/`): PK-X04 curve model and ASUS (M, no dependency, the next one to start), PK-X05 GUI editor (M), PK-X06 Gigabyte (S), PK-X07 the service (L; ask the maintainer at its start whether loop curves begin as experimental), PK-X08 Framework, PK-X09 Lenovo Legion, PK-X10 Acer, PK-X11 ThinkPad (S each), PK-X12 HP (S, `blocked` until an HP hardware report). Vendor pages and backend docstrings that pointed at PK-X03 name these packages now.
+- **Next:** start a package only when the maintainer asks; `python3 tools/packages.py` suggests PK-X04. The release gate from the Phase 5 entry still waits for the maintainer.
 
 ## 2026-12-05: PK-V06 (HP and Dell business lines) done
 

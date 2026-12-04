@@ -19,6 +19,15 @@ After v1 (Lenovo and MSI), more brands and cross-cutting features come as **work
 | [PK-X01](packages/PK-X01.md) | Firmware attributes (BIOS settings) viewer | M | — |
 | [PK-X02](packages/PK-X02.md) | Conflicts with other tools | S | — |
 | [PK-X03](packages/PK-X03.md) | Software fan curves | L | — |
+| [PK-X04](packages/PK-X04.md) | Fan curve model and ASUS firmware curves | M | — |
+| [PK-X05](packages/PK-X05.md) | Fan curve editor in the GUI | M | PK-X04 |
+| [PK-X06](packages/PK-X06.md) | Gigabyte fan curves | S | PK-X04 |
+| [PK-X07](packages/PK-X07.md) | Fan curve service | L | PK-X04, PK-X05 |
+| [PK-X08](packages/PK-X08.md) | Fan curves on Framework | S | PK-X07 |
+| [PK-X09](packages/PK-X09.md) | Fan curves on Lenovo Legion | S | PK-X07 |
+| [PK-X10](packages/PK-X10.md) | Fan curves on Acer Predator and Nitro | S | PK-X07 |
+| [PK-X11](packages/PK-X11.md) | Fan curves on ThinkPad | S | PK-X07 |
+| [PK-X12](packages/PK-X12.md) | Fan curves on HP OMEN and Victus | S | PK-X07 |
 
 Sizes: **S** is about one session, **M** two or three, **L** more than three. `python3 tools/packages.py` prints this list with the current status of each package and suggests the next one.
 
@@ -59,6 +68,6 @@ A new vendor starts from `laptux/vendors/_template/` and `docs/vendors/_template
 
 ## Not planned yet
 
-Research results that are not code live in [docs/research/](../research/) (for example `gigabyte.md` from PK-V09).
+Research results that are not code live in [docs/research/](../research/) (for example `gigabyte.md` from PK-V09 and `fan-curves.md` from PK-X03).
 
 Other mainline drivers that could become packages later: `lg-laptop`, `uniwill-laptop` (TUXEDO and other Uniwill-based laptops), `bitland-mifs-wmi`, `sony-laptop`, `toshiba_acpi`. Open a feature request if your laptop uses one of them.

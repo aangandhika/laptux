@@ -284,15 +284,15 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 ## 16. Keputusan arsitektur
 
 - **Tetap Python + GTK 4/libadwaita.** Alasan: pemelihara menguasai Python dan kodenya sudah ada. Ditolak: menulis ulang di Rust seperti asusctl, karena biayanya besar dan tidak memberi fitur baru.
-- **Helper pkexec + unit restore, tanpa daemon sistem di v1.** Alasan: permukaan serangan dan proses latar tetap kecil. Ditolak: daemon root permanen. Keputusan ini ditinjau ulang bila fan curve software masuk roadmap (PK-X03).
+- **Helper pkexec + unit restore, tanpa daemon sistem di v1.** Alasan: permukaan serangan dan proses latar tetap kecil. Ditolak: daemon root permanen. Ditinjau ulang di PK-X03 (5 Desember 2026): tetap berlaku untuk semua pengaturan, dengan satu pengecualian, yaitu service fan curve di bawah.
 - **Disusun per kemampuan: backend generic + plugin vendor.** Ditolak: aplikasi terpisah per merek, karena kode duplikat dan perawatan berlipat.
 - **Data perangkat TOML per vendor.** Ditolak: hardcode di Python, karena kontributor harus menulis kode. Ditolak juga satu file global, karena memicu konflik saat worktree paralel.
 - **Fitur yang memakai atribut khusus modul out-of-tree hanya tier eksperimental, dan aplikasi tidak memasang modul kernel.** Atribut standar kernel tetap stable walaupun disediakan modul out-of-tree (§9). Ditolak: installer DKMS bawaan, karena berisiko dengan Secure Boot dan pembaruan kernel, dan menambah beban dukungan.
 - **Tanpa Flatpak di v1.** Alasan: helper root, polkit, dan unit systemd harus dipasang di host.
 - **ASUS (roadmap): backend D-Bus ke asusd dan supergfxd bila terpasang.** Ditolak: menulis sysfs ASUS sendiri ketika asusd aktif, karena dua program akan berebut menulis atribut yang sama.
-- **USULAN PK-X03, menunggu keputusan pemelihara: fan curve dalam dua tahap.** Riset: `docs/research/fan-curves.md`. Selama belum disetujui, keputusan "tanpa daemon sistem" di atas tetap berlaku.
+- **Fan curve dalam dua tahap (PK-X03, kedua tahap disetujui pemelihara 5 Desember 2026).** Riset: `docs/research/fan-curves.md`.
   - **Tahap 1, tanpa daemon: kurva yang dijalankan firmware.** Titik kurva ditulis sekali lewat helper dengan aturan manifest dan validasi yang sama seperti pengaturan lain: kurva custom ASUS lewat `asus-wmi` (stable), atau lewat `xyz.ljones.FanCurves` bila asusd aktif, dan tabel kurva Gigabyte lewat gigabyte-laptop-wmi (eksperimental, setelah formatnya dicek). Kurva ASUS tanpa asusd adalah fitur `persistent`: unit restore memasangnya setelah mode daya saat boot dan setelah resume (§11.6), karena ganti mode daya mematikan kurva custom. Laptux HARUS menolak kurva yang suhunya atau kecepatannya turun, dan kurva di bawah batas bawah pada suhu tinggi. Kembali ke kurva firmware selalu bisa dengan satu klik.
-  - **Tahap 2, hanya dengan persetujuan terpisah: service kecil untuk interface yang butuh loop** (HP mode manual, Acer, Framework, Lenovo `fanX_target`, ThinkPad). Service systemd ini hanya berjalan selama pengguna menyalakan kurva, bukan daemon permanen dan bukan service D-Bus. Ia membaca file kurva milik root yang ditulis helper setelah validasi, mencari kipas dan sensor dari manifest, dan tidak pernah menerima path dari pengguna. Model keamanannya:
+  - **Tahap 2: service kecil untuk interface yang butuh loop** (HP mode manual, Acer, Framework, Lenovo `fanX_target`, ThinkPad). Service systemd ini hanya berjalan selama pengguna menyalakan kurva, bukan daemon permanen dan bukan service D-Bus. Ia membaca file kurva milik root yang ditulis helper setelah validasi, mencari kipas dan sensor dari manifest, dan tidak pernah menerima path dari pengguna. Model keamanannya:
     - `ExecStopPost=` mengembalikan setiap kipas ke firmware (`pwmN_enable` otomatis, `fanX_target` 0) setiap kali service berhenti, termasuk saat crash atau gagal start.
     - `WatchdogSec=` dengan ping `WATCHDOG=1`: loop yang macet dibunuh, kipas dikembalikan lewat `ExecStopPost=`, lalu `Restart=` menyalakannya lagi.
     - Sebelum suspend kipas kembali ke firmware; setelah resume service mulai dari awal.
@@ -300,7 +300,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
     - Di ThinkPad, watchdog `fan_watchdog` milik `thinkpad_acpi` dipasang.
     - Service menolak berjalan bila fancontrol, CoolerControl, NBFC, atau thinkfan aktif (§17, PK-X02).
   - **Ditolak:** daemon root permanen; menulis embedded controller langsung seperti NBFC (§10); loop di proses GUI atau tray, karena berhenti saat pengguna logout atau aplikasi crash; kurva di board HP tanpa laporan hardware.
-  - **Bila disetujui,** pekerjaan dipecah menjadi paket roadmap baru: kurva firmware ASUS dengan editor kurva di GUI dan CLI (M), kurva Gigabyte (S, eksperimental), lalu, hanya setelah persetujuan terpisah, service loop (L) dan satu paket kecil per interface loop.
+  - **Paket lanjutan:** PK-X04 sampai PK-X12 (§17). Tahap 1 adalah PK-X04 sampai PK-X06, Tahap 2 adalah PK-X07 sampai PK-X12. Kurva di board HP (PK-X12) baru dikerjakan setelah ada laporan hardware dari board itu.
 
 ## 17. Roadmap vendor dan alur "sisa kuota mingguan"
 
@@ -333,7 +333,16 @@ Frontmatter: `id`, `title`, `size` (S/M/L), `status` (`todo` / `in-progress` / `
 | PK-V10 | Gigabyte AERO dan AORUS | M | `gigabyte-laptop-wmi` (out-of-tree, DKMS): `charge_mode`/`charge_limit`, `fan_mode`, hwmon | Usulan dari PK-V09; semua pengaturan eksperimental, aplikasi tidak memasang modul |
 | PK-X01 | Penampil firmware-attributes (BIOS) | M | `/sys/class/firmware-attributes/` | Baca-saja dulu |
 | PK-X02 | Deteksi konflik tool lain | S | TLP, auto-cpufreq, asusd, supergfxd, MControlCenter | Peringatan di UI dan `laptux status` |
-| PK-X03 | Fan curve software | L | Butuh ADR baru soal daemon | Riset dan ADR dulu sebelum kode |
+| PK-X03 | Fan curve software | L | Riset interface kipas dan ADR soal daemon | Selesai: `docs/research/fan-curves.md` dan keputusan di §16; kodenya di PK-X04 sampai PK-X12 |
+| PK-X04 | Fan curve: model dan kurva firmware ASUS | M | `asus-wmi` hwmon `asus_custom_fan_curve` (`pwmN_auto_point*`, `pwmN_enable`); asusd `xyz.ljones.FanCurves` | Tahap 1 (§16): ID fitur dan format kurva, validasi di core dan helper, CLI, restore setelah mode daya |
+| PK-X05 | Editor fan curve di GUI | M | — | Editor titik kurva, preset, kembali ke kurva firmware; bergantung pada PK-X04 |
+| PK-X06 | Fan curve Gigabyte | S | gigabyte-laptop-wmi (out-of-tree): `fan_curve_index`/`fan_curve_data`, `fan_mode` 3 | Eksperimental; formatnya dicek dulu dari kode modul; bergantung pada PK-X04 |
+| PK-X07 | Service fan curve | L | hwmon `pwmN`/`pwmN_enable` dan `fanN_target`; systemd `ExecStopPost=`, `WatchdogSec=`, `sd_notify` | Tahap 2 (§16) dengan model keamanannya; bergantung pada PK-X04 dan PK-X05 |
+| PK-X08 | Fan curve di Framework | S | `cros_ec_hwmon`: `pwmN`, `pwmN_enable` | Bergantung pada PK-X07 |
+| PK-X09 | Fan curve di Lenovo Legion | S | `lenovo-wmi-other`: `fanX_target`, `fanX_min`/`fanX_max` | Bergantung pada PK-X07 |
+| PK-X10 | Fan curve di Acer Predator dan Nitro | S | `acer-wmi` (Linux 6.19+): `pwmN`, `pwmN_enable` | Bergantung pada PK-X07 |
+| PK-X11 | Fan curve di ThinkPad | S | `thinkpad_acpi`: `pwm1`, `pwm1_enable`, `fan_watchdog`; opsi modul `fan_control=1` dipasang pengguna sendiri | Bergantung pada PK-X07 |
+| PK-X12 | Fan curve di HP OMEN dan Victus | S | `hp-wmi`: `pwm1_enable` 1 dengan `pwm1`/`pwm2` (board dengan tabel kipas) | Eksperimental; baru dikerjakan setelah ada laporan hardware dari board Victus S atau OMEN; bergantung pada PK-X07 |
 
 Aturan paket vendor tanpa hardware:
 - Sumber kebenaran adalah dokumentasi kernel (`docs.kernel.org/admin-guide/laptops/…`) dan kode driver untuk versi kernel target, dicek lewat Context7 atau web saat itu juga, bukan dari ingatan.
