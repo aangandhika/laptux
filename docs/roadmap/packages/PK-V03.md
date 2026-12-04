@@ -16,9 +16,11 @@ Dell gaming laptops through the mainline `alienware-wmi` driver (AWCC interface)
 |---|---|---|---|
 | Power mode, including G-Mode on models that have it | `platform_profile` | `power.profile` | stable (generic) |
 | Temperatures and fan speeds | hwmon | `sensors.*` | stable (generic) |
-| Fan boost | `fan[1-4]_boost`, 0–255 | `fan.boost` (a range instead of on/off) | stable: mainline attribute |
+| Fan boost | `fan[1-6]_boost`, 0–255 | `fan.cpu_boost`, `fan.gpu_boost` (0–100 %) | stable: mainline attribute |
 
 `fan.boost` is a toggle on MSI. Here it is a value per fan, so the package decides whether `fan.boost` becomes a range feature or a new ID such as `fan.boost_level` is needed, and records the decision in SPEC.md first.
+
+Decision (SPEC.md §9): `fan.boost` stays the on/off switch for maximum fan speed on every brand. Two new range IDs, `fan.cpu_boost` and `fan.gpu_boost`, take 0–100 % (written to the driver as 0–255). Feature IDs are a fixed list without numbers while the number of fans differs per model, so each ID covers every fan whose driver label names that role and writes the same value to all of them.
 
 ## Sources
 
@@ -30,10 +32,10 @@ Dell gaming laptops through the mainline `alienware-wmi` driver (AWCC interface)
 ## Steps
 
 - [x] Read the docs and `alienware-wmi-wmax.c` for the target kernel: profiles, G-Mode, the hwmon channels and where `fan*_boost` lives. Record it in the session log. Commit.
-- [ ] Decide the feature ID for the boost value (SPEC.md §9 first). Commit.
+- [x] Decide the feature ID for the boost value (SPEC.md §9 first). Commit.
 - [ ] Dell plugin from the template: `VENDOR` (DMI `Alienware` and `Dell Inc.`), naming, product lines (Alienware, Dell G) in `devices.toml`. Commit.
 - [ ] Synthetic fixtures `dell/alienware-m16` and `dell/g15`. Test. Commit.
-- [ ] Fan boost backend, write manifest with the 0–255 range, tests for range and rejected values. Commit.
+- [ ] Fan boost backend, write manifest with the 0–100 % range (0–255 in the driver), tests for range and rejected values. Commit.
 - [ ] `docs/vendors/dell.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when

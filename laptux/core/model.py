@@ -28,6 +28,8 @@ FEATURE_IDS: tuple[str, ...] = (
     "audio.mic_mute",
     "fan.mode",
     "fan.boost",
+    "fan.cpu_boost",
+    "fan.gpu_boost",
 )
 
 #: Read-only information (no setting behind it).
