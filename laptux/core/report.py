@@ -87,7 +87,7 @@ def collect() -> tuple[dict, list, dict]:
     names = [line for line in devices.splitlines() if line.startswith("N: Name=")]
     if names:
         files["/proc/bus/input/devices"] = "\n\n".join(names)
-    dirs = [f"/sys/module/{module}" for module in sorted(set(known_modules()) | {"msi_ec"})
+    dirs = [f"/sys/module/{module}" for module in sorted(known_modules())
             if os.path.isdir(sysfs.path(f"/sys/module/{module}"))]
     links = {}
     for device in sysfs.glob("/sys/bus/pci/devices/*"):
@@ -151,11 +151,12 @@ def as_dict() -> dict:
                    "cpu": info.cpu, "threads": info.cpu_threads, "memory_gib": round(info.memory_gib, 1)},
         "drivers": info.modules,
         "vendor_plugins": [plugin.VENDOR.id for plugin in plugins.matching(dev.vendor)],
+        "experimental_features": registry.experimental(),
         "model_notes": [note for plugin in plugins.matching(dev.vendor) if getattr(plugin, "DEVICES", None)
                         for device in plugin.DEVICES.devices_for(dev) for note in device.notes],
         "features": features,
         "sensors": [{"id": r.id, "label": r.label, "value": r.value, "unit": r.unit} for r in read_sensors()],
-        "checks": [{"level": c.level, "title": c.title, "detail": c.detail} for c in doctor.run_checks()],
+        "checks": [{"level": c.level, "title": c.title, "detail": c.detail, "url": c.url} for c in doctor.run_checks()],
     }
 
 
@@ -170,6 +171,7 @@ def text() -> str:
         f"CPU: {system['cpu']} | RAM: {system['memory_gib']:.1f} GiB",
         "Drivers: " + (", ".join(data["drivers"]) or "-"),
         "Vendor plugins: " + (", ".join(data["vendor_plugins"]) or "none (generic only)"),
+        "Experimental features: " + ("on" if data["experimental_features"] else "off"),
         *[f"Note: {note}" for note in data["model_notes"]],
         "",
         "Features:",
@@ -184,5 +186,6 @@ def text() -> str:
         lines += ["", "Sensors:"] + [f"  {s['label']}: {s['value']:.0f} {s['unit']}" for s in data["sensors"]]
     lines += ["", "Checks:"]
     for check in data["checks"]:
-        lines.append(f"  [{check['level']}] {check['title']}" + (f" — {check['detail']}" if check["detail"] else ""))
+        lines.append(f"  [{check['level']}] {check['title']}" + (f" — {check['detail']}" if check["detail"] else "")
+                     + (f" ({check['url']})" if check["url"] else ""))
     return "\n".join(lines)

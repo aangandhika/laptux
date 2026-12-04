@@ -5,7 +5,7 @@ Contributors add models without writing Python. A file has two kinds of tables:
     [[series]]                     # a product line, shown in diagnostics
     id = "legion"
     label = "Legion"
-    keywords = ["legion"]          # found in DMI product_version or product_family
+    keywords = ["legion"]          # found in DMI product_name, product_version or product_family
 
     [[device]]                     # one model, or several with glob patterns
     name = "IdeaPad Gaming 3 15ACH6"
@@ -60,7 +60,7 @@ class DeviceData:
     devices: tuple[Device, ...] = ()
 
     def series_of(self, info) -> Series | None:
-        text = f"{info.product_version} {info.product_family}".casefold()
+        text = f"{info.product_name} {info.product_version} {info.product_family}".casefold()
         return next((s for s in self.series if any(k.casefold() in text for k in s.keywords)), None)
 
     def devices_for(self, info) -> list[Device]:
