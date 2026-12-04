@@ -73,28 +73,40 @@ jobs:
         run: xvfb-run -a dbus-run-session -- /usr/bin/python3 tests/gui_smoke.py
 
   package:
-    name: Build .deb
+    # SPEC.md §15: build, install and uninstall the .deb in an Ubuntu 26.04 container, the base of
+    # AnduinOS 2.0 on the test laptops.
+    name: Build .deb (Ubuntu 26.04)
     runs-on: ubuntu-24.04
+    container: ubuntu:26.04
     needs: [test]
+    env:
+      DEBIAN_FRONTEND: noninteractive
     steps:
-      - uses: actions/checkout@v7
       - name: Install build tools
-        run: sudo apt-get update && sudo apt-get install -y gettext
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git make gettext python3
+      - uses: actions/checkout@v7
       - name: Build
         run: make deb
       - name: Install and smoke-test the package
         run: |
-          sudo apt-get install -y ./dist/laptux_*_all.deb
+          # Depends and the maintainer scripts; the Recommends (GNOME Shell extensions, fonts) are left out.
+          apt-get install -y --no-install-recommends ./dist/laptux_*_all.deb
           laptux --version
           laptux --demo status
+          laptux --demo-profile msi-dkms --experimental list
           test "$(stat -c %a /usr/libexec/laptux/laptux-helper)" = 755
+          test -f /usr/share/polkit-1/actions/io.github.aangandhika.Laptux.policy
+          test -f /usr/lib/laptux/laptux/vendors/msi/devices.toml
       - name: Uninstall the package
         run: |
-          sudo apt-get purge -y laptux
+          apt-get purge -y laptux
           if command -v laptux; then echo "laptux is still installed"; exit 1; fi
           test ! -e /usr/libexec/laptux
           test ! -e /usr/lib/laptux
           test ! -e /usr/share/polkit-1/actions/io.github.aangandhika.Laptux.policy
+          test ! -e /var/lib/laptux
       - uses: actions/upload-artifact@v7
         with:
           name: laptux-deb
