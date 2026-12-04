@@ -821,6 +821,8 @@ class SettingsPage(Page):
         dialog.set_default_response("cancel")
         dialog.set_close_response("cancel")
         dialog.connect("response", self._on_experimental_response)
+        if not legacy:  # AdwDialog::closed, also when closed without an answer
+            dialog.connect("closed", lambda *_a: setattr(self, "experimental_dialog", None))
         if legacy:
             dialog.present()
         else:
