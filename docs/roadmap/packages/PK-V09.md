@@ -2,7 +2,7 @@
 id: PK-V09
 title: Gigabyte and AORUS (research spike)
 size: S
-status: todo
+status: in-progress
 depends_on: []
 ---
 
