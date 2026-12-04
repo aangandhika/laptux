@@ -2,7 +2,7 @@
 id: PK-X04
 title: Fan curve model and ASUS firmware curves
 size: M
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -39,7 +39,7 @@ To settle in the package:
 - [x] Synthetic fixtures: `asus/rog-zephyrus-g14` gains `asus_custom_fan_curve` with factory curves, and the fake D-Bus gains `xyz.ljones.FanCurves`; new `asus/tuf-gaming-a15` without asusd. Tests. Commit.
 - [x] ASUS backends through sysfs (helper, manifest, read-back) and through asusd; hands-off when asusd does not answer. Helper tests for every refusal. Commit.
 - [x] Persistence: restore after the power mode at boot and after resume, and again after Laptux's own power mode change. Tests. Commit.
-- [ ] CLI (`laptux get`, `laptux set`, `laptux status`) and the live curve state in the GUI; `docs/vendors/asus.md`, README, README.id.md, CHANGELOG, Indonesian strings. Commit.
+- [x] CLI (`laptux get`, `laptux set`, `laptux status`) and the live curve state in the GUI; `docs/vendors/asus.md`, README, README.id.md, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
 
@@ -61,3 +61,4 @@ To settle in the package:
   - Write manifest: per fan, only `pwmN_enable` and `pwmN_auto_point[1-8]_{temp,pwm}` under `/sys/devices/platform/asus-nb-wmi/hwmon/hwmon*`, curves checked again (`values = "curve"`, 0–120 °C).
   - Persistence: the curve is persistent; `write_again` makes restore write a custom curve every time (boot and the resume hook), never a remembered `firmware`. `power.profile` itself is not persistent in Laptux, and the restore unit already runs `After=power-profiles-daemon.service`, so a mode that ppd applies at boot comes before the curves. After a power mode change through the helper, the helper writes the remembered curves again; after one through power-profiles-daemon or asusd, `privileged.apply_many` adds them to its helper call (the GUI's single changes now go through it too). Both only while restoring is on.
   - Diagnostics: the asusctl notices now say that the fan curves go through asusd.
+- 2026-12-05: step 5 and done. CLI: `laptux list` shows the curve format, `laptux status` the points under a custom curve, `--help` the three IDs. GUI: a read-only row per curve in the Cooling group of the Devices page ("Firmware curve" or "Custom curve" with its points), refreshed with the other values every 3 s, so a change from the CLI, asusd or a power mode key shows without a reload (checked under Xvfb on the TUF profile). Docs: `docs/vendors/asus.md` (Fan curves), README and README.id.md, CHANGELOG, ARCHITECTURE; Indonesian strings complete (582/582). The GUI smoke test now waits for the window to rebuild after the experimental and language switches instead of a fixed 1.5 s, which failed on a busy machine. Not done here: per-mode curves without asusd, and editing in the app (PK-X05).

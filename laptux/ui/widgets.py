@@ -5,7 +5,8 @@ from __future__ import annotations
 from gi.repository import Adw, GLib, Gtk
 
 from ..backends.generic.battery import parse_thresholds
-from ..core.features import CHOICE, EXPERIMENTAL, TOGGLE
+from ..core import curves
+from ..core.features import CHOICE, CURVE, EXPERIMENTAL, TOGGLE
 from ..core.i18n import _
 from ..core.model import END_THRESHOLD, START_THRESHOLD
 
@@ -335,6 +336,33 @@ class FanBoostBinding(Binding):
         self.controller.apply_many(values, done)
 
 
+class CurveStateBinding(Binding):
+    """Which fan curve runs (the firmware's or a custom one, with its points), kept up to date.
+
+    Read-only: the curve editor is roadmap package PK-X05. Until then curves are set with `laptux set`.
+    """
+
+    def __init__(self, page, feature_id: str):
+        super().__init__(page, feature_id)
+        feature = self.feature
+        self.row = Adw.ActionRow(title=_(feature.title), subtitle=_(feature.subtitle))
+        self.row.set_subtitle_lines(3)
+        badge = experimental_badge(feature)
+        if badge is not None:
+            self.row.add_suffix(badge)
+        self.state = pill("", "muted")
+        self.row.add_suffix(self.state)
+        self.sync()
+
+    def widgets(self):
+        return [self.row]
+
+    def _sync(self, value) -> None:
+        set_pill(self.state, curves.describe(value), "muted" if value is None or value.firmware else "accent")
+        points = curves.summary(value)
+        self.row.set_subtitle(points or _(self.feature.subtitle))
+
+
 def profile_icon(value: str) -> str:
     if value in ("low-power", "quiet", "power-saver", "cool", "eco"):
         return "power-profile-power-saver-symbolic"
@@ -438,6 +466,9 @@ def binding_for(page, feature_id: str, group: Adw.PreferencesGroup):
         group.add(binding.row)
     elif feature.kind == CHOICE:
         binding = ComboBinding(page, feature_id)
+        group.add(binding.row)
+    elif feature.kind == CURVE:
+        binding = CurveStateBinding(page, feature_id)
         group.add(binding.row)
     elif feature_id == END_THRESHOLD:
         binding = ThresholdBinding(page, group)

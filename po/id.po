@@ -2053,3 +2053,6 @@ msgstr "Kecepatan kipas tengah pada tiap suhu, dijalankan oleh firmware."
 
 msgid "The firmware did not take the fan curve."
 msgstr "Firmware tidak menerima kurva kipas ini."
+
+msgid "firmware, or {count} points TEMPERATURE:SPEED (°C and %) from cool to hot"
+msgstr "firmware, atau {count} titik SUHU:KECEPATAN (°C dan %) dari dingin ke panas"

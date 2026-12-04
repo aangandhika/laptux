@@ -76,6 +76,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | GPU mode (hybrid / NVIDIA / integrated) | Ubuntu family, Arch, Fedora | `prime-select` or `envycontrol` | ✔︎¹ |
 | Firmware update check | Models published on LVFS | fwupd | — |
 | BIOS settings, read-only | ThinkPad, Dell and HP business models, Galaxy Book, ASUS, coreboot | `/sys/class/firmware-attributes` | —² |
+| Fan curves run by the firmware | ASUS ROG and TUF | asusd, or `asus-wmi` (`asus_custom_fan_curve`) | — / ✔︎¹ |
 | Diagnostics and conflict detection | Any | drivers; TLP, auto-cpufreq, TuneD, system76-power, asusd, supergfxd, Div Acer Manager Max, GNOME extensions, UPower | — |
 
 ¹ Through a small helper started with `pkexec`. You are asked for your password once every few minutes, or never with the [optional password-less rule](#security-model).
@@ -104,7 +105,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | [HP](docs/vendors/hp.md) | OMEN, Victus; EliteBook, ProBook, ZBook | `hp-wmi`; `hp-bioscfg` | Power modes per board (cool, quiet, low-power, balanced, performance), fan speeds; **experimental**: maximum fan speed. Business models: BIOS settings, read-only | unverified |
 | [Dell](docs/vendors/dell.md) | Alienware, Dell G; Latitude, Precision | `alienware-wmi` (Linux 6.16+), `dell-laptop`; `dell-wmi-sysman` | Power modes with G-Mode, temperatures and fans, CPU and GPU fan boost; charging modes and thresholds where the firmware offers them. Business models: BIOS settings, read-only | unverified |
 | [Acer](docs/vendors/acer.md) | Predator, Nitro | `acer-wmi`, `acer-wmi-battery` (Linux 7.4) | Power modes with Acer's names (Eco to Turbo), temperatures and fans, maximum fan speed (Linux 6.19+), the 80% battery health mode; **experimental**: Linuwu-Sense battery limiter and fan speed | unverified |
-| [ASUS](docs/vendors/asus.md) | ROG, TUF, Zenbook, Vivobook | asusd and supergfxd over D-Bus when they run, else `asus-wmi` | Charge limit, power modes and GPU mode through asusd and supergfxd; without them charge limit, power modes, keyboard backlight and fans. Everything else stays with asusctl | unverified |
+| [ASUS](docs/vendors/asus.md) | ROG, TUF, Zenbook, Vivobook | asusd and supergfxd over D-Bus when they run, else `asus-wmi` | Charge limit, power modes, fan curves and GPU mode through asusd and supergfxd; without them charge limit, power modes, keyboard backlight, fans and fan curves. Everything else stays with asusctl | unverified |
 | [Gigabyte](docs/vendors/gigabyte.md) | AERO, AORUS | none in the official kernel; gigabyte-laptop-wmi (out of tree) | Temperatures and fans; **experimental**: charge limit and fan mode | unverified |
 | [Any brand](docs/vendors/generic.md) | | standard kernel interfaces | Battery health, charge thresholds or modes where the driver offers them, power modes, keyboard backlight, temperatures and fans | depends on the driver |
 
@@ -368,6 +369,7 @@ Each setting has a short command. Run it without a value to print the current va
 | *(no short command)* | `auto`, `inhibit-charge`, `force-discharge` | `battery.charge_behaviour` | Use `laptux set battery.charge_behaviour VALUE`. Temporary; resets to `auto` after a reboot. |
 | *(no short command)* | `on`, `off` | `fan.boost` | Maximum fan speed: Acer Turbo fan mode; MSI Cooler Boost, HP and Linuwu-Sense (experimental). `laptux set fan.boost on` |
 | *(no short command)* | `0` to `100` (percent) | `fan.cpu_boost`, `fan.gpu_boost` | Dell Alienware and G: speeds the CPU or GPU fans up above the firmware's curve; `100` is full speed. `laptux set fan.cpu_boost 50` |
+| *(no short command)* | `firmware`, or eight points `TEMPERATURE:SPEED` | `fan.cpu_curve`, `fan.gpu_curve`, `fan.mid_curve` | ASUS ROG and TUF: the fan speed in percent at each temperature in °C, run by the firmware. `laptux set fan.cpu_curve 30:0,40:10,50:20,60:35,70:50,80:70,90:90,100:100`. Curves that go down or are too slow when hot are refused ([details](docs/vendors/asus.md#fan-curves)). |
 | *(no short command)* | `left`, `right` | `keyboard.fn_win_swap` | MSI: where the Fn key sits next to the Windows key (experimental). |
 | *(no short command)* | `on`, `off` | `power.on_lid_open` | Samsung Galaxy Book: start the laptop when the lid opens. |
 | *(no short command)* | `on`, `off` | `privacy.block_recording` | Samsung Galaxy Book: block the camera and microphone, like Fn+F10. |
@@ -552,7 +554,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, an
 
 ## Roadmap
 
-New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): fan curves, first on ASUS and Gigabyte, where the firmware runs the curve, then on Framework, Lenovo Legion, Acer, ThinkPad and HP through a small service that hands the fans back to the firmware whenever it stops. Each package lists its kernel sources and steps, so anyone can pick one up.
+New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): fan curves, on ASUS today, next a curve editor in the app and Gigabyte, where the firmware runs the curve, then Framework, Lenovo Legion, Acer, ThinkPad and HP through a small service that hands the fans back to the firmware whenever it stops. Each package lists its kernel sources and steps, so anyone can pick one up.
 
 Also planned:
 

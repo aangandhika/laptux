@@ -40,7 +40,7 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 | HP | OMEN, Victus; EliteBook, ProBook, ZBook | `hp-wmi`; `hp-bioscfg` | Mode daya per board (cool, quiet, low-power, balanced, performance), kecepatan kipas; **eksperimental**: kipas maksimal. Model bisnis: pengaturan BIOS, hanya dibaca | unverified |
 | Dell | Alienware, Dell G; Latitude, Precision | `alienware-wmi` (Linux 6.16+), `dell-laptop`; `dell-wmi-sysman` | Mode daya dengan G-Mode, suhu dan kipas, boost kipas CPU dan GPU; mode dan batas pengisian bila firmware menyediakan. Model bisnis: pengaturan BIOS, hanya dibaca | unverified |
 | Acer | Predator, Nitro | `acer-wmi`, `acer-wmi-battery` (Linux 7.4) | Mode daya dengan nama Acer (Eco sampai Turbo), suhu dan kipas, kipas maksimal (Linux 6.19+), mode kesehatan baterai 80%; **eksperimental**: battery limiter dan kecepatan kipas Linuwu-Sense | unverified |
-| ASUS | ROG, TUF, Zenbook, Vivobook | asusd dan supergfxd lewat D-Bus bila berjalan, selain itu `asus-wmi` | Batas pengisian, mode daya, dan mode GPU lewat asusd dan supergfxd; tanpa keduanya batas pengisian, mode daya, lampu keyboard, dan kipas. Sisanya tetap di asusctl | unverified |
+| ASUS | ROG, TUF, Zenbook, Vivobook | asusd dan supergfxd lewat D-Bus bila berjalan, selain itu `asus-wmi` | Batas pengisian, mode daya, kurva kipas, dan mode GPU lewat asusd dan supergfxd; tanpa keduanya batas pengisian, mode daya, lampu keyboard, kipas, dan kurva kipas. Sisanya tetap di asusctl | unverified |
 | Gigabyte | AERO, AORUS | tidak ada di kernel resmi; gigabyte-laptop-wmi (di luar kernel) | Suhu dan kipas; **eksperimental**: batas pengisian dan mode kipas | unverified |
 | Merek lain | | interface kernel standar | Kesehatan baterai, batas pengisian bila driver menyediakan, mode daya, lampu keyboard, suhu dan kipas | tergantung driver |
 
@@ -48,7 +48,7 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 - **unverified:** dibangun dari dokumentasi kernel dan kode driver, baru diuji di laptop simulasi.
 - **eksperimental:** memakai driver yang bukan bagian dari kernel resmi.
 
-Fitur lintas merek lainnya direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md), misalnya kurva kipas: dimulai di ASUS dan Gigabyte, yang kurvanya dijalankan firmware, lalu di Framework, Lenovo Legion, Acer, ThinkPad, dan HP lewat service kecil yang mengembalikan kipas ke firmware setiap kali berhenti. Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+Fitur lintas merek lainnya direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md), misalnya kurva kipas: sekarang sudah ada di ASUS, berikutnya editor kurva di aplikasi dan Gigabyte, yang kurvanya dijalankan firmware, lalu di Framework, Lenovo Legion, Acer, ThinkPad, dan HP lewat service kecil yang mengembalikan kipas ke firmware setiap kali berhenti. Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 ## Instalasi singkat
 
@@ -100,6 +100,7 @@ Setiap pengaturan punya perintah pendek. Jalankan tanpa nilai untuk melihat nila
 | *(tanpa perintah pendek)* | `auto`, `inhibit-charge`, `force-discharge` | `laptux set battery.charge_behaviour NILAI`. Sementara; kembali ke `auto` setelah reboot. |
 | *(tanpa perintah pendek)* | `on`, `off` | `laptux set fan.boost on`: kipas maksimal, yaitu mode kipas Turbo Acer; Cooler Boost MSI, HP, dan Linuwu-Sense (eksperimental). |
 | *(tanpa perintah pendek)* | `0` sampai `100` (persen) | `laptux set fan.cpu_boost 50` atau `fan.gpu_boost`: Dell Alienware dan seri G, menambah kecepatan kipas CPU atau GPU di atas kurva firmware; `100` berarti kecepatan penuh. |
+| *(tanpa perintah pendek)* | `firmware`, atau delapan titik `SUHU:KECEPATAN` | `laptux set fan.cpu_curve 30:0,40:10,50:20,60:35,70:50,80:70,90:90,100:100`, juga `fan.gpu_curve` dan `fan.mid_curve`: ASUS ROG dan TUF, kecepatan kipas dalam persen pada tiap suhu dalam °C, dijalankan firmware. Kurva yang turun atau terlalu pelan saat panas ditolak ([detail](docs/vendors/asus.md#fan-curves)). |
 | *(tanpa perintah pendek)* | `left`, `right` | `laptux set keyboard.fn_win_swap left`: posisi tombol Fn di sebelah tombol Windows, MSI (eksperimental). |
 | *(tanpa perintah pendek)* | `on`, `off` | `laptux set power.on_lid_open on`: Samsung Galaxy Book menyala saat lid dibuka. |
 | *(tanpa perintah pendek)* | `on`, `off` | `laptux set privacy.block_recording on`: blokir kamera dan mikrofon di Samsung Galaxy Book, sama dengan Fn+F10. |
