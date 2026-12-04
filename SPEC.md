@@ -315,7 +315,8 @@ Frontmatter: `id`, `title`, `size` (S/M/L), `status` (`todo` / `in-progress` / `
 | PK-V06 | HP dan Dell lini bisnis | M | `hp-bioscfg`, `dell-wmi-sysman` lewat firmware-attributes | Bergantung pada PK-X01 |
 | PK-V07 | Huawei dan Honor | S | `huawei-wmi` | Riset dulu |
 | PK-V08 | Framework | S | ChromeOS EC (`cros_ec`) | Riset dulu |
-| PK-V09 | Gigabyte dan AORUS | S | Belum diketahui | Spike riset; hasilnya laporan, bukan kode |
+| PK-V09 | Gigabyte dan AORUS | S | Belum diketahui | Spike riset; hasilnya laporan, bukan kode (selesai: `docs/research/gigabyte.md`) |
+| PK-V10 | Gigabyte AERO dan AORUS | M | `gigabyte-laptop-wmi` (out-of-tree, DKMS): `charge_mode`/`charge_limit`, `fan_mode`, hwmon | Usulan dari PK-V09; semua pengaturan eksperimental, aplikasi tidak memasang modul |
 | PK-X01 | Penampil firmware-attributes (BIOS) | M | `/sys/class/firmware-attributes/` | Baca-saja dulu |
 | PK-X02 | Deteksi konflik tool lain | S | TLP, auto-cpufreq, asusd, supergfxd, MControlCenter | Peringatan di UI dan `laptux status` |
 | PK-X03 | Fan curve software | L | Butuh ADR baru soal daemon | Riset dan ADR dulu sebelum kode |

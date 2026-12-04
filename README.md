@@ -542,7 +542,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, an
 
 ## Roadmap
 
-New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): HP OMEN and Victus, Dell Alienware, Acer Predator and Nitro, ASUS, HP and Dell business lines, a BIOS settings viewer, conflict detection and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
+New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): HP OMEN and Victus, Dell Alienware, Acer Predator and Nitro, ASUS, HP and Dell business lines, Gigabyte AERO and AORUS (experimental), a BIOS settings viewer, conflict detection and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
 
 Also planned:
 

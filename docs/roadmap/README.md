@@ -15,6 +15,7 @@ After v1 (Lenovo and MSI), more brands and cross-cutting features come as **work
 | [PK-V07](packages/PK-V07.md) | Huawei and Honor | S | — |
 | [PK-V08](packages/PK-V08.md) | Framework | S | — |
 | [PK-V09](packages/PK-V09.md) | Gigabyte and AORUS (research spike) | S | — |
+| [PK-V10](packages/PK-V10.md) | Gigabyte AERO and AORUS | M | — |
 | [PK-X01](packages/PK-X01.md) | Firmware attributes (BIOS settings) viewer | M | — |
 | [PK-X02](packages/PK-X02.md) | Conflicts with other tools | S | — |
 | [PK-X03](packages/PK-X03.md) | Software fan curves | L | — |
@@ -57,5 +58,7 @@ Most packages are written without the laptop at hand. Then:
 A new vendor starts from `laptux/vendors/_template/` and `docs/vendors/_template.md`; CONTRIBUTING.md has a step-by-step guide ("Adding a vendor").
 
 ## Not planned yet
+
+Research results that are not code live in [docs/research/](../research/) (for example `gigabyte.md` from PK-V09).
 
 Other mainline drivers that could become packages later: `lg-laptop`, `uniwill-laptop` (TUXEDO and other Uniwill-based laptops), `bitland-mifs-wmi`, `sony-laptop`, `toshiba_acpi`. Open a feature request if your laptop uses one of them.
