@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Two sensors with the same label (two SSDs, two fans) showed as one row on the Performance page. Such labels are now numbered.
 - The Charge thresholds group showed no Experimental badge for an experimental backend, and let the stop threshold go below what the backend accepts.
 - Results of background work (the Diagnostics checks on the System page) could appear seconds late while the window was busy drawing.
+- Right after a change, a setting could briefly show its old value again when a background refresh overlapped the write.
 
 ### Added
 
