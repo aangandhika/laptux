@@ -27,7 +27,7 @@ Questions the decision has to answer:
 
 ## Steps
 
-- [ ] Survey: interfaces per vendor, existing tools and their failure modes. Write `docs/research/fan-curves.md`. Commit.
+- [x] Survey: interfaces per vendor, existing tools and their failure modes. Write `docs/research/fan-curves.md`. Commit.
 - [ ] Architecture decision in SPEC.md §16 (daemon or not, safety model), as a proposal for the maintainer. Commit. **Stop and wait for approval.**
 - [ ] Only after approval: split the remaining work into new packages (for example the daemon, the GUI curve editor, one package per vendor interface) and add them to the roadmap. Commit.
 
@@ -39,3 +39,8 @@ Questions the decision has to answer:
 ## Session log
 
 - 2026-12-04: package created (Phase 5).
+- 2026-12-05: survey written to [docs/research/fan-curves.md](../../research/fan-curves.md), from the kernel source (asus-wmi, hp-wmi, cros_ec_hwmon, thinkpad_acpi, lenovo-wmi-other docs), lm-sensors fancontrol, asusd `ctrl_fancurves.rs`, msi-ec, NBFC-Linux and the systemd docs. Findings:
+  - Firmware-held curves (no loop needed): ASUS `asus_custom_fan_curve` (mainline, 8 points, the kernel refuses curves that go down; a power mode change turns the curve off), Gigabyte's 15-point table (out of tree, format not checked), and Dell's `fanN_boost` (done in PK-V03).
+  - Loop-only interfaces: HP `pwm1`/`pwm2` in manual mode (the kernel resends the speed every 90 s), Acer `pwmN` (6.19+), Framework `pwmN` (the EC returns to automatic in suspend, the driver restores manual on resume), Lenovo `fanX_target`, ThinkPad `pwm1` (needs `fan_control=1`; the only one with a kernel watchdog). After a crash every one of them except the ThinkPad keeps the last speed.
+  - The scope's guesses corrected: Dell has a boost on top of the firmware curve, not a manual speed; msi-ec's `advanced` mode runs a table stored in the EC that the driver cannot change, so MSI gets no curve.
+  - fancontrol restores the fans on signals and read or write errors, but not after SIGKILL or a crash. NBFC-Linux writes EC registers directly (forbidden, SPEC §10).
