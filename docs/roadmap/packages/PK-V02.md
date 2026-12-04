@@ -2,7 +2,7 @@
 id: PK-V02
 title: HP OMEN and Victus
 size: M
-status: todo
+status: in-progress
 depends_on: []
 ---
 
