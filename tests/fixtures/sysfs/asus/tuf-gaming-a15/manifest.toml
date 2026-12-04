@@ -1,0 +1,6 @@
+name = "tuf-gaming-a15"
+vendor = "asus"
+synthetic = true
+kernel = "7.0.0-14-generic"
+source = "Hand-made from drivers/platform/x86/asus-wmi.c (Linux master, December 2026); not recorded on the laptop. The product and board names follow ASUS's DMI pattern; the readings and the factory fan curves are illustrative."
+description = "TUF Gaming A15 FA507NV without asusd: charge limit and power modes through the generic backends, CPU and GPU fan curves through asus-wmi"
