@@ -2,18 +2,22 @@
 
 import os
 import shutil
+import tarfile
+import tempfile
 import unittest
 
 from laptux import helper
 from laptux.backends.generic.battery import ChargeEndThreshold, ChargeStartThreshold
-from laptux.core import doctor, plugins, registry
+from laptux.core import doctor, manifest, plugins, registry, report, state
 from laptux.core.device import DeviceInfo, device_info
 from laptux.core.model import END_THRESHOLD, START_THRESHOLD
 from laptux.core.privileged import EXIT_INVALID, EXIT_OK
 from laptux.vendors import huawei
+from laptux.vendors.huawei.backends import HuaweiFnLock
 from tests.helpers import FakeMachineTest
 
 BAT = "/sys/class/power_supply/BAT0"
+FN_LOCK = "/sys/devices/platform/huawei-wmi/fn_lock_state"
 
 
 class Vendor(unittest.TestCase):
@@ -71,6 +75,42 @@ class MateBook14(FakeMachineTest):
         self.assertIn("This model does not offer charge thresholds to Linux", {c.title for c in doctor.run_checks()})
 
 
+class FnLock(FakeMachineTest):
+    profile = "matebook-14"
+
+    def test_read_and_write(self):
+        feature = registry.resolve("keyboard.fn_lock")
+        self.assertIsInstance(feature, HuaweiFnLock)
+        self.assertIs(feature.get(), False)
+        self.assertEqual(helper.main(["set", "keyboard.fn_lock", "on"]), EXIT_OK)
+        self.assertEqual(self.read(FN_LOCK), "1")
+        self.assertEqual(state.load()["settings"], {})
+        self.assertEqual(helper.main(["set", "keyboard.fn_lock", "2"]), EXIT_INVALID)
+
+    def test_undefined_state_hides_it(self):
+        self.write(FN_LOCK, "-1")  # the firmware reports no state
+        self.assertIsNone(registry.resolve("keyboard.fn_lock"))
+
+    def test_manifest_guards_every_write(self):
+        from laptux.helper.main import _write
+
+        feature = registry.resolve("keyboard.fn_lock")
+        feature.attr = lambda: self.path("/sys/devices/platform/huawei-wmi/charge_control_thresholds")
+        with self.assertRaises(manifest.ManifestError):
+            _write(feature, True)
+
+    def test_capture_keeps_the_driver_files(self):
+        out = tempfile.mkdtemp(prefix="laptux-capture-")
+        try:
+            with tarfile.open(report.capture(out)) as archive:
+                tree = next(archive.extractfile(m).read().decode() for m in archive.getmembers()
+                            if m.name.endswith("tree.toml"))
+        finally:
+            shutil.rmtree(out, ignore_errors=True)
+        self.assertIn(FN_LOCK, tree)
+        self.assertIn("/sys/devices/platform/huawei-wmi/charge_control_thresholds", tree)
+
+
 class MagicBookX16(FakeMachineTest):
     profile = "magicbook-x16"
 
@@ -81,6 +121,7 @@ class MagicBookX16(FakeMachineTest):
         self.assertEqual(dev.machine_type, "GOH-X")
 
     def test_fn_lock_hint_on_older_kernels(self):
+        self.assertIsNone(registry.resolve("keyboard.fn_lock"))
         check = next(c for c in doctor.notices() if c.title.startswith("Fn Lock on newer models"))
         self.assertTrue(check.url.endswith("docs/vendors/huawei.md"))
         self.write("/proc/sys/kernel/osrelease", "7.3.1-arch1-1")
