@@ -170,6 +170,25 @@ def _setting(directory: str) -> FirmwareSetting | None:
     )
 
 
+_SETTING_PATH = re.compile(r"/firmware-attributes/[^/]+/attributes/([^/]+)/[^/]+$")
+
+
+def secret_path(real_path: str) -> bool:
+    """A file of a report capture that must stay out: anything in authentication/, and every file of a
+    setting whose name or display name looks like a secret."""
+    if "/firmware-attributes/" not in real_path:
+        return False
+    if "/authentication/" in real_path:
+        return True
+    match = _SETTING_PATH.search(real_path)
+    if not match:
+        return False
+    if is_secret(match.group(1)):
+        return True
+    display = sysfs.read(os.path.join(os.path.dirname(real_path), "display_name")) or ""
+    return is_secret(display)
+
+
 def type_name(setting: FirmwareSetting) -> str:
     return _(TYPE_NAMES[setting.type]) if setting.type in TYPE_NAMES else setting.type
 
