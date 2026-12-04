@@ -1,0 +1,6 @@
+name = "g15"
+vendor = "dell"
+synthetic = true
+kernel = "7.3.4-200.fc45.x86_64"
+source = "Hand-made from drivers/platform/x86/dell/alienware-wmi-wmax.c and dell-laptop.c (Linux master, December 2026); not recorded on the laptop. The product name follows the driver's DMI table (Dell G15 5530, a model with G-Mode); the power mode list, the battery charging modes and the readings are illustrative. The WMI device name A70591CE-A997-11DA-B012-B622A1EF5492 is the driver's WMAX interface GUID, the same on every model, not an ID of this laptop."
+description = "Dell G15 5530: power modes with G-Mode behind power-profiles-daemon, CPU and GPU fan boost, dell-laptop charging modes"
