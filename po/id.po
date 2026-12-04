@@ -1555,3 +1555,42 @@ msgstr "Pengaturannya bersifat eksperimental: {names}."
 
 msgid "Charging stops at this level while plugged in."
 msgstr "Pengisian berhenti di level ini saat adaptor terpasang."
+
+msgid "Power on when opened"
+msgstr "Menyala saat dibuka"
+
+msgid "Block camera and microphone"
+msgstr "Blokir kamera dan mikrofon"
+
+msgid "Also switchable with Fn+F11."
+msgstr "Bisa juga diganti dengan Fn+F11."
+
+msgid "Fn+F9 changes it from the keyboard."
+msgstr "Bisa juga diubah dengan Fn+F9."
+
+msgid "Percent. Samsung's Windows apps call this Battery Saver and use 50 to 90; 100 turns it off."
+msgstr "Persen. Aplikasi Samsung di Windows menyebutnya Battery Saver dan memakai 50 sampai 90; 100 mematikannya."
+
+msgid "Silent"
+msgstr "Hening"
+
+msgid "Quiet fans with a little more performance than Silent."
+msgstr "Kipas tenang dengan performa sedikit lebih tinggi daripada Hening."
+
+msgid "Optimized"
+msgstr "Optimal"
+
+msgid "High performance"
+msgstr "Performa tinggi"
+
+msgid "Starts the laptop when you open the lid."
+msgstr "Laptop menyala saat lid dibuka."
+
+msgid "Turns off the built-in camera and microphone for every app, like Fn+F10."
+msgstr "Mematikan kamera dan mikrofon bawaan untuk semua aplikasi, seperti Fn+F10."
+
+msgid "It needs Linux 6.15 or newer. Power modes, the charge limit and the keyboard backlight of Galaxy Books come from it."
+msgstr "Driver ini butuh Linux 6.15 atau lebih baru. Mode daya, batas pengisian, dan lampu keyboard Galaxy Book berasal dari driver ini."
+
+msgid "The {driver} driver is not loaded"
+msgstr "Driver {driver} belum dimuat"

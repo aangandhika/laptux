@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-V01 (Samsung Galaxy Book) done
+
+Branch `pk/pk-v01-galaxybook`, the first roadmap package, started at the maintainer's request. Details and the research are in the package's session log (`docs/roadmap/packages/PK-V01.md`).
+
+- **Plugin** `laptux/vendors/samsung/` for `samsung-galaxybook` (Linux 6.15+): Galaxy Book naming (`product_family` = model, `product_name` = model code), Samsung's power mode names (Silent, Quiet, Optimized, High performance; the generic labels would show `low-power` and `quiet` both as "Quiet"), Samsung hints for the stop threshold and the keyboard backlight, a dashboard warning when the driver is missing.
+- **Firmware attributes:** generic `FirmwareAttributeToggle` in `backends/generic/firmware_attributes.py`; Samsung's `usb_charging`, `power_on_lid_open` and `block_recording` map to `usb.always_on` and the new IDs `power.on_lid_open` and `privacy.block_recording` (SPEC §9). Stable, never restored. The fixture keeps them behind the `/sys/class` symlink, so the helper's path guard is tested with it.
+- **Plugin hook `CAPTURE`:** plugins list their driver files for `laptux report --capture`; the Lenovo (`VPC2004:*`) and MSI (`msi-ec`) patterns left `core/report.py`.
+- **Fixture** `samsung/galaxy-book4-ultra` (synthetic), `tests/test_samsung.py`. 177 unit tests, GUI smoke test 26/26, `id.po` 428/428.
+- **Next:** `python3 tools/packages.py` suggests the next package (now PK-V07, Huawei and Honor, size S). The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: Phase 5 (docs and roadmap) finished: v1 is feature-complete
 
 Branch `docs/f5-roadmap`. The maintainer approved Phase 5 on 2026-12-04. After this phase the v1 phases are done; what remains before the first release is the maintainer's test on real hardware and the translations (below).
