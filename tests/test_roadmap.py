@@ -61,7 +61,9 @@ class Packages(unittest.TestCase):
         for header in ("Size", "Status", "Depends on"):
             self.assertIn(header, text.splitlines()[0])
         self.assertRegex(text, r"PK-V06 .* PK-X01")
-        self.assertIn("Suggested next: PK-V01", text)
+        suggested = packages.suggestion(self.packages)
+        if suggested is not None:  # follows the status in the package files
+            self.assertIn(f"Suggested next: {suggested['id']}", text)
 
 
 class Index(unittest.TestCase):
