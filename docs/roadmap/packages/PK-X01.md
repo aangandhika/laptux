@@ -22,7 +22,7 @@ Read-only first. Writing BIOS settings can require an admin password and can mak
 ## Steps
 
 - [x] Read the ABI document: types (`enumeration`, `integer`, `string`, HP's `ordered-list`), the per-type files, `pending_reboot`, authentication. Record what the viewer shows. Commit.
-- [ ] `laptux/backends/generic/firmware_attributes.py`: read every device and attribute through `SysfsRoot`, skipping anything that looks like a password, serial number or asset tag. Synthetic fixture with two devices. Tests. Commit.
+- [x] `laptux/backends/generic/firmware_attributes.py`: read every device and attribute through `SysfsRoot`, skipping anything that looks like a password, serial number or asset tag. Synthetic fixture with two devices. Tests. Commit.
 - [ ] `laptux list --firmware` (or a `firmware` subcommand) with `--json`. Tests. Commit.
 - [ ] A GUI page or section "BIOS settings", grouped by device, search by name, read-only. GUI smoke test. Commit.
 - [ ] Add the class to `laptux report --capture` (values only, never `authentication/`). Tests that no secret is captured. Commit.

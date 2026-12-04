@@ -1,5 +1,5 @@
 name = "thinkpad-t14"
-description = "ThinkPad T14 Gen 4 (start/stop thresholds, charge behaviour)"
+description = "ThinkPad T14 Gen 4 (start/stop thresholds, charge behaviour, BIOS settings through think-lmi)"
 vendor = "lenovo"
 synthetic = true
 source = "Hand-made from public information about this model; not recorded on the laptop."
