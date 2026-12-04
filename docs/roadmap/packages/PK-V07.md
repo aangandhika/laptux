@@ -25,7 +25,7 @@ Research first, then a small plugin. The mainline `huawei-wmi` driver offers bat
 
 - [x] Read `huawei-wmi.c` for the target kernel: the threshold attributes, the combined `charge_control_thresholds` file, Fn Lock, which models (DMI) are covered, and whether Honor laptops use the same driver. Record it. Commit.
 - [x] Huawei plugin from the template (DMI `HUAWEI` and `HONOR`), synthetic fixtures `huawei/matebook-14` and `huawei/magicbook-x16`. Tests: thresholds through the generic backends. Commit.
-- [ ] Fn Lock backend if the driver exposes it, write manifest, tests. Commit.
+- [x] Fn Lock backend if the driver exposes it, write manifest, tests. Commit.
 - [ ] `docs/vendors/huawei.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when

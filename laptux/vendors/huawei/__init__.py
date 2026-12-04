@@ -10,9 +10,9 @@ See docs/vendors/huawei.md.
 
 from __future__ import annotations
 
-from ...core.manifest import WriteRule
+from ...core.manifest import BOOL, WriteRule
 from ...core.plugins import Vendor
-from .backends import PLATFORM
+from .backends import PLATFORM, HuaweiFnLock
 from .support import DEVICES, MODULES, checks, describe_device
 
 VENDOR = Vendor(
@@ -25,9 +25,13 @@ VENDOR = Vendor(
 
 __all__ = ["BACKENDS", "CAPTURE", "DEVICES", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks", "describe_device"]
 
-BACKENDS: dict[str, list] = {}
+BACKENDS: dict[str, list] = {
+    "keyboard.fn_lock": [HuaweiFnLock],
+}
 
-WRITE_MANIFEST: tuple[WriteRule, ...] = ()
+WRITE_MANIFEST: tuple[WriteRule, ...] = (
+    WriteRule("keyboard.fn_lock", (PLATFORM + "/fn_lock_state",), BOOL),
+)
 
 #: Extra files for `laptux report --capture`: the driver's platform device.
 CAPTURE: tuple[str, ...] = (PLATFORM + "/fn_lock_state", PLATFORM + "/charge_control_thresholds")
