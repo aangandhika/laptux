@@ -32,7 +32,7 @@ Out of scope: the camera lens cover and anything the driver does not expose.
 ## Steps
 
 - [x] Read the driver for the target kernel and confirm the table above (attribute names, value formats, which models get which attribute). Record the result in the session log. Commit.
-- [ ] Copy `laptux/vendors/_template/` to `laptux/vendors/samsung/`: `VENDOR` (DMI `SAMSUNG ELECTRONICS CO., LTD.`, to be confirmed in the driver's DMI table), naming in `support.py`, product lines in `devices.toml`. Tests pass. Commit.
+- [x] Copy `laptux/vendors/_template/` to `laptux/vendors/samsung/`: `VENDOR` (DMI `SAMSUNG ELECTRONICS CO., LTD.`, to be confirmed in the driver's DMI table), naming in `support.py`, product lines in `devices.toml`. Tests pass. Commit.
 - [ ] Synthetic fixture `tests/fixtures/sysfs/samsung/galaxy-book4-ultra/` with the attributes above. The generic backends find the power mode, the stop threshold and the keyboard backlight. Test. Commit.
 - [ ] Backends for the firmware attributes (`/sys/class/firmware-attributes/samsung-galaxybook/attributes/<name>/current_value`), write manifest rules, new feature IDs in `core/model.py` if needed. Tests for reading, writing and rejected values. Commit.
 - [ ] `docs/vendors/samsung.md` (from `docs/vendors/_template.md`), README and README.id.md support table, CHANGELOG, Indonesian strings. `make check lint typecheck`. Commit.
