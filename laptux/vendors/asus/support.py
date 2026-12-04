@@ -9,6 +9,7 @@ from ...core import devices
 from ...core.device import PLACEHOLDERS
 from ...core.doctor import WARN, Check, docs_url
 from ...core.i18n import _
+from . import dbus
 
 DEVICES = devices.load(Path(__file__).with_name("devices.toml"))
 
@@ -52,4 +53,13 @@ def checks(dev, system, detected) -> list[Check]:
     if dev.series in GAMING and "asus_wmi" not in system.modules:
         found.append(Check(WARN, _("The {driver} driver is not loaded").format(driver="asus-wmi"),
                            _("The charge limit and power modes of ASUS laptops come from it."), DOCS))
+    if dbus.owns(dbus.ASUSD) and dbus.get_property(dbus.ASUSD, "Version") is None:
+        found.append(Check(WARN, _("Laptux cannot reach {daemon}").format(daemon="asusd"),
+                           _("asusd manages the charge limit and the power mode, so Laptux leaves them alone. Laptux "
+                             "needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or "
+                             "wheel."), DOCS))
+    if dbus.owns(dbus.SUPERGFXD) and dbus.call(dbus.SUPERGFXD, "Version") is None:
+        found.append(Check(WARN, _("Laptux cannot reach {daemon}").format(daemon="supergfxd"),
+                           _("supergfxd switches the GPU mode, so Laptux leaves it alone. Your user must be in one of "
+                             "the groups adm, sudo, users or wheel."), DOCS))
     return found
