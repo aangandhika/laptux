@@ -12,7 +12,9 @@ Every package `laptux/vendors/<id>/` (except names starting with `_`) is a plugi
   `describe_device(info)` and `checks(device, system, detected)` (a list of `laptux.core.doctor.Check`;
   give a check a `url` when the user should read more, and it also shows on the dashboard);
 * optionally `DISABLE`: feature IDs hidden on every laptop of this vendor, for example a value the
-  firmware derives from another one (`disable` in devices.toml does the same for single models).
+  firmware derives from another one (`disable` in devices.toml does the same for single models);
+* optionally `CAPTURE`: glob patterns of extra files for `laptux report --capture` (the driver's own
+  attributes). Serial numbers, UUIDs, MAC addresses and debug files are still never read.
 
 Plugins import only from `laptux.core` and `laptux.backends.generic`, never from another vendor.
 Plugins are only loaded from the installed package directory, which the helper relies on.

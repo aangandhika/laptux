@@ -59,6 +59,8 @@ OTHER_SETTINGS_HELP = [
     ("battery.charge_behaviour", "auto|inhibit-charge|force-discharge", N_("Charge behaviour")),
     ("fan.boost", "on|off", N_("Fan boost")),
     ("keyboard.fn_win_swap", "left|right", N_("Fn key position")),
+    ("power.on_lid_open", "on|off", N_("Power on when opened")),
+    ("privacy.block_recording", "on|off", N_("Block camera and microphone")),
 ]
 EXAMPLES = [
     "laptux conservation on",

@@ -11,10 +11,12 @@ See docs/vendors/samsung.md.
 
 from __future__ import annotations
 
+from ...backends.generic.firmware_attributes import attribute_path
 from ...core.i18n import N_
-from ...core.manifest import WriteRule
+from ...core.manifest import BOOL, WriteRule
 from ...core.model import END_THRESHOLD
 from ...core.plugins import Vendor
+from .firmware import GALAXYBOOK, BlockRecording, PowerOnLidOpen, UsbCharging
 from .support import DEVICES, MODULES, checks, describe_device
 
 VENDOR = Vendor(
@@ -25,9 +27,14 @@ VENDOR = Vendor(
     min_kernel="6.15",
 )
 
-__all__ = ["BACKENDS", "DEVICES", "LABELS", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks", "describe_device"]
+__all__ = ["BACKENDS", "CAPTURE", "DEVICES", "LABELS", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks",
+           "describe_device"]
 
-BACKENDS: dict[str, list] = {}
+BACKENDS: dict[str, list] = {
+    "usb.always_on": [UsbCharging],
+    "power.on_lid_open": [PowerOnLidOpen],
+    "privacy.block_recording": [BlockRecording],
+}
 
 # Samsung's wording (SPEC.md §9). The driver maps Samsung's performance modes onto platform_profile;
 # a model with both Silent (low-power) and Quiet (quiet) would otherwise show two "Quiet" buttons.
@@ -48,4 +55,14 @@ LABELS: dict[str, dict] = {
                                    "100 turns it off.")},
 }
 
-WRITE_MANIFEST: tuple[WriteRule, ...] = ()
+WRITE_MANIFEST: tuple[WriteRule, ...] = (
+    WriteRule("usb.always_on", (attribute_path(GALAXYBOOK, "usb_charging"),), BOOL),
+    WriteRule("power.on_lid_open", (attribute_path(GALAXYBOOK, "power_on_lid_open"),), BOOL),
+    WriteRule("privacy.block_recording", (attribute_path(GALAXYBOOK, "block_recording"),), BOOL),
+)
+
+#: Extra files for `laptux report --capture`: the driver's firmware attributes (all 0 or 1).
+CAPTURE: tuple[str, ...] = tuple(
+    attribute_path(GALAXYBOOK, "*", field) for field in ("type", "current_value", "default_value", "possible_values",
+                                                          "display_name")
+)

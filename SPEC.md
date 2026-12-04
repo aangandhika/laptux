@@ -150,6 +150,8 @@ ID fitur netral vendor dengan format `<area>.<nama>`. Daftar awal v1:
 
 Fase 0 HARUS memetakan setiap fitur yang sudah ada ke ID ini di `docs/AUDIT.md`. Fitur yang tidak cocok mendapat ID baru dengan pola yang sama.
 
+ID yang ditambahkan lewat paket roadmap: `power.on_lid_open` (laptop menyala saat lid dibuka) dan `privacy.block_recording` (memblokir kamera dan mikrofon sekaligus), keduanya dari PK-V01 (Samsung Galaxy Book).
+
 Setiap definisi fitur memuat: `id`, tipe nilai (`enum`, `bool`, `int` dengan rentang, `readonly`), label dan deskripsi yang bisa diterjemahkan, `persistent` (dipulihkan saat boot dan resume), `needs_root`, dan `tier`.
 
 ### Tier dan tingkat dukungan
