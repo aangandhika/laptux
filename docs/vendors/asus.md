@@ -43,7 +43,7 @@ Laptux refuses a curve whose temperatures or speeds go down (the kernel does too
 | asus-wmi | Laptux |
 |---|---|
 | Writing a point turns the curve off until `pwmN_enable` is set to 1 again | Writes `pwmN_enable` last and reads it back |
-| Changing the power mode turns every custom curve off: the firmware runs its own curve for the new mode | After Laptux changes the power mode (through the helper, power-profiles-daemon or asusd), it writes the remembered curves again, in the same password prompt. A mode change from the keyboard or another tool falls back to the firmware's curve, which is safe; the Devices page and `laptux status` show "Firmware curve". |
+| Changing the power mode turns every custom curve off: the firmware runs its own curve for the new mode | After Laptux changes the power mode (in the app, the tray or `laptux profile`), it writes the remembered curves again through the helper. A mode set through the helper shares its password prompt; a mode set through power-profiles-daemon needs none, so the prompt then comes for the curves. A mode change from the keyboard or another tool falls back to the firmware's curve, which is safe; the Devices page and `laptux status` show "Firmware curve". |
 | The curve is not written again after a resume or a restart, and the driver's own "custom" flag may outlive the firmware's curve | The curve is persistent: the restore service writes it at boot (after power-profiles-daemon has applied its mode) and after every resume |
 | Speeds are 0–255 in sysfs and percent in the firmware (`100 × value / 255`, rounded down) | Writes `255 × percent / 100` rounded up, so the firmware gets the percent you gave |
 
