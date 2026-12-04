@@ -150,7 +150,9 @@ ID fitur netral vendor dengan format `<area>.<nama>`. Daftar awal v1:
 
 Fase 0 HARUS memetakan setiap fitur yang sudah ada ke ID ini di `docs/AUDIT.md`. Fitur yang tidak cocok mendapat ID baru dengan pola yang sama.
 
-ID yang ditambahkan lewat paket roadmap: `power.on_lid_open` (laptop menyala saat lid dibuka) dan `privacy.block_recording` (memblokir kamera dan mikrofon sekaligus), keduanya dari PK-V01 (Samsung Galaxy Book).
+ID yang ditambahkan lewat paket roadmap: `power.on_lid_open` (laptop menyala saat lid dibuka) dan `privacy.block_recording` (memblokir kamera dan mikrofon sekaligus), keduanya dari PK-V01 (Samsung Galaxy Book); `fan.cpu_boost` dan `fan.gpu_boost` dari PK-V03 (Dell).
+
+`fan.boost` tetap saklar on/off: kipas berputar maksimum atau kembali ke firmware (MSI Cooler Boost, HP). Tambahan kecepatan bertingkat per kipas memakai `fan.cpu_boost` (kipas CPU) dan `fan.gpu_boost` (kipas GPU), bertipe `int` 0–100 persen: 0 berarti kurva firmware apa adanya, 100 berarti kecepatan penuh. Satu ID mencakup semua kipas dengan peran yang sama menurut label driver dan menulis nilai yang sama ke semuanya. Pembagian per peran dipakai karena ID fitur tetap dan tidak bernomor, sedangkan jumlah kipas berbeda per model. Kipas dengan peran lain tidak diatur.
 
 Setiap definisi fitur memuat: `id`, tipe nilai (`enum`, `bool`, `int` dengan rentang, `readonly`), label dan deskripsi yang bisa diterjemahkan, `persistent` (dipulihkan saat boot dan resume), `needs_root`, dan `tier`.
 
