@@ -21,7 +21,7 @@ Battery charge limits, power modes and device settings for your laptop: an open-
 [Contributing](CONTRIBUTING.md) ·
 [Architecture](docs/ARCHITECTURE.md)
 
-<img src="docs/screenshots/tour.gif" width="860" alt="A tour of Laptux: the dashboard, battery, performance, devices, system and settings pages, then several color themes and a Legion laptop">
+<img src="docs/screenshots/tour.gif" width="860" alt="A tour of Laptux: the dashboard, battery, performance, devices, system and settings pages, then several color themes, a Legion laptop and an MSI laptop">
 
 <sub>Every page, three themes and dark mode. Recorded in demo mode on a simulated IdeaPad Gaming 3, see <a href="#screenshots">more screenshots</a>.</sub>
 
@@ -89,16 +89,22 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 
 ## Hardware support
 
-| Series | Kernel driver | What to expect |
-|---|---|---|
-| IdeaPad, IdeaPad Gaming, Yoga, ThinkBook, LOQ | `ideapad_laptop` | Conservation mode, Rapid Charge (if reported), power modes, Fn Lock, Always-on USB, keyboard backlight |
-| Legion | `ideapad_laptop`, `lenovo-wmi-gamezone` | Same as above, plus `max-power` (Extreme Mode) on models that have it |
-| ThinkPad | `thinkpad_acpi` | Start/stop thresholds, charge behaviour, power modes, keyboard backlight |
-| MSI | `msi-ec` (official kernel) | Charge limit, on laptops whose EC firmware the driver knows |
-| MSI | `msi-ec` DKMS ([out-of-tree](docs/vendors/msi.md)) | Charge limit and keyboard backlight; **experimental**, after you turn them on in Settings: shift modes (Eco, Comfort, Sport, Turbo), fan modes, Cooler Boost, webcam, Fn/Windows key swap |
-| Other brands | generic power-supply class | Battery health, stop threshold where available, power modes |
+| Brand | Series | Kernel driver | What to expect | Support |
+|---|---|---|---|---|
+| [Lenovo](docs/vendors/lenovo.md) | IdeaPad, IdeaPad Gaming, Yoga, ThinkBook, LOQ | `ideapad_laptop` | Conservation mode, Rapid Charge (if reported), power modes, Fn Lock, Always-on USB, keyboard backlight | unverified |
+| [Lenovo](docs/vendors/lenovo.md) | Legion | `ideapad_laptop`, `lenovo-wmi-gamezone` | Same as above, plus `max-power` (Extreme Mode) on models that have it | unverified |
+| [Lenovo](docs/vendors/lenovo.md) | ThinkPad | `thinkpad_acpi` | Start/stop thresholds, charge behaviour, power modes, keyboard backlight | unverified |
+| [MSI](docs/vendors/msi.md) | laptops whose EC firmware the driver knows | `msi-ec` (official kernel) | Charge limit | unverified |
+| [MSI](docs/vendors/msi.md) | laptops whose EC firmware the driver knows | `msi-ec` DKMS (out-of-tree) | Charge limit and keyboard backlight; after you turn them on in Settings: shift modes (Eco, Comfort, Sport, Turbo), fan modes, Cooler Boost, webcam, Fn/Windows key swap | unverified; the extra settings are **experimental** |
+| [Any brand](docs/vendors/generic.md) | | standard kernel interfaces | Battery health, charge thresholds or modes where the driver offers them, power modes, keyboard backlight, temperatures and fans | depends on the driver |
 
-Lenovo and MSI support is **unverified** so far: it is built from the kernel documentation and driver code and tested on simulated laptops, not yet on real hardware. Details per brand: [Lenovo](docs/vendors/lenovo.md), [MSI](docs/vendors/msi.md), [standard interfaces](docs/vendors/generic.md).
+What the support levels mean:
+
+- **verified:** tested on a real laptop, with a report in [docs/hardware/](docs/hardware/README.md). None yet: the maintainer's IdeaPad Gaming 3 and Katana GF66 are the first, before the first release.
+- **unverified:** built from the kernel documentation and the driver code, and tested on simulated laptops only. Your [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) can change that.
+- **experimental:** uses a driver that is not part of the official kernel; see below.
+
+More brands (Samsung, HP, Dell, Acer, ASUS, Huawei, Framework, Gigabyte) are planned as work packages in the [roadmap](docs/roadmap/README.md). Missing your laptop? Send a [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 **Experimental features** use drivers that are not part of the official kernel, such as msi-ec DKMS. They stay hidden until you turn them on in Settings → Advanced (or add `--experimental` to a CLI command), carry an "Experimental" badge, and are never re-applied at boot.
 
@@ -169,7 +175,7 @@ Follows the GNOME light/dark setting, or pick one yourself.
   </tr>
 </table>
 
-### One app for every Lenovo series
+### One app for Lenovo and MSI
 
 Laptux looks at what your kernel exposes and shows only the controls your laptop really has.
 
@@ -184,11 +190,14 @@ Laptux looks at what your kernel exposes and shows only the controls your laptop
   </tr>
   <tr>
     <th>Older IdeaPad on an older kernel</th>
-    <th>Your laptop?</th>
+    <th>MSI Katana with msi-ec DKMS: experimental settings</th>
   </tr>
   <tr>
     <td><img src="docs/screenshots/ideapad-legacy.png" alt="IdeaPad 5 14ALC05 on Ubuntu 22.04 using the legacy conservation mode interface"></td>
-    <td align="center">Run <code>laptux doctor</code> and share the result in a<br><a href="https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml"><b>hardware report</b></a>.<br>Every report helps other owners of the same model.</td>
+    <td><img src="docs/screenshots/msi-dkms.png" alt="MSI Katana GF66 12UE devices page: Fn and Windows keys, camera, fan mode and Cooler Boost, each with an Experimental badge"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">Your laptop? Run <code>laptux doctor</code> and share the result in a <a href="https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml"><b>hardware report</b></a>. Every report helps other owners of the same model.</td>
   </tr>
 </table>
 
@@ -524,6 +533,10 @@ make test                         # unit tests, no hardware needed
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and follow our [Code of Conduct](CODE_OF_CONDUCT.md). For questions, see [SUPPORT.md](SUPPORT.md).
 
 ## Roadmap
+
+New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): Samsung Galaxy Book, HP OMEN and Victus, Dell Alienware, Acer Predator and Nitro, ASUS, HP and Dell business lines, Huawei, Framework, a BIOS settings viewer, conflict detection and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
+
+Also planned:
 
 - [ ] Backend for the mainline `lenovo-wmi-other` firmware-attributes interface: Legion/LOQ power limits and fan control
 - [ ] Notifications when battery health drops

@@ -36,8 +36,10 @@ UI_FONT = "Adwaita Sans 10"
 GNOME_ACCENT = "#3584e4"
 
 
-def shot(name, page="dashboard", profile="ideapad-gaming-3", theme="system", scheme="light", lang="en"):
-    return {"name": name, "page": page, "profile": profile, "theme": theme, "scheme": scheme, "lang": lang}
+def shot(name, page="dashboard", profile="ideapad-gaming-3", theme="system", scheme="light", lang="en",
+         experimental=False):
+    return {"name": name, "page": page, "profile": profile, "theme": theme, "scheme": scheme, "lang": lang,
+            "experimental": experimental}
 
 
 SHOTS = [
@@ -52,6 +54,7 @@ SHOTS = [
     shot("legion-5", profile="legion-5", scheme="dark"),
     shot("thinkpad-t14", page="battery", profile="thinkpad-t14"),
     shot("ideapad-legacy", profile="ideapad-legacy"),
+    shot("msi-dkms", page="devices", profile="msi-dkms", experimental=True),
 ]
 THEMES = [("system", "System (follows GNOME)"), ("crimson", "Crimson"), ("ocean", "Ocean"),
           ("forest", "Forest"), ("sunset", "Sunset"), ("latte", "Latte"),
@@ -64,9 +67,9 @@ SHOTS += [shot(f"lang-{code}", lang=code) for code, _label in LANGUAGES if code 
 
 # Window shots copied to docs/screenshots/ as they are.
 PUBLISHED = ["dashboard", "battery", "performance", "devices", "system", "settings", "dashboard-id",
-             "legion-5", "thinkpad-t14", "ideapad-legacy"]
+             "legion-5", "thinkpad-t14", "ideapad-legacy", "msi-dkms"]
 TOUR = ["dashboard", "battery", "performance", "devices", "system", "settings",
-        "theme-crimson", "theme-forest", "theme-latte", "dashboard-dark", "legion-5"]
+        "theme-crimson", "theme-forest", "theme-latte", "dashboard-dark", "legion-5", "msi-dkms"]
 
 
 # --------------------------------------------------------------------------
@@ -95,6 +98,11 @@ def take_shot(spec: dict, path: str) -> int:
 
     app_module.apply_language(spec["lang"])
     demo.activate(spec["profile"], reset=True)
+    if spec.get("experimental"):
+        # XDG_CONFIG_HOME is a private directory for this shot (run_shots), so this changes nothing else.
+        from laptux.core import prefs
+
+        prefs.save(dict(prefs.load(), experimental_features=True))
     application = app_module.Application(start_page=spec["page"], theme=spec["theme"], scheme=spec["scheme"])
     application.set_application_id("io.github.aangandhika.Laptux.Screenshots")
     result = {"ok": False}
