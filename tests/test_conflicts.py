@@ -92,6 +92,17 @@ class Conflicts(FakeMachineTest):
         self.assertIn("asusctl", found["asusd also manages this laptop"].detail)
         self.assertNotIn("supergfxd also switches the GPU mode", found)  # no GPU mode on this laptop
 
+    def test_no_conflict_with_a_daemon_laptux_goes_through(self):
+        self.activate("asusd.service")
+        detected = {f.id: f for f in registry.detect()}
+        title = "asusd also manages this laptop"
+        self.assertEqual(self.titles()[title].features, ("power.profile", "battery.charge_end_threshold"))
+        detected["power.profile"].via = "asusd.service"  # as the ASUS plugin's D-Bus backends
+        found = {c.title: c for c in conflicts.find(detected)}
+        self.assertEqual(found[title].features, ("battery.charge_end_threshold",))
+        detected["battery.charge_end_threshold"].via = "asusd.service"
+        self.assertNotIn(title, {c.title for c in conflicts.find(detected)})
+
     def test_div_acer_manager_max(self):
         for unit in ("damx-daemon.service", "DAMX-Daemon.service"):
             with self.subTest(unit):

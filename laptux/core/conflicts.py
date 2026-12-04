@@ -110,6 +110,15 @@ def _writes_platform_profile(detected: dict) -> bool:
     return isinstance(detected.get("power.profile"), PlatformProfile)
 
 
+def _not_via(detected: dict, feature_ids: tuple[str, ...], unit: str, empty: bool = True) -> tuple[str, ...]:
+    """The IDs Laptux changes around the daemon `unit` (not through it). With none of them detected: all
+    of them if `empty`, else none."""
+    present = [fid for fid in feature_ids if fid in detected]
+    if not present:
+        return feature_ids if empty else ()
+    return tuple(fid for fid in present if getattr(detected[fid], "via", "") != unit)
+
+
 def find(detected: dict | None = None, slow: bool = True) -> list[Conflict]:
     """Every conflict on this machine. `slow=False` skips the UPower query (the dashboard)."""
     detected = detected or {}
@@ -172,16 +181,18 @@ def find(detected: dict | None = None, slow: bool = True) -> list[Conflict]:
                               _("It sets power profiles, and charge thresholds on System76 laptops. Let only one tool "
                                 "change them.")))
     if "asusd.service" in active:
-        found.append(Conflict("asusd", (*POWER, *THRESHOLDS), _("asusd also manages this laptop"),
-                              _("asusd sets the charge limit and the power mode. Change them with asusctl, or stop "
-                                "asusd before you change them here.")))
+        around = _not_via(detected, (*POWER, *THRESHOLDS), "asusd.service")
+        if around:
+            found.append(Conflict("asusd", around, _("asusd also manages this laptop"),
+                                  _("asusd sets the charge limit and the power mode. Change them with asusctl, or "
+                                    "stop asusd before you change them here.")))
     if active & {"damx-daemon.service", "DAMX-Daemon.service"}:  # the second is its older name
         found.append(Conflict("Div Acer Manager Max", (*POWER, "fan.boost", "battery.charge_mode"),
                               _("Div Acer Manager Max also manages this laptop"),
                               _("Its daemon sets the power mode, the fan speeds and the battery limiter through "
                                 "Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them "
                                 "here.")))
-    if "supergfxd.service" in active and "gpu.mode" in detected:
+    if "supergfxd.service" in active and _not_via(detected, ("gpu.mode",), "supergfxd.service", empty=False):
         found.append(Conflict("supergfxd", ("gpu.mode",), _("supergfxd also switches the GPU mode"),
                               _("Change the GPU mode with supergfxctl, or stop supergfxd before you change it here.")))
     return found
