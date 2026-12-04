@@ -121,6 +121,7 @@ MemFree:        22000000 kB
 "dbus:xyz.ljones.Asusd:ChargeControlEndThreshold" = "y 80"
 "dbus:xyz.ljones.Asusd:PlatformProfile" = "u 0"
 "dbus:xyz.ljones.Asusd:PlatformProfileChoices" = "au 3 2 0 1"
+"dbus:org.supergfxctl.Daemon:Version" = "s \"5.2.7\""
 "dbus:org.supergfxctl.Daemon:Mode" = "u 0"
 "dbus:org.supergfxctl.Daemon:Supported" = "au 2 0 1"
 "dbus:org.supergfxctl.Daemon:SetMode" = "u 0"
