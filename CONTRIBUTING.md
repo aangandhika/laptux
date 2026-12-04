@@ -22,7 +22,7 @@ This guide explains how to set up a development environment, the conventions we 
 
 ## Ways to contribute
 
-- **Test on real hardware** and file a [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml). This is the most valuable contribution right now.
+- **Test on real hardware** and file a [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml). This is the most valuable contribution right now. `python3 tools/hardware_test.py` collects what a report needs and walks you through the checks; attach its `.tar.gz`.
 - **Report bugs** or **suggest features** through the [issue forms](https://github.com/aangandhika/laptux/issues/new/choose).
 - **Improve translations**, especially as a native speaker. See [docs/TRANSLATING.md](docs/TRANSLATING.md).
 - **Improve the documentation**: typos, clearer explanations, distro-specific notes.

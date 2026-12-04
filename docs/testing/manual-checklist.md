@@ -4,6 +4,7 @@ Unit tests run on recorded laptops. Before a release, the maintainer runs this c
 
 How to use it:
 
+- **The test kit does most of it:** `python3 tools/hardware_test.py` (also runs alone from a USB stick, next to the `.deb`). It collects what a report needs, tries every setting of sections 4 and 5 through the CLI and reads the result back from sysfs, then asks about what only a person can see, and puts every setting back. Run it again with `--after-reboot` after a reboot and with `--suspend` for the resume check. `--lang id` asks in Indonesian. Everything ends up in one folder and a `.tar.gz`, without serial numbers, UUIDs or MAC addresses. It also runs in a live session (AnduinOS from a USB stick, without installing), except the reboot and start-at-login checks.
 - Copy the list into an issue or a scratch file per laptop and tick as you go.
 - Write the results, the kernel version and the BIOS version in `docs/hardware/lenovo.md` and `docs/hardware/msi.md`. **Never** write serial numbers, UUIDs or MAC addresses.
 - A model becomes `verified` only when its own section passes (SPEC.md §9).

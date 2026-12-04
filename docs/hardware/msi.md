@@ -22,7 +22,11 @@ Real-hardware notes for MSI laptops, as SPEC.md §9 requires before a model may 
 
 ### Test on AnduinOS
 
-Follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–3, 5 and 6. In short, record the results here, then mark the model verified only if everything below works.
+**With the test kit:** `python3 tools/hardware_test.py --lang id` covers the CLI checks below and asks the rest; `--after-reboot` and `--suspend` cover the restore checks. It runs from a live session too (without installing), except the reboot checks. Its `summary.md` has the table fields above, `checks.md` the results, and the capture is in the same folder.
+
+The kit tells the three cases apart: msi-ec not loaded, msi-ec of the official kernel (charge limit only), and msi-ec DKMS (every setting). Run it once without the DKMS driver and once with it. In a live session the DKMS driver only loads with Secure Boot off, because the MOK enrolment needs a reboot. Before turning Secure Boot off on a laptop that also runs Windows, have the BitLocker recovery key at hand: Windows may ask for it.
+
+Without the kit, follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–3, 5 and 6. In short, record the results here, then mark the model verified only if everything below works.
 
 1. Without msi-ec DKMS: `uname -r`, `lsmod | grep msi`, `sudo dmesg | grep -i msi`. Note whether the driver loads and which firmware version it prints.
 2. Install msi-ec DKMS, reboot, then `cat /sys/devices/platform/msi-ec/fw_version` and `ls /sys/devices/platform/msi-ec/`.

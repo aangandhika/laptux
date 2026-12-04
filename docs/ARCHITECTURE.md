@@ -180,6 +180,7 @@ GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, w
 | `tests/test_lenovo.py` | Lenovo naming, product lines, `devices.toml` (notes, disabled features, per-model labels), Lenovo diagnostics, a laptop without a plugin |
 | `tests/test_lenovo_parity.py` | Every setting of `docs/AUDIT.md` §5 on the Lenovo fixtures: backend, root, restore, value, write, CLI shortcut; the command backends against tool output outside demo mode |
 | `tests/test_template.py` | `vendors/_template` is never loaded by itself, and works as a plugin when loaded on purpose |
+| `tests/test_hardware_test.py` | The hardware test kit (`tools/hardware_test.py`) on recorded laptops: every CLI check passes and every setting comes back, the MSI driver cases, questions in Indonesian, `--collect-only`, `--after-reboot`, and no serial numbers, UUIDs or MAC addresses in what it writes |
 | `tests/test_roadmap.py` | The roadmap package files: front matter, sections, dependencies, the index, the table of `tools/packages.py` |
 | `tests/test_conflicts.py` | Every conflicting tool on a recorded laptop (service states and files from the fixture), the `systemctl` calls, the dashboard notices and `laptux status` |
 | `tests/test_framework.py` | Framework naming, the generic backends with and without the standard charge control, EC sensors and firmware version, diagnostics, capture |
