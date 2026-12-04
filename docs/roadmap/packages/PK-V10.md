@@ -2,7 +2,7 @@
 id: PK-V10
 title: Gigabyte AERO and AORUS
 size: M
-status: todo
+status: in-progress
 depends_on: []
 ---
 
