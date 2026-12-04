@@ -2,7 +2,7 @@
 id: PK-X03
 title: Software fan curves
 size: L
-status: todo
+status: in-progress
 depends_on: []
 ---
 
