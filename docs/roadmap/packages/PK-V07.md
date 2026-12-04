@@ -2,7 +2,7 @@
 id: PK-V07
 title: Huawei and Honor
 size: S
-status: todo
+status: in-progress
 depends_on: []
 ---
 
