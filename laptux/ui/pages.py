@@ -7,6 +7,7 @@ import os
 
 from gi.repository import Adw, Gdk, GLib, Gtk
 
+from ..backends.generic import firmware_attributes
 from ..core import doctor, registry, report, sysfs
 from ..core import prefs as ui_prefs
 from ..core.commands import CommandError, run, which
@@ -31,6 +32,11 @@ class Page(Adw.PreferencesPage):
     page_id = ""
     title = ""
     icon = ""
+
+    @classmethod
+    def wanted(cls) -> bool:
+        """Pages that only some laptops need say so here; the window leaves them out elsewhere."""
+        return True
 
     def __init__(self, window):
         super().__init__()
@@ -851,4 +857,75 @@ class SettingsPage(Page):
             GLib.idle_add(lambda: (self.window.get_application().switch_language(code), False)[1])
 
 
-PAGES = [DashboardPage, BatteryPage, PerformancePage, DevicesPage, SystemPage, SettingsPage]
+# ---------------------------------------------------------------------------
+class BiosPage(Page):
+    """BIOS settings of /sys/class/firmware-attributes, read-only (roadmap PK-X01)."""
+
+    page_id, title, icon = "bios", N_("BIOS settings"), "application-x-firmware-symbolic"
+
+    @classmethod
+    def wanted(cls) -> bool:
+        return bool(sysfs.glob(f"{firmware_attributes.FIRMWARE_ATTRIBUTES}/*"))
+
+    def build(self) -> None:
+        self.rows: list[tuple[Adw.ActionRow, firmware_attributes.FirmwareSetting]] = []
+        self.groups: list[Adw.PreferencesGroup] = []
+        top = Adw.PreferencesGroup(description=_("What the firmware shows to Linux. Laptux only reads these "
+                                                 "settings; change them in the BIOS setup."))
+        self.search = Gtk.SearchEntry(placeholder_text=_("Search BIOS settings"), hexpand=True)
+        self.search.connect("search-changed", self._on_search)
+        reload_button = Gtk.Button(icon_name="view-refresh-symbolic", valign=Gtk.Align.CENTER,
+                                   tooltip_text=_("Read again"))
+        reload_button.add_css_class("flat")
+        reload_button.connect("clicked", lambda _b: self.load())
+        box = Gtk.Box(spacing=6)
+        box.append(self.search)
+        box.append(reload_button)
+        top.add(box)
+        self.add(top)
+        self.status = self.empty_group("", _("Reading BIOS settings…"))
+        self.add(self.status)
+        self.load()
+
+    def load(self) -> None:
+        # think-lmi answers every read through WMI: read in the background.
+        run_in_thread(firmware_attributes.read_devices, self._show)
+
+    def _show(self, devices, error) -> None:
+        for group in [*self.groups, self.status]:
+            self.remove(group)
+        self.groups, self.rows = [], []
+        if error is not None or not devices:
+            self.status = self.empty_group("", _("No BIOS settings could be read."))
+            self.add(self.status)
+            return
+        hidden = sum(device.unreadable for device in devices)
+        text = (_("{count} values only root may read. Run “sudo laptux bios” in a terminal to see them.")
+                .format(count=hidden) if hidden else "")
+        self.status = Adw.PreferencesGroup(description=text, visible=bool(text))
+        self.add(self.status)
+        for device in devices:
+            source = ", ".join(part for part in (device.vendor, device.driver) if part)
+            group = Adw.PreferencesGroup(title=device.name, description=source)
+            if device.pending_reboot:
+                group.set_header_suffix(pill(_("Restart pending"), "warn"))
+            for setting in device.settings:
+                detail = " · ".join(part for part in (firmware_attributes.type_name(setting),
+                                                       firmware_attributes.limits(setting)) if part)
+                subtitle = detail if setting.display_name == setting.name else f"{setting.name} · {detail}"
+                row, _label = info_row(GLib.markup_escape_text(setting.display_name),
+                                       (setting.current or "—") if setting.readable else
+                                       _("Needs root"), GLib.markup_escape_text(subtitle))
+                group.add(row)
+                self.rows.append((row, setting))
+            self.add(group)
+            self.groups.append(group)
+        self._on_search(self.search)
+
+    def _on_search(self, entry) -> None:
+        text = entry.get_text()
+        for row, setting in self.rows:
+            row.set_visible(firmware_attributes.matches(setting, text))
+
+
+PAGES = [DashboardPage, BatteryPage, PerformancePage, DevicesPage, SystemPage, BiosPage, SettingsPage]

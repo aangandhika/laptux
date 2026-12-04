@@ -92,6 +92,8 @@ class MainWindow(Adw.ApplicationWindow):
         if self._closed:
             return
         for page_class in PAGES:
+            if not page_class.wanted():
+                continue
             page = page_class(self)
             self.pages[page.page_id] = page
             scrolled_title = _(page.title)
