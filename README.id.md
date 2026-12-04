@@ -77,6 +77,7 @@ Untuk paket `.deb`, Arch, dan RPM, lihat bagian [Installation](README.md#install
 | `laptux report [--json]` | Semua yang dilihat Laptux: perangkat (tanpa nomor seri), driver, backend tiap pengaturan, sensor, dan hasil cek. Tempel ke laporan bug atau laporan hardware |
 | `laptux report --capture DIR` | Simpan file sysfs yang relevan sebagai arsip, tanpa nomor seri, UUID, atau alamat MAC. Periksa isinya sebelum dilampirkan ke issue; arsip ini bisa langsung jadi fixture test untuk modelmu |
 | `laptux doctor` | Cek driver, dukungan kernel, dan konflik |
+| `laptux bios [--json] [CARI]` | Pengaturan BIOS yang diperlihatkan firmware ke Linux, hanya dibaca: tipe, nilai, dan nilai yang diterima. Password, nomor seri, dan asset tag tidak ditampilkan. Di ThinkPad dan Dell nilainya hanya bisa dibaca root: `sudo laptux bios` |
 
 **Pengaturan**
 

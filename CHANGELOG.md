@@ -27,9 +27,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The Battery page no longer says "start charging below the first value" on laptops that only have a stop threshold.
 - Two sensors with the same label (two SSDs, two fans) showed as one row on the Performance page. Such labels are now numbered.
 - The Charge thresholds group showed no Experimental badge for an experimental backend, and let the stop threshold go below what the backend accepts.
+- Results of background work (the Diagnostics checks on the System page) could appear seconds late while the window was busy drawing.
 
 ### Added
 
+- **BIOS settings, read-only:** `laptux bios` (with `--json` and a search word) and a "BIOS settings" page show every setting the firmware exposes through `/sys/class/firmware-attributes` (think-lmi, dell-wmi-sysman, hp-bioscfg, samsung-galaxybook, asus-armoury, lenovo-wmi-other, coreboot): type, value, accepted values and pending restarts. Passwords, serial numbers, asset tags and UUIDs never show, and `authentication/` is never read. `laptux report --capture` includes the settings under the same rules. Roadmap package PK-X01.
 - **Gigabyte plugin** for AERO, AORUS and Gigabyte Gaming laptops (docs in `docs/vendors/gigabyte.md`). The official kernel has no driver for them; with the out-of-tree gigabyte-laptop-wmi module, Laptux offers its charge limit (60–100%) and fan mode (normal, silent, gaming) as experimental settings, at either of the module's node paths, and shows its sensors labelled CPU, GPU and mainboard. A note with a link points to the module on laptops without it. Roadmap package PK-V10.
 - Conflicts: GigaCenter, whose daemon writes the embedded controller of Gigabyte laptops directly.
 - **ASUS plugin** for ROG, TUF, Zenbook and Vivobook laptops (docs in `docs/vendors/asus.md`). When asusd and supergfxd run, Laptux changes the charge limit and the power mode through asusd and the GPU mode through supergfxd, over D-Bus and without a password; it never writes the files they own, also when it cannot reach them, and says why. Without them, `asus-wmi` works through the generic backends. Everything else stays with asusctl. Roadmap package PK-V05.
