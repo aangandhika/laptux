@@ -1,0 +1,6 @@
+name = "vivobook"
+vendor = "asus"
+synthetic = true
+kernel = "7.0.0-14-generic"
+source = "Hand-made from drivers/platform/x86/asus-wmi.c (Linux master, December 2026); not recorded on the laptop. The product and board names follow ASUS's DMI pattern; the readings are illustrative."
+description = "Vivobook 15 X1502ZA without asusd: charge limit, power modes and keyboard backlight through the generic backends"
