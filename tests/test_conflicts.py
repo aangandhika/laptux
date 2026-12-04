@@ -5,7 +5,7 @@ import subprocess
 import unittest
 from unittest import mock
 
-from laptux.core import conflicts, doctor, sysfs
+from laptux.core import conflicts, doctor, registry, sysfs
 from laptux.core.commands import CommandError, DemoStore
 from tests.helpers import FakeMachineTest
 
@@ -18,7 +18,8 @@ class Conflicts(FakeMachineTest):
             DemoStore.set(f"service:{unit}", "active")
 
     def titles(self, **kwargs):
-        return {c.title: c for c in conflicts.find(**kwargs)}
+        detected = {f.id: f for f in registry.detect()}  # power.profile is platform_profile on this laptop
+        return {c.title: c for c in conflicts.find(detected, **kwargs)}
 
     def test_none_on_a_clean_machine(self):
         self.assertEqual(conflicts.find(), [])
@@ -49,10 +50,68 @@ class Conflicts(FakeMachineTest):
         conflict = self.titles()["Battery extensions may fight over the same setting"]
         self.assertIn("Battery-Health-Charging@maniacx.github.com", conflict.detail)
 
+    def test_tlp_power_mode_without_tlp_pd(self):
+        self.activate("tlp.service")
+        self.assertIn("tlp-pd", self.titles()["TLP also sets the power mode"].detail)
+        self.activate("tlp-pd.service")  # Laptux then switches TLP's profiles over D-Bus
+        self.assertNotIn("TLP also sets the power mode", self.titles())
+
+    def test_auto_cpufreq(self):
+        self.write("/etc/auto-cpufreq.conf", "[charger]\nplatform_profile = performance\n# platform_profile = quiet\n"
+                                             "[battery]\nenable_thresholds = true\nstop_threshold = 80\n")
+        self.assertEqual(self.titles(), {})  # not running
+        self.activate("auto-cpufreq.service")
+        found = self.titles()
+        self.assertIn("auto-cpufreq.conf: platform_profile = performance", found["auto-cpufreq also sets the power mode"].detail)
+        self.assertNotIn("quiet", found["auto-cpufreq also sets the power mode"].detail)
+        self.assertIn("battery.charge_end_threshold", found["auto-cpufreq also controls battery charging"].features)
+        self.assertNotIn("auto-cpufreq and power-profiles-daemon are both running", found)
+        self.activate("power-profiles-daemon.service")
+        self.assertIn("auto-cpufreq and power-profiles-daemon are both running", self.titles())
+
+    def test_tuned(self):
+        self.activate("tuned.service")
+        self.assertIn("TuneD runs without tuned-ppd", self.titles())
+        self.activate("tuned-ppd.service")
+        self.assertNotIn("TuneD runs without tuned-ppd", self.titles())
+
+    def test_two_power_profile_services_enabled(self):
+        DemoStore.set("enabled:power-profiles-daemon.service", "enabled")
+        self.assertNotIn("power-profiles-daemon and tuned-ppd are both enabled", self.titles())
+        DemoStore.set("enabled:tuned-ppd.service", "enabled")
+        self.assertIn("power-profiles-daemon and tuned-ppd are both enabled", self.titles())
+
+    def test_system76_power_asusd_and_supergfxd(self):
+        self.activate("com.system76.PowerDaemon.service", "asusd.service", "supergfxd.service")
+        found = self.titles()
+        self.assertIn("system76-power also manages power", found)
+        self.assertIn("asusctl", found["asusd also manages this laptop"].detail)
+        self.assertNotIn("supergfxd also switches the GPU mode", found)  # no GPU mode on this laptop
+
+    def test_every_conflict_names_a_tool_and_features(self):
+        self.write("/etc/tlp.conf", "STOP_CHARGE_THRESH_BAT0=80\n")
+        self.write("/etc/auto-cpufreq.conf", "platform_profile = performance\nenable_thresholds = true\n")
+        DemoStore.set("upower:ChargeThresholdEnabled", "true")
+        self.activate(*conflicts.UNITS[:2], "power-profiles-daemon.service", "auto-cpufreq.service", "tuned.service",
+                      "com.system76.PowerDaemon.service", "asusd.service")
+        found = conflicts.find({f.id: f for f in registry.detect()})
+        self.assertGreaterEqual(len(found), 8)
+        for conflict in found:
+            self.assertTrue(conflict.tool and conflict.features and conflict.detail, conflict)
+
     def test_diagnostics_list_them(self):
         self.activate("tlp.service", "power-profiles-daemon.service")
         checks = {c.title: c for c in doctor.run_checks()}
         self.assertEqual(checks["TLP and power-profiles-daemon are both running"].level, doctor.WARN)
+
+
+class GpuModeConflict(FakeMachineTest):
+    profile = "ideapad-gaming-3"  # has gpu.mode
+
+    def test_supergfxd(self):
+        DemoStore.set("service:supergfxd.service", "active")
+        found = {c.title for c in conflicts.find({f.id: f for f in registry.detect()})}
+        self.assertIn("supergfxd also switches the GPU mode", found)
 
 
 class UnitStates(unittest.TestCase):
@@ -66,6 +125,13 @@ class UnitStates(unittest.TestCase):
         self.assertEqual(states, {"tlp.service": "active", "power-profiles-daemon.service": "inactive"})
         self.assertEqual(call.call_count, 1)
         self.assertEqual(call.call_args.kwargs["check"], False)  # is-active exits 3 when one unit is inactive
+
+    def test_is_enabled(self):
+        done = subprocess.CompletedProcess([], 1, stdout="enabled\nmasked\n", stderr="")
+        with mock.patch.object(conflicts, "run", return_value=done) as call:
+            states = conflicts.unit_states(("a.service", "b.service"), "is-enabled")
+        self.assertEqual(states, {"a.service": "enabled", "b.service": "masked"})
+        self.assertEqual(call.call_args.args[0][:2], ["systemctl", "is-enabled"])
 
     def test_without_systemctl(self):
         with mock.patch.object(conflicts, "run", side_effect=CommandError("systemctl: not installed")):
