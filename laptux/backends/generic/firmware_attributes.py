@@ -8,14 +8,23 @@ settings. Each attribute is a directory with `type`, `current_value` and, for en
 Which attribute means which setting depends on the driver, so vendor plugins subclass the backends
 here and name the device and the attribute. Firmware keeps these values itself, so they are never
 re-applied at boot.
+
+`read_devices()` reads every device and setting for the read-only BIOS settings viewer (roadmap
+PK-X01). It never reads `authentication/` (BIOS passwords), skips settings whose name looks like a
+password, serial number, asset or ownership tag, UUID or CT number, and scrubs UUIDs and MAC addresses
+from values. think-lmi and dell-wmi-sysman let only root read `current_value`: such values are marked
+unreadable instead.
 """
 
 from __future__ import annotations
 
 import os
+import re
+from dataclasses import dataclass, field
 
 from ...core import sysfs
 from ...core.features import TOGGLE, Feature
+from ...core.i18n import N_
 
 FIRMWARE_ATTRIBUTES = "/sys/class/firmware-attributes"
 
@@ -55,3 +64,128 @@ class FirmwareAttributeToggle(Feature):
 
     def set(self, value) -> None:
         sysfs.write(self._field("current_value"), "1" if value else "0")
+
+
+# -- the read-only viewer (PK-X01) -------------------------------------------------------------------
+#: Which driver creates each device (Documentation/ABI/testing/sysfs-class-firmware-attributes users).
+DEVICE_DRIVERS = {
+    "thinklmi": ("Lenovo", "think-lmi"),
+    "lenovo-wmi-other": ("Lenovo", "lenovo-wmi-other"),
+    "dell-wmi-sysman": ("Dell", "dell-wmi-sysman"),
+    "hp-bioscfg": ("HP", "hp-bioscfg"),
+    "samsung-galaxybook": ("Samsung", "samsung-galaxybook"),
+    "asus-armoury": ("ASUS", "asus-armoury"),
+    "coreboot-cfr": ("coreboot", "coreboot-cfr"),
+}
+TYPE_NAMES = {
+    "enumeration": N_("Choice"),
+    "integer": N_("Number"),
+    "string": N_("Text"),
+    "ordered-list": N_("Ordered list"),
+}
+#: Parts of a setting's name (letters only, lower case) that mark data no report may show.
+SECRET_WORDS = ("password", "passwd", "pwd", "serialnumber", "serialno", "asset", "ownership", "uuid", "servicetag",
+                "ctnumber")
+FIELDS = ("type", "current_value", "default_value", "display_name", "possible_values", "elements", "min_value",
+          "max_value", "scalar_increment", "min_length", "max_length")
+
+
+def is_secret(*names: str) -> bool:
+    key = re.sub(r"[^a-z]", "", " ".join(names).casefold())
+    return any(word in key for word in SECRET_WORDS)
+
+
+@dataclass(frozen=True)
+class FirmwareSetting:
+    name: str
+    display_name: str
+    type: str
+    #: None when the file is there but only root may read it.
+    current: str | None
+    default: str | None = None
+    #: possible_values of an enumeration, elements of an ordered list.
+    choices: tuple[str, ...] = ()
+    minimum: int | None = None
+    maximum: int | None = None
+    step: int | None = None
+    min_length: int | None = None
+    max_length: int | None = None
+
+    @property
+    def readable(self) -> bool:
+        return self.current is not None
+
+
+@dataclass(frozen=True)
+class FirmwareDevice:
+    name: str
+    vendor: str
+    driver: str
+    pending_reboot: bool = False
+    settings: tuple[FirmwareSetting, ...] = field(default_factory=tuple)
+
+    @property
+    def unreadable(self) -> int:
+        return sum(1 for s in self.settings if not s.readable)
+
+
+def _split(text: str | None) -> tuple[str, ...]:
+    return tuple(part.strip() for part in (text or "").split(";") if part.strip())
+
+
+def _int(text: str | None) -> int | None:
+    try:
+        return int((text or "").strip())
+    except ValueError:
+        return None
+
+
+def _setting(directory: str) -> FirmwareSetting | None:
+    from ...core.report import scrub  # late: the report imports the registry, which imports this package
+
+    def read(name: str) -> str | None:
+        return sysfs.read(os.path.join(directory, name))
+
+    name = os.path.basename(directory)
+    if is_secret(name):
+        return None  # nothing of it is read
+    kind = read("type")
+    if not kind:
+        return None  # not a setting (HP's Sure_Start audit log, for example)
+    display = read("display_name") or name
+    if is_secret(display):
+        return None
+    current_path = os.path.join(directory, "current_value")
+    current = read("current_value")
+    if current is None and not sysfs.exists(current_path):
+        current = ""
+    default = read("default_value")
+    return FirmwareSetting(
+        name=name, display_name=display, type=kind,
+        current=None if current is None else scrub(current),
+        default=None if default is None else scrub(default),
+        choices=_split(read("possible_values") if kind != "ordered-list" else read("elements")),
+        minimum=_int(read("min_value")), maximum=_int(read("max_value")), step=_int(read("scalar_increment")),
+        min_length=_int(read("min_length")), max_length=_int(read("max_length")),
+    )
+
+
+def device_driver(name: str) -> tuple[str, str]:
+    """(vendor, driver) of a device name such as `thinklmi` or `lenovo-wmi-other-0`."""
+    base = re.sub(r"-\d+$", "", name)
+    return DEVICE_DRIVERS.get(base, ("", base))
+
+
+def read_devices() -> list[FirmwareDevice]:
+    """Every firmware-attributes device with its settings, sorted by display name. Never `authentication/`."""
+    devices = []
+    for device_dir in sysfs.glob(f"{FIRMWARE_ATTRIBUTES}/*"):
+        name = os.path.basename(device_dir)
+        attributes = os.path.join(device_dir, "attributes")
+        found = sysfs.glob(f"{FIRMWARE_ATTRIBUTES}/{name}/attributes/*")
+        settings = [s for s in (_setting(d) for d in found if os.path.isdir(d)) if s]
+        settings.sort(key=lambda s: s.display_name.casefold())
+        vendor, driver = device_driver(name)
+        pending = sysfs.read(os.path.join(attributes, "pending_reboot")) == "1"
+        devices.append(FirmwareDevice(name, vendor, driver, pending, tuple(settings)))
+    return devices

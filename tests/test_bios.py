@@ -1,0 +1,122 @@
+"""The read-only BIOS settings viewer (roadmap package PK-X01): /sys/class/firmware-attributes."""
+
+import os
+import unittest
+from unittest import mock
+
+from laptux.backends.generic import firmware_attributes as fa
+from laptux.core import sysfs
+from tests.helpers import FakeMachineTest
+
+THINKLMI = "/sys/devices/virtual/firmware-attributes/thinklmi"
+HP = "/sys/devices/virtual/firmware-attributes/hp-bioscfg"
+
+
+class Secrets(unittest.TestCase):
+    def test_names_that_look_like_secrets(self):
+        for name in ("Serial Number", "SerialNo", "Asset Tracking Number", "Asset", "Ownership Tag", "UUID",
+                     "Universally Unique Identifier (UUID)", "PasswordCountExceededError", "Setup Pwd",
+                     "System Board CT Number", "ServiceTag"):
+            with self.subTest(name):
+                self.assertTrue(fa.is_secret(name))
+        for name in ("WakeOnLAN", "SecureBoot", "Serial Port", "Boot Order", "USB Charging"):
+            with self.subTest(name):
+                self.assertFalse(fa.is_secret(name))
+
+    def test_device_names(self):
+        self.assertEqual(fa.device_driver("thinklmi"), ("Lenovo", "think-lmi"))
+        self.assertEqual(fa.device_driver("lenovo-wmi-other-0"), ("Lenovo", "lenovo-wmi-other"))
+        self.assertEqual(fa.device_driver("something-new"), ("", "something-new"))
+
+
+class ThinkPad(FakeMachineTest):
+    profile = "thinkpad-t14"
+
+    def device(self):
+        devices = fa.read_devices()
+        self.assertEqual([d.name for d in devices], ["thinklmi"])
+        return devices[0]
+
+    def test_settings(self):
+        device = self.device()
+        self.assertEqual((device.vendor, device.driver, device.pending_reboot), ("Lenovo", "think-lmi", False))
+        names = [s.name for s in device.settings]
+        self.assertEqual(names, ["BootMode", "BootOrder", "IntelVirtualizationTechnology", "SecureBoot",
+                                 "USBPortAccess", "WakeOnLAN"])  # PasswordCountExceededError is left out
+        wol = device.settings[-1]
+        self.assertEqual((wol.type, wol.current, wol.choices), ("enumeration", "ACOnly",
+                                                                ("Disable", "ACOnly", "ACandBattery", "Enable")))
+        self.assertEqual(device.settings[1].type, "string")
+
+    def test_values_only_root_may_read(self):
+        real_read = sysfs.read
+
+        def read(path, default=None):
+            return None if path and path.endswith("WakeOnLAN/current_value") else real_read(path, default)
+
+        with mock.patch.object(sysfs, "read", side_effect=read):
+            device = self.device()
+        wol = next(s for s in device.settings if s.name == "WakeOnLAN")
+        self.assertFalse(wol.readable)
+        self.assertEqual(wol.choices[0], "Disable")  # world-readable files still show
+        self.assertEqual(device.unreadable, 1)
+
+    def test_authentication_is_never_read(self):
+        with mock.patch.object(sysfs, "read", wraps=sysfs.read) as read:
+            self.device()
+        paths = [str(call.args[0]) for call in read.call_args_list]
+        self.assertTrue(paths)
+        self.assertFalse([p for p in paths if "authentication" in p or "PasswordCount" in p])
+
+    def test_a_second_device(self):
+        """hp-bioscfg next to think-lmi: other types, secrets, scrubbed values, a pending restart."""
+        attrs = f"{HP}/attributes"
+        for name, files in {
+            "Serial Number": {"type": "string", "current_value": "5CD1234XYZ"},
+            "Asset Tracking Number": {"type": "string", "current_value": "IT-0042"},
+            "UUID": {"type": "string", "current_value": "4c4c4544-0042-3510-8051-b4c04f4b3333"},
+            "Boot Order": {"type": "ordered-list", "current_value": "NVMe,USB,Network",
+                           "elements": "NVMe;USB;Network"},
+            "Power-On Delay": {"type": "integer", "current_value": "10", "min_value": "0", "max_value": "60",
+                               "scalar_increment": "5"},
+            "Wake On LAN Address": {"type": "string", "current_value": "MAC AA:BB:CC:DD:EE:FF",
+                                    "min_length": "0", "max_length": "32"},
+            "Sure_Start": {},  # an audit log directory, not a setting
+        }.items():
+            os.makedirs(self.path(f"{attrs}/{name}"), exist_ok=True)
+            for field, value in files.items():
+                self.write(f"{attrs}/{name}/{field}", value)
+        self.write(f"{attrs}/pending_reboot", "1")
+        self.write(f"{HP}/authentication/Setup Password/is_enabled", "1")
+        os.symlink(self.path(HP), self.path("/sys/class/firmware-attributes/hp-bioscfg"))
+
+        hp = fa.read_devices()[0]
+        self.assertEqual((hp.name, hp.vendor, hp.pending_reboot), ("hp-bioscfg", "HP", True))
+        by_name = {s.name: s for s in hp.settings}
+        self.assertEqual(sorted(by_name), ["Boot Order", "Power-On Delay", "Wake On LAN Address"])
+        self.assertEqual(by_name["Boot Order"].choices, ("NVMe", "USB", "Network"))
+        self.assertEqual((by_name["Power-On Delay"].minimum, by_name["Power-On Delay"].maximum,
+                          by_name["Power-On Delay"].step), (0, 60, 5))
+        self.assertEqual(by_name["Wake On LAN Address"].current, "MAC <mac removed>")
+        self.assertEqual(by_name["Wake On LAN Address"].max_length, 32)
+        self.assertEqual(len(fa.read_devices()), 2)
+
+
+class GalaxyBook(FakeMachineTest):
+    profile = "galaxy-book4-ultra"
+
+    def test_samsung_device(self):
+        (device,) = fa.read_devices()
+        self.assertEqual((device.name, device.vendor), ("samsung-galaxybook", "Samsung"))
+        self.assertIn("Power On Lid Open", [s.display_name for s in device.settings])
+
+
+class NoDevice(FakeMachineTest):
+    profile = "generic-only"
+
+    def test_nothing(self):
+        self.assertEqual(fa.read_devices(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
