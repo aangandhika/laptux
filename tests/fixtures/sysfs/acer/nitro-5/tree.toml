@@ -1,0 +1,119 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/bus/pci/drivers/nvidia",
+  "/sys/module/acer_wmi",
+  "/sys/module/acer_wmi_battery",
+  "/sys/module/i915",
+  "/sys/module/nvidia",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Ubuntu"
+PRETTY_NAME="Ubuntu 26.04 LTS"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="ELAN0504:01 04F3:3091 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="Acer WMI hotkeys"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-12500H
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-12500H
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-12500H
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-12500H
+'''
+"/proc/meminfo" = '''
+MemTotal:       16123456 kB
+MemFree:        8000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.4.0-rc5-1-mainline"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0x46a6"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/bus/pci/devices/0000:01:00.0/boot_vga" = "0"
+"/sys/bus/pci/devices/0000:01:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:01:00.0/device" = "0x28a1"
+"/sys/bus/pci/devices/0000:01:00.0/power/runtime_status" = "suspended"
+"/sys/bus/pci/devices/0000:01:00.0/power_state" = "D3cold"
+"/sys/bus/pci/devices/0000:01:00.0/vendor" = "0x10de"
+"/sys/class/dmi/id/product_name" = "Nitro AN515-58"
+"/sys/class/dmi/id/sys_vendor" = "Acer"
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "46000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "59000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "37850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/platform-profile/platform-profile-0/choices" = "low-power quiet balanced balanced-performance performance"
+"/sys/class/platform-profile/platform-profile-0/name" = "acer-wmi"
+"/sys/class/platform-profile/platform-profile-0/profile" = "balanced"
+"/sys/class/power_supply/ACAD/online" = "1"
+"/sys/class/power_supply/ACAD/type" = "Mains"
+"/sys/class/power_supply/BAT1/capacity" = "84"
+"/sys/class/power_supply/BAT1/charge_types" = "[Standard] Long_Life"
+"/sys/class/power_supply/BAT1/cycle_count" = "0"
+"/sys/class/power_supply/BAT1/energy_full" = "54100000"
+"/sys/class/power_supply/BAT1/energy_full_design" = "57480000"
+"/sys/class/power_supply/BAT1/energy_now" = "45400000"
+"/sys/class/power_supply/BAT1/manufacturer" = "SMP"
+"/sys/class/power_supply/BAT1/model_name" = "AP18E7M"
+"/sys/class/power_supply/BAT1/power_now" = "14200000"
+"/sys/class/power_supply/BAT1/present" = "1"
+"/sys/class/power_supply/BAT1/status" = "Charging"
+"/sys/class/power_supply/BAT1/technology" = "Li-ion"
+"/sys/class/power_supply/BAT1/temp" = "312"
+"/sys/class/power_supply/BAT1/type" = "Battery"
+"/sys/class/power_supply/BAT1/voltage_min_design" = "15400000"
+"/sys/class/power_supply/BAT1/voltage_now" = "16500000"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon5/fan1_input" = "2900"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon5/fan2_input" = "2700"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon5/name" = "acer"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon5/pwm1" = "0"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon5/pwm1_enable" = "2"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon5/pwm2" = "0"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon5/pwm2_enable" = "2"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon5/temp1_input" = "60000"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon5/temp2_input" = "49000"
+"/sys/devices/platform/acer-wmi/hwmon/hwmon5/temp3_input" = "41000"
+"/sys/firmware/acpi/platform_profile" = "balanced"
+"/sys/firmware/acpi/platform_profile_choices" = "low-power quiet balanced balanced-performance performance"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+10de  NVIDIA Corporation
+	28a1  AD107M [GeForce RTX 4050 Max-Q / Mobile]
+8086  Intel Corporation
+	46a6  Alder Lake-P GT2 [Iris Xe Graphics]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/bus/pci/devices/0000:01:00.0/driver" = "/sys/bus/pci/drivers/nvidia"
+"/sys/class/hwmon/hwmon5" = "/sys/devices/platform/acer-wmi/hwmon/hwmon5"
+
+[demo]
+"power.profile" = "balanced"
+"power.profile:choices" = "power-saver balanced performance"

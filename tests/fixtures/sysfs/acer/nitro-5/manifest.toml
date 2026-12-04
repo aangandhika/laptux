@@ -1,0 +1,6 @@
+name = "nitro-5"
+vendor = "acer"
+synthetic = true
+kernel = "7.4.0-rc5-1-mainline"
+source = "Hand-made from drivers/platform/x86/acer-wmi.c and acer-wmi-battery.c (Linux master, December 2026; acer-wmi-battery is new in 7.4); not recorded on the laptop. The product name is the one in both drivers' DMI tables; the readings are illustrative."
+description = "Nitro 5 AN515-58: the five acer-wmi power modes behind power-profiles-daemon, CPU and GPU fans with fan control, the 80% battery health mode"

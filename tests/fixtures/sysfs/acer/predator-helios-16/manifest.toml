@@ -1,0 +1,6 @@
+name = "predator-helios-16"
+vendor = "acer"
+synthetic = true
+kernel = "7.3.6-arch1-1"
+source = "Hand-made from Linuwu-Sense (github.com/0x7375646F/Linuwu-Sense, src/linuwu_sense.c and README of 19 October 2026) and drivers/platform/x86/acer-wmi.c (Linux master, December 2026); not recorded on the laptop. The product name is the one in both drivers' DMI tables; the power mode list and the readings are illustrative."
+description = "Predator Helios 16 PH16-72 with the Linuwu-Sense DKMS module instead of acer-wmi: power modes through platform_profile, CPU and GPU fans, experimental battery limiter and fan speed"

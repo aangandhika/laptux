@@ -1,10 +1,21 @@
 """Acer plugin (PK-V04): Predator and Nitro laptops through acer-wmi, acer-wmi-battery and Linuwu-Sense."""
 
+import os
+import shutil
 import unittest
 
-from laptux.core import plugins
-from laptux.core.device import DeviceInfo
+from laptux import helper
+from laptux.backends.generic.battery import ChargeTypes
+from laptux.backends.generic.power import PlatformProfile, PowerProfilesDaemon
+from laptux.backends.generic.sensors import read_sensors
+from laptux.core import doctor, plugins, registry
+from laptux.core.device import DeviceInfo, device_info
+from laptux.core.privileged import EXIT_OK
 from laptux.vendors import acer
+from tests.helpers import FakeMachineTest
+
+ACER_HWMON = "/sys/devices/platform/acer-wmi/hwmon/hwmon5"  # nitro-5
+SENSE = "/sys/devices/platform/acer-wmi/predator_sense"  # predator-helios-16 (Linuwu-Sense)
 
 
 class Vendor(unittest.TestCase):
@@ -41,6 +52,75 @@ class AcerNames(unittest.TestCase):
         label, description = acer.LABELS["battery.charge_mode"]["choices"]["conservation"]
         self.assertEqual(label, "Limit to 80%")
         self.assertIn("80%", description)
+
+
+class Nitro5(FakeMachineTest):
+    """Mainline acer-wmi and acer-wmi-battery (Linux 7.4) with power-profiles-daemon."""
+
+    profile = "nitro-5"
+
+    def test_power_modes_with_acer_names(self):
+        feature = registry.resolve("power.profile")
+        self.assertIsInstance(feature, PowerProfilesDaemon)
+        self.assertEqual([c.label for c in feature.choices()], ["Eco", "Balanced", "Turbo"])
+
+    def test_health_mode_through_charge_types(self):
+        feature = registry.resolve("battery.charge_mode")
+        self.assertIsInstance(feature, ChargeTypes)
+        self.assertEqual([(c.value, c.label) for c in feature.choices()],
+                         [("standard", "Standard"), ("conservation", "Limit to 80%")])
+        self.assertEqual(helper.main(["set", "battery.charge_mode", "conservation"]), EXIT_OK)
+        self.assertEqual(self.read("/sys/class/power_supply/BAT1/charge_types"), "Standard [Long_Life]")
+
+    def test_sensors(self):
+        labels = [r.label for r in read_sensors()]
+        for label in ("Acer · CPU", "Acer · GPU", "Acer · 3", "Acer · CPU fan", "Acer · GPU fan"):
+            self.assertIn(label, labels)
+
+    def test_device_and_checks(self):
+        dev = device_info()
+        self.assertEqual((dev.vendor_id, dev.series, dev.display_name), ("acer", "nitro", "Acer Nitro AN515-58"))
+        self.assertTrue(acer.support.acer_power_modes())
+        self.assertFalse([c for c in doctor.run_checks() if "acer-wmi" in c.title])
+
+    def test_missing_driver_shows_on_the_dashboard(self):
+        shutil.rmtree(self.path("/sys/module/acer_wmi"))
+        notices = [c for c in doctor.notices() if c.title == "The acer-wmi driver is not loaded"]
+        self.assertEqual(len(notices), 1)
+        self.assertTrue(notices[0].url.endswith("vendors/acer.md"))
+
+    def test_model_unknown_to_the_driver(self):
+        os.unlink(self.path("/sys/class/platform-profile/platform-profile-0/name"))
+        check = {c.title: c for c in doctor.run_checks()}["No power modes from acer-wmi"]
+        self.assertEqual(check.level, doctor.INFO)
+        self.assertNotIn(check.title, [c.title for c in doctor.notices()])
+
+
+class PredatorHelios16(FakeMachineTest):
+    """Linuwu-Sense instead of acer-wmi; no standard battery health mode on this model."""
+
+    profile = "predator-helios-16"
+
+    def test_power_modes_with_acer_names(self):
+        feature = registry.resolve("power.profile")
+        self.assertIsInstance(feature, PlatformProfile)
+        self.assertEqual([c.label for c in feature.choices()], ["Eco", "Quiet", "Balanced", "Performance", "Turbo"])
+        self.assertEqual(helper.main(["set", "power.profile", "performance"]), EXIT_OK)
+        self.assertEqual(self.read("/sys/firmware/acpi/platform_profile"), "performance")
+        self.assertEqual(feature.describe_value("performance"), "Turbo")
+
+    def test_sensors_without_fan_control(self):
+        self.assertIn("Acer · CPU fan", [r.label for r in read_sensors()])
+        self.assertFalse(os.path.exists(self.path("/sys/devices/platform/acer-wmi/hwmon/hwmon4/pwm1_enable")))
+
+    def test_device_and_checks(self):
+        dev = device_info()
+        self.assertEqual((dev.vendor_id, dev.series, dev.display_name),
+                         ("acer", "predator", "Acer Predator PH16-72"))
+        self.assertFalse([c for c in doctor.run_checks() if "not loaded" in c.title])  # Linuwu-Sense replaces it
+
+    def test_no_charging_mode_without_experimental_features(self):
+        self.assertIsNone(registry.resolve("battery.charge_mode"))
 
 
 if __name__ == "__main__":
