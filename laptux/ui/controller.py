@@ -62,6 +62,9 @@ class Controller(GObject.Object):
         #: Experimental settings this laptop offers, whether or not they are turned on.
         self.experimental_features: list[Feature] = []
         self._reading_sensors = False
+        #: Counts the start and the end of every write. A refresh that overlapped one must not bring back an
+        #: old or half-read value: its values are dropped and it reads again.
+        self._generation = 0
 
     # -- detection & refresh ----------------------------------------------
     def detect(self) -> None:
@@ -102,8 +105,8 @@ class Controller(GObject.Object):
             "gpus": gpus, "telemetry": telemetry, "restore": state.load().get("restore", True),
         }
 
-    def _read_into_self(self, data: dict) -> None:
-        for fid, value in data["values"].items():
+    def _read_into_self(self, data: dict, values: bool = True) -> None:
+        for fid, value in data["values"].items() if values else ():
             if fid not in self.busy:
                 self.values[fid] = value
         self.choices.update(data["choices"])
@@ -131,12 +134,16 @@ class Controller(GObject.Object):
         if self._refreshing or not self.features and self.device is None:
             return
         self._refreshing = True
+        generation = self._generation
 
         def done(result, error):
             self._refreshing = False
             if result:
-                self._read_into_self(result)
+                current = generation == self._generation
+                self._read_into_self(result, values=current)
                 self.emit("refreshed")
+                if not current:
+                    self.refresh(full)  # read again: something was written while this read ran
 
         run_in_thread(lambda: self._read_all(full), done)
 
@@ -147,9 +154,11 @@ class Controller(GObject.Object):
         if feature is None:
             return
         self.busy.add(feature_id)
+        self._generation += 1
 
         def finish(ok: bool, message: str = ""):
             self.busy.discard(feature_id)
+            self._generation += 1  # a read that overlapped the write may have seen a half-written file
             if ok:
                 self.values[feature_id] = value
             if callback:
@@ -180,10 +189,12 @@ class Controller(GObject.Object):
             return
         ids = [feature.id for feature, _value in items]
         self.busy.update(ids)
+        self._generation += 1
 
         def done(_result, error):
             for fid in ids:
                 self.busy.discard(fid)
+            self._generation += 1
             if error is None:
                 for feature, value in items:
                     self.values[feature.id] = value
