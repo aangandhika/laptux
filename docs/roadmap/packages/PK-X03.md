@@ -2,7 +2,7 @@
 id: PK-X03
 title: Software fan curves
 size: L
-status: in-progress
+status: blocked
 depends_on: []
 ---
 
@@ -28,7 +28,7 @@ Questions the decision has to answer:
 ## Steps
 
 - [x] Survey: interfaces per vendor, existing tools and their failure modes. Write `docs/research/fan-curves.md`. Commit.
-- [ ] Architecture decision in SPEC.md §16 (daemon or not, safety model), as a proposal for the maintainer. Commit. **Stop and wait for approval.**
+- [x] Architecture decision in SPEC.md §16 (daemon or not, safety model), as a proposal for the maintainer. Commit. **Stop and wait for approval.**
 - [ ] Only after approval: split the remaining work into new packages (for example the daemon, the GUI curve editor, one package per vendor interface) and add them to the roadmap. Commit.
 
 ## Done when
@@ -44,3 +44,4 @@ Questions the decision has to answer:
   - Loop-only interfaces: HP `pwm1`/`pwm2` in manual mode (the kernel resends the speed every 90 s), Acer `pwmN` (6.19+), Framework `pwmN` (the EC returns to automatic in suspend, the driver restores manual on resume), Lenovo `fanX_target`, ThinkPad `pwm1` (needs `fan_control=1`; the only one with a kernel watchdog). After a crash every one of them except the ThinkPad keeps the last speed.
   - The scope's guesses corrected: Dell has a boost on top of the firmware curve, not a manual speed; msi-ec's `advanced` mode runs a table stored in the EC that the driver cannot change, so MSI gets no curve.
   - fancontrol restores the fans on signals and read or write errors, but not after SIGKILL or a crash. NBFC-Linux writes EC registers directly (forbidden, SPEC §10).
+- 2026-12-05: decision proposed in SPEC.md §16 ("USULAN PK-X03"): stage 1 writes firmware-held curves once through the helper (ASUS stable, or through asusd; Gigabyte experimental), no daemon; stage 2, only after a separate approval, a systemd service for loop-only interfaces that runs only while a curve is on, with `ExecStopPost=` handing fans back to the firmware, `WatchdogSec=`, suspend handling, sensor and ceiling checks, the ThinkPad watchdog and the conflict list. Status `blocked`: **waiting for the maintainer to approve or reject**. No code until then; the old "no system daemon" decision stays in force meanwhile.
