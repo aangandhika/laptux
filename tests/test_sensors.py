@@ -24,6 +24,18 @@ class ThinkPadSensors(FakeMachineTest):
         self.assertEqual(by_label["ThinkPad · fan 1"].text(), "2280 RPM")
         self.assertIn("Mainboard", by_label)  # unlabeled input: just the chip
 
+    def test_repeated_labels_get_a_number(self):
+        # A second SSD (or two fans that a driver labels alike): the GUI keeps one row per label.
+        self.assertIn("SSD · Composite", [r.label for r in read_sensors()])
+        self.write("/sys/class/hwmon/hwmon9/name", "nvme")
+        self.write("/sys/class/hwmon/hwmon9/temp1_input", "43000")
+        self.write("/sys/class/hwmon/hwmon9/temp1_label", "Composite")
+        labels = [r.label for r in read_sensors()]
+        self.assertNotIn("SSD · Composite", labels)
+        self.assertIn("SSD · Composite 1", labels)
+        self.assertIn("SSD · Composite 2", labels)
+        self.assertEqual(len(labels), len(set(labels)))
+
     def test_nonsense_values_are_skipped(self):
         self.write("/sys/class/hwmon/hwmon9/name", "broken")
         self.write("/sys/class/hwmon/hwmon9/temp1_input", "-273000")

@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import os
 import re
-from dataclasses import dataclass
+from collections import Counter
+from dataclasses import dataclass, replace
 
 from ...core import sysfs
 
@@ -21,6 +22,7 @@ CHIP_NAMES = {
     "k10temp": "CPU", "coretemp": "CPU", "zenpower": "CPU", "cpu_thermal": "CPU",
     "amdgpu": "AMD GPU", "nouveau": "NVIDIA GPU", "i915": "Intel GPU", "xe": "Intel GPU",
     "nvme": "SSD", "acpitz": "Mainboard", "thinkpad": "ThinkPad", "iwlwifi_1": "Wi-Fi", "cros_ec": "EC", "hp": "HP",
+    "alienware_wmi": "Dell",
 }
 
 
@@ -64,4 +66,16 @@ def read_sensors() -> list[Reading]:
                     temperatures.append(Reading(TEMPERATURE, chip, title, raw / 1000))
             else:
                 fans.append(Reading(FAN, chip, title, float(raw)))
-    return temperatures + fans
+    return _numbered(temperatures + fans)
+
+
+def _numbered(readings: list[Reading]) -> list[Reading]:
+    """Labels name the readings on screen, so repeated ones get a number: "Dell · CPU Fan 1", "Dell · CPU Fan 2"."""
+    total, seen = Counter(r.label for r in readings), Counter[str]()
+    result = []
+    for reading in readings:
+        if total[reading.label] > 1:
+            seen[reading.label] += 1
+            reading = replace(reading, label=f"{reading.label} {seen[reading.label]}")
+        result.append(reading)
+    return result
