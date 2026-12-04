@@ -9,7 +9,15 @@ import unittest
 from tools import packages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SPEC_IDS = {f"PK-V0{n}" for n in range(1, 10)} | {"PK-X01", "PK-X02", "PK-X03"}
+
+
+def spec_ids() -> set[str]:
+    """The packages listed in SPEC.md §17 (its table rows start with the package ID)."""
+    with open(os.path.join(ROOT, "SPEC.md"), encoding="utf-8") as handle:
+        return set(re.findall(r"^\| (PK-[VX]\d\d) \|", handle.read(), re.M))
+
+
+SPEC_IDS = spec_ids()
 
 
 class Packages(unittest.TestCase):
@@ -17,6 +25,7 @@ class Packages(unittest.TestCase):
         self.packages = packages.load()
 
     def test_every_package_of_the_spec_exists(self):
+        self.assertGreaterEqual(len(SPEC_IDS), 12)
         self.assertEqual({p["id"] for p in self.packages}, SPEC_IDS)
 
     def test_format(self):
