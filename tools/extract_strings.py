@@ -24,6 +24,8 @@ def extract() -> dict[str, list[str]]:
     found: dict[str, list[str]] = {}
     package = os.path.join(ROOT, "laptux")
     for directory, _dirs, files in sorted(os.walk(package)):
+        if os.path.basename(directory).startswith("_") and os.path.basename(os.path.dirname(directory)) == "vendors":
+            continue  # vendors/_template is never loaded; its strings count once it is copied to a real vendor
         for name in sorted(files):
             path = os.path.join(directory, name)
             if name == "devices.toml":  # model notes of vendor plugins (laptux/core/devices.py)

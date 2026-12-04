@@ -1,0 +1,19 @@
+# Model data of the template plugin. The format is described in laptux/core/devices.py.
+#
+# Add a [[device]] only with what you verified on the laptop itself, and mention the source in
+# your pull request.
+
+# Product lines, checked in order against product_name, product_version and product_family.
+[[series]]
+id = "pro"
+label = "Example Pro"
+keywords = ["pro"]
+
+# One model. match fields: product_name, product_version, product_family, board_name (globs).
+[[device]]
+name = "Example Pro 14"
+match = { product_name = "Example Pro 14*" }
+notes = []             # translated notes for diagnostics and reports
+disable = []           # feature IDs to hide on this model
+# [device.labels."power.profile"]
+# subtitle = "Wording for this model only."
