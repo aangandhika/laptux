@@ -22,7 +22,7 @@ Known so far: the mainline `gigabyte-wmi` driver only reports temperatures throu
 ## Steps
 
 - [x] Check `gigabyte-wmi` for laptop DMI matches and whether any mainline driver covers Gigabyte or AORUS laptops. Commit the notes.
-- [ ] Search for out-of-tree drivers and user reports (charge limit, power modes, fans). Record sources and findings. Commit.
+- [x] Search for out-of-tree drivers and user reports (charge limit, power modes, fans). Record sources and findings. Commit.
 - [ ] Write `docs/research/gigabyte.md`: what works, what does not, and a proposal (a new package file, or "not now"). Commit.
 
 ## Done when
@@ -37,3 +37,13 @@ Known so far: the mainline `gigabyte-wmi` driver only reports temperatures throu
   - No platform driver for Gigabyte, AERO or AORUS laptops exists, and no patch for one was found on the platform-driver-x86 list.
   - Gigabyte laptops do appear in quirk tables: `drivers/input/serio/i8042-acpipnpio.h` matches DMI `sys_vendor` `GIGABYTE` (M912, Spring Peak, T1005, P35 v2), so laptops report `GIGABYTE` as vendor.
   - So on mainline a Gigabyte laptop gets only what any laptop gets: battery status, power-profiles-daemon (CPU energy preference), CPU/GPU/SSD hwmon sensors. No charge limit, no firmware power modes, no fan control.
+- 2026-12-04: out-of-tree drivers and tools (repositories checked on GitHub the same day):
+  - **gigabyte-laptop-wmi** (tangalbert919, GPL-2.0, last push 2026-11-23): an out-of-tree module (`aorus-laptop.c`, DKMS) for AERO, AORUS, Gigabyte Gaming 2025+ and some P-series laptops; not for Sabre, older Gigabyte Gaming (Clevo designs) or U series. It needs the WMI GUIDs `ABBC0F6F-…` (WMBC) and `ABBC0F75-…` (WMBD) and DMI `board_vendor` `GIGABYTE` with `product_family` `AERO`, `AORUS`, `GIGABYTE GAMING` or `GIGABYTE AERO` (or a few legacy product names). Its platform device is `/sys/devices/platform/aorus_laptop/` (`gigabyte_laptop` in older versions):
+    - `fan_mode` 0–5 (normal, silent, gaming, custom, auto, fixed), `fan_custom_speed` (0–229 since 0.2.0, 25–100 in steps of 5 before), `fan_curve_index`/`fan_curve_data`, `fan_pwm` (read-only);
+    - `charge_mode` 0 normal / 1 custom and `charge_limit` 60–100 (only with custom mode; not on Aero 14-W/K, -W6, -W7);
+    - `gpu_boost`, read-only `battery_cycle`, `light_sensor`, `power_on_time`, `usb_charge_s3_toggle`, `usb_charge_s4_toggle`, `has_dgpu_ejector`;
+    - `debug_method`, which calls arbitrary WMI methods (never to be used);
+    - hwmon with CPU/GPU/mainboard temperatures, up to four fans and read-only PWM.
+    Packaged in Fedora COPR (ethernium/aorus-laptop, dpratt/aorus-laptop). Not submitted upstream.
+  - **Battery-Health-Charging** (GNOME extension, maniacx) drives `charge_mode` and `charge_limit` at either path.
+  - **GigaCenter** (Rust CLI, fan mode and battery threshold, only the AORUS 16X 2024 tested, last push 2026-07-23), **alfc** (fan control with a browser UI for the AORUS 15/15G, last push 2025-02-05), **aeroctl** (2020, stale), **AeroControlCenter** (Aero 15 Classic). Older approaches write EC registers through `ec_sys` (p37-ec projects), which SPEC §10 forbids.
