@@ -25,7 +25,7 @@ Writing BIOS settings needs an admin password on many machines and can lock user
 
 - [x] Check what PK-X01 delivered and what is still missing for HP and Dell. Record it. Commit.
 - [x] Read both drivers and list the attributes worth showing, with their types. Record it. Commit.
-- [ ] Synthetic fixtures `hp/elitebook-840` and `dell/latitude-7440` with a realistic firmware-attributes tree (no serial numbers or asset tags). Test. Commit.
+- [x] Synthetic fixtures `hp/elitebook-840` and `dell/latitude-7440` with a realistic firmware-attributes tree (no serial numbers or asset tags). Test. Commit.
 - [ ] Vendor wording and grouping for the viewer (plugin `LABELS` or a new hook), plus Dell's `charge_types` through the generic backend. Tests. Commit.
 - [ ] Docs (`docs/vendors/hp.md`, `docs/vendors/dell.md`), README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 

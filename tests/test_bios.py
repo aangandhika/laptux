@@ -192,6 +192,66 @@ class Capture(FakeMachineTest):
                          "<mac removed>")
 
 
+class Latitude7440(FakeMachineTest):
+    """dell-wmi-sysman (PK-V06); values as root reads them."""
+
+    profile = "latitude-7440"
+
+    def test_settings(self):
+        (device,) = fa.read_devices()
+        self.assertEqual((device.name, device.vendor, device.driver), ("dell-wmi-sysman", "Dell", "dell-wmi-sysman"))
+        by_name = {s.name: s for s in device.settings}
+        self.assertNotIn("Asset", by_name)
+        self.assertEqual(len(by_name), 13)
+        charge = by_name["PrimaryBattChargeCfg"]
+        self.assertEqual((charge.display_name, charge.current, charge.default),
+                         ("Primary Battery Charge Configuration", "Custom", "Adaptive"))
+        self.assertIn("PrimAcUse", charge.choices)
+        start = by_name["CustomChargeStart"]
+        self.assertEqual((start.minimum, start.maximum, start.step), (50, 95, 1))
+
+    def test_no_secret_anywhere(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["--no-color", "bios"])
+            cli.main(["bios", "--json"])
+        files, _dirs, _links = report.collect()
+        for text in (out.getvalue(), json.dumps(files)):
+            self.assertNotIn("FAKE-", text)
+            self.assertNotIn("authentication", text)
+
+
+class EliteBook840(FakeMachineTest):
+    """hp-bioscfg (PK-V06): HP's own types, ranges and secrets."""
+
+    profile = "elitebook-840"
+
+    def test_settings(self):
+        (device,) = fa.read_devices()
+        self.assertEqual((device.name, device.vendor), ("hp-bioscfg", "HP"))
+        names = [s.name for s in device.settings]
+        for left_out in ("Serial Number", "Asset Tracking Number", "Ownership Tag", "System Board CT Number",
+                         "Secure Platform Management Key Endorsement Key", "Password Minimum Length", "Sure_Start"):
+            self.assertNotIn(left_out, names)
+        by_name = {s.name: s for s in device.settings}
+        delay = by_name["Power-On Delay"]  # lower_bound and upper_bound, not min_value and max_value
+        self.assertEqual((delay.minimum, delay.maximum, delay.step), (0, 60, 5))
+        order = by_name["UEFI Boot Order"]
+        self.assertEqual((order.type, order.choices), ("ordered-list", ("NVMe0", "USB:", "NETWORK IPV4:EMBEDDED:1")))
+        self.assertEqual(by_name["Battery Health Manager"].current, "Maximize my battery health")
+
+    def test_no_secret_anywhere(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["--no-color", "bios"])
+            cli.main(["bios", "--json"])
+        files, _dirs, _links = report.collect()
+        for text in (out.getvalue(), json.dumps(files)):
+            self.assertNotIn("FAKE-", text)
+            self.assertNotIn("Endorsement", text)
+            self.assertNotIn("audit_log", text)
+
+
 class GalaxyBook(FakeMachineTest):
     profile = "galaxy-book4-ultra"
 

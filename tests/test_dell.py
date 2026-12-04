@@ -12,6 +12,7 @@ from laptux.backends.generic.sensors import read_sensors
 from laptux.core import devices, doctor, manifest, plugins, registry, report, state
 from laptux.core.device import DeviceInfo, device_info, system_info
 from laptux.core.features import RANGE, STABLE
+from laptux.core.model import END_THRESHOLD
 from laptux.core.privileged import EXIT_INVALID, EXIT_OK
 from laptux.vendors import dell
 from laptux.vendors.dell.backends import CpuFanBoost, GpuFanBoost, to_percent, to_raw
@@ -214,6 +215,28 @@ class G15(FakeMachineTest):
         check = titles["No power modes or fan boost from alienware-wmi"]
         self.assertEqual(check.level, doctor.INFO)
         self.assertNotIn(check.title, [c.title for c in doctor.notices()])  # diagnostics only
+
+
+class Latitude7440(FakeMachineTest):
+    """A business Latitude: no AWCC; dell-laptop charging through the generic backends (PK-V06)."""
+
+    profile = "latitude-7440"
+
+    def test_charging_modes_and_thresholds(self):
+        from laptux.core.model import START_THRESHOLD
+
+        mode = registry.resolve("battery.charge_mode")
+        self.assertIsInstance(mode, ChargeTypes)
+        self.assertEqual(mode.get(), "custom")
+        self.assertEqual((registry.resolve(START_THRESHOLD).get(), registry.resolve(END_THRESHOLD).get()), (50, 80))
+        self.assertEqual(helper.main(["set", END_THRESHOLD, "90"]), EXIT_OK)
+        self.assertEqual(self.read("/sys/class/power_supply/BAT0/charge_control_end_threshold"), "90")
+
+    def test_device(self):
+        dev = device_info()
+        self.assertEqual((dev.vendor_id, dev.series, dev.display_name), ("dell", "dell", "Dell Latitude 7440"))
+        self.assertIsNone(registry.resolve("fan.cpu_boost"))
+        self.assertFalse([c for c in doctor.run_checks() if "alienware" in c.title.lower()])
 
 
 class OtherDell(FakeMachineTest):
