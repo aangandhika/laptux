@@ -138,16 +138,16 @@ The helper (`laptux/helper/`, SPEC.md §10):
 1. Uses the real `/` whatever the environment says (`LAPTUX_SYSFS_ROOT` is ignored). The launcher runs `python3 -I` and loads code only from the installed, root-owned directory.
 2. Checks every ID and value against strict regular expressions. A value can never be a path.
 3. Resolves the feature through the registry and refuses unprivileged ones. `--experimental` lets it pick experimental backends, as the caller does; it adds no path, since every backend is bound by the same manifests.
-4. Validates the value with `Feature.parse()` (against the choices the hardware reports) and with the **write manifests** (`laptux/core/manifest.py`) of the generic backends and the installed vendor plugins. A manifest rule lists where the feature may write under `/sys` and which values it accepts (an enum from the hardware, on/off, or a number range).
-5. Checks that the charge thresholds keep start < stop, and orders the writes.
+4. Validates the value with `Feature.parse()` (against the choices the hardware reports) and with the **write manifests** (`laptux/core/manifest.py`) of the generic backends and the installed vendor plugins. A manifest rule lists where the feature may write under `/sys` and which values it accepts (an enum from the hardware, on/off, a number range, or a fan curve that passes `core/curves.py` again).
+5. Checks that the charge thresholds keep start < stop, and orders the writes: settings that another write turns off come after it (`model.REAPPLY_AFTER`: fan curves after the power mode).
 6. Writes inside a guard (`sysfs.guarded()`): every path must match the feature's manifest rule, segment by segment, and its real location (after symlinks) must stay inside `/sys`. External tools run only if the manifest lists them, from system directories, without a shell and with a clean environment.
-7. Records persistent settings in `state.json`.
+7. Records persistent settings in `state.json`, then writes the remembered settings that one of its writes turned off again (`registry.follow_ups()`: fan curves after a power mode change). `privileged.apply_many()` does the same for a power mode the app changed as the user, through power-profiles-daemon or asusd.
 
 Every refusal has a test in `tests/test_helper.py`.
 
 ### Restore
 
-`laptux-restore.service` runs `laptux-helper restore --wait 20` at boot, and `/usr/lib/systemd/system-sleep/laptux` runs it after resume. The helper re-applies only persistent, privileged settings whose current value differs. It waits for drivers that load late. Experimental backends are never persistent and restore never selects them.
+`laptux-restore.service` runs `laptux-helper restore --wait 20` at boot, and `/usr/lib/systemd/system-sleep/laptux` runs it after resume. The helper re-applies only persistent, privileged settings whose current value differs, or that the backend asks to write every time (`Feature.write_again()`: asus-wmi fan curves, whose enabled flag can outlive the firmware's curve). It waits for drivers that load late. Experimental backends are never persistent and restore never selects them.
 
 ## The GUI
 
@@ -185,6 +185,8 @@ GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, w
 | `tests/test_framework.py` | Framework naming, the generic backends with and without the standard charge control, EC sensors and firmware version, diagnostics, capture |
 | `tests/test_bios.py` | The BIOS settings viewer: every device and setting of the firmware-attributes class, types and limits, values only root may read, secrets left out (also from the capture), `authentication/` never read, `laptux bios` text, search and JSON |
 | `tests/test_gigabyte.py` | Gigabyte naming, the module check, the experimental charge limit and fan mode at both nodes of gigabyte-laptop-wmi (helper, refused values, states set by other tools, a manifest without `debug_method`), sensors, diagnostics, capture |
+| `tests/test_curves.py` | The fan curve value: text forms (also asusctl's), every check and the floor, percent to the driver's 0–255 and back, the manifest's second check, the write order |
+| `tests/test_asus_curves.py` | ASUS fan curves: the helper's writes and refusals, the manifest per fan, restore at boot and after resume, writing them again after a power mode change (helper and app), asusd per power mode and its exact `busctl` call, an asusd that does not answer |
 | `tests/test_asus.py` | ASUS naming, `busctl` output parsing, the asusd and supergfxd D-Bus backends (as the user, no sysfs writes, not persistent), daemons that do not answer or only start at boot, the generic backends on the Vivobook, conflicts and diagnostics |
 | `tests/test_acer.py` | Acer naming, Acer's names for the power modes and the health mode, sensors, the maximum fan speed (helper, unknown states, manifest limited to the acer-wmi hwmon device), Linuwu-Sense (experimental only, stepping aside, manifest, diagnostics), driver checks, capture |
 | `tests/test_dell.py` | Dell naming, the G-Mode models in `devices.toml` (a list of patterns), power modes, sensors and charging through the generic backends, the CPU and GPU fan boost (helper, range, manifest limited to the alienware-wmi device, fan labels of Linux 6.16), diagnostics, capture |

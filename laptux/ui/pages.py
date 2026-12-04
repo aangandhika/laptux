@@ -12,7 +12,7 @@ from ..core import doctor, registry, report, sysfs
 from ..core import prefs as ui_prefs
 from ..core.commands import CommandError, run, which
 from ..core.i18n import LANGUAGES, N_, _, active_language
-from ..core.model import END_THRESHOLD, START_THRESHOLD
+from ..core.model import END_THRESHOLD, FAN_CURVE_IDS, START_THRESHOLD
 from ..core.summary import DISCLAIMER, battery_state, format_duration, health_label
 from .controller import run_in_thread
 from .themes import THEME_BY_ID, THEMES
@@ -485,7 +485,7 @@ class DevicesPage(Page):
         (N_("Touchpad"), ["input.touchpad"]),
         (N_("Power and ports"), ["usb.always_on", "power.on_lid_open"]),
         (N_("Privacy"), ["camera.power", "privacy.block_recording", "audio.mic_mute"]),
-        (N_("Cooling"), ["fan.mode", "fan.boost", "fan.cpu_boost", "fan.gpu_boost"]),
+        (N_("Cooling"), ["fan.mode", "fan.boost", "fan.cpu_boost", "fan.gpu_boost", *FAN_CURVE_IDS]),
     ]
 
     def build(self) -> None:

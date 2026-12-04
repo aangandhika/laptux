@@ -14,10 +14,10 @@ from ..backends.generic.battery import CHARGE_MODE_TEXT, describe_thresholds, pa
 from ..backends.generic.gpu import list_gpus
 from ..backends.generic.power_supply import ac_online, batteries
 from ..backends.generic.sensors import read_sensors
-from ..core import conflicts, demo, doctor, i18n, prefs, privileged, registry, report, sysfs
+from ..core import conflicts, curves, demo, doctor, i18n, prefs, privileged, registry, report, sysfs
 from ..core.commands import CommandError
 from ..core.device import device_info, system_info
-from ..core.features import RANGE
+from ..core.features import CURVE, RANGE
 from ..core.i18n import N_, _
 from ..core.model import END_THRESHOLD, START_THRESHOLD
 from ..core.summary import battery_state, format_duration, health_label
@@ -61,6 +61,9 @@ OTHER_SETTINGS_HELP = [
     ("fan.boost", "on|off", N_("Fan boost")),
     ("fan.cpu_boost", "0-100", N_("CPU fan boost")),
     ("fan.gpu_boost", "0-100", N_("GPU fan boost")),
+    ("fan.cpu_curve", "firmware|30:0,40:10,…", N_("CPU fan curve")),
+    ("fan.gpu_curve", "firmware|30:0,40:10,…", N_("GPU fan curve")),
+    ("fan.mid_curve", "firmware|30:0,40:10,…", N_("Middle fan curve")),
     ("keyboard.fn_win_swap", "left|right", N_("Fn key position")),
     ("power.on_lid_open", "on|off", N_("Power on when opened")),
     ("privacy.block_recording", "on|off", N_("Block camera and microphone")),
@@ -182,9 +185,11 @@ def cmd_status(args, style: Style) -> int:
             print(style.bold(_(CATEGORY_TITLES.get(current, current))))
         value = _value(feature)
         label = f"{feature.describe_value(value):<30}"
-        label = style.green(label) if value not in (None, False, "0", "standard", "off") else label
+        label = style.green(label) if value not in (None, False, "0", "standard", "off", curves.FIRMWARE) else label
         hint = feature.id + (" " + style.dim("(" + _("needs reboot") + ")") if feature.needs_reboot else "")
         print(f"  {_(feature.title):<{width}} {label} {style.dim(hint)}")
+        if feature.kind == CURVE and curves.summary(value):
+            print(f"  {'':<{width}} {style.dim(curves.summary(value))}")
     readings = read_sensors()
     if readings:
         print(style.bold(_("Sensors")))
@@ -214,6 +219,9 @@ def cmd_list(args, style: Style) -> int:
         if feature.kind == RANGE:
             low, high, _step = feature.bounds()
             print("  " + _("values") + ":  " + f"{low}–{high}")
+        elif feature.kind == CURVE:
+            print("  " + _("values") + ":  " + _("firmware, or {count} points TEMPERATURE:SPEED (°C and %) from "
+                                                "cool to hot").format(count=feature.curve_size()))
         elif feature.choices():
             print("  " + _("values") + ":  " + ", ".join(c.value for c in feature.choices()))
         else:

@@ -2,6 +2,17 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-05: PK-X04 (fan curve model and ASUS firmware curves) done
+
+Branch `pk/pk-x04-asus-fan-curves`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-X04.md`.
+
+- **Curve value** (`laptux/core/curves.py`, SPEC.md §9): IDs `fan.cpu_curve`, `fan.gpu_curve`, `fan.mid_curve`, kind `curve`, text `firmware` or `TEMP:SPEED,…`. Checked by the feature and again by the manifest: point count, 0–120 °C, 0–100 %, nothing goes down, floor 20 % from 80 °C and 40 % from 90 °C (kept low because no ASUS factory curve was found published; a hardware report should confirm it).
+- **ASUS** (`laptux/vendors/asus/fancurves.py`): through asusd's `xyz.ljones.FanCurves` (as the user, curves of the current power mode, signature taken from asusd's answer) or, without asusd, through the helper into `asus_custom_fan_curve` (persistent, rewritten at every restore, written again after Laptux changes the power mode: `model.REAPPLY_AFTER`, `registry.follow_ups()`). New fixture `asus/tuf-gaming-a15`.
+- **App:** `laptux get/set/list/status`; a read-only curve row on the Devices page that follows changes. Editing in the app is PK-X05.
+- **GUI smoke test:** waits for window rebuilds instead of fixed delays (it failed locally under load).
+- 382 unit tests, GUI smoke 30/30, `id.po` 582/582.
+- **Next:** `python3 tools/packages.py` suggests PK-X05 (the curve editor) and PK-X06 (Gigabyte); start one only when the maintainer asks. The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-05: PK-X03 (software fan curves) done: decision approved, packages PK-X04 to PK-X12
 
 Branch `pk/pk-x03-fan-curves`, at the maintainer's request. Research and a decision, no code.
