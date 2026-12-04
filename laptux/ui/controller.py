@@ -170,12 +170,13 @@ class Controller(GObject.Object):
             return
 
         def work():
-            privileged.apply_local(feature, value)
+            privileged.apply_many([(feature, value)])  # also writes remembered fan curves again (SPEC.md §16)
 
         def done(_result, error):
             if error is None:
                 finish(True)
-            elif isinstance(error, (sysfs.SysfsError, CommandError, OSError, ValueError)):
+            elif isinstance(error, (privileged.PrivilegedError, sysfs.SysfsError, CommandError, OSError,
+                                    ValueError)):
                 finish(False, str(error))
             else:
                 finish(False, _("Unexpected error: {error}").format(error=error))

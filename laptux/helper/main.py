@@ -14,6 +14,8 @@ It runs as root through pkexec, the restore service and the sleep hook. The rule
   of the generic backends and the installed vendor plugins (`laptux.core.manifest`).
 * Every sysfs write must match the manifest rule of its feature, and its real location must stay
   inside /sys. Charge thresholds must keep start < stop.
+* A write that turns remembered settings off in the firmware (the power mode turns asus-wmi fan curves
+  off) is followed by writing those settings again (laptux.core.registry.follow_ups).
 * The real / is always used: LAPTUX_SYSFS_ROOT and every other environment variable are ignored.
   The launcher runs Python with -I and loads code only from the installed, root-owned directory.
 * External tools run only when the manifest lists them, from system directories, without a shell
@@ -100,6 +102,12 @@ def cmd_set(pairs: list[tuple[str, str]]) -> int:
                 state.remember(feature.id, feature.to_str(value))
             except OSError as exc:
                 _log(f"applied, but could not save the setting: {exc}")
+    for feature, value in registry.follow_ups(set(parsed), state.load()):
+        try:
+            manifest.check_value(feature, value)
+            _write(feature, value)
+        except (manifest.ManifestError, *_WRITE_ERRORS) as exc:
+            _log(f"could not apply {feature.id} again: {exc}")
     return EXIT_OK
 
 
@@ -132,7 +140,7 @@ def cmd_restore(wait: float = 0.0) -> int:
         for feature_id, value in registry.write_order(values):
             feature, raw, _value = ready[feature_id]
             try:
-                if feature.get() != value:
+                if registry.needs_write(feature, value):
                     _write(feature, value)
                     _log(f"restored {feature_id} = {raw}")
             except (manifest.ManifestError, *_WRITE_ERRORS) as exc:

@@ -56,18 +56,18 @@ def checks(dev, system, detected) -> list[Check]:
     asusd = dbus.get_property(dbus.ASUSD, "Version") is not None
     if asusd:
         found.append(Check(INFO, _("Some ASUS settings stay with asusctl"),
-                           _("Laptux changes the charge limit and the power mode through asusd. Keyboard lighting, "
-                             "fan curves, panel overdrive, power limits and the AniMe display stay with asusctl and "
-                             "ROG Control Center.")))
+                           _("Laptux changes the charge limit, the power mode and the fan curves through asusd. "
+                             "Keyboard lighting, panel overdrive, power limits and the AniMe display stay with asusctl "
+                             "and ROG Control Center.")))
     elif dev.series in GAMING and not dbus.owns(dbus.ASUSD):
         found.append(Check(INFO, _("asusctl offers more ASUS settings"),
-                           _("Fan curves, keyboard lighting, panel overdrive and power limits of ROG and TUF laptops "
-                             "are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it.")))
+                           _("Keyboard lighting, panel overdrive and power limits of ROG and TUF laptops are in "
+                             "asusctl (asus-linux.org). When it runs, Laptux changes its settings through it.")))
     if dbus.owns(dbus.ASUSD) and not asusd:
         found.append(Check(WARN, _("Laptux cannot reach {daemon}").format(daemon="asusd"),
-                           _("asusd manages the charge limit and the power mode, so Laptux leaves them alone. Laptux "
-                             "needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or "
-                             "wheel."), DOCS))
+                           _("asusd manages the charge limit, the power mode and the fan curves, so Laptux leaves them "
+                             "alone. Laptux needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, "
+                             "users or wheel."), DOCS))
     if dbus.owns(dbus.SUPERGFXD) and dbus.call(dbus.SUPERGFXD, "Version") is None:
         found.append(Check(WARN, _("Laptux cannot reach {daemon}").format(daemon="supergfxd"),
                            _("supergfxd switches the GPU mode, so Laptux leaves it alone. Your user must be in one of "

@@ -1826,11 +1826,11 @@ msgstr "Batas pengisian dan mode daya laptop ASUS berasal dari driver ini."
 msgid "Some ASUS settings stay with asusctl"
 msgstr "Sebagian pengaturan ASUS tetap di asusctl"
 
-msgid "Laptux changes the charge limit and the power mode through asusd. Keyboard lighting, fan curves, panel overdrive, power limits and the AniMe display stay with asusctl and ROG Control Center."
-msgstr "Laptux mengubah batas pengisian dan mode daya lewat asusd. Lampu keyboard, kurva kipas, panel overdrive, batas daya, dan layar AniMe tetap diatur asusctl dan ROG Control Center."
+msgid "Laptux changes the charge limit, the power mode and the fan curves through asusd. Keyboard lighting, panel overdrive, power limits and the AniMe display stay with asusctl and ROG Control Center."
+msgstr "Laptux mengubah batas pengisian, mode daya, dan kurva kipas lewat asusd. Lampu keyboard, panel overdrive, batas daya, dan layar AniMe tetap diatur asusctl dan ROG Control Center."
 
-msgid "asusd manages the charge limit and the power mode, so Laptux leaves them alone. Laptux needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or wheel."
-msgstr "asusd mengatur batas pengisian dan mode daya, jadi Laptux tidak menyentuhnya. Laptux butuh asusctl 6.1 atau lebih baru, dan akunmu harus ada di salah satu grup adm, sudo, users, atau wheel."
+msgid "asusd manages the charge limit, the power mode and the fan curves, so Laptux leaves them alone. Laptux needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or wheel."
+msgstr "asusd mengatur batas pengisian, mode daya, dan kurva kipas, jadi Laptux tidak menyentuhnya. Laptux butuh asusctl 6.1 atau lebih baru, dan akunmu harus ada di salah satu grup adm, sudo, users, atau wheel."
 
 msgid "supergfxd switches the GPU mode, so Laptux leaves it alone. Your user must be in one of the groups adm, sudo, users or wheel."
 msgstr "supergfxd mengganti mode GPU, jadi Laptux tidak menyentuhnya. Akunmu harus ada di salah satu grup adm, sudo, users, atau wheel."
@@ -1838,8 +1838,8 @@ msgstr "supergfxd mengganti mode GPU, jadi Laptux tidak menyentuhnya. Akunmu har
 msgid "asusctl offers more ASUS settings"
 msgstr "asusctl menyediakan lebih banyak pengaturan ASUS"
 
-msgid "Fan curves, keyboard lighting, panel overdrive and power limits of ROG and TUF laptops are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it."
-msgstr "Kurva kipas, lampu keyboard, panel overdrive, dan batas daya laptop ROG dan TUF ada di asusctl (asus-linux.org). Bila asusctl berjalan, Laptux mengubah pengaturannya lewat asusctl."
+msgid "Keyboard lighting, panel overdrive and power limits of ROG and TUF laptops are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it."
+msgstr "Lampu keyboard, panel overdrive, dan batas daya laptop ROG dan TUF ada di asusctl (asus-linux.org). Bila asusctl berjalan, Laptux mengubah pengaturannya lewat asusctl."
 
 msgid "Laptux cannot reach {daemon}"
 msgstr "Laptux tidak bisa menghubungi {daemon}"
@@ -2032,3 +2032,24 @@ msgstr "Kecepatan pada kurva kipas tidak boleh turun ({first}%, lalu {second}%).
 
 msgid "Too slow for a hot laptop: from {temperature} °C the fans must run at least {speed}%."
 msgstr "Terlalu pelan untuk laptop yang panas: mulai {temperature} °C kipas harus berputar minimal {speed}%."
+
+msgid "CPU fan curve"
+msgstr "Kurva kipas CPU"
+
+msgid "The CPU fan's speed at each temperature, run by the firmware."
+msgstr "Kecepatan kipas CPU pada tiap suhu, dijalankan oleh firmware."
+
+msgid "GPU fan curve"
+msgstr "Kurva kipas GPU"
+
+msgid "The GPU fan's speed at each temperature, run by the firmware."
+msgstr "Kecepatan kipas GPU pada tiap suhu, dijalankan oleh firmware."
+
+msgid "Middle fan curve"
+msgstr "Kurva kipas tengah"
+
+msgid "The middle fan's speed at each temperature, run by the firmware."
+msgstr "Kecepatan kipas tengah pada tiap suhu, dijalankan oleh firmware."
+
+msgid "The firmware did not take the fan curve."
+msgstr "Firmware tidak menerima kurva kipas ini."
