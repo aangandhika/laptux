@@ -1,0 +1,58 @@
+name: Device support request
+description: Your laptop (or one of its settings) is not supported yet. Send what Laptux sees, and we can add it.
+title: "[Device] "
+labels: ["device-support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Laptux adds a laptop from what its kernel drivers expose. The output of `laptux report --json` shows exactly that, without serial numbers, UUIDs or MAC addresses.
+
+        Check the [roadmap](https://github.com/aangandhika/laptux/blob/main/docs/roadmap/README.md) first: your brand may already be planned as a work package.
+  - type: input
+    id: model
+    attributes:
+      label: Laptop model
+      description: As printed on the laptop or in `laptux info`.
+      placeholder: Katana GF66 12UE
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and kernel (`uname -r`)
+      placeholder: AnduinOS 2.0, 7.0.0-14-generic
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: Which settings are missing?
+      description: For example the charge limit, power modes, fan modes, keyboard backlight, or a feature of the vendor's Windows app (name the app and the feature).
+    validations:
+      required: true
+  - type: textarea
+    id: drivers
+    attributes:
+      label: Drivers you know of (optional)
+      description: A kernel driver, DKMS module or project that controls these settings on your laptop, with a link.
+  - type: textarea
+    id: report
+    attributes:
+      label: Output of `laptux report --json`
+      description: Paste the whole output. It contains no serial numbers, UUIDs or MAC addresses.
+      render: json
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        **Optional, but it helps a lot:** run `laptux report --capture ~/` and attach the `laptux-capture-*.tar.gz` it creates. It holds an allow-list of sysfs files in the format of our test fixtures, so your laptop can become a test case. Look inside first with `tar -tzvf` and remove anything you do not want to share.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran `laptux doctor` and read what it says about drivers.
+          required: true
+        - label: I attached the `laptux report --capture` archive (optional).
