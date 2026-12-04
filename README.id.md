@@ -2,7 +2,7 @@
 
 > Ini ringkasan berbahasa Indonesia. Dokumentasi utama dan paling lengkap ada di [README.md](README.md) (English).
 
-**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo, MSI, dan Samsung Galaxy Book sudah didukung, merek lain menyusul.
+**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, dan HONOR MagicBook sudah didukung, merek lain menyusul.
 
 > [!NOTE]
 > Laptux adalah proyek independen dan tidak berafiliasi dengan, didukung, atau disponsori oleh Lenovo, Micro-Star International (MSI), maupun produsen laptop lainnya. Semua merek dagang adalah milik pemiliknya masing-masing.
@@ -35,13 +35,14 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 | MSI | laptop yang firmware EC-nya dikenal driver | `msi-ec` (kernel resmi) | Batas pengisian | unverified |
 | MSI | laptop yang firmware EC-nya dikenal driver | `msi-ec` DKMS (di luar kernel resmi) | Batas pengisian dan lampu keyboard; setelah dinyalakan di Settings: shift mode, mode kipas, Cooler Boost, webcam, tukar tombol Fn/Windows | unverified; pengaturan tambahan **eksperimental** |
 | Samsung | Galaxy Book2 dan yang lebih baru | `samsung-galaxybook` (Linux 6.15+) | Mode daya (Silent, Quiet, Optimized, High performance), batas pengisian, lampu keyboard, USB tetap mengisi saat mati, menyala saat lid dibuka, blokir kamera dan mikrofon | unverified |
+| Huawei, HONOR | MateBook, MagicBook | `huawei-wmi` (Linux 5.5+) | Batas mulai/berhenti mengisi, Fn Lock (model baru: Linux 7.3+) | unverified |
 | Merek lain | | interface kernel standar | Kesehatan baterai, batas pengisian bila driver menyediakan, mode daya, lampu keyboard, suhu dan kipas | tergantung driver |
 
 - **verified:** sudah diuji di laptop asli dan ada laporannya di [docs/hardware/](docs/hardware/README.md). Belum ada; IdeaPad Gaming 3 dan Katana GF66 milik pemelihara jadi yang pertama sebelum rilis.
 - **unverified:** dibangun dari dokumentasi kernel dan kode driver, baru diuji di laptop simulasi.
 - **eksperimental:** memakai driver yang bukan bagian dari kernel resmi.
 
-Merek lain (HP, Dell, Acer, ASUS, Huawei, Framework, Gigabyte) direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+Merek lain (HP, Dell, Acer, ASUS, Framework, Gigabyte) direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 ## Instalasi singkat
 
@@ -120,7 +121,7 @@ laptux status --json            # output untuk skrip
 
 ## Ikut berkontribusi
 
-Kontribusi sangat diterima, dan kamu tidak perlu punya laptop Lenovo, MSI, atau Samsung karena ada mode demo. Seluruh dokumentasi kontribusi memakai bahasa Inggris agar bisa dibaca semua orang:
+Kontribusi sangat diterima, dan kamu tidak perlu punya laptop Lenovo, MSI, Samsung, atau Huawei karena ada mode demo. Seluruh dokumentasi kontribusi memakai bahasa Inggris agar bisa dibaca semua orang:
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): cara setup, standar commit, dan alur pull request
 - [docs/TRANSLATING.md](docs/TRANSLATING.md): cara memperbaiki atau menambah terjemahan

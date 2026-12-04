@@ -1594,3 +1594,21 @@ msgstr "Driver ini butuh Linux 6.15 atau lebih baru. Mode daya, batas pengisian,
 
 msgid "The {driver} driver is not loaded"
 msgstr "Driver {driver} belum dimuat"
+
+msgid "Swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr "Menukar baris F1–F12 antara tombol pintas dan tombol fungsi standar."
+
+msgid "Charge thresholds and Fn Lock come from it (Linux 5.5 and newer)."
+msgstr "Batas pengisian dan Fn Lock berasal dari driver ini (Linux 5.5 dan yang lebih baru)."
+
+msgid "This model does not offer charge thresholds to Linux"
+msgstr "Model ini tidak menyediakan batas pengisian untuk Linux"
+
+msgid "The huawei-wmi driver is loaded, but the firmware did not answer its threshold query."
+msgstr "Driver huawei-wmi sudah dimuat, tetapi firmware tidak menjawab permintaan batas pengisiannya."
+
+msgid "Fn Lock on newer models needs Linux 7.3 or newer"
+msgstr "Fn Lock di model yang lebih baru butuh Linux 7.3 atau yang lebih baru"
+
+msgid "Models such as the MateBook 14 2024 switch Fn Lock through new ACPI methods."
+msgstr "Model seperti MateBook 14 2024 mengatur Fn Lock lewat metode ACPI yang baru."

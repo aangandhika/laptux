@@ -530,7 +530,7 @@ msgstr ""
 msgid "also use experimental settings (drivers outside the official kernel) for this command; by default the choice made in the app's Settings applies"
 msgstr ""
 
-#: laptux/cli/main.py:48 laptux/vendors/lenovo/ideapad.py:53
+#: laptux/cli/main.py:48 laptux/vendors/huawei/backends.py:22 laptux/vendors/lenovo/ideapad.py:53
 msgid "Fn Lock"
 msgstr ""
 
@@ -1386,6 +1386,34 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
+#: laptux/vendors/huawei/backends.py:23
+msgid "Swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr ""
+
+#: laptux/vendors/huawei/support.py:45 laptux/vendors/samsung/support.py:37
+msgid "The {driver} driver is not loaded"
+msgstr ""
+
+#: laptux/vendors/huawei/support.py:46
+msgid "Charge thresholds and Fn Lock come from it (Linux 5.5 and newer)."
+msgstr ""
+
+#: laptux/vendors/huawei/support.py:49
+msgid "This model does not offer charge thresholds to Linux"
+msgstr ""
+
+#: laptux/vendors/huawei/support.py:50
+msgid "The huawei-wmi driver is loaded, but the firmware did not answer its threshold query."
+msgstr ""
+
+#: laptux/vendors/huawei/support.py:52
+msgid "Fn Lock on newer models needs Linux 7.3 or newer"
+msgstr ""
+
+#: laptux/vendors/huawei/support.py:53
+msgid "Models such as the MateBook 14 2024 switch Fn Lock through new ACPI methods."
+msgstr ""
+
 #: laptux/vendors/lenovo/__init__.py:39
 msgid "Stops charging at about 60–80% (depends on the model) while plugged in. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
 msgstr ""
@@ -1704,10 +1732,6 @@ msgstr ""
 
 #: laptux/vendors/samsung/firmware.py:35
 msgid "Turns off the built-in camera and microphone for every app, like Fn+F10."
-msgstr ""
-
-#: laptux/vendors/samsung/support.py:37
-msgid "The {driver} driver is not loaded"
 msgstr ""
 
 #: laptux/vendors/samsung/support.py:38

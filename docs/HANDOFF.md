@@ -2,6 +2,15 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-V07 (Huawei and HONOR) done
+
+Branch `pk/pk-v07-huawei`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V07.md`.
+
+- **Plugin** `laptux/vendors/huawei/` for `huawei-wmi` (Linux 5.5+), matching DMI `HUAWEI` and `HONOR`: both brands share the driver (HONOR MagicBook X14/X16 2025 keys are in it). Thresholds come from the generic backends; `HuaweiFnLock` uses `/sys/devices/platform/huawei-wmi/fn_lock_state` and hides itself while it reads `-1`. Newer MateBooks need Linux 7.3 for Fn Lock (ACPI `\GFRS`/`\SFRS`), and the diagnostics say so.
+- **Fixtures** `huawei/matebook-14` and `huawei/magicbook-x16` (synthetic), `tests/test_huawei.py`. 190 unit tests, GUI smoke test 26/26, `id.po` 434/434.
+- **Note for screenshots:** in this WSL setup a single `tools/screenshots.py --shot` run sometimes hangs (any profile, also old ones). Running it again works; a stale `Xvfb :99` from a killed run can be removed with `kill`. The GUI smoke test and CI are not affected.
+- **Next:** `python3 tools/packages.py` suggests PK-V08 (Framework, size S). The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-V01 (Samsung Galaxy Book) done
 
 Branch `pk/pk-v01-galaxybook`, the first roadmap package, started at the maintainer's request. Details and the research are in the package's session log (`docs/roadmap/packages/PK-V01.md`).
