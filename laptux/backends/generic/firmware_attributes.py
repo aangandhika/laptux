@@ -85,9 +85,9 @@ TYPE_NAMES = {
 }
 #: Parts of a setting's name (letters only, lower case) that mark data no report may show.
 SECRET_WORDS = ("password", "passwd", "pwd", "serialnumber", "serialno", "asset", "ownership", "uuid", "servicetag",
-                "ctnumber")
+                "servicecode", "ctnumber", "endorsementkey", "signingkey", "privatekey")
 FIELDS = ("type", "current_value", "default_value", "display_name", "possible_values", "elements", "min_value",
-          "max_value", "scalar_increment", "min_length", "max_length")
+          "max_value", "lower_bound", "upper_bound", "scalar_increment", "min_length", "max_length")
 
 
 def is_secret(*names: str) -> bool:
@@ -150,8 +150,8 @@ def _setting(directory: str) -> FirmwareSetting | None:
     if is_secret(name):
         return None  # nothing of it is read
     kind = read("type")
-    if not kind:
-        return None  # not a setting (HP's Sure_Start audit log, for example)
+    if kind not in TYPE_NAMES:
+        return None  # not a setting: HP's Sure_Start audit log (`sure-start`), for example
     display = read("display_name") or name
     if is_secret(display):
         return None
@@ -165,7 +165,9 @@ def _setting(directory: str) -> FirmwareSetting | None:
         current=None if current is None else scrub(current),
         default=None if default is None else scrub(default),
         choices=_split(read("possible_values") if kind != "ordered-list" else read("elements")),
-        minimum=_int(read("min_value")), maximum=_int(read("max_value")), step=_int(read("scalar_increment")),
+        # hp-bioscfg names the range lower_bound/upper_bound instead of the ABI's min_value/max_value.
+        minimum=_int(read("min_value") or read("lower_bound")), maximum=_int(read("max_value") or read("upper_bound")),
+        step=_int(read("scalar_increment")),
         min_length=_int(read("min_length")), max_length=_int(read("max_length")),
     )
 

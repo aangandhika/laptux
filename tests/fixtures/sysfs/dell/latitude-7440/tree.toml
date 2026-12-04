@@ -1,0 +1,217 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/module/dell_laptop",
+  "/sys/module/dell_smbios",
+  "/sys/module/dell_wmi_sysman",
+  "/sys/module/i915",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Ubuntu"
+PRETTY_NAME="Ubuntu 26.04 LTS"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="DELL0B8C:00 0488:121F Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="Dell WMI hotkeys"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i7-1365U
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i7-1365U
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i7-1365U
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i7-1365U
+'''
+"/proc/meminfo" = '''
+MemTotal:       16123456 kB
+MemFree:        9000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.0.0-14-generic"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0xa7a0"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/class/dmi/id/product_family" = "Latitude"
+"/sys/class/dmi/id/product_name" = "Latitude 7440"
+"/sys/class/dmi/id/sys_vendor" = "Dell Inc."
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "43000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "52000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "36850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/leds/dell::kbd_backlight/brightness" = "1"
+"/sys/class/leds/dell::kbd_backlight/max_brightness" = "2"
+"/sys/class/power_supply/AC/online" = "1"
+"/sys/class/power_supply/AC/type" = "Mains"
+"/sys/class/power_supply/BAT0/capacity" = "80"
+"/sys/class/power_supply/BAT0/charge_control_end_threshold" = "80"
+"/sys/class/power_supply/BAT0/charge_control_start_threshold" = "50"
+"/sys/class/power_supply/BAT0/charge_types" = "Trickle Fast Standard Adaptive [Custom]"
+"/sys/class/power_supply/BAT0/cycle_count" = "0"
+"/sys/class/power_supply/BAT0/energy_full" = "54600000"
+"/sys/class/power_supply/BAT0/energy_full_design" = "56000000"
+"/sys/class/power_supply/BAT0/energy_now" = "43680000"
+"/sys/class/power_supply/BAT0/manufacturer" = "LGC"
+"/sys/class/power_supply/BAT0/model_name" = "Primary"
+"/sys/class/power_supply/BAT0/power_now" = "0"
+"/sys/class/power_supply/BAT0/present" = "1"
+"/sys/class/power_supply/BAT0/status" = "Not charging"
+"/sys/class/power_supply/BAT0/technology" = "Li-poly"
+"/sys/class/power_supply/BAT0/type" = "Battery"
+"/sys/class/power_supply/BAT0/voltage_min_design" = "15400000"
+"/sys/class/power_supply/BAT0/voltage_now" = "16700000"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AcPwrRcvry/current_value" = "Off"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AcPwrRcvry/default_value" = "Off"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AcPwrRcvry/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AcPwrRcvry/dell_value_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AcPwrRcvry/display_name" = "AC Power Recovery"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AcPwrRcvry/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AcPwrRcvry/possible_values" = "Off;On;Last"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AcPwrRcvry/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AdvBatteryChargeCfg/current_value" = "Disabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AdvBatteryChargeCfg/default_value" = "Disabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AdvBatteryChargeCfg/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AdvBatteryChargeCfg/dell_value_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AdvBatteryChargeCfg/display_name" = "Advanced Battery Charge Configuration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AdvBatteryChargeCfg/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AdvBatteryChargeCfg/possible_values" = "Disabled;Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/AdvBatteryChargeCfg/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Asset/current_value" = "FAKE-ASSET-FOR-TESTS"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Asset/default_value" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Asset/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Asset/display_name" = "Asset Tag"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Asset/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Asset/max_length" = "64"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Asset/min_length" = "0"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Asset/type" = "string"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/BlockSleep/current_value" = "Disabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/BlockSleep/default_value" = "Disabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/BlockSleep/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/BlockSleep/dell_value_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/BlockSleep/display_name" = "Block Sleep"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/BlockSleep/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/BlockSleep/possible_values" = "Disabled;Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/BlockSleep/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStart/current_value" = "50"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStart/default_value" = "50"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStart/dell_modifier" = "[SuppressIfNot:PrimaryBattChargeCfg=Custom]"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStart/display_name" = "Custom Charge Start"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStart/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStart/max_value" = "95"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStart/min_value" = "50"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStart/scalar_increment" = "1"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStart/type" = "integer"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStop/current_value" = "80"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStop/default_value" = "90"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStop/dell_modifier" = "[SuppressIfNot:PrimaryBattChargeCfg=Custom]"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStop/display_name" = "Custom Charge Stop"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStop/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStop/max_value" = "100"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStop/min_value" = "55"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStop/scalar_increment" = "1"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/CustomChargeStop/type" = "integer"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/KbdBacklightTimeoutAc/current_value" = "1m"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/KbdBacklightTimeoutAc/default_value" = "1m"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/KbdBacklightTimeoutAc/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/KbdBacklightTimeoutAc/dell_value_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/KbdBacklightTimeoutAc/display_name" = "Keyboard Backlight Timeout on AC"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/KbdBacklightTimeoutAc/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/KbdBacklightTimeoutAc/possible_values" = "5s;10s;15s;30s;1m;5m;15m;Never"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/KbdBacklightTimeoutAc/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/PrimaryBattChargeCfg/current_value" = "Custom"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/PrimaryBattChargeCfg/default_value" = "Adaptive"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/PrimaryBattChargeCfg/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/PrimaryBattChargeCfg/dell_value_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/PrimaryBattChargeCfg/display_name" = "Primary Battery Charge Configuration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/PrimaryBattChargeCfg/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/PrimaryBattChargeCfg/possible_values" = "Adaptive;Standard;ExpressCharge;PrimAcUse;Custom"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/PrimaryBattChargeCfg/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/SecureBoot/current_value" = "Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/SecureBoot/default_value" = "Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/SecureBoot/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/SecureBoot/dell_value_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/SecureBoot/display_name" = "Secure Boot Enable"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/SecureBoot/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/SecureBoot/possible_values" = "Disabled;Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/SecureBoot/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/TpmSecurity/current_value" = "Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/TpmSecurity/default_value" = "Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/TpmSecurity/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/TpmSecurity/dell_value_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/TpmSecurity/display_name" = "TPM 2.0 Security On"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/TpmSecurity/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/TpmSecurity/possible_values" = "Disabled;Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/TpmSecurity/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/UsbPowerShare/current_value" = "Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/UsbPowerShare/default_value" = "Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/UsbPowerShare/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/UsbPowerShare/dell_value_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/UsbPowerShare/display_name" = "USB PowerShare"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/UsbPowerShare/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/UsbPowerShare/possible_values" = "Disabled;Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/UsbPowerShare/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Virtualization/current_value" = "Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Virtualization/default_value" = "Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Virtualization/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Virtualization/dell_value_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Virtualization/display_name" = "Enable Intel Virtualization Technology (VT)"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Virtualization/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Virtualization/possible_values" = "Disabled;Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/Virtualization/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/VtForDirectIo/current_value" = "Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/VtForDirectIo/default_value" = "Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/VtForDirectIo/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/VtForDirectIo/dell_value_modifier" = "Disabled[ForceIf:Virtualization=Disabled]"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/VtForDirectIo/display_name" = "VT for Direct I/O"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/VtForDirectIo/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/VtForDirectIo/possible_values" = "Disabled;Enabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/VtForDirectIo/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/WakeOnLan/current_value" = "Disabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/WakeOnLan/default_value" = "Disabled"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/WakeOnLan/dell_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/WakeOnLan/dell_value_modifier" = ""
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/WakeOnLan/display_name" = "Wake on LAN/WLAN"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/WakeOnLan/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/WakeOnLan/possible_values" = "Disabled;LanOnly;LanWithPxeBoot;WlanOnly;LanWlan"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/WakeOnLan/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/pending_reboot" = "0"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/attributes/reset_bios" = "builtinsafe lastknowngood [factory] custom"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/authentication/Admin/is_enabled" = "0"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/authentication/Admin/mechanism" = "password"
+"/sys/devices/virtual/firmware-attributes/dell-wmi-sysman/authentication/Admin/role" = "bios-admin"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+8086  Intel Corporation
+	a7a0  Raptor Lake-P [Iris Xe Graphics]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/class/firmware-attributes/dell-wmi-sysman" = "/sys/devices/virtual/firmware-attributes/dell-wmi-sysman"
+
+[demo]
+"power.profile" = "balanced"
+"power.profile:choices" = "power-saver balanced performance"

@@ -1,0 +1,6 @@
+name = "elitebook-840"
+vendor = "hp"
+synthetic = true
+kernel = "7.3.4-200.fc45.x86_64"
+source = "Hand-made from drivers/platform/x86/hp/hp-bioscfg/ (Linux master, December 2026) and the attribute examples posted with its patches (LKML, April 2023); setting names follow HP's BIOS setup wording and are illustrative, like the values; not recorded on the laptop. The serial number, CT number and other secret-looking settings hold obvious placeholders and exist to test that Laptux leaves them out."
+description = "EliteBook 840 G10: BIOS settings through hp-bioscfg (battery health manager, keyboard, boot order, security), with Sure Start and secret settings that Laptux skips"

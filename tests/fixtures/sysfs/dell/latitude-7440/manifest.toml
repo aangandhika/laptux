@@ -1,0 +1,6 @@
+name = "latitude-7440"
+vendor = "dell"
+synthetic = true
+kernel = "7.0.0-14-generic"
+source = "Hand-made from drivers/platform/x86/dell/dell-wmi-sysman/ and dell-laptop.c (Linux master, December 2026), Dell's BIOS attribute names (Dell Command | Configure reference) and a KDE PowerDevil report on the dell-wmi-sysman charge limits; not recorded on the laptop. The BIOS values are as root reads them (current_value is root-only); the readings are illustrative and the asset tag is an obvious placeholder."
+description = "Latitude 7440: BIOS settings through dell-wmi-sysman (charge configuration, power, keyboard, security), dell-laptop charging modes and thresholds"

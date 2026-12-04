@@ -1,0 +1,240 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/module/hp_bioscfg",
+  "/sys/module/hp_wmi",
+  "/sys/module/i915",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Fedora Linux"
+PRETTY_NAME="Fedora Linux 45 (Workstation Edition)"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="SYNA30D3:00 06CB:CEBB Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="HP WMI hotkeys"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i5-1345U
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i5-1345U
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i5-1345U
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i5-1345U
+'''
+"/proc/meminfo" = '''
+MemTotal:       16123456 kB
+MemFree:        9000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.3.4-200.fc45.x86_64"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0xa7a0"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/class/dmi/id/board_name" = "8B41"
+"/sys/class/dmi/id/product_name" = "HP EliteBook 840 14 inch G10 Notebook PC"
+"/sys/class/dmi/id/sys_vendor" = "HP"
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "43000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "52000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "36850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/leds/hp::kbd_backlight/brightness" = "1"
+"/sys/class/leds/hp::kbd_backlight/max_brightness" = "2"
+"/sys/class/power_supply/ACAD/online" = "1"
+"/sys/class/power_supply/ACAD/type" = "Mains"
+"/sys/class/power_supply/BAT0/capacity" = "72"
+"/sys/class/power_supply/BAT0/cycle_count" = "0"
+"/sys/class/power_supply/BAT0/energy_full" = "54600000"
+"/sys/class/power_supply/BAT0/energy_full_design" = "56000000"
+"/sys/class/power_supply/BAT0/energy_now" = "39312000"
+"/sys/class/power_supply/BAT0/manufacturer" = "LGC"
+"/sys/class/power_supply/BAT0/model_name" = "Primary"
+"/sys/class/power_supply/BAT0/power_now" = "9500000"
+"/sys/class/power_supply/BAT0/present" = "1"
+"/sys/class/power_supply/BAT0/status" = "Charging"
+"/sys/class/power_supply/BAT0/technology" = "Li-poly"
+"/sys/class/power_supply/BAT0/type" = "Battery"
+"/sys/class/power_supply/BAT0/voltage_min_design" = "15400000"
+"/sys/class/power_supply/BAT0/voltage_now" = "16700000"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Asset Tracking Number/current_value" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Asset Tracking Number/display_name" = "Asset Tracking Number"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Asset Tracking Number/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Asset Tracking Number/max_length" = "18"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Asset Tracking Number/min_length" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Asset Tracking Number/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Asset Tracking Number/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Asset Tracking Number/type" = "string"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Backlit keyboard timeout/current_value" = "15 secs."
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Backlit keyboard timeout/display_name" = "Backlit keyboard timeout"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Backlit keyboard timeout/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Backlit keyboard timeout/possible_values" = "5 secs.;15 secs.;30 secs.;1 min.;5 min.;Never"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Backlit keyboard timeout/possible_values_size" = "6"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Backlit keyboard timeout/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Backlit keyboard timeout/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Backlit keyboard timeout/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Battery Health Manager/current_value" = "Maximize my battery health"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Battery Health Manager/display_name" = "Battery Health Manager"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Battery Health Manager/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Battery Health Manager/possible_values" = "Let HP manage my battery charging;Maximize my battery health;Maximize my battery duration"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Battery Health Manager/possible_values_size" = "3"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Battery Health Manager/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Battery Health Manager/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Battery Health Manager/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Fast Charge/current_value" = "Enable"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Fast Charge/display_name" = "Fast Charge"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Fast Charge/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Fast Charge/possible_values" = "Disable;Enable"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Fast Charge/possible_values_size" = "2"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Fast Charge/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Fast Charge/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Fast Charge/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/OS Recovery Agent URL/current_value" = "http://ftp.hp.com/pub/pcbios/CPR"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/OS Recovery Agent URL/display_name" = "OS Recovery Agent URL"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/OS Recovery Agent URL/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/OS Recovery Agent URL/max_length" = "256"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/OS Recovery Agent URL/min_length" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/OS Recovery Agent URL/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/OS Recovery Agent URL/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/OS Recovery Agent URL/type" = "string"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Ownership Tag/current_value" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Ownership Tag/display_name" = "Ownership Tag"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Ownership Tag/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Ownership Tag/max_length" = "80"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Ownership Tag/min_length" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Ownership Tag/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Ownership Tag/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Ownership Tag/type" = "string"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Password Minimum Length/current_value" = "8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Password Minimum Length/display_name" = "Password Minimum Length"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Password Minimum Length/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Password Minimum Length/lower_bound" = "4"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Password Minimum Length/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Password Minimum Length/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Password Minimum Length/scalar_increment" = "1"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Password Minimum Length/type" = "integer"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Password Minimum Length/upper_bound" = "32"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Power-On Delay/current_value" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Power-On Delay/display_name" = "Power-On Delay"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Power-On Delay/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Power-On Delay/lower_bound" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Power-On Delay/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Power-On Delay/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Power-On Delay/scalar_increment" = "5"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Power-On Delay/type" = "integer"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Power-On Delay/upper_bound" = "60"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Save Custom Defaults/current_value" = "Do not Save"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Save Custom Defaults/display_name" = "Save Custom Defaults"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Save Custom Defaults/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Save Custom Defaults/possible_values" = "Do not Save;Save"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Save Custom Defaults/possible_values_size" = "2"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Save Custom Defaults/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Save Custom Defaults/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Save Custom Defaults/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Boot/current_value" = "Enable"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Boot/display_name" = "Secure Boot"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Boot/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Boot/possible_values" = "Disable;Enable"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Boot/possible_values_size" = "2"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Boot/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Boot/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Boot/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Platform Management Key Endorsement Key/current_value" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Platform Management Key Endorsement Key/display_name" = "Secure Platform Management Key Endorsement Key"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Platform Management Key Endorsement Key/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Platform Management Key Endorsement Key/max_length" = "344"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Platform Management Key Endorsement Key/min_length" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Platform Management Key Endorsement Key/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Platform Management Key Endorsement Key/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Secure Platform Management Key Endorsement Key/type" = "string"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Serial Number/current_value" = "FAKE-SERIAL-FOR-TESTS"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Serial Number/display_name" = "Serial Number"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Serial Number/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Serial Number/max_length" = "16"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Serial Number/min_length" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Serial Number/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Serial Number/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Serial Number/type" = "string"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Sure_Start/audit_log_entry_count" = "254,16,0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Sure_Start/display_name" = "Sure Start"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Sure_Start/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Sure_Start/type" = "sure-start"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/System Board CT Number/current_value" = "FAKE-CT-NUMBER-FOR-TESTS"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/System Board CT Number/display_name" = "System Board CT Number"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/System Board CT Number/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/System Board CT Number/max_length" = "32"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/System Board CT Number/min_length" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/System Board CT Number/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/System Board CT Number/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/System Board CT Number/type" = "string"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/TPM State/current_value" = "Enable"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/TPM State/display_name" = "TPM State"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/TPM State/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/TPM State/possible_values" = "Disable;Enable"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/TPM State/possible_values_size" = "2"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/TPM State/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/TPM State/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/TPM State/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/UEFI Boot Order/current_value" = "NVMe0,USB:,NETWORK IPV4:EMBEDDED:1"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/UEFI Boot Order/display_name" = "UEFI Boot Order"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/UEFI Boot Order/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/UEFI Boot Order/elements" = "NVMe0;USB:;NETWORK IPV4:EMBEDDED:1"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/UEFI Boot Order/elements_size" = "3"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/UEFI Boot Order/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/UEFI Boot Order/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/UEFI Boot Order/type" = "ordered-list"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Virtualization Technology (VTx)/current_value" = "Enable"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Virtualization Technology (VTx)/display_name" = "Virtualization Technology (VTx)"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Virtualization Technology (VTx)/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Virtualization Technology (VTx)/possible_values" = "Disable;Enable"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Virtualization Technology (VTx)/possible_values_size" = "2"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Virtualization Technology (VTx)/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Virtualization Technology (VTx)/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Virtualization Technology (VTx)/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Wake On LAN/current_value" = "Boot to Hard Drive"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Wake On LAN/display_name" = "Wake On LAN"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Wake On LAN/display_name_language_code" = "en_US.UTF-8"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Wake On LAN/possible_values" = "Disabled;Boot to Network;Boot to Hard Drive"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Wake On LAN/possible_values_size" = "3"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Wake On LAN/prerequisites" = ""
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Wake On LAN/prerequisites_size" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/Wake On LAN/type" = "enumeration"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/attributes/pending_reboot" = "0"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/authentication/Setup Password/is_enabled" = "1"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/authentication/Setup Password/mechanism" = "password"
+"/sys/devices/virtual/firmware-attributes/hp-bioscfg/authentication/Setup Password/role" = "bios-admin"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+8086  Intel Corporation
+	a7a0  Raptor Lake-P [Iris Xe Graphics]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/class/firmware-attributes/hp-bioscfg" = "/sys/devices/virtual/firmware-attributes/hp-bioscfg"
+
+[demo]
+"power.profile" = "balanced"
+"power.profile:choices" = "power-saver balanced performance"
