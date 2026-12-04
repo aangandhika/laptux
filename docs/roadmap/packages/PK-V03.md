@@ -2,7 +2,7 @@
 id: PK-V03
 title: Dell Alienware and G series
 size: M
-status: todo
+status: in-progress
 depends_on: []
 ---
 
