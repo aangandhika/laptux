@@ -15,9 +15,11 @@ Contributors add models without writing Python. A file has two kinds of tables:
     disable = ["fan.mode"]         # feature IDs to hide on this model
     [device.labels."power.profile"] # wording for this model, like LABELS in the plugin
     subtitle = "..."
+    choices.performance = ["G-Mode", "Description of this choice."]
 
-Patterns are shell-style globs, compared case-insensitively. Notes are translated: the string
-extractor reads them (tools/extract_strings.py).
+Patterns are shell-style globs, compared case-insensitively. A field may also take a list of
+patterns, any of which may match (`product_name = ["Dell G15*", "G3 *"]`). Notes and labels are
+translated: the string extractor reads them (tools/extract_strings.py).
 """
 
 from __future__ import annotations
@@ -47,9 +49,10 @@ class Device:
     def matches(self, info) -> bool:
         if not self.match:
             return False
-        for key, pattern in self.match.items():
+        for key, wanted in self.match.items():
             value = str(getattr(info, key, "") or "").strip().casefold()
-            if not fnmatch.fnmatchcase(value, str(pattern).casefold()):
+            patterns = wanted if isinstance(wanted, (list, tuple)) else (wanted,)
+            if not any(fnmatch.fnmatchcase(value, str(pattern).casefold()) for pattern in patterns):
                 return False
         return True
 

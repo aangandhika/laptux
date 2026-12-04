@@ -1,0 +1,32 @@
+# Dell model data for Laptux. The format is described in laptux/core/devices.py.
+#
+# Alienware laptops report DMI sys_vendor "Alienware" and a product_name such as "Alienware m16 R1";
+# Dell G laptops report "Dell Inc." and "Dell G15 5530", "G3 3590" or "G5 5500". The alienware-wmi
+# driver (drivers/platform/x86/dell/alienware-wmi-wmax.c, awcc_dmi_table) picks models by a
+# substring of product_name. Add a [[device]] only with what you verified on the laptop itself, and
+# mention the source in your pull request.
+
+[[series]]
+id = "alienware"
+label = "Alienware"
+keywords = ["alienware"]
+
+[[series]]
+id = "dell-g"
+label = "Dell G"
+keywords = ["dell g15", "dell g16", "g3 3", "g5 5", "g7 7"]
+
+# Models with the G-Mode quirk in the driver: choosing "performance" switches to the G-Mode thermal
+# profile and turns Game Shift on. The Alienware m16 R1 AMD has no G-Mode (reverted in June 2025:
+# lower power ceiling than plain performance), so only the exact name "Alienware m16 R1" is listed.
+# The m18 has G-Mode since Linux 7.0; older kernels run plain performance there.
+[[device]]
+name = "Alienware and Dell G with G-Mode"
+match = { product_name = [
+    "Dell G15*", "Dell G16*", "G3 *", "G5 *",
+    "Alienware m16 R1", "Alienware m18*", "Alienware x16*",
+    "Alienware 16 Aurora*", "Alienware 16X Aurora*", "Alienware 16 Area-51*", "Alienware 18 Area-51*",
+] }
+
+[device.labels."power.profile".choices]
+performance = ["G-Mode", "Dell's G-Mode: the highest power limits and fast fans. Loud; best when plugged in."]
