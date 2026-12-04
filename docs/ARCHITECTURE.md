@@ -100,6 +100,7 @@ Every package `laptux/vendors/<id>/` is a plugin (`core/plugins.py`). Core code 
 | `describe_device(info)` | | Model name, machine type, product line and display name from DMI |
 | `CAPTURE` | | Extra glob patterns for `laptux report --capture`: the driver's own attributes (`VPC2004:*`, `msi-ec`, Samsung's firmware attributes) |
 | `DISABLE` | | Feature IDs hidden on every laptop of this vendor (MSI: the start threshold, which the firmware derives from the stop threshold) |
+| `BIOS_SETTINGS` | | Words for value names and group corrections of firmware-attributes settings in the read-only BIOS viewer, keyed by device and setting (Dell: `PrimAcUse` is "Primarily AC use") |
 | `checks(device, system, detected)` | | Extra hints for `laptux doctor` and the Diagnostics page. A check with a `url` (or a warning) also shows as a card on the dashboard (`doctor.notices()`), for example "The msi-ec driver is not loaded". |
 
 `registry.resolve()` applies them in this order: a feature that the plugin's `DISABLE` or `devices.toml` (for this model) hides is not offered at all, then `LABELS`, then the per-model labels. `registry.explain()` reports a hidden feature as "disabled for this model", and an experimental backend while the switch is off as "experimental, turned off". `device.device_info()` asks the plugin how to name the laptop, and `doctor.run_checks()` adds the plugin's checks and the model notes to the generic ones.

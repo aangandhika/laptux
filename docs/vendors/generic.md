@@ -89,7 +89,9 @@ What the viewer leaves out:
 - Settings whose name or display name looks like a password, serial number, asset or ownership tag, UUID or CT number are skipped, and UUIDs and MAC addresses in values are replaced. The same rules apply to `laptux report --capture`, which now includes these settings.
 - think-lmi and dell-wmi-sysman let only root read `current_value`. The page says how many values that hides; `sudo laptux bios` shows them.
 
-Changing BIOS settings is not offered: it can need the BIOS admin password and can leave a machine unable to boot, so it needs its own decision in SPEC.md first. Dell and HP business models are roadmap package PK-V06.
+Settings are sorted into groups by words in their name and display name, checked in this order: Security, Boot, Virtualization, Network, Ports and devices, Battery and power, Other (`firmware_attributes.GROUPS`; short words that hide inside others, such as "lan" in "balanced", are not used). Each setting shows its type, what it accepts and, when the value is hidden or differs from it, the default. A vendor plugin can give values its own words and correct a group with `BIOS_SETTINGS` ([Dell](dell.md#business-models-bios-settings) does). Integers take their range from `min_value`/`max_value` or HP's `lower_bound`/`upper_bound`; types other than the four documented ones (HP's `sure-start` audit log) are not settings.
+
+Changing BIOS settings is not offered: it can need the BIOS admin password and can leave a machine unable to boot, so it needs its own decision in SPEC.md first. HP and Dell business models: see [HP](hp.md#business-models-bios-settings) and [Dell](dell.md#business-models-bios-settings).
 
 ## Firmware updates
 

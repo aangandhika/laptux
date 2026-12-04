@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-05: PK-V06 (HP and Dell business lines) done
+
+Branch `pk/pk-v06-business`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V06.md`.
+
+- **BIOS viewer for HP and Dell business models:** `hp-bioscfg` (HP ranges, Sure Start, SPM keys and identifier settings handled) and `dell-wmi-sysman` (values root-only; defaults shown instead).
+- **Groups and words:** settings sorted into security, boot, virtualization, network, ports and devices, battery and power, other; plugin hook `BIOS_SETTINGS` for a vendor's value names (Dell's `PrimAcUse` and others).
+- **Fixtures** `dell/latitude-7440`, `hp/elitebook-840` (synthetic). 350 unit tests, GUI smoke 30/30, `id.po` 565/565.
+- **Decision:** no read of root-only values through the helper (its polkit message says "change"); a separate read program with its own action is a follow-up.
+- **Next:** one package remains, PK-X03 (software fan curves, size L), which starts with research and an ADR. The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-X01 (BIOS settings viewer) done
 
 Branch `pk/pk-x01-firmware-attributes`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-X01.md`.

@@ -2,7 +2,7 @@
 id: PK-V06
 title: HP and Dell business lines
 size: M
-status: in-progress
+status: done
 depends_on: [PK-X01]
 ---
 
@@ -27,7 +27,7 @@ Writing BIOS settings needs an admin password on many machines and can lock user
 - [x] Read both drivers and list the attributes worth showing, with their types. Record it. Commit.
 - [x] Synthetic fixtures `hp/elitebook-840` and `dell/latitude-7440` with a realistic firmware-attributes tree (no serial numbers or asset tags). Test. Commit.
 - [x] Vendor wording and grouping for the viewer (plugin `LABELS` or a new hook), plus Dell's `charge_types` through the generic backend. Tests. Commit.
-- [ ] Docs (`docs/vendors/hp.md`, `docs/vendors/dell.md`), README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
+- [x] Docs (`docs/vendors/hp.md`, `docs/vendors/dell.md`), README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
 
@@ -47,3 +47,10 @@ Writing BIOS settings needs an admin password on many machines and can lock user
   - Dell (`dell-wmi-sysman`, names are short, `display_name` is readable): battery `PrimaryBattChargeCfg` (Adaptive, Standard, ExpressCharge, PrimAcUse, Custom), `CustomChargeStart` (integer, 50–95), `CustomChargeStop` (55–100), `AdvBatteryChargeCfg`; power `AcPwrRcvry`, `BlockSleep`, `UsbPowerShare`; keyboard `KbdBacklightTimeoutAc`; network `WakeOnLan`; security `SecureBoot`, `TpmSecurity`; virtualization `Virtualization`, `VtForDirectIo`; secret `Asset`. On Latitudes `dell-laptop` also offers `charge_types` and the start/stop thresholds, writable through the generic backends.
   - HP (`hp-bioscfg`, names are the BIOS setup's own wording): `Battery Health Manager`, `Fast Charge`, `Backlit keyboard timeout`, `Wake On LAN`, `Secure Boot`, `TPM State`, `Virtualization Technology (VTx)`, `UEFI Boot Order` (ordered list), `HBMA Priority List`, `Save Custom Defaults`, `OS Recovery Agent URL`; secrets `Serial Number`, `Asset Tracking Number`, `Ownership Tag`, `UUID`, `System Board CT Number`, the SPM keys, `Password Minimum Length`.
   - Decisions: keyword groups in the generic viewer (security, boot, virtualization, network, ports and devices, battery and power, other) so every vendor benefits; a plugin hook `BIOS_SETTINGS` for a vendor's own value names and group corrections; reader fixes above; fixtures `hp/elitebook-840` and `dell/latitude-7440` with values as root reads them.
+- 2026-12-05: done.
+  - Reader fixes (`backends/generic/firmware_attributes.py`): HP's `lower_bound`/`upper_bound`, only the four documented types are settings (HP's `sure-start` is not), key material (`endorsementkey`, `signingkey`, `privatekey`) and service codes are secrets; the capture takes the bounds too.
+  - Groups for every vendor: security, boot, virtualization, network, ports and devices, battery and power, other (`GROUPS`, keyword order tested, short words such as "lan" and "lid" left out). Settings are sorted by group, the GUI shows one group per section and hides empty ones while searching, the CLI prints group headers, the JSON has `group`.
+  - Defaults: shown under a setting when its value is hidden or differs from the default; Dell users see them for every root-only value.
+  - Plugin hook `BIOS_SETTINGS` (documented in the template, ARCHITECTURE and CONTRIBUTING): Dell names `PrimAcUse`, the `WakeOnLan` values and `AcPwrRcvry`'s `Last`.
+  - Fixtures `dell/latitude-7440` (dell-wmi-sysman, `dell-laptop` charging; values as root reads them) and `hp/elitebook-840` (hp-bioscfg with an ordered list, HP ranges, Sure Start and secret settings with obvious placeholders). `tests/test_bios.py` now 22 tests, plus a Latitude class in `tests/test_dell.py`; 350 unit tests, GUI smoke 30/30, `id.po` 565/565. Screenshots of both BIOS pages checked.
+  - Follow-up, not done: reading root-only values (Dell, ThinkPad) without `sudo` needs a separate small read program with its own polkit action and message; `dell_modifier` rules are not shown; changing BIOS settings still needs a SPEC.md decision.

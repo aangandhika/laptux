@@ -1963,3 +1963,45 @@ msgstr "Menunggu mulai ulang"
 
 msgid "Needs root"
 msgstr "Perlu root"
+
+msgid "Other"
+msgstr "Lainnya"
+
+msgid "Security"
+msgstr "Keamanan"
+
+msgid "Boot"
+msgstr "Boot"
+
+msgid "Virtualization"
+msgstr "Virtualisasi"
+
+msgid "Network"
+msgstr "Jaringan"
+
+msgid "Ports and devices"
+msgstr "Port dan perangkat"
+
+msgid "Battery and power"
+msgstr "Baterai dan daya"
+
+msgid "default {value}"
+msgstr "bawaan {value}"
+
+msgid "Primarily AC use"
+msgstr "Lebih sering pakai adaptor"
+
+msgid "LAN only"
+msgstr "Hanya LAN"
+
+msgid "LAN with PXE boot"
+msgstr "LAN dengan boot PXE"
+
+msgid "WLAN only"
+msgstr "Hanya WLAN"
+
+msgid "LAN or WLAN"
+msgstr "LAN atau WLAN"
+
+msgid "Last state"
+msgstr "Keadaan terakhir"

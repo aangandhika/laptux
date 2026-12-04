@@ -37,8 +37,8 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 | Samsung | Galaxy Book2 dan yang lebih baru | `samsung-galaxybook` (Linux 6.15+) | Mode daya (Silent, Quiet, Optimized, High performance), batas pengisian, lampu keyboard, USB tetap mengisi saat mati, menyala saat lid dibuka, blokir kamera dan mikrofon | unverified |
 | Huawei, HONOR | MateBook, MagicBook | `huawei-wmi` (Linux 5.5+) | Batas mulai/berhenti mengisi, Fn Lock (model baru: Linux 7.3+) | unverified |
 | Framework | Laptop 12, 13, 16 | ChromeOS EC (`cros_charge-control`, `cros_ec_hwmon`; Linux 6.11+) | Batas mulai/berhenti dan charge behaviour bila EC menyediakan interface standar (kalau tidak, batas pengisian diatur di BIOS setup), lampu keyboard, suhu dan kipas dari EC | unverified |
-| HP | OMEN, Victus | `hp-wmi` | Mode daya per board (cool, quiet, low-power, balanced, performance), kecepatan kipas; **eksperimental**: kipas maksimal | unverified |
-| Dell | Alienware, Dell G | `alienware-wmi` (Linux 6.16+), `dell-laptop` | Mode daya dengan G-Mode, suhu dan kipas, boost kipas CPU dan GPU; mode dan batas pengisian bila firmware menyediakan | unverified |
+| HP | OMEN, Victus; EliteBook, ProBook, ZBook | `hp-wmi`; `hp-bioscfg` | Mode daya per board (cool, quiet, low-power, balanced, performance), kecepatan kipas; **eksperimental**: kipas maksimal. Model bisnis: pengaturan BIOS, hanya dibaca | unverified |
+| Dell | Alienware, Dell G; Latitude, Precision | `alienware-wmi` (Linux 6.16+), `dell-laptop`; `dell-wmi-sysman` | Mode daya dengan G-Mode, suhu dan kipas, boost kipas CPU dan GPU; mode dan batas pengisian bila firmware menyediakan. Model bisnis: pengaturan BIOS, hanya dibaca | unverified |
 | Acer | Predator, Nitro | `acer-wmi`, `acer-wmi-battery` (Linux 7.4) | Mode daya dengan nama Acer (Eco sampai Turbo), suhu dan kipas, kipas maksimal (Linux 6.19+), mode kesehatan baterai 80%; **eksperimental**: battery limiter dan kecepatan kipas Linuwu-Sense | unverified |
 | ASUS | ROG, TUF, Zenbook, Vivobook | asusd dan supergfxd lewat D-Bus bila berjalan, selain itu `asus-wmi` | Batas pengisian, mode daya, dan mode GPU lewat asusd dan supergfxd; tanpa keduanya batas pengisian, mode daya, lampu keyboard, dan kipas. Sisanya tetap di asusctl | unverified |
 | Gigabyte | AERO, AORUS | tidak ada di kernel resmi; gigabyte-laptop-wmi (di luar kernel) | Suhu dan kipas; **eksperimental**: batas pengisian dan mode kipas | unverified |
@@ -48,7 +48,7 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 - **unverified:** dibangun dari dokumentasi kernel dan kode driver, baru diuji di laptop simulasi.
 - **eksperimental:** memakai driver yang bukan bagian dari kernel resmi.
 
-Merek lain (HP dan Dell lini bisnis) direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+Fitur lintas merek lainnya direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 ## Instalasi singkat
 
