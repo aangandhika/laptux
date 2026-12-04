@@ -327,7 +327,7 @@ Aturan paket vendor tanpa hardware:
 
 - **Agent:** Claude Code native Windows di Orca IDE. Perintah Linux lewat `tools/wsl.ps1` (§5).
 - **MCP:** hanya Context7 (dokumentasi PyGObject, GTK 4, libadwaita, dan tool test terbaru), dikonfigurasi di `.mcp.json` tanpa rahasia. GitHub diakses lewat `gh` CLI, tanpa GitHub MCP, supaya konteks tetap ringan.
-- **Skill project:** `/lanjut-paket [ID]` dan `/simpan-progres` di `.claude/skills/`.
+- **Skill project:** `/lanjut-paket [ID]` dan `/simpan-progres` di `.claude/skills/`. Tanpa argumen, `/lanjut-paket` menampilkan tabel dari `tools/packages.py` (Fase 5), yang hanya membaca front matter file paket.
 - **Urutan prioritas dokumen:** `SPEC.md` → file paket aktif → `docs/AUDIT.md` → `docs/HANDOFF.md`. Bila bertentangan, `SPEC.md` menang. Perubahan keputusan besar dilakukan di `SPEC.md` lebih dulu.
 - **Bahasa:** agent melapor ke pemelihara dalam bahasa Indonesia. Kode, komentar, commit, PR, dan dokumentasi publik dalam bahasa Inggris. `README.id.md` diselaraskan dengan `README.md`. `SPEC.md` tetap dalam bahasa Indonesia.
 - **Perintah standar:** target `make` yang sudah ada dicatat di Fase 0. Bila belum ada, tambahkan `make test`, `make lint`, `make typecheck`, dan `make deb`.
