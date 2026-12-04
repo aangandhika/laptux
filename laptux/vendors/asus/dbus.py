@@ -8,6 +8,7 @@ PlatformProfile` = `u 0`). A bus name without any key in the store is a daemon t
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass
 
@@ -25,6 +26,8 @@ class Target:
 
 #: asusctl 6.1 and newer (asusd/src/lib.rs, ctrl_platform.rs).
 ASUSD = Target("xyz.ljones.Asusd", "/xyz/ljones", "xyz.ljones.Platform", "asusd.service")
+#: asusd's fan curves, one set per power mode (asusd/src/ctrl_fancurves.rs, asusctl 6.1 and newer).
+ASUSD_FAN_CURVES = Target("xyz.ljones.Asusd", "/xyz/ljones", "xyz.ljones.FanCurves", "asusd.service")
 #: supergfxctl 5 (src/lib.rs, zbus_iface.rs).
 SUPERGFXD = Target("org.supergfxctl.Daemon", "/org/supergfxctl/Gfx", "org.supergfxctl.Daemon", "supergfxd.service")
 
@@ -33,6 +36,11 @@ UNIT_DIRS = ("/etc/systemd/system", "/usr/lib/systemd/system", "/lib/systemd/sys
 
 def _key(target: Target, member: str) -> str:
     return f"dbus:{target.bus}:{member}"
+
+
+def demo_key(target: Target, member: str, *args: str) -> str:
+    """The demo store key of a member, or of a method called with these arguments (`FanCurveData u 0`)."""
+    return _key(target, " ".join((member, *args)))
 
 
 def get_property(target: Target, name: str) -> str | None:
@@ -66,6 +74,28 @@ def call(target: Target, method: str, *args: str) -> str | None:
                    timeout=10).stdout.strip()
     except CommandError:
         return None
+
+
+def call_json(target: Target, method: str, *args: str) -> dict | None:
+    """busctl's JSON answer to a method call, `{"type": signature, "data": [values]}`, or None.
+
+    In demo mode the store's text for this method with these arguments, else for the method alone.
+    """
+    if sysfs.is_fake():
+        text = DemoStore.get(demo_key(target, method, *args)) if args else None
+        if text is None:
+            text = DemoStore.get(_key(target, method))
+    else:
+        try:
+            text = run(["busctl", "--system", "--json=short", "call", target.bus, target.path, target.interface,
+                        method, *args], timeout=10).stdout
+        except CommandError:
+            return None
+    try:
+        data = json.loads(str(text)) if text is not None else None
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) else None
 
 
 def call_or_fail(target: Target, method: str, *args: str) -> str:

@@ -36,9 +36,9 @@ To settle in the package:
 ## Steps
 
 - [x] Settle the value, its text form and the feature IDs; add them to SPEC.md §9 and the feature model, with parsing and validation in core. Tests. Commit.
-- [ ] Synthetic fixtures: `asus/rog-zephyrus-g14` gains `asus_custom_fan_curve` with factory curves, and the fake D-Bus gains `xyz.ljones.FanCurves`. Tests. Commit.
-- [ ] ASUS backends through sysfs (helper, manifest, read-back) and through asusd; hands-off when asusd does not answer. Helper tests for every refusal. Commit.
-- [ ] Persistence: restore after the power mode at boot and after resume, and again after Laptux's own power mode change. Tests. Commit.
+- [x] Synthetic fixtures: `asus/rog-zephyrus-g14` gains `asus_custom_fan_curve` with factory curves, and the fake D-Bus gains `xyz.ljones.FanCurves`; new `asus/tuf-gaming-a15` without asusd. Tests. Commit.
+- [x] ASUS backends through sysfs (helper, manifest, read-back) and through asusd; hands-off when asusd does not answer. Helper tests for every refusal. Commit.
+- [x] Persistence: restore after the power mode at boot and after resume, and again after Laptux's own power mode change. Tests. Commit.
 - [ ] CLI (`laptux get`, `laptux set`, `laptux status`) and the live curve state in the GUI; `docs/vendors/asus.md`, README, README.id.md, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
@@ -55,3 +55,9 @@ To settle in the package:
   - Checks in `curves.check()`, used by the feature and again by the manifest (`values = "curve"`, temperatures in the rule's range): point count, 0–120 °C, 0–100 %, nothing goes down, floor 20 % from 80 °C and 40 % from 90 °C (speed of the last point at or below; 0 below the first). No factory curve was found published; the floor is kept low so that the example curve in asusctl's tests (`…79c:31%,89c:49%,99c:56%,109c:58%`) passes. A hardware report with `laptux get fan.cpu_curve` would confirm it.
   - Percent to raw: asus-wmi sends the firmware `100 × raw / 255` rounded down and shows factory values as `255 × percent / 100` rounded down, so Laptux writes `ceil(255 × percent / 100)` and reads `round(raw × 100 / 255)`; every percent survives both ways (tested).
   - `model.REAPPLY_AFTER`: curves are written after `power.profile`; `registry.follow_ups()` gives the remembered curves to write again after a power mode write, `registry.needs_write()` lets a backend ask to be rewritten at restore (`Feature.write_again`), because asus-wmi keeps its own enabled flag and does not rewrite curves on resume.
+- 2026-12-05: steps 2 to 4.
+  - Fixtures: `asus/rog-zephyrus-g14` gains the `asus_custom_fan_curve` node (CPU and GPU, illustrative factory points shown as asus-wmi shows them, `255 × percent / 100`) and asusd's `FanCurveData` answer; new `asus/tuf-gaming-a15` without asusd or power-profiles-daemon, so the demo shows the helper path.
+  - Backends in `laptux/vendors/asus/fancurves.py`. Without asusd: the helper writes the eight points (pwm first, as asusctl does), then `pwmN_enable` 1, and reads it back; `firmware` writes 2 (keeps the points). With asusd: `FanCurveData`/`SetFanCurve` of `xyz.ljones.FanCurves` through `busctl --json=short`, as the user, for the current power mode; the CurveData signature comes from asusd's answer (`(sayayb)`, FanCurvePU is a string in asusctl 6.3.8) and the fan field is sent back as asusd wrote it. Hands-off when asusd runs but does not answer.
+  - Write manifest: per fan, only `pwmN_enable` and `pwmN_auto_point[1-8]_{temp,pwm}` under `/sys/devices/platform/asus-nb-wmi/hwmon/hwmon*`, curves checked again (`values = "curve"`, 0–120 °C).
+  - Persistence: the curve is persistent; `write_again` makes restore write a custom curve every time (boot and the resume hook), never a remembered `firmware`. `power.profile` itself is not persistent in Laptux, and the restore unit already runs `After=power-profiles-daemon.service`, so a mode that ppd applies at boot comes before the curves. After a power mode change through the helper, the helper writes the remembered curves again; after one through power-profiles-daemon or asusd, `privileged.apply_many` adds them to its helper call (the GUI's single changes now go through it too). Both only while restoring is on.
+  - Diagnostics: the asusctl notices now say that the fan curves go through asusd.

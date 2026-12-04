@@ -83,7 +83,12 @@ def apply(feature: Feature, value) -> None:
 
 
 def apply_many(items: Sequence[tuple[Feature, object]]) -> None:
-    """Apply several settings in an order the kernel accepts (charge thresholds: start < stop)."""
+    """Apply several settings in an order the kernel accepts (charge thresholds: start < stop).
+
+    Remembered settings that a local write turns off (fan curves after a power mode set through
+    power-profiles-daemon or asusd) are written again after it, in the same helper call. The helper does
+    the same for what it writes itself.
+    """
     by_id = {feature.id: (feature, value) for feature, value in items}
     values = {fid: value for fid, (_feature, value) in by_id.items()}
     try:
@@ -92,9 +97,17 @@ def apply_many(items: Sequence[tuple[Feature, object]]) -> None:
         raise PrivilegedError(str(exc)) from exc
     ordered = [by_id[fid] for fid, _value in registry.write_order(values)]
     remote = [(f, v) for f, v in ordered if needs_helper(f)]
-    for feature, value in ordered:
-        if not needs_helper(feature):
-            apply_local(feature, value)
+    local = [(f, v) for f, v in ordered if not needs_helper(f)]
+    for feature, value in local:
+        apply_local(feature, value)
+    if local:
+        for feature, value in registry.follow_ups({f.id for f, _v in local}, state.load()):
+            if feature.id in by_id:
+                continue
+            if needs_helper(feature):
+                remote.append((feature, value))
+            else:
+                apply_local(feature, value)
     if not remote:
         return
     import subprocess
