@@ -15,6 +15,7 @@ This guide explains how to set up a development environment, the conventions we 
 - [Commit messages](#commit-messages)
 - [Pull request process](#pull-request-process)
 - [Adding hardware support](#adding-hardware-support)
+- [Adding a vendor](#adding-a-vendor)
 - [Translations](#translations)
 - [Security issues](#security-issues)
 - [Licensing of contributions](#licensing-of-contributions)
@@ -180,6 +181,25 @@ Rules for privileged code:
 - The helper must never accept paths from the caller.
 - Every value must be validated with `Feature.parse()` against what the hardware advertises.
 - Settings that belong to the user's session (D-Bus as the user, gsettings, PipeWire) must stay `privileged = False`, so they never run as root.
+
+## Adding a vendor
+
+A vendor plugin gives a laptop brand what the standard interfaces do not cover. Often that is less than you think: charge thresholds, `platform_profile`, LED keyboard backlights and hwmon sensors already work through the generic backends. Check `laptux report` on the laptop, or the driver's documentation, before writing code. The [roadmap](docs/roadmap/README.md) lists the brands already planned, each as a work package with its sources.
+
+1. **Read the driver.** The source of truth is the kernel documentation (`Documentation/admin-guide/laptops/`, `Documentation/wmi/devices/`) and the driver code of the kernel you target, not memory or forum posts. Write down every attribute, its values, and whether the driver is mainline or out-of-tree.
+2. **Copy the template.** `cp -r laptux/vendors/_template laptux/vendors/<id>`, where `<id>` is the brand in lower case. The template is a working plugin; `tests/test_template.py` loads it on a fixture.
+3. **Fill in `__init__.py`:**
+   - `VENDOR`: the DMI `sys_vendor` prefixes (`cat /sys/class/dmi/id/sys_vendor`; use the values the kernel driver matches), the kernel modules and the minimum kernel.
+   - `BACKENDS`: feature ID → backend classes. Use the IDs in `laptux/core/model.py`; a new ID needs an entry in SPEC.md §9 first.
+   - `WRITE_MANIFEST`: one rule per file a backend writes, with the accepted values. The helper refuses everything else.
+   - `LABELS` for the brand's own wording, `DISABLE` for generic features this brand must never offer.
+4. **Write the backends** in `backends.py` (see "Adding hardware support" above for the rules). Attributes of out-of-tree drivers get `tier = EXPERIMENTAL` and stay non-persistent: users see them only after turning on Experimental features.
+5. **Naming and diagnostics** in `support.py`: `describe_device()` (which DMI field holds the model), `MODULES`, and `checks()` for problems such as a driver that is not loaded. Give a check a `url` to your docs page and it also shows on the dashboard.
+6. **Per-model data** in `devices.toml`: product lines (`[[series]]`) and only the models you verified (`[[device]]`).
+7. **A fixture** in `tests/fixtures/sysfs/<id>/<model>/`. On real hardware run `laptux report --capture DIR` and unpack the archive (`synthetic = false`). Without hardware, copy `generic/generic-only`, add the driver's attributes and set `synthetic = true`. Never include serial numbers, UUIDs or MAC addresses. Every fixture is also a demo profile: `./bin/laptux-gui --demo-profile <model>`.
+8. **Tests** in `tests/test_<id>.py`: the plugin matches the DMI vendor, each backend reads, writes (through `laptux.helper`) and rejects values outside the hardware's choices, experimental backends stay hidden without the switch, and the naming and checks. `tests/test_msi.py` is a complete example.
+9. **Docs:** `docs/vendors/<id>.md` from [`docs/vendors/_template.md`](docs/vendors/_template.md), the support table in README.md and README.id.md (verified, unverified or experimental), CHANGELOG.md, and Indonesian strings in `po/id.po`. A vendor is **unverified** until a real-hardware report is in `docs/hardware/<id>.md`.
+10. Run `make check lint typecheck` and the GUI smoke test, then open a pull request.
 
 ## Translations
 
