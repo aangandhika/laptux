@@ -22,7 +22,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gio, GLib  # noqa: E402
 
-from laptux.core import demo, i18n, sysfs  # noqa: E402
+from laptux.core import demo, i18n, registry, sysfs  # noqa: E402
 from laptux.ui import app as app_module  # noqa: E402
 from laptux.ui.tray import ID_CONSERVATION, ID_QUIT, ID_RAPID  # noqa: E402
 from laptux.ui.widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding  # noqa: E402
@@ -124,6 +124,31 @@ def step5(window):
     check("app keeps running in the tray", application.main_window is window)
     application.show_window()
     check("tray can bring the window back", window.is_visible())
+    settings = window.pages["settings"]
+    check("experimental features are off by default", not settings.experimental_switch.get_active()
+          and "has none" in settings.experimental_row.get_subtitle())
+    settings.experimental_switch.set_active(True)
+    check("a warning comes before experimental features turn on",
+          settings.experimental_dialog is not None and not settings.experimental_switch.get_active()
+          and not registry.experimental())
+    settings.experimental_dialog.close()  # same as Cancel
+    check("cancelling the warning keeps them off", settings.experimental_dialog is None and not registry.experimental())
+    settings.apply_experimental(True)  # what the warning's Turn On button does
+    later(1.5, step5b)
+
+
+def step5b():
+    window = application.main_window
+    check("experimental features turned on and saved", registry.experimental()
+          and application.prefs["experimental_features"] is True and window.pages["settings"].experimental_switch.get_active())
+    window.pages["settings"].experimental_switch.set_active(False)  # no warning to turn them off
+    later(1.5, step5c)
+
+
+def step5c():
+    window = application.main_window
+    check("experimental features turned off again", not registry.experimental()
+          and application.prefs["experimental_features"] is False)
     window.pages["settings"].lang_row.set_selected(list(i18n.LANGUAGES).index("ja"))
     later(1.5, step6)
 

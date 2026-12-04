@@ -5,9 +5,18 @@ from __future__ import annotations
 from gi.repository import Adw, GLib, Gtk
 
 from ..backends.generic.battery import parse_thresholds
-from ..core.features import CHOICE, TOGGLE
+from ..core.features import CHOICE, EXPERIMENTAL, TOGGLE
 from ..core.i18n import _
 from ..core.model import END_THRESHOLD, START_THRESHOLD
+
+
+def experimental_badge(feature) -> Gtk.Label | None:
+    """SPEC.md §11.5: an "Experimental" badge on settings of out-of-tree drivers."""
+    if feature is None or feature.tier != EXPERIMENTAL:
+        return None
+    badge = pill(_("Experimental"), "warn")
+    badge.set_tooltip_text(_("Uses a driver that isn't part of the official kernel."))
+    return badge
 
 
 class Binding:
@@ -54,6 +63,8 @@ class Binding:
                 self.page.window.toast(message or _("Could not change this setting."))
             elif feature is not None and feature.needs_reboot:
                 self.page.window.toast(_("Saved. Restart the computer to apply it."))
+            elif feature is not None and feature.warning(value):
+                self.page.window.toast(feature.warning(value))
             self.sync()
             self.page.window.on_value_changed(self.feature_id)
 
@@ -71,6 +82,9 @@ class SwitchBinding(Binding):
         self.row = Adw.ActionRow(title=title or _(feature.title), subtitle=subtitle if subtitle is not None
                                  else _(feature.subtitle))
         self.switch = Gtk.Switch(valign=Gtk.Align.CENTER)
+        badge = experimental_badge(feature)
+        if badge is not None:
+            self.row.add_suffix(badge)
         self.row.add_suffix(self.switch)
         self.row.set_activatable_widget(self.switch)
         self.switch.connect("notify::active", self._on_toggle)
@@ -93,7 +107,12 @@ class ChoiceGroupBinding(Binding):
     def __init__(self, page, feature_id: str, group: Adw.PreferencesGroup | None = None):
         super().__init__(page, feature_id)
         feature = self.feature
-        self.group = group or Adw.PreferencesGroup(title=_(feature.title), description=_(feature.subtitle))
+        if group is None:
+            group = Adw.PreferencesGroup(title=_(feature.title), description=_(feature.subtitle))
+            badge = experimental_badge(feature)
+            if badge is not None:
+                group.set_header_suffix(badge)
+        self.group = group
         self.checks: dict[str, Gtk.CheckButton] = {}
         self.rows = []
         leader = None
@@ -138,6 +157,9 @@ class ComboBinding(Binding):
         self.row = Adw.ComboRow(title=title or _(feature.title),
                                 subtitle=subtitle if subtitle is not None else _(feature.subtitle))
         self.row.set_model(Gtk.StringList.new(labels))
+        badge = experimental_badge(feature)
+        if badge is not None:
+            self.row.add_suffix(badge)
         self.row.connect("notify::selected", self._on_selected)
         self.sync()
 
@@ -171,7 +193,8 @@ class ThresholdBinding(Binding):
             group.add(self.start_row)
         self.end_row = Adw.SpinRow.new_with_range(1, 100, 1)
         self.end_row.set_title(_("Stop charging at"))
-        self.end_row.set_subtitle(_("Percent"))
+        end = self.controller.features[END_THRESHOLD]
+        self.end_row.set_subtitle(_(end.subtitle) if end.subtitle else _("Percent"))  # vendor wording, if any
         group.add(self.end_row)
 
         presets_row = Adw.ActionRow(title=_("Presets"))
@@ -242,9 +265,9 @@ class ThresholdBinding(Binding):
 
 
 def profile_icon(value: str) -> str:
-    if value in ("low-power", "quiet", "power-saver", "cool"):
+    if value in ("low-power", "quiet", "power-saver", "cool", "eco"):
         return "power-profile-power-saver-symbolic"
-    if value in ("performance", "balanced-performance", "max-power"):
+    if value in ("performance", "balanced-performance", "max-power", "sport", "turbo"):
         return "power-profile-performance-symbolic"
     return "power-profile-balanced-symbolic"
 

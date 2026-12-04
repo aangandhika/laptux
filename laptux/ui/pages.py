@@ -11,11 +11,20 @@ from ..core import doctor, registry, report, sysfs
 from ..core import prefs as ui_prefs
 from ..core.commands import CommandError, run, which
 from ..core.i18n import LANGUAGES, N_, _, active_language
-from ..core.model import END_THRESHOLD
+from ..core.model import END_THRESHOLD, START_THRESHOLD
 from ..core.summary import DISCLAIMER, battery_state, format_duration, health_label
 from .controller import run_in_thread
 from .themes import THEME_BY_ID, THEMES
-from .widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding, binding_for, info_row, pill, set_pill
+from .widgets import (
+    ChoiceGroupBinding,
+    ModeButtonsBinding,
+    SwitchBinding,
+    binding_for,
+    experimental_badge,
+    info_row,
+    pill,
+    set_pill,
+)
 
 
 class Page(Adw.PreferencesPage):
@@ -106,6 +115,8 @@ class DashboardPage(Page):
         hero.append(text)
         hero_group.add(hero)
         self.add(hero_group)
+        if c.notices:
+            self.add(self._notice_group(c.notices))
 
         flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=False, max_children_per_line=2,
                            min_children_per_line=1, column_spacing=12, row_spacing=12)
@@ -145,9 +156,14 @@ class DashboardPage(Page):
 
         # Power card
         power = _card()
-        title = Gtk.Label(label=_("Power mode"), xalign=0)
+        header = Gtk.Box(spacing=8)
+        title = Gtk.Label(label=_("Power mode"), xalign=0, hexpand=True)
         title.add_css_class("card-title")
-        power.append(title)
+        header.append(title)
+        badge = experimental_badge(c.features.get("power.profile"))
+        if badge is not None:
+            header.append(badge)
+        power.append(header)
         if self.has("power.profile"):
             binding = self.keep(ModeButtonsBinding(self, "power.profile"))
             binding.box.set_margin_top(6)
@@ -192,6 +208,23 @@ class DashboardPage(Page):
                 rows += 1
         if rows:
             self.add(quick)
+
+    @staticmethod
+    def _notice_group(notices) -> Adw.PreferencesGroup:
+        """Vendor checks worth reading, such as a missing driver (SPEC.md §11.3), with a link to the docs."""
+        icons = {"error": ("dialog-error-symbolic", "error-icon"), "warn": ("dialog-warning-symbolic", "warn-icon")}
+        group = Adw.PreferencesGroup()
+        for check in notices:
+            row = Adw.ActionRow(title=check.title, subtitle=check.detail)
+            icon_name, css = icons.get(check.level, ("dialog-information-symbolic", "dim-label"))
+            image = Gtk.Image.new_from_icon_name(icon_name)
+            image.add_css_class(css)
+            row.add_prefix(image)
+            if check.url:
+                link = Gtk.LinkButton(uri=check.url, label=_("Learn more"), valign=Gtk.Align.CENTER)
+                row.add_suffix(link)
+            group.add(row)
+        return group
 
     def update_extra(self) -> None:
         c = self.controller
@@ -252,8 +285,9 @@ class BatteryPage(Page):
             self.add(binding.group)
             any_control = True
         if self.has(END_THRESHOLD):
-            group = Adw.PreferencesGroup(title=_("Charge thresholds"),
-                                         description=_("Start charging below the first value and stop at the second."))
+            description = (_("Start charging below the first value and stop at the second.")
+                           if self.has(START_THRESHOLD) else _("Charging stops at this level while plugged in."))
+            group = Adw.PreferencesGroup(title=_("Charge thresholds"), description=description)
             self.keep(binding_for(self, END_THRESHOLD, group))
             self.add(group)
             any_control = True
@@ -437,11 +471,11 @@ class DevicesPage(Page):
     page_id, title, icon = "devices", N_("Devices"), "input-keyboard-symbolic"
 
     GROUPS = [
-        (N_("Keyboard"), ["keyboard.fn_lock", "keyboard.backlight"]),
+        (N_("Keyboard"), ["keyboard.fn_lock", "keyboard.backlight", "keyboard.fn_win_swap"]),
         (N_("Touchpad"), ["input.touchpad"]),
         (N_("Power and ports"), ["usb.always_on"]),
         (N_("Privacy"), ["camera.power", "audio.mic_mute"]),
-        (N_("Cooling"), ["fan.mode"]),
+        (N_("Cooling"), ["fan.mode", "fan.boost"]),
     ]
 
     def build(self) -> None:
@@ -485,7 +519,8 @@ def check_firmware():
 
 
 BACKEND_STATUS = {"used": N_("Used"), "available, not used": N_("Available, not used"),
-                  "not available": N_("Not available"), "disabled for this model": N_("Turned off for this model")}
+                  "not available": N_("Not available"), "disabled for this model": N_("Turned off for this model"),
+                  "experimental, turned off": N_("Experimental, turned off in Settings")}
 
 
 class SystemPage(Page):
@@ -691,6 +726,21 @@ class SettingsPage(Page):
         group.add(self.autostart_row)
         self.add(group)
 
+        group = Adw.PreferencesGroup(title=_("Advanced"))
+        found = [_(feature.title) for feature in self.controller.experimental_features]
+        self.experimental_row = Adw.ActionRow(
+            title=_("Experimental features"),
+            subtitle=(_("Settings of drivers that aren't part of the official kernel. On this laptop: {names}.")
+                      .format(names=", ".join(found)) if found else
+                      _("Settings of drivers that aren't part of the official kernel. This laptop has none.")))
+        self.experimental_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
+        self.experimental_row.add_suffix(self.experimental_switch)
+        self.experimental_row.set_activatable_widget(self.experimental_switch)
+        self.experimental_switch.connect("notify::active", self._on_experimental)
+        group.add(self.experimental_row)
+        self.add(group)
+        self.experimental_dialog = None
+
         group = Adw.PreferencesGroup(title=_("About"))
         group.add(Adw.ActionRow(title=_("Laptux is a community project"), subtitle=_(DISCLAIMER)))
         self.add(group)
@@ -711,6 +761,7 @@ class SettingsPage(Page):
         self.lang_row.set_selected(self.languages.index(lang) if lang in self.languages else 0)
         self.tray_switch.set_active(self.tray_switch.get_sensitive() and self.prefs.get("close_to_tray", "on") == "on")
         self.autostart_switch.set_active(os.path.exists(self._autostart_path()))
+        self.experimental_switch.set_active(registry.experimental())
         self._syncing = False
 
     def _save_and_apply(self) -> None:
@@ -745,6 +796,45 @@ class SettingsPage(Page):
             self._set_autostart(switch.get_active())
         except OSError as exc:
             self.window.toast(str(exc))
+
+    def _on_experimental(self, switch, _pspec) -> None:
+        if self._syncing or switch.get_active() == registry.experimental():
+            return
+        if not switch.get_active():
+            self.apply_experimental(False)
+            return
+        self._syncing = True
+        switch.set_active(False)  # stays off until the warning is confirmed
+        self._syncing = False
+        self.experimental_dialog = self._experimental_warning()
+
+    def _experimental_warning(self):
+        """SPEC.md §11.5: a warning before experimental features turn on."""
+        heading = _("Turn on experimental features?")
+        body = _("These features use a driver that isn't part of the official kernel. They may be unstable on "
+                 "some models. Turn them on only if you understand the risk.")
+        legacy = not hasattr(Adw, "AlertDialog")  # libadwaita 1.4 only has the older MessageDialog
+        dialog = Adw.MessageDialog.new(self.window, heading, body) if legacy else Adw.AlertDialog.new(heading, body)
+        dialog.add_response("cancel", _("_Cancel"))
+        dialog.add_response("enable", _("_Turn On"))
+        dialog.set_response_appearance("enable", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
+        dialog.connect("response", self._on_experimental_response)
+        if legacy:
+            dialog.present()
+        else:
+            dialog.present(self.window)
+        return dialog
+
+    def _on_experimental_response(self, _dialog, response) -> None:
+        self.experimental_dialog = None
+        if response == "enable":
+            self.apply_experimental(True)
+
+    def apply_experimental(self, enabled: bool) -> None:
+        # Rebuild the window once this signal handler has returned (as for the language).
+        GLib.idle_add(lambda: (self.window.get_application().set_experimental(enabled), False)[1])
 
     def _on_language(self, row, _pspec) -> None:
         if self._syncing or row.get_selected() >= len(self.languages):
