@@ -1690,3 +1690,48 @@ msgstr "Memutar kipas dengan kecepatan penuh. Berisik. Matikan untuk mengembalik
 
 msgid "Power modes and fan readings of OMEN and Victus laptops come from it."
 msgstr "Mode daya dan pembacaan kipas laptop OMEN dan Victus berasal dari driver ini."
+
+msgid "Low power"
+msgstr "Hemat daya"
+
+msgid "The lowest power draw; slower. Best on battery."
+msgstr "Konsumsi daya paling kecil; lebih lambat. Terbaik saat memakai baterai."
+
+msgid "Keeps the fans quiet with moderate power limits."
+msgstr "Kipas tetap pelan dengan batas daya sedang."
+
+msgid "CPU fan boost"
+msgstr "Tambahan kipas CPU"
+
+msgid "GPU fan boost"
+msgstr "Tambahan kipas GPU"
+
+msgid "Raises the CPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "Menaikkan kecepatan kipas CPU di atas pengaturan firmware. 0% mengikuti kurva firmware, 100% berarti kecepatan penuh."
+
+msgid "Raises the GPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "Menaikkan kecepatan kipas GPU di atas pengaturan firmware. 0% mengikuti kurva firmware, 100% berarti kecepatan penuh."
+
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Full speed"
+msgstr "Kecepatan penuh"
+
+msgid "Apply fan boost"
+msgstr "Terapkan tambahan kipas"
+
+msgid "G-Mode"
+msgstr "G-Mode"
+
+msgid "Dell's G-Mode: the highest power limits and fast fans. Loud; best when plugged in."
+msgstr "G-Mode dari Dell: batas daya tertinggi dan kipas kencang. Berisik; terbaik saat adaptor tersambung."
+
+msgid "Power modes, fan readings and fan boost of Alienware and Dell G laptops come from it."
+msgstr "Mode daya, pembacaan kipas, dan tambahan kipas laptop Alienware dan Dell G berasal dari driver ini."
+
+msgid "No power modes or fan boost from alienware-wmi"
+msgstr "alienware-wmi tidak menyediakan mode daya atau tambahan kipas"
+
+msgid "The driver offers them only on the models it lists. Kernels before 6.18 list single models; newer ones match whole product lines: Alienware m, x, Aurora and Area-51, and Dell G15, G16, G3 and G5."
+msgstr "Driver ini hanya menyediakannya untuk model yang ada di daftarnya. Kernel sebelum 6.18 mendaftar model satu per satu; kernel yang lebih baru mencakup seluruh lini produk: Alienware m, x, Aurora, dan Area-51, serta Dell G15, G16, G3, dan G5."

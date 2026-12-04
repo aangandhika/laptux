@@ -25,9 +25,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Choosing the `custom` power mode on a Legion always failed, because the kernel only reports that mode. It is now shown as "Current mode: Custom" and no longer offered.
 - A setting whose driver disappeared now fails with a clear error instead of a Python `TypeError`.
 - The Battery page no longer says "start charging below the first value" on laptops that only have a stop threshold.
+- Two sensors with the same label (two SSDs, two fans) showed as one row on the Performance page. Such labels are now numbered.
 
 ### Added
 
+- **Dell plugin** for Alienware and Dell G laptops (`alienware-wmi`, docs in `docs/vendors/dell.md`): power modes through the standard interfaces, with the performance mode named **G-Mode** on the models where the driver turns G-Mode on, temperatures and fans (shown as "Dell"), and a **CPU and GPU fan boost** in percent (`fan.cpu_boost`, `fan.gpu_boost`) on the Devices page, applied with one password prompt. The charging modes and thresholds of `dell-laptop` work through the generic backends. Roadmap package PK-V03.
+- When a driver offers both a low-power and a quiet mode, they are called "Low power" and "Quiet" instead of "Quiet" twice.
+- `devices.toml` match fields take a list of patterns, and model labels in it are translated like notes.
 - **HP plugin** for OMEN and Victus laptops (`hp-wmi`, docs in `docs/vendors/hp.md`): power modes per board and fan speeds through the standard interfaces (fans shown as "HP"), the board ID as machine type, and an experimental **Maximum fan speed** switch on `pwm1_enable`. Roadmap package PK-V02.
 - **Conflicts with other tools** on the dashboard, in `laptux status` (also `--json`) and in Diagnostics: besides TLP charge thresholds, GNOME extensions and TLP with power-profiles-daemon, Laptux now recognises TLP setting the power mode without tlp-pd, auto-cpufreq (with power-profiles-daemon, `platform_profile` or charge thresholds), TuneD without tuned-ppd, power-profiles-daemon and tuned-ppd both enabled, system76-power, asusd and supergfxd, and says what to do about each. Roadmap package PK-X02.
 - **Framework plugin** (docs in `docs/vendors/framework.md`): the thresholds and charge behaviour of `cros_charge-control` (Linux 6.11+), the keyboard backlight and the EC's temperatures and fans through the standard interfaces, the EC firmware version, and a clear note when the EC keeps Framework's own charge limit (set it in the BIOS setup or with `framework_tool`). Roadmap package PK-V08.

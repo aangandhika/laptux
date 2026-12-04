@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-04: PK-V03 (Dell Alienware and G series) done
+
+Branch `pk/pk-v03-dell`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V03.md`.
+
+- **Plugin** `laptux/vendors/dell/` for `alienware-wmi` (AWCC): power modes, temperatures and fans stay generic; the plugin adds naming, Alienware and Dell G product lines, the "G-Mode" name for `performance` on the models with G-Mode (`devices.toml`), and driver checks. `dell-laptop` charging works through the generic backends on every Dell.
+- **New feature IDs** (SPEC §9): `fan.cpu_boost` and `fan.gpu_boost`, 0–100 %, one per fan role, on `fan<N>_boost` (0–255). `fan.boost` stays the on/off switch. Stable, not persistent; the manifest allows only the boost files of the alienware-wmi WMI device. The Devices page has a `FanBoostBinding` (both roles, presets, one Apply).
+- **Core changes:** `devices.toml` match fields take a list of patterns and model labels are translated; `low-power` next to `quiet` is called "Low power"; sensor readings with the same label are numbered. HP captures now keep the hwmon `name`.
+- **Fixtures** `dell/alienware-m16`, `dell/g15` (synthetic). 262 unit tests, `id.po` 475/475.
+- **Next:** `python3 tools/packages.py` suggests PK-V04 (Acer Predator and Nitro, size M). Dell follow-up: choosing the `custom` power mode through the platform-profile class interface. The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-04: PK-V02 (HP OMEN and Victus) done
 
 Branch `pk/pk-v02-hp`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-V02.md`.
