@@ -61,6 +61,10 @@ GPU mode uses `prime-select` (Ubuntu's `nvidia-prime`: `on-demand`, `nvidia`, `i
 
 Temperatures and fan speeds from `/sys/class/hwmon/*/temp*_input` and `fan*_input`, with their `*_label`. Read-only, no root.
 
+## ChromeOS embedded controller
+
+Chromebooks and Framework laptops share the ChromeOS EC drivers. `cros_charge-control` (Linux 6.11+) adds `charge_behaviour` and the thresholds the EC supports to the battery, `cros_ec_hwmon` reports temperatures and fans (shown as "EC"), and `cros_kbd_led_backlight` creates `chromeos::kbd_backlight`. All of them are handled here. See [Framework](framework.md) for the case where the EC keeps its own charge limit.
+
 ## Firmware attributes
 
 `/sys/class/firmware-attributes/<device>/attributes/<name>/` is the standard class for BIOS settings (`Documentation/ABI/testing/sysfs-class-firmware-attributes`). Drivers such as `samsung-galaxybook`, `think-lmi`, `dell-wmi-sysman` and `hp-bioscfg` use it. What an attribute means depends on the driver, so there is no generic feature for it: `backends/generic/firmware_attributes.py` has `FirmwareAttributeToggle` (an `enumeration` with possible values `0;1`), and vendor plugins subclass it with the device and attribute name ([Samsung](samsung.md) does). A viewer for every attribute is planned in the roadmap (PK-X01).

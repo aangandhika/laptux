@@ -2,7 +2,7 @@
 id: PK-V08
 title: Framework
 size: S
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -29,11 +29,11 @@ Research first. Framework laptops use a ChromeOS-style embedded controller (`cro
 
 - [x] Read the drivers for the target kernel: which Framework models and EC firmware versions support charge control, the keyboard backlight LED name, fan sensors. Record it. Commit.
 - [x] Synthetic fixtures `framework/laptop-13-amd` (standard charge control) and `framework/laptop-12th-gen` (Framework's own charge limit). If the generic backends cover everything, a plugin is only needed for naming and notes: decide and record it. Tests. Commit.
-- [ ] `docs/vendors/framework.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
+- [x] `docs/vendors/framework.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when
 
-- The fixture shows the thresholds, charge behaviour and keyboard backlight through the generic backends.
+- The fixture shows the thresholds, charge behaviour and keyboard backlight through the generic backends. (Done with two fixtures: one with the standard charge control, one where the EC keeps Framework's own limit.)
 - Framework is listed as unverified.
 
 ## Session log
@@ -47,3 +47,9 @@ Research first. Framework laptops use a ChromeOS-style embedded controller (`cro
   - `cros_kbd_led_backlight` creates `chromeos::kbd_backlight` when the EC reports `EC_FEATURE_PWM_KEYB` (`drivers/mfd/cros_ec_dev.c`). Whether every Framework EC reports it is not known.
   - `/sys/class/chromeos/cros_ec/version` holds `RO version`, `RW version` and `Firmware copy`.
   - Decisions: a small plugin for naming, the EC firmware version and two checks (EC driver missing; charge limit kept by Framework's firmware). Thresholds, charge behaviour, keyboard backlight and sensors stay generic. Two fixtures instead of one, to show both cases.
+- 2026-12-04: done.
+  - Plugin `laptux/vendors/framework/` with no backends of its own: naming from `product_name`, the product lines in `devices.toml`, the running EC firmware from `/sys/class/chromeos/cros_ec/version` (also in `CAPTURE`), a dashboard warning when `cros_ec_lpcs` is missing and a dashboard note with a docs link when the EC keeps Framework's own charge limit.
+  - The generic sensors name the `cros_ec` hwmon chip "EC" (also useful on Chromebooks).
+  - Fixtures `framework/laptop-13-amd` and `framework/laptop-12th-gen` (synthetic), `tests/test_framework.py` (11 tests); 201 unit tests, `id.po` 438/438.
+  - Docs: `docs/vendors/framework.md`, a ChromeOS EC section in `docs/vendors/generic.md`, README and README.id.md, ARCHITECTURE, CHANGELOG.
+  - Still unverified. Worth checking on real hardware: which Framework ECs have Framework's own charge-limit command (and therefore no standard thresholds), whether they report a PWM keyboard backlight, and the exact `product_name` of the AMD and Core Ultra models.

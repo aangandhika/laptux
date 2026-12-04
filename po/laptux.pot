@@ -1386,12 +1386,32 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#: laptux/vendors/huawei/backends.py:23
-msgid "Swaps the F1–F12 row between hotkeys and standard function keys."
+#: laptux/vendors/framework/support.py:55 laptux/vendors/huawei/support.py:45 laptux/vendors/samsung/support.py:37
+msgid "The {driver} driver is not loaded"
 msgstr ""
 
-#: laptux/vendors/huawei/support.py:45 laptux/vendors/samsung/support.py:37
-msgid "The {driver} driver is not loaded"
+#: laptux/vendors/framework/support.py:56
+msgid "Framework laptops reach their embedded controller through it: charge control, fan readings and the keyboard backlight need it."
+msgstr ""
+
+#: laptux/vendors/framework/support.py:61 laptux/vendors/msi/support.py:52
+msgid "EC firmware {version}"
+msgstr ""
+
+#: laptux/vendors/framework/support.py:62
+msgid "Reported by the ChromeOS EC driver."
+msgstr ""
+
+#: laptux/vendors/framework/support.py:64
+msgid "The charge limit is kept by the Framework firmware"
+msgstr ""
+
+#: laptux/vendors/framework/support.py:65
+msgid "This embedded controller has Framework's own charge limit, so the kernel's standard interface stays off. Set the limit in the BIOS setup or with framework_tool."
+msgstr ""
+
+#: laptux/vendors/huawei/backends.py:23
+msgid "Swaps the F1–F12 row between hotkeys and standard function keys."
 msgstr ""
 
 #: laptux/vendors/huawei/support.py:46
@@ -1640,10 +1660,6 @@ msgstr ""
 
 #: laptux/vendors/msi/ec.py:206
 msgid "Swaps the Fn key and the Windows key."
-msgstr ""
-
-#: laptux/vendors/msi/support.py:52
-msgid "EC firmware {version}"
 msgstr ""
 
 #: laptux/vendors/msi/support.py:53
