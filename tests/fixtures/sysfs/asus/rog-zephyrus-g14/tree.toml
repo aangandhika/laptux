@@ -1,0 +1,128 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/amdgpu",
+  "/sys/bus/pci/drivers/nvidia",
+  "/sys/module/amdgpu",
+  "/sys/module/asus_armoury",
+  "/sys/module/asus_nb_wmi",
+  "/sys/module/asus_wmi",
+  "/sys/module/nvidia",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Fedora Linux"
+PRETTY_NAME="Fedora Linux 45 (Workstation Edition)"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="ASUP1208:00 093A:3011 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="Asus WMI hotkeys"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 9 8945HS w/ Radeon 780M Graphics
+
+processor	: 1
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 9 8945HS w/ Radeon 780M Graphics
+
+processor	: 2
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 9 8945HS w/ Radeon 780M Graphics
+
+processor	: 3
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 9 8945HS w/ Radeon 780M Graphics
+'''
+"/proc/meminfo" = '''
+MemTotal:       32654321 kB
+MemFree:        22000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.3.4-200.fc45.x86_64"
+"/sys/bus/pci/devices/0000:01:00.0/boot_vga" = "0"
+"/sys/bus/pci/devices/0000:01:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:01:00.0/device" = "0x28e0"
+"/sys/bus/pci/devices/0000:01:00.0/power/runtime_status" = "suspended"
+"/sys/bus/pci/devices/0000:01:00.0/power_state" = "D3cold"
+"/sys/bus/pci/devices/0000:01:00.0/vendor" = "0x10de"
+"/sys/bus/pci/devices/0000:65:00.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:65:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:65:00.0/device" = "0x15bf"
+"/sys/bus/pci/devices/0000:65:00.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:65:00.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:65:00.0/vendor" = "0x1002"
+"/sys/class/dmi/id/board_name" = "GA403UV"
+"/sys/class/dmi/id/product_family" = "ROG Zephyrus G14"
+"/sys/class/dmi/id/product_name" = "ROG Zephyrus G14 GA403UV_GA403UV"
+"/sys/class/dmi/id/sys_vendor" = "ASUSTeK COMPUTER INC."
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "47000"
+"/sys/class/hwmon/hwmon1/name" = "k10temp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "58125"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Tctl"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "38850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/leds/asus::kbd_backlight/brightness" = "2"
+"/sys/class/leds/asus::kbd_backlight/max_brightness" = "3"
+"/sys/class/platform-profile/platform-profile-0/choices" = "quiet balanced performance"
+"/sys/class/platform-profile/platform-profile-0/name" = "asus-wmi"
+"/sys/class/platform-profile/platform-profile-0/profile" = "balanced"
+"/sys/class/power_supply/AC0/online" = "1"
+"/sys/class/power_supply/AC0/type" = "Mains"
+"/sys/class/power_supply/BAT0/capacity" = "80"
+"/sys/class/power_supply/BAT0/charge_control_end_threshold" = "80"
+"/sys/class/power_supply/BAT0/cycle_count" = "42"
+"/sys/class/power_supply/BAT0/energy_full" = "71800000"
+"/sys/class/power_supply/BAT0/energy_full_design" = "73000000"
+"/sys/class/power_supply/BAT0/energy_now" = "57400000"
+"/sys/class/power_supply/BAT0/manufacturer" = "ASUSTeK"
+"/sys/class/power_supply/BAT0/model_name" = "ASUS Battery"
+"/sys/class/power_supply/BAT0/power_now" = "0"
+"/sys/class/power_supply/BAT0/present" = "1"
+"/sys/class/power_supply/BAT0/status" = "Not charging"
+"/sys/class/power_supply/BAT0/technology" = "Li-poly"
+"/sys/class/power_supply/BAT0/type" = "Battery"
+"/sys/class/power_supply/BAT0/voltage_min_design" = "15480000"
+"/sys/class/power_supply/BAT0/voltage_now" = "16700000"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5/fan1_input" = "2300"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5/fan1_label" = "cpu_fan"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5/fan2_input" = "2100"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5/fan2_label" = "gpu_fan"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5/name" = "asus"
+"/sys/firmware/acpi/platform_profile" = "balanced"
+"/sys/firmware/acpi/platform_profile_choices" = "quiet balanced performance"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+1002  Advanced Micro Devices, Inc. [AMD/ATI]
+	15bf  Phoenix1
+10de  NVIDIA Corporation
+	28e0  AD107M [GeForce RTX 4060 Max-Q / Mobile]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:01:00.0/driver" = "/sys/bus/pci/drivers/nvidia"
+"/sys/bus/pci/devices/0000:65:00.0/driver" = "/sys/bus/pci/drivers/amdgpu"
+"/sys/class/hwmon/hwmon5" = "/sys/devices/platform/asus-nb-wmi/hwmon/hwmon5"
+
+# asusd and supergfxd answer over D-Bus (laptux/vendors/asus/dbus.py), next to power-profiles-daemon.
+[demo]
+"service:asusd.service" = "active"
+"service:supergfxd.service" = "active"
+"dbus:xyz.ljones.Asusd:Version" = "s \"6.3.8\""
+"dbus:xyz.ljones.Asusd:ChargeControlEndThreshold" = "y 80"
+"dbus:xyz.ljones.Asusd:PlatformProfile" = "u 0"
+"dbus:xyz.ljones.Asusd:PlatformProfileChoices" = "au 3 2 0 1"
+"dbus:org.supergfxctl.Daemon:Mode" = "u 0"
+"dbus:org.supergfxctl.Daemon:Supported" = "au 2 0 1"
+"dbus:org.supergfxctl.Daemon:SetMode" = "u 0"
+"power.profile" = "balanced"
+"power.profile:choices" = "power-saver balanced performance"

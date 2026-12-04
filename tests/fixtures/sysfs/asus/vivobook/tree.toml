@@ -1,0 +1,97 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/module/asus_nb_wmi",
+  "/sys/module/asus_wmi",
+  "/sys/module/i915",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Ubuntu"
+PRETTY_NAME="Ubuntu 26.04 LTS"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="ASUE140D:00 04F3:31B9 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="Asus WMI hotkeys"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+'''
+"/proc/meminfo" = '''
+MemTotal:       8012345 kB
+MemFree:        3000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.0.0-14-generic"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0x46a6"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/class/dmi/id/board_name" = "X1502ZA"
+"/sys/class/dmi/id/product_family" = "ASUS Vivobook 15"
+"/sys/class/dmi/id/product_name" = "Vivobook_ASUSLaptop X1502ZA_X1502ZA"
+"/sys/class/dmi/id/sys_vendor" = "ASUSTeK COMPUTER INC."
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "42000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "51000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/leds/asus::kbd_backlight/brightness" = "1"
+"/sys/class/leds/asus::kbd_backlight/max_brightness" = "3"
+"/sys/class/platform-profile/platform-profile-0/choices" = "quiet balanced performance"
+"/sys/class/platform-profile/platform-profile-0/name" = "asus-wmi"
+"/sys/class/platform-profile/platform-profile-0/profile" = "balanced"
+"/sys/class/power_supply/AC0/online" = "1"
+"/sys/class/power_supply/AC0/type" = "Mains"
+"/sys/class/power_supply/BAT0/capacity" = "64"
+"/sys/class/power_supply/BAT0/charge_control_end_threshold" = "100"
+"/sys/class/power_supply/BAT0/cycle_count" = "0"
+"/sys/class/power_supply/BAT0/energy_full" = "40200000"
+"/sys/class/power_supply/BAT0/energy_full_design" = "42000000"
+"/sys/class/power_supply/BAT0/energy_now" = "25700000"
+"/sys/class/power_supply/BAT0/manufacturer" = "ASUSTeK"
+"/sys/class/power_supply/BAT0/model_name" = "ASUS Battery"
+"/sys/class/power_supply/BAT0/power_now" = "18300000"
+"/sys/class/power_supply/BAT0/present" = "1"
+"/sys/class/power_supply/BAT0/status" = "Charging"
+"/sys/class/power_supply/BAT0/technology" = "Li-ion"
+"/sys/class/power_supply/BAT0/type" = "Battery"
+"/sys/class/power_supply/BAT0/voltage_min_design" = "11550000"
+"/sys/class/power_supply/BAT0/voltage_now" = "12400000"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon4/fan1_input" = "2600"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon4/fan1_label" = "cpu_fan"
+"/sys/devices/platform/asus-nb-wmi/hwmon/hwmon4/name" = "asus"
+"/sys/firmware/acpi/platform_profile" = "balanced"
+"/sys/firmware/acpi/platform_profile_choices" = "quiet balanced performance"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+8086  Intel Corporation
+	46a6  Alder Lake-P GT2 [Iris Xe Graphics]
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/class/hwmon/hwmon4" = "/sys/devices/platform/asus-nb-wmi/hwmon/hwmon4"

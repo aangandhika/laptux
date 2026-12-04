@@ -22,7 +22,7 @@ CHIP_NAMES = {
     "k10temp": "CPU", "coretemp": "CPU", "zenpower": "CPU", "cpu_thermal": "CPU",
     "amdgpu": "AMD GPU", "nouveau": "NVIDIA GPU", "i915": "Intel GPU", "xe": "Intel GPU",
     "nvme": "SSD", "acpitz": "Mainboard", "thinkpad": "ThinkPad", "iwlwifi_1": "Wi-Fi", "cros_ec": "EC", "hp": "HP",
-    "alienware_wmi": "Dell", "acer": "Acer",
+    "alienware_wmi": "Dell", "acer": "Acer", "asus": "ASUS",
 }
 #: Labels for chips whose driver gives none but numbers its channels the same way on every model
 #: (acer-wmi: drivers/platform/x86/acer-wmi.c, acer_wmi_temp/fan_channel_to_sensor_id).

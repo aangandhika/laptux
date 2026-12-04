@@ -30,7 +30,7 @@ ASUS laptops already have a strong Linux tool set: `asusd`/`asusctl` and `superg
 - [x] Read the asusd and supergfxd D-Bus interfaces (service names, properties, methods) for their current releases. Record them in the session log. Commit.
 - [x] ASUS plugin from the template: `VENDOR` (DMI `ASUSTeK COMPUTER INC.`), naming, product lines (ROG, TUF, Zenbook, Vivobook). Commit.
 - [ ] D-Bus backends (`CommandFeature`) for charge limit, power mode and GPU mode when asusd or supergfxd is active, tried before the generic ones. Demo values in the fixture's `[demo]` table. Tests with and without the daemons. Commit.
-- [ ] Synthetic fixtures `asus/rog-zephyrus-g14` (with asusd demo values) and `asus/vivobook` (generic only). Test. Commit.
+- [x] Synthetic fixtures `asus/rog-zephyrus-g14` (with asusd demo values) and `asus/vivobook` (generic only). Test. Commit.
 - [ ] A diagnostics check that points to asusctl for what Laptux leaves to it. `docs/vendors/asus.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
 
 ## Done when

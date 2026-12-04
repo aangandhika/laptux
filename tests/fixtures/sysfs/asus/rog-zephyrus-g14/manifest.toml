@@ -1,0 +1,6 @@
+name = "rog-zephyrus-g14"
+vendor = "asus"
+synthetic = true
+kernel = "7.3.4-200.fc45.x86_64"
+source = "Hand-made from drivers/platform/x86/asus-wmi.c (Linux master, December 2026) and the D-Bus interfaces of asusctl 6.3.8 and supergfxctl 5.2.7; not recorded on the laptop. The product and board names follow ASUS's DMI pattern; the readings and the daemons' answers are illustrative."
+description = "ROG Zephyrus G14 GA403UV with asusd and supergfxd: charge limit and power modes through asusd, GPU mode through supergfxd"
