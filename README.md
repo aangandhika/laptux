@@ -5,7 +5,7 @@
 # Laptux
 
 **Laptux — laptop control center for Linux.**<br>
-Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo and MSI laptops are supported today, and more brands are on the way.
+Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo, MSI and Samsung Galaxy Book laptops are supported today, and more brands are on the way.
 
 [![CI](https://github.com/aangandhika/laptux/actions/workflows/ci.yml/badge.svg)](https://github.com/aangandhika/laptux/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
@@ -96,6 +96,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 | [Lenovo](docs/vendors/lenovo.md) | ThinkPad | `thinkpad_acpi` | Start/stop thresholds, charge behaviour, power modes, keyboard backlight | unverified |
 | [MSI](docs/vendors/msi.md) | laptops whose EC firmware the driver knows | `msi-ec` (official kernel) | Charge limit | unverified |
 | [MSI](docs/vendors/msi.md) | laptops whose EC firmware the driver knows | `msi-ec` DKMS (out-of-tree) | Charge limit and keyboard backlight; after you turn them on in Settings: shift modes (Eco, Comfort, Sport, Turbo), fan modes, Cooler Boost, webcam, Fn/Windows key swap | unverified; the extra settings are **experimental** |
+| [Samsung](docs/vendors/samsung.md) | Galaxy Book2 and newer | `samsung-galaxybook` (Linux 6.15+) | Power modes (Silent, Quiet, Optimized, High performance), charge limit, keyboard backlight, USB charging while off, power on when the lid opens, blocking the camera and microphone | unverified |
 | [Any brand](docs/vendors/generic.md) | | standard kernel interfaces | Battery health, charge thresholds or modes where the driver offers them, power modes, keyboard backlight, temperatures and fans | depends on the driver |
 
 What the support levels mean:
@@ -104,7 +105,7 @@ What the support levels mean:
 - **unverified:** built from the kernel documentation and the driver code, and tested on simulated laptops only. Your [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) can change that.
 - **experimental:** uses a driver that is not part of the official kernel; see below.
 
-More brands (Samsung, HP, Dell, Acer, ASUS, Huawei, Framework, Gigabyte) are planned as work packages in the [roadmap](docs/roadmap/README.md). Missing your laptop? Send a [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+More brands (HP, Dell, Acer, ASUS, Huawei, Framework, Gigabyte) are planned as work packages in the [roadmap](docs/roadmap/README.md). Missing your laptop? Send a [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 **Experimental features** use drivers that are not part of the official kernel, such as msi-ec DKMS. They stay hidden until you turn them on in Settings → Advanced (or add `--experimental` to a CLI command), carry an "Experimental" badge, and are never re-applied at boot.
 
@@ -116,6 +117,7 @@ More brands (Samsung, HP, Dell, Acer, ASUS, Huawei, Framework, Gigabyte) are pla
 | Conservation mode via the standard `charge_types` interface | 6.17 |
 | Rapid Charge | 6.19 |
 | MSI charge limit (`msi-ec`) | 6.4 |
+| Samsung Galaxy Book (`samsung-galaxybook`) | 6.15 |
 
 Run `laptux doctor` to see exactly what your machine supports.
 
@@ -354,6 +356,8 @@ Each setting has a short command. Run it without a value to print the current va
 | *(no short command)* | `auto`, `inhibit-charge`, `force-discharge` | `battery.charge_behaviour` | Use `laptux set battery.charge_behaviour VALUE`. Temporary; resets to `auto` after a reboot. |
 | *(no short command)* | `on`, `off` | `fan.boost` | MSI Cooler Boost (experimental). `laptux set fan.boost on` |
 | *(no short command)* | `left`, `right` | `keyboard.fn_win_swap` | MSI: where the Fn key sits next to the Windows key (experimental). |
+| *(no short command)* | `on`, `off` | `power.on_lid_open` | Samsung Galaxy Book: start the laptop when the lid opens. |
+| *(no short command)* | `on`, `off` | `privacy.block_recording` | Samsung Galaxy Book: block the camera and microphone, like Fn+F10. |
 
 On MSI laptops with the msi-ec DKMS driver, `profile` takes the shift modes (`eco`, `comfort`, `sport`, `turbo`; `quiet`, `balanced` and `performance` work too) and `fan` takes `auto`, `silent`, `basic` or `advanced`. These are experimental: turn them on in Settings, or add `--experimental` before the command, for example `laptux --experimental fan auto`.
 
@@ -386,7 +390,7 @@ Exit codes: `0` success, `1`/`2` warnings or errors from `doctor`, `3` invalid v
 
 ```bash
 ./bin/laptux-gui --demo                         # simulated IdeaPad Gaming 3
-./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms
+./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms, galaxy-book4-ultra
 ./bin/laptux --demo-profile msi-dkms --experimental status
 ```
 
@@ -522,7 +526,7 @@ Native speakers are very welcome to review and improve these. See [docs/TRANSLAT
 
 ## Contributing
 
-Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a Lenovo or MSI laptop, because demo mode simulates seven different machines.
+Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a Lenovo, MSI or Samsung laptop, because demo mode simulates eight different machines.
 
 ```bash
 git clone https://github.com/aangandhika/laptux.git && cd laptux
@@ -534,7 +538,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, an
 
 ## Roadmap
 
-New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): Samsung Galaxy Book, HP OMEN and Victus, Dell Alienware, Acer Predator and Nitro, ASUS, HP and Dell business lines, Huawei, Framework, a BIOS settings viewer, conflict detection and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
+New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): HP OMEN and Victus, Dell Alienware, Acer Predator and Nitro, ASUS, HP and Dell business lines, Huawei, Framework, a BIOS settings viewer, conflict detection and software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
 
 Also planned:
 

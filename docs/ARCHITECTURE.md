@@ -36,23 +36,27 @@ flowchart LR
 
 A **feature** is one setting the user sees, with a vendor-neutral id such as `battery.charge_mode`, `power.profile` or `keyboard.fn_lock` (all of them in `core/model.py`). A **backend** is one way to implement it on some hardware or software stack.
 
-| Feature id | Lenovo plugin (`vendors/lenovo/`) | MSI plugin (`vendors/msi/`, all experimental) | Generic (`backends/generic/`) |
-|---|---|---|---|
-| `battery.charge_mode` | `IdeapadConservationLegacy` (`conservation_mode`, steps aside when `charge_types` exists) | | `ChargeTypes` (`charge_types`) |
-| `battery.charge_start_threshold` | | hidden (`DISABLE`: stop − 10) | `ChargeStartThreshold` |
-| `battery.charge_end_threshold` | | | `ChargeEndThreshold` |
-| `battery.charge_behaviour` | | | `ChargeBehaviour` |
-| `power.profile` | | `ShiftMode` (`msi-ec/shift_mode`) | `PowerProfilesDaemon` (D-Bus), `PlatformProfile` (sysfs) |
-| `gpu.mode` | | | `PrimeSelect`, `EnvyControl` |
-| `keyboard.fn_lock` | `FnLock` | | |
-| `keyboard.backlight` | | | `KbdBacklightUPower`, `KbdBacklightSysfs` |
-| `keyboard.fn_win_swap` | | `FnKeyPosition` (`msi-ec/fn_key`) | |
-| `input.touchpad` | `TouchpadEC` | | `GnomeTouchpad` |
-| `usb.always_on` | `AlwaysOnUsb` | | |
-| `camera.power` | `CameraPower` | `Webcam` (`msi-ec/webcam`) | |
-| `audio.mic_mute` | | | `MicMute` |
-| `fan.mode` | `FanMode` | `FanMode` (`msi-ec/fan_mode`) | |
-| `fan.boost` | | `CoolerBoost` (`msi-ec/cooler_boost`) | |
+| Feature id | Lenovo plugin (`vendors/lenovo/`) | MSI plugin (`vendors/msi/`, all experimental) | Samsung plugin (`vendors/samsung/`) | Generic (`backends/generic/`) |
+|---|---|---|---|---|
+| `battery.charge_mode` | `IdeapadConservationLegacy` (`conservation_mode`, steps aside when `charge_types` exists) | | | `ChargeTypes` (`charge_types`) |
+| `battery.charge_start_threshold` | | hidden (`DISABLE`: stop − 10) | | `ChargeStartThreshold` |
+| `battery.charge_end_threshold` | | | | `ChargeEndThreshold` |
+| `battery.charge_behaviour` | | | | `ChargeBehaviour` |
+| `power.profile` | | `ShiftMode` (`msi-ec/shift_mode`) | | `PowerProfilesDaemon` (D-Bus), `PlatformProfile` (sysfs) |
+| `gpu.mode` | | | | `PrimeSelect`, `EnvyControl` |
+| `keyboard.fn_lock` | `FnLock` | | | |
+| `keyboard.backlight` | | | | `KbdBacklightUPower`, `KbdBacklightSysfs` |
+| `keyboard.fn_win_swap` | | `FnKeyPosition` (`msi-ec/fn_key`) | | |
+| `input.touchpad` | `TouchpadEC` | | | `GnomeTouchpad` |
+| `usb.always_on` | `AlwaysOnUsb` | | `UsbCharging` (firmware attribute) | |
+| `power.on_lid_open` | | | `PowerOnLidOpen` (firmware attribute) | |
+| `camera.power` | `CameraPower` | `Webcam` (`msi-ec/webcam`) | | |
+| `privacy.block_recording` | | | `BlockRecording` (firmware attribute) | |
+| `audio.mic_mute` | | | | `MicMute` |
+| `fan.mode` | `FanMode` | `FanMode` (`msi-ec/fan_mode`) | | |
+| `fan.boost` | | `CoolerBoost` (`msi-ec/cooler_boost`) | | |
+
+The Samsung backends subclass the generic `FirmwareAttributeToggle` (`backends/generic/firmware_attributes.py`), which handles on/off attributes of `/sys/class/firmware-attributes`.
 
 `registry.resolve(id)` tries the plugins whose `VENDOR` matches the DMI `sys_vendor` first, then the generic backends, and returns the first one whose `available()` is true. `registry.detect()` returns all available features. The UI and the CLI never know which backend they are talking to.
 
@@ -92,6 +96,7 @@ Every package `laptux/vendors/<id>/` is a plugin (`core/plugins.py`). Core code 
 | `DEVICES` | | Per-model data from the plugin's `devices.toml` (`core/devices.py`): product lines, notes, features to hide, per-model wording |
 | `MODULES` | | Kernel modules to list in `laptux report` |
 | `describe_device(info)` | | Model name, machine type, product line and display name from DMI |
+| `CAPTURE` | | Extra glob patterns for `laptux report --capture`: the driver's own attributes (`VPC2004:*`, `msi-ec`, Samsung's firmware attributes) |
 | `DISABLE` | | Feature IDs hidden on every laptop of this vendor (MSI: the start threshold, which the firmware derives from the stop threshold) |
 | `checks(device, system, detected)` | | Extra hints for `laptux doctor` and the Diagnostics page. A check with a `url` (or a warning) also shows as a card on the dashboard (`doctor.notices()`), for example "The msi-ec driver is not loaded". |
 
@@ -173,6 +178,7 @@ GTK 4 has no tray API, and libappindicator/libayatana-appindicator need GTK 3, w
 | `tests/test_lenovo_parity.py` | Every setting of `docs/AUDIT.md` §5 on the Lenovo fixtures: backend, root, restore, value, write, CLI shortcut; the command backends against tool output outside demo mode |
 | `tests/test_template.py` | `vendors/_template` is never loaded by itself, and works as a plugin when loaded on purpose |
 | `tests/test_roadmap.py` | The roadmap package files: front matter, sections, dependencies, the index, the table of `tools/packages.py` |
+| `tests/test_samsung.py` | Galaxy Book naming, Samsung wording, the firmware attributes (read, write through the helper, rejected values, other types, the manifest), CLI, diagnostics, capture |
 | `tests/test_msi.py` | msi-ec mainline (charge limit only) and DKMS (extra settings only with experimental features on), choices from the driver, the helper with and without `--experimental`, the write manifest, restore, the CLI switch and preference, diagnostics, capture without the debug files |
 | `tests/test_helper.py` | Every refusal of SPEC.md §10 (unknown feature, range, start ≥ stop, path-like values, values the hardware does not offer, symlinks out of `/sys`, writes outside the manifest, the environment root, isolated Python, trusted commands), persistence and restore |
 | `tests/test_sysfs.py` | `SysfsRoot`, `LAPTUX_SYSFS_ROOT` for users and not for root, `inside_sys()` |

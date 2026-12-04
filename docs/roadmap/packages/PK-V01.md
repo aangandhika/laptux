@@ -2,7 +2,7 @@
 id: PK-V01
 title: Samsung Galaxy Book
 size: S
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -35,7 +35,7 @@ Out of scope: the camera lens cover and anything the driver does not expose.
 - [x] Copy `laptux/vendors/_template/` to `laptux/vendors/samsung/`: `VENDOR` (DMI `SAMSUNG ELECTRONICS CO., LTD.`, to be confirmed in the driver's DMI table), naming in `support.py`, product lines in `devices.toml`. Tests pass. Commit.
 - [x] Synthetic fixture `tests/fixtures/sysfs/samsung/galaxy-book4-ultra/` with the attributes above. The generic backends find the power mode, the stop threshold and the keyboard backlight. Test. Commit.
 - [x] Backends for the firmware attributes (`/sys/class/firmware-attributes/samsung-galaxybook/attributes/<name>/current_value`), write manifest rules, new feature IDs in `core/model.py` if needed. Tests for reading, writing and rejected values. Commit.
-- [ ] `docs/vendors/samsung.md` (from `docs/vendors/_template.md`), README and README.id.md support table, CHANGELOG, Indonesian strings. `make check lint typecheck`. Commit.
+- [x] `docs/vendors/samsung.md` (from `docs/vendors/_template.md`), README and README.id.md support table, CHANGELOG, Indonesian strings. `make check lint typecheck`. Commit.
 
 ## Done when
 
@@ -53,3 +53,10 @@ Out of scope: the camera lens cover and anything the driver does not expose.
   - Keyboard backlight: LED `samsung-galaxybook::kbd_backlight`, `max_brightness` 3; Fn+F9 cycles it and the driver reports the change.
   - Firmware attributes under `/sys/class/firmware-attributes/samsung-galaxybook/attributes/`: `power_on_lid_open`, `usb_charging`, `block_recording`. Each has `type` (`enumeration`), `current_value` (`0`/`1`, written with kstrtobool), `default_value` (`0`), `possible_values` (`0;1`), `display_name` and `display_name_language_code`. `block_recording` blocks the camera and the microphone (Fn+F10 toggles it).
   - Decisions: `usb_charging` → `usb.always_on`; new IDs `power.on_lid_open` and `privacy.block_recording` (SPEC §9). Firmware attributes are a standard kernel class, so all three are `stable`; the firmware keeps them, so none is `persist`. The fixture becomes `samsung/galaxy-book4-ultra` (the model with public DMI data) instead of `galaxy-book4-pro`.
+- 2026-12-04: done.
+  - Plugin `laptux/vendors/samsung/`: naming from `product_family`, Samsung's names for the power modes and hints, a warning with a docs link when `samsung_galaxybook` is not loaded.
+  - Generic `FirmwareAttributeToggle` (`backends/generic/firmware_attributes.py`) for on/off firmware attributes; Samsung's three settings subclass it. New IDs `power.on_lid_open` and `privacy.block_recording` (SPEC §9).
+  - New plugin hook `CAPTURE` for `laptux report --capture`; the Lenovo and MSI patterns moved out of `core/report.py` into their plugins.
+  - Fixture `samsung/galaxy-book4-ultra`, `tests/test_samsung.py` (15 tests). 177 unit tests, GUI smoke test 26/26, `id.po` 428/428.
+  - Docs: `docs/vendors/samsung.md`, `docs/vendors/generic.md` (firmware attributes), README and README.id.md, ARCHITECTURE, CONTRIBUTING, CHANGELOG.
+  - Still unverified: no Galaxy Book has been tested. Worth checking on real hardware: the real `platform_profile_choices` per model, whether the firmware keeps the three settings across a full power-off, and the DMI fields of other Galaxy Book generations.

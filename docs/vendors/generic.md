@@ -61,6 +61,10 @@ GPU mode uses `prime-select` (Ubuntu's `nvidia-prime`: `on-demand`, `nvidia`, `i
 
 Temperatures and fan speeds from `/sys/class/hwmon/*/temp*_input` and `fan*_input`, with their `*_label`. Read-only, no root.
 
+## Firmware attributes
+
+`/sys/class/firmware-attributes/<device>/attributes/<name>/` is the standard class for BIOS settings (`Documentation/ABI/testing/sysfs-class-firmware-attributes`). Drivers such as `samsung-galaxybook`, `think-lmi`, `dell-wmi-sysman` and `hp-bioscfg` use it. What an attribute means depends on the driver, so there is no generic feature for it: `backends/generic/firmware_attributes.py` has `FirmwareAttributeToggle` (an `enumeration` with possible values `0;1`), and vendor plugins subclass it with the device and attribute name ([Samsung](samsung.md) does). A viewer for every attribute is planned in the roadmap (PK-X01).
+
 ## Firmware updates
 
 `fwupdmgr get-updates --json` on the System page, for models published on LVFS.
