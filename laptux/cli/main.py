@@ -410,6 +410,7 @@ def bios_dicts(search: str = "") -> list[dict]:
             "name": s.name, "display_name": s.display_name, "type": s.type, "current_value": s.current,
             "readable": s.readable, "default_value": s.default, "choices": list(s.choices), "min": s.minimum,
             "max": s.maximum, "step": s.step, "min_length": s.min_length, "max_length": s.max_length,
+            "group": s.group,
         } for s in device.settings if firmware_attributes.matches(s, search)]
         devices.append({"name": device.name, "vendor": device.vendor, "driver": device.driver,
                         "pending_reboot": device.pending_reboot, "settings": settings})
@@ -433,12 +434,14 @@ def cmd_bios(args, style: Style) -> int:
         print(style.bold(device.name) + "  " + style.dim(_("{source} · {count} settings").format(
             source=source, count=len(device.settings))))
         width = max((len(s.display_name) for s in shown), default=0) + 2
-        for setting in shown:
-            value = setting.current if setting.readable else "?"
+        group = None
+        for setting in shown:  # read_devices() sorts them by group
+            if setting.group != group:
+                group = setting.group
+                print("  " + style.bold(firmware_attributes.group_title(group)))
+            value = setting.label(setting.current) if setting.readable else "?"
             hidden = hidden or not setting.readable
-            detail = " · ".join(part for part in (firmware_attributes.type_name(setting),
-                                                   firmware_attributes.limits(setting)) if part)
-            print(f"  {setting.display_name:<{width}} {value or '—'}   " + style.dim(detail))
+            print(f"    {setting.display_name:<{width}} {value or '—'}   " + style.dim(firmware_attributes.details(setting)))
         if device.pending_reboot:
             print("  " + _("Changes wait for a restart of the computer."))
     if hidden:

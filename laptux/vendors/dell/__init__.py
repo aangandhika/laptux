@@ -6,12 +6,15 @@
 * Fan boost per fan role: `fan<N>_boost` of the `alienware_wmi` hwmon device (`backends.py`), as
   `fan.cpu_boost` and `fan.gpu_boost` in percent.
 * Battery charging modes and thresholds of Dell laptops (`dell-laptop`) are generic as well.
+* BIOS settings of business models (`dell-wmi-sysman`): the generic read-only viewer; `BIOS_SETTINGS`
+  gives words to Dell's short value names.
 
 The driver knows models by DMI product_name (`awcc_dmi_table`). See docs/vendors/dell.md.
 """
 
 from __future__ import annotations
 
+from ...core.i18n import N_
 from ...core.manifest import INT, WriteRule
 from ...core.plugins import Vendor
 from .backends import BOOST, HWMON, CpuFanBoost, GpuFanBoost
@@ -24,7 +27,8 @@ VENDOR = Vendor(
     modules=("alienware_wmi", "dell_laptop"),
 )
 
-__all__ = ["BACKENDS", "CAPTURE", "DEVICES", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks", "describe_device"]
+__all__ = ["BACKENDS", "BIOS_SETTINGS", "CAPTURE", "DEVICES", "MODULES", "VENDOR", "WRITE_MANIFEST", "checks",
+           "describe_device"]
 
 BACKENDS: dict[str, list] = {
     "fan.cpu_boost": [CpuFanBoost],
@@ -36,6 +40,17 @@ WRITE_MANIFEST: tuple[WriteRule, ...] = (
     WriteRule("fan.cpu_boost", (BOOST,), INT, 0, 100),
     WriteRule("fan.gpu_boost", (BOOST,), INT, 0, 100),
 )
+
+#: Words for value names of dell-wmi-sysman settings in the BIOS settings viewer (read-only). The names
+#: are Dell's BIOS attribute values (Dell Command | Configure reference); unknown ones show as they are.
+BIOS_SETTINGS: dict[str, dict[str, dict]] = {
+    "dell-wmi-sysman": {
+        "PrimaryBattChargeCfg": {"values": {"PrimAcUse": N_("Primarily AC use")}},
+        "WakeOnLan": {"values": {"LanOnly": N_("LAN only"), "LanWithPxeBoot": N_("LAN with PXE boot"),
+                                 "WlanOnly": N_("WLAN only"), "LanWlan": N_("LAN or WLAN")}},
+        "AcPwrRcvry": {"values": {"Last": N_("Last state")}},
+    },
+}
 
 #: Extra files for `laptux report --capture`: the per-driver power mode handlers and the fans of the
 #: alienware_wmi hwmon device where the backends look for them.
