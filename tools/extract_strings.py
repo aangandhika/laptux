@@ -20,6 +20,16 @@ sys.path.insert(0, ROOT)
 REQUIRED_LANGUAGES = ("id",)
 
 
+def device_strings(device: dict) -> list[str]:
+    """The translatable texts of one [[device]] in a devices.toml: notes, label titles and choice names."""
+    texts = list(device.get("notes", []))
+    for labels in device.get("labels", {}).values():
+        texts += [labels[key] for key in ("title", "subtitle") if labels.get(key)]
+        for names in labels.get("choices", {}).values():
+            texts += [name for name in names if name]
+    return texts
+
+
 def extract() -> dict[str, list[str]]:
     found: dict[str, list[str]] = {}
     package = os.path.join(ROOT, "laptux")
@@ -28,13 +38,13 @@ def extract() -> dict[str, list[str]]:
             continue  # vendors/_template is never loaded; its strings count once it is copied to a real vendor
         for name in sorted(files):
             path = os.path.join(directory, name)
-            if name == "devices.toml":  # model notes of vendor plugins (laptux/core/devices.py)
+            if name == "devices.toml":  # model notes and labels of vendor plugins (laptux/core/devices.py)
                 import tomllib
 
                 with open(path, "rb") as handle:
                     for device in tomllib.load(handle).get("device", []):
-                        for note in device.get("notes", []):
-                            found.setdefault(note, []).append(os.path.relpath(path, ROOT))
+                        for text in device_strings(device):
+                            found.setdefault(text, []).append(os.path.relpath(path, ROOT))
                 continue
             if not name.endswith(".py"):
                 continue

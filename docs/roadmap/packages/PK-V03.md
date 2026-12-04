@@ -33,7 +33,7 @@ Decision (SPEC.md §9): `fan.boost` stays the on/off switch for maximum fan spee
 
 - [x] Read the docs and `alienware-wmi-wmax.c` for the target kernel: profiles, G-Mode, the hwmon channels and where `fan*_boost` lives. Record it in the session log. Commit.
 - [x] Decide the feature ID for the boost value (SPEC.md §9 first). Commit.
-- [ ] Dell plugin from the template: `VENDOR` (DMI `Alienware` and `Dell Inc.`), naming, product lines (Alienware, Dell G) in `devices.toml`. Commit.
+- [x] Dell plugin from the template: `VENDOR` (DMI `Alienware` and `Dell Inc.`), naming, product lines (Alienware, Dell G) in `devices.toml`. Commit.
 - [ ] Synthetic fixtures `dell/alienware-m16` and `dell/g15`. Test. Commit.
 - [ ] Fan boost backend, write manifest with the 0–100 % range (0–255 in the driver), tests for range and rejected values. Commit.
 - [ ] `docs/vendors/dell.md`, README and README.id.md support table, CHANGELOG, Indonesian strings. Commit.
