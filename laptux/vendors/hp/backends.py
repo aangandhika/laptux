@@ -2,7 +2,7 @@
 
 `pwm1_enable` takes `0` (maximum speed; the driver re-sends it every 90 seconds), `1` (manual, only on
 boards with fan control data) or `2` (automatic, the default). Laptux offers maximum or automatic as
-`fan.boost`. Manual speeds would need a fan curve (roadmap PK-X03), so `1` is shown as an unknown
+`fan.boost`. Manual speeds come with fan curves (roadmap PK-X12), so `1` is shown as an unknown
 state and never written. Experimental until a hardware report confirms it (SPEC.md §17).
 """
 

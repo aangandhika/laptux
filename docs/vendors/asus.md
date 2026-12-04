@@ -5,7 +5,7 @@ The ASUS plugin lives in `laptux/vendors/asus/`. It is used when the DMI `sys_ve
 - While they run, Laptux changes the charge limit and the power mode through asusd, and the GPU mode through supergfxd, over D-Bus.
 - Without them, the mainline `asus-wmi` driver provides the charge limit, the power modes, the keyboard backlight and fan readings, which the [generic backends](generic.md) handle.
 
-Everything else (keyboard lighting, fan curves, panel overdrive, mini-LED, power limits, the AniMe and Slash displays) stays with asusctl.
+Everything else (keyboard lighting, fan curves, panel overdrive, mini-LED, power limits, the AniMe and Slash displays) stays with asusctl. Fan curves in Laptux, through asusd when it runs, are roadmap package PK-X04.
 
 **Support status: unverified.** The `asus/rog-zephyrus-g14` and `asus/vivobook` fixtures are synthetic, and `docs/hardware/` has no report from a real ASUS laptop yet. A [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) from your model helps.
 
@@ -85,7 +85,8 @@ Both are synthetic. `tests/test_asus.py` covers naming, the `busctl` output pars
 ## Not implemented (yet)
 
 - The `asus-armoury` firmware attributes (panel overdrive, mini-LED, GPU MUX, power limits; Linux 6.19+): read-only in the BIOS settings viewer of PK-X01 at most, changes stay with asusctl.
-- Keyboard lighting (Aura), fan curves, the AniMe and Slash displays: asusctl.
+- Keyboard lighting (Aura), the AniMe and Slash displays: asusctl.
+- Fan curves: asusctl for now; roadmap package PK-X04.
 
 ## Checking a new machine
 

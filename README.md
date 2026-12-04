@@ -552,7 +552,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, an
 
 ## Roadmap
 
-New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): software fan curves. Each package lists its kernel sources and steps, so anyone can pick one up.
+New brands and cross-cutting features are planned as small work packages in [docs/roadmap/](docs/roadmap/README.md): fan curves, first on ASUS and Gigabyte, where the firmware runs the curve, then on Framework, Lenovo Legion, Acer, ThinkPad and HP through a small service that hands the fans back to the firmware whenever it stops. Each package lists its kernel sources and steps, so anyone can pick one up.
 
 Also planned:
 

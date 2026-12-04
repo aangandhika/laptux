@@ -48,7 +48,7 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 - **unverified:** dibangun dari dokumentasi kernel dan kode driver, baru diuji di laptop simulasi.
 - **eksperimental:** memakai driver yang bukan bagian dari kernel resmi.
 
-Fitur lintas merek lainnya direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md). Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
+Fitur lintas merek lainnya direncanakan sebagai paket kerja di [roadmap](docs/roadmap/README.md), misalnya kurva kipas: dimulai di ASUS dan Gigabyte, yang kurvanya dijalankan firmware, lalu di Framework, Lenovo Legion, Acer, ThinkPad, dan HP lewat service kecil yang mengembalikan kipas ke firmware setiap kali berhenti. Laptopmu belum didukung? Kirim [device support request](https://github.com/aangandhika/laptux/issues/new?template=device_support.yml).
 
 ## Instalasi singkat
 

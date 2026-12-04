@@ -35,7 +35,7 @@ The hwmon device of `hp-wmi` lives under the platform device: `/sys/devices/plat
 | `1` | Manual speeds (`pwm1_input`, `pwm2_input`), only on boards with board data | Shown as an unknown state, never written |
 | `2` | Automatic, the default when the driver loads | "Maximum fan speed" off |
 
-Manual speeds would need a fan curve, which is roadmap package PK-X03. The switch is **experimental** (SPEC.md §17: HP fan control stays experimental until a hardware report confirms it), so it appears only after you turn on Experimental features, carries a badge, and is never re-applied at boot. The write manifest names only `pwm1_enable` under `/sys/devices/platform/hp-wmi/hwmon/`, so Laptux can never write the fans of another chip. When no fan is usable, the driver hides `pwm1_enable` and the setting disappears.
+Manual speeds come with fan curves, roadmap package PK-X12, which waits for a hardware report. The switch is **experimental** (SPEC.md §17: HP fan control stays experimental until a hardware report confirms it), so it appears only after you turn on Experimental features, carries a badge, and is never re-applied at boot. The write manifest names only `pwm1_enable` under `/sys/devices/platform/hp-wmi/hwmon/`, so Laptux can never write the fans of another chip. When no fan is usable, the driver hides `pwm1_enable` and the setting disappears.
 
 ## Diagnostics
 
@@ -56,7 +56,7 @@ Both are synthetic. `tests/test_hp.py` covers naming, the generic power modes an
 
 ## Not implemented (yet)
 
-- Manual fan speeds and curves: PK-X03.
+- Manual fan speeds and curves: roadmap package PK-X12, after a hardware report.
 - **GPU MUX switch.** Since July 2026 (commit 59f586eb9394) `hp-wmi` has `/sys/devices/platform/hp-wmi/gpu_mux_mode`. Reading it gives the firmware's mode bits, while writing takes an index (`0` hybrid, `1` discrete, `2` Optimus, `3` integrated) that must be among the modes the firmware reports; the change applies after a restart. Laptux does not offer it yet: it needs a way to show both forms consistently and a test on a real OMEN.
 - Keyboard lighting (OMEN four-zone RGB): not in `hp-wmi`.
 - Changing BIOS settings on EliteBook, ProBook and ZBook.

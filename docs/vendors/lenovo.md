@@ -149,7 +149,7 @@ All four are synthetic (`synthetic = true`). Tests: `tests/test_lenovo.py` (nami
 
 ## Not implemented (yet)
 
-- **Custom fan curves and power limits on Legion/LOQ.** Use [LenovoLegionLinux](https://github.com/johnfanv2/LenovoLegionLinux) for now. A backend for the mainline `lenovo-wmi-other` firmware-attributes interface would be a great contribution.
+- **Custom fan curves and power limits on Legion/LOQ.** Use [LenovoLegionLinux](https://github.com/johnfanv2/LenovoLegionLinux) for now. A backend for the mainline `lenovo-wmi-other` firmware-attributes interface would be a great contribution. Fan curves through its `fanX_target` are roadmap package PK-X09, ThinkPad fan curves PK-X11.
 - **Display overdrive, RGB keyboards, Legion "Hybrid mode" (MUX switch).** These need model-specific WMI drivers.
 - **Dolby Audio, "Smart Noise Cancellation".** Windows-only software features.
 

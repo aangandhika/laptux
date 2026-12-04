@@ -95,7 +95,7 @@ Both are synthetic. `tests/test_dell.py` covers naming, the G-Mode models, the p
 ## Not implemented (yet)
 
 - Choosing the Custom power mode from Laptux.
-- Fan curves: PK-X03.
+- Fan curves: `alienware-wmi` has no curve interface, only the boost above ([research](../research/fan-curves.md)).
 - Keyboard and logo lighting (AlienFX): a USB controller on most models, not a kernel interface Laptux uses.
 - Overclocking and the driver's debugfs files.
 - Changing BIOS settings, and reading root-only BIOS values without `sudo`.

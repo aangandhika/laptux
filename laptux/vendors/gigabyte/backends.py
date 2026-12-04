@@ -8,7 +8,7 @@ or `/sys/devices/platform/gigabyte_laptop/` (older versions). Laptux uses three 
   turned on after it. Versions before the rename read the raw register at load, so custom mode can read
   back as `4` (bit 2): any value other than `0` is custom.
 * `fan_mode`: `0` normal, `1` silent, `2` gaming as `fan.mode`; `3` custom, `4` auto maximum and `5` fixed
-  need a fan curve or a fixed speed (roadmap PK-X03), so they are shown as states and never written.
+  need a fan curve (roadmap PK-X06) or a fixed speed, so they are shown as states and never written.
 
 The module reads these values from the embedded controller when it loads and remembers what was written
 since. SPEC.md §9: attributes of an out-of-tree module are experimental, never restored at boot. Never
