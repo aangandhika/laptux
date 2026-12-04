@@ -1,0 +1,6 @@
+name = "alienware-m16"
+vendor = "dell"
+synthetic = true
+kernel = "7.0.0-14-generic"
+source = "Hand-made from drivers/platform/x86/dell/alienware-wmi-wmax.c (Linux master, December 2026); not recorded on the laptop. The product name is the one in the driver's DMI table (a model with G-Mode); the power mode list, the four fans and the readings are illustrative. The WMI device name A70591CE-A997-11DA-B012-B622A1EF5492 is the driver's WMAX interface GUID, the same on every model, not an ID of this laptop."
+description = "Alienware m16 R1: USTT power modes with G-Mode through platform_profile, four fans with boost"

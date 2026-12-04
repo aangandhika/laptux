@@ -1,0 +1,132 @@
+# Recorded tree, see laptux/core/fixtures.py.
+
+dirs = [
+  "/sys/bus/pci/drivers/i915",
+  "/sys/bus/pci/drivers/nvidia",
+  "/sys/module/alienware_wmi",
+  "/sys/module/i915",
+  "/sys/module/nvidia",
+]
+
+[files]
+"/etc/os-release" = '''
+NAME="Ubuntu"
+PRETTY_NAME="Ubuntu 26.04 LTS"
+'''
+"/proc/bus/input/devices" = '''
+I: Bus=0018
+N: Name="DELL0C9F:00 04F3:31F6 Touchpad"
+
+I: Bus=0011
+N: Name="AT Translated Set 2 keyboard"
+
+I: Bus=0019
+N: Name="Dell WMI hotkeys"
+'''
+"/proc/cpuinfo" = '''
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i9-13900HX
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i9-13900HX
+
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i9-13900HX
+
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: 13th Gen Intel(R) Core(TM) i9-13900HX
+'''
+"/proc/meminfo" = '''
+MemTotal:       32654321 kB
+MemFree:        20000000 kB
+'''
+"/proc/sys/kernel/osrelease" = "7.0.0-14-generic"
+"/sys/bus/pci/devices/0000:00:02.0/boot_vga" = "1"
+"/sys/bus/pci/devices/0000:00:02.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:00:02.0/device" = "0xa788"
+"/sys/bus/pci/devices/0000:00:02.0/power/runtime_status" = "active"
+"/sys/bus/pci/devices/0000:00:02.0/power_state" = "D0"
+"/sys/bus/pci/devices/0000:00:02.0/vendor" = "0x8086"
+"/sys/bus/pci/devices/0000:01:00.0/boot_vga" = "0"
+"/sys/bus/pci/devices/0000:01:00.0/class" = "0x030000"
+"/sys/bus/pci/devices/0000:01:00.0/device" = "0x27e0"
+"/sys/bus/pci/devices/0000:01:00.0/power/runtime_status" = "suspended"
+"/sys/bus/pci/devices/0000:01:00.0/power_state" = "D3cold"
+"/sys/bus/pci/devices/0000:01:00.0/vendor" = "0x10de"
+"/sys/class/dmi/id/product_name" = "Alienware m16 R1"
+"/sys/class/dmi/id/sys_vendor" = "Alienware"
+"/sys/class/hwmon/hwmon0/name" = "acpitz"
+"/sys/class/hwmon/hwmon0/temp1_input" = "47000"
+"/sys/class/hwmon/hwmon1/name" = "coretemp"
+"/sys/class/hwmon/hwmon1/temp1_input" = "61000"
+"/sys/class/hwmon/hwmon1/temp1_label" = "Package id 0"
+"/sys/class/hwmon/hwmon2/name" = "nvme"
+"/sys/class/hwmon/hwmon2/temp1_input" = "39850"
+"/sys/class/hwmon/hwmon2/temp1_label" = "Composite"
+"/sys/class/platform-profile/platform-profile-0/choices" = "low-power cool quiet balanced performance custom"
+"/sys/class/platform-profile/platform-profile-0/name" = "alienware-wmi"
+"/sys/class/platform-profile/platform-profile-0/profile" = "balanced"
+"/sys/class/power_supply/AC/online" = "1"
+"/sys/class/power_supply/AC/type" = "Mains"
+"/sys/class/power_supply/BAT0/capacity" = "88"
+"/sys/class/power_supply/BAT0/cycle_count" = "0"
+"/sys/class/power_supply/BAT0/energy_full" = "84100000"
+"/sys/class/power_supply/BAT0/energy_full_design" = "86000000"
+"/sys/class/power_supply/BAT0/energy_now" = "74000000"
+"/sys/class/power_supply/BAT0/manufacturer" = "BYD"
+"/sys/class/power_supply/BAT0/model_name" = "DELL"
+"/sys/class/power_supply/BAT0/power_now" = "9100000"
+"/sys/class/power_supply/BAT0/present" = "1"
+"/sys/class/power_supply/BAT0/status" = "Charging"
+"/sys/class/power_supply/BAT0/technology" = "Li-poly"
+"/sys/class/power_supply/BAT0/type" = "Battery"
+"/sys/class/power_supply/BAT0/voltage_min_design" = "11400000"
+"/sys/class/power_supply/BAT0/voltage_now" = "12900000"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan1_boost" = "0"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan1_input" = "2350"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan1_label" = "CPU Fan"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan1_max" = "5400"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan1_min" = "1100"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan2_boost" = "0"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan2_input" = "2100"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan2_label" = "GPU Fan"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan2_max" = "5400"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan2_min" = "1100"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan3_boost" = "0"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan3_input" = "2300"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan3_label" = "CPU Fan"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan3_max" = "5400"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan3_min" = "1100"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan4_boost" = "0"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan4_input" = "2050"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan4_label" = "GPU Fan"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan4_max" = "5400"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/fan4_min" = "1100"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/name" = "alienware_wmi"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/pwm1_auto_channels_temp" = "1"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/pwm2_auto_channels_temp" = "2"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/pwm3_auto_channels_temp" = "1"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/pwm4_auto_channels_temp" = "2"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/temp1_input" = "62000"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/temp1_label" = "CPU"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/temp2_input" = "51000"
+"/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5/temp2_label" = "GPU"
+"/sys/firmware/acpi/platform_profile" = "balanced"
+"/sys/firmware/acpi/platform_profile_choices" = "low-power cool quiet balanced performance custom"
+"/usr/share/hwdata/pci.ids" = '''
+# Minimal pci.ids for demo mode
+10de  NVIDIA Corporation
+	27e0  AD104M [GeForce RTX 4080 Max-Q / Mobile]
+8086  Intel Corporation
+	a788  Raptor Lake-S UHD Graphics
+'''
+
+[links]
+"/sys/bus/pci/devices/0000:00:02.0/driver" = "/sys/bus/pci/drivers/i915"
+"/sys/bus/pci/devices/0000:01:00.0/driver" = "/sys/bus/pci/drivers/nvidia"
+"/sys/bus/wmi/devices/A70591CE-A997-11DA-B012-B622A1EF5492-1" = "/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1"
+"/sys/class/hwmon/hwmon5" = "/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1/hwmon/hwmon5"

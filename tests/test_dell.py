@@ -1,11 +1,24 @@
 """Dell plugin (PK-V03): Alienware and Dell G laptops through the alienware-wmi driver."""
 
+import os
+import shutil
 import unittest
 
-from laptux.core import devices, plugins
-from laptux.core.device import DeviceInfo
+from laptux import helper
+from laptux.backends.generic.battery import ChargeTypes
+from laptux.backends.generic.power import PlatformProfile, PowerProfilesDaemon
+from laptux.backends.generic.sensors import read_sensors
+from laptux.core import devices, doctor, plugins, registry
+from laptux.core.device import DeviceInfo, device_info, system_info
+from laptux.core.privileged import EXIT_OK
 from laptux.vendors import dell
+from tests.helpers import FakeMachineTest
 from tools.extract_strings import device_strings
+
+AWCC_M16 = ("/sys/devices/platform/PNP0C14:00/wmi_bus/wmi_bus-PNP0C14:00/A70591CE-A997-11DA-B012-B622A1EF5492-1"
+            "/hwmon/hwmon5")
+AWCC_G15 = ("/sys/devices/platform/PNP0C14:01/wmi_bus/wmi_bus-PNP0C14:01/A70591CE-A997-11DA-B012-B622A1EF5492-7"
+            "/hwmon/hwmon4")
 
 
 class Vendor(unittest.TestCase):
@@ -50,6 +63,80 @@ class GMode(unittest.TestCase):
     def test_label(self):
         entry = dell.DEVICES.devices_for(DeviceInfo(product_name="Dell G15 5530"))[0]
         self.assertEqual(entry.labels["power.profile"]["choices"]["performance"][0], "G-Mode")
+
+
+class AlienwareM16(FakeMachineTest):
+    profile = "alienware-m16"
+
+    def test_power_modes_with_g_mode(self):
+        feature = registry.resolve("power.profile")
+        self.assertIsInstance(feature, PlatformProfile)
+        choices = [(c.value, c.label) for c in feature.choices()]
+        self.assertEqual(choices, [("low-power", "Low power"), ("quiet", "Quiet"), ("cool", "Cool"),
+                                   ("balanced", "Balanced"), ("performance", "G-Mode")])
+        self.assertEqual(helper.main(["set", "power.profile", "performance"]), EXIT_OK)
+        self.assertEqual(self.read("/sys/firmware/acpi/platform_profile"), "performance")
+        self.assertEqual(feature.describe_value("performance"), "G-Mode")
+
+    def test_sensors(self):
+        labels = [r.label for r in read_sensors()]
+        for label in ("Dell · CPU", "Dell · GPU", "Dell · CPU Fan 1", "Dell · CPU Fan 2", "Dell · GPU Fan 1",
+                      "Dell · GPU Fan 2"):
+            self.assertIn(label, labels)
+
+    def test_device_and_checks(self):
+        dev = device_info()
+        self.assertEqual((dev.vendor_id, dev.series, dev.display_name), ("dell", "alienware", "Alienware m16 R1"))
+        self.assertTrue(dell.support.awcc_found())
+        self.assertFalse([c for c in doctor.run_checks() if "alienware-wmi" in c.title])
+
+
+class G15(FakeMachineTest):
+    profile = "g15"
+
+    def test_power_modes_behind_power_profiles_daemon(self):
+        feature = registry.resolve("power.profile")
+        self.assertIsInstance(feature, PowerProfilesDaemon)
+        self.assertEqual([c.label for c in feature.choices()], ["Quiet", "Balanced", "G-Mode"])
+
+    def test_dell_charging_modes_are_generic(self):
+        feature = registry.resolve("battery.charge_mode")
+        self.assertIsInstance(feature, ChargeTypes)
+        self.assertEqual([c.value for c in feature.choices()], ["standard", "rapid", "adaptive", "custom", "trickle"])
+        self.assertEqual(feature.get(), "custom")
+        self.assertEqual(helper.main(["set", "battery.charge_mode", "adaptive"]), EXIT_OK)
+        self.assertIn("[Adaptive]", self.read("/sys/class/power_supply/BAT0/charge_types"))
+
+    def test_sensors(self):
+        labels = [r.label for r in read_sensors()]
+        self.assertIn("Dell · CPU Fan", labels)
+        self.assertIn("Dell · GPU Fan", labels)
+
+    def test_device(self):
+        dev = device_info()
+        self.assertEqual((dev.vendor_id, dev.series, dev.display_name), ("dell", "dell-g", "Dell G15 5530"))
+
+    def test_missing_driver_shows_on_the_dashboard(self):
+        shutil.rmtree(self.path("/sys/module/alienware_wmi"))
+        notices = [c for c in doctor.notices() if c.title == "The alienware-wmi driver is not loaded"]
+        self.assertEqual(len(notices), 1)
+        self.assertTrue(notices[0].url.endswith("vendors/dell.md"))
+
+    def test_model_unknown_to_the_driver(self):
+        os.unlink(self.path("/sys/class/platform-profile/platform-profile-0/name"))
+        os.unlink(self.path(AWCC_G15 + "/name"))
+        titles = {c.title: c for c in doctor.run_checks()}
+        check = titles["No power modes or fan boost from alienware-wmi"]
+        self.assertEqual(check.level, doctor.INFO)
+        self.assertNotIn(check.title, [c.title for c in doctor.notices()])  # diagnostics only
+
+
+class OtherDell(FakeMachineTest):
+    profile = "generic-only"
+
+    def test_no_dell_checks_outside_alienware_and_dell_g(self):
+        dev = DeviceInfo(vendor="Dell Inc.", product_name="XPS 13 9340")
+        self.assertEqual(dell.checks(dev, system_info(), {}), [])
 
 
 class DevicesToml(unittest.TestCase):
