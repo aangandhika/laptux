@@ -11,7 +11,7 @@ body:
     id: model
     attributes:
       label: Laptop model
-      placeholder: IdeaPad Gaming 3 15ACH6 (82K2)
+      placeholder: IdeaPad Gaming 3 15ACH6 (82K2), Katana GF66 12UE
     validations:
       required: true
   - type: input
@@ -27,15 +27,20 @@ body:
       label: What works?
       description: Tick the features you tested and that behave correctly.
       options:
-        - label: Conservation mode
-        - label: Rapid Charge
-        - label: Charge thresholds (ThinkPad)
-        - label: Power modes / Fn+Q is reflected
-        - label: Fn Lock
-        - label: Always-on USB
+        - label: Conservation mode (Lenovo)
+        - label: Rapid Charge (Lenovo)
+        - label: Charge thresholds (ThinkPad, MSI and others)
+        - label: Power modes, and the hotkey (for example Fn+Q) is reflected
+        - label: Fn Lock (Lenovo)
+        - label: Always-on USB (Lenovo)
         - label: Keyboard backlight
+        - label: Camera switch
+        - label: Fan mode
+        - label: "MSI, experimental: shift modes, fan modes, Cooler Boost, webcam, Fn/Windows keys"
+        - label: Temperatures and fan speeds
         - label: Battery health values look right
         - label: GPU status / GPU mode
+        - label: Settings come back after a reboot and after suspend
         - label: Tray icon
   - type: textarea
     id: broken
@@ -48,3 +53,7 @@ body:
       render: text
     validations:
       required: true
+  - type: markdown
+    attributes:
+      value: |
+        If you can, also attach the archive from `laptux report --capture ~/` (check it first with `tar -tzvf`). It can become a test fixture recorded on your real laptop.
