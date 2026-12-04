@@ -1372,3 +1372,186 @@ msgstr "Tanpa MUX switch: layar bawaan selalu memakai GPU terintegrasi. Mode GPU
 
 msgid "Current mode: {mode}"
 msgstr "Mode saat ini: {mode}"
+
+msgid "Fan boost"
+msgstr "Kipas maksimal"
+
+msgid "Fn key position"
+msgstr "Posisi tombol Fn"
+
+msgid "also use experimental settings (drivers outside the official kernel) for this command; by default the choice made in the app's Settings applies"
+msgstr "ikut pakai pengaturan eksperimental (driver di luar kernel resmi) untuk perintah ini; tanpa opsi ini berlaku pilihan di Pengaturan aplikasi"
+
+msgid "{id} is an experimental setting on this machine. Turn on Experimental features in Settings, or add --experimental."
+msgstr "{id} adalah pengaturan eksperimental di perangkat ini. Nyalakan Fitur eksperimental di Pengaturan, atau tambahkan --experimental."
+
+msgid "Experimental, turned off in Settings"
+msgstr "Eksperimental, dimatikan di Pengaturan"
+
+msgid "Turn on experimental features?"
+msgstr "Nyalakan fitur eksperimental?"
+
+msgid "These features use a driver that isn't part of the official kernel. They may be unstable on some models. Turn them on only if you understand the risk."
+msgstr "Fitur ini memakai driver yang bukan bagian dari kernel resmi. Fitur ini bisa tidak stabil di sebagian model. Nyalakan hanya bila Anda memahami risikonya."
+
+msgid "_Cancel"
+msgstr "_Batal"
+
+msgid "_Turn On"
+msgstr "_Nyalakan"
+
+msgid "Advanced"
+msgstr "Lanjutan"
+
+msgid "Experimental features"
+msgstr "Fitur eksperimental"
+
+msgid "Settings of drivers that aren't part of the official kernel. This laptop has none."
+msgstr "Pengaturan dari driver yang bukan bagian dari kernel resmi. Laptop ini tidak punya."
+
+msgid "Learn more"
+msgstr "Pelajari lebih lanjut"
+
+msgid "Settings of drivers that aren't part of the official kernel. On this laptop: {names}."
+msgstr "Pengaturan dari driver yang bukan bagian dari kernel resmi. Di laptop ini: {names}."
+
+msgid "Experimental"
+msgstr "Eksperimental"
+
+msgid "Uses a driver that isn't part of the official kernel."
+msgstr "Memakai driver yang bukan bagian dari kernel resmi."
+
+msgid "Percent. MSI firmware starts charging again 10% below this limit."
+msgstr "Persen. Firmware MSI mulai mengisi lagi 10% di bawah batas ini."
+
+msgid "With recent BIOS versions (E1583IMS.112) this board reports EC firmware 1583EMS1.111. The msi-ec driver of the official kernel only knows 1583EMS1.109 for this board, so even the charge limit then needs the msi-ec DKMS driver."
+msgstr "Dengan versi BIOS terbaru (E1583IMS.112), board ini melaporkan firmware EC 1583EMS1.111. Driver msi-ec di kernel resmi hanya mengenal 1583EMS1.109 untuk board ini, jadi batas pengisian pun butuh driver msi-ec versi DKMS."
+
+msgid "MSI shift mode, set in the embedded controller. The power mode in your desktop's quick settings is a separate setting."
+msgstr "Shift mode MSI, diatur di embedded controller. Mode daya di pengaturan cepat desktop Anda adalah pengaturan terpisah."
+
+msgid "Fan behaviour set in the embedded controller. Silent turns the fans off."
+msgstr "Perilaku kipas yang diatur di embedded controller. Senyap mematikan kipas."
+
+msgid "Cooler Boost"
+msgstr "Cooler Boost"
+
+msgid "Runs the fans at full speed for maximum cooling. Loud."
+msgstr "Memutar kipas dengan kecepatan penuh untuk pendinginan maksimal. Berisik."
+
+msgid "Switch the built-in webcam on or off, like the webcam key."
+msgstr "Menyalakan atau mematikan webcam bawaan, seperti tombol webcam."
+
+msgid "Fn and Windows keys"
+msgstr "Tombol Fn dan Windows"
+
+msgid "Swaps the Fn key and the Windows key."
+msgstr "Menukar posisi tombol Fn dan tombol Windows."
+
+msgid "Eco"
+msgstr "Eco"
+
+msgid "Lowest clock speeds and power draw. Best on battery."
+msgstr "Kecepatan clock dan pemakaian daya paling rendah. Paling cocok saat memakai baterai."
+
+msgid "Comfort"
+msgstr "Comfort"
+
+msgid "Balanced clock speeds and fan noise for everyday use."
+msgstr "Kecepatan clock dan suara kipas seimbang untuk pemakaian sehari-hari."
+
+msgid "Sport"
+msgstr "Sport"
+
+msgid "Full clock speeds for demanding work."
+msgstr "Kecepatan clock penuh untuk pekerjaan berat."
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Highest power limits, with overclocking. Loud and hot; best when plugged in."
+msgstr "Batas daya tertinggi, dengan overclock. Berisik dan panas; paling cocok saat adaptor terpasang."
+
+msgid "Not set"
+msgstr "Belum diatur"
+
+msgid "Auto"
+msgstr "Otomatis"
+
+msgid "The firmware sets the fan speed from the temperature."
+msgstr "Firmware mengatur kecepatan kipas berdasarkan suhu."
+
+msgid "Silent (fans off)"
+msgstr "Senyap (kipas mati)"
+
+msgid "Stops the fans. The laptop can overheat: use it only for light work and keep an eye on the temperatures."
+msgstr "Menghentikan kipas. Laptop bisa terlalu panas: pakai hanya untuk pekerjaan ringan dan pantau suhunya."
+
+msgid "Basic"
+msgstr "Dasar"
+
+msgid "One fixed fan speed stored in the firmware."
+msgstr "Satu kecepatan kipas tetap yang tersimpan di firmware."
+
+msgid "The fan curve stored in the firmware."
+msgstr "Kurva kipas yang tersimpan di firmware."
+
+msgid "Fn left, Windows right"
+msgstr "Fn di kiri, Windows di kanan"
+
+msgid "The Fn key sits to the left of the Windows key."
+msgstr "Tombol Fn berada di sebelah kiri tombol Windows."
+
+msgid "Fn right, Windows left"
+msgstr "Fn di kanan, Windows di kiri"
+
+msgid "The Fn key sits to the right of the Windows key."
+msgstr "Tombol Fn berada di sebelah kanan tombol Windows."
+
+msgid "The fans are off. Watch the temperatures and switch back to Auto under load."
+msgstr "Kipas mati. Pantau suhunya dan kembali ke Otomatis saat beban berat."
+
+msgid "Reported by the msi-ec driver."
+msgstr "Dilaporkan oleh driver msi-ec."
+
+msgid "MControlCenter is installed"
+msgstr "MControlCenter terpasang"
+
+msgid "It changes the same msi-ec settings as Laptux. Use one app at a time, or they will undo each other's changes."
+msgstr "Aplikasi itu mengubah pengaturan msi-ec yang sama dengan Laptux. Pakai satu aplikasi saja dalam satu waktu, supaya perubahan tidak saling membatalkan."
+
+msgid "The msi-ec driver is not loaded"
+msgstr "Driver msi-ec belum dimuat"
+
+msgid "Either it is not installed, or it does not support the EC firmware of this laptop. MSI charge limits need it."
+msgstr "Driver ini belum terpasang, atau tidak mendukung firmware EC laptop ini. Batas pengisian MSI membutuhkannya."
+
+msgid "msi-ec does not support this EC firmware"
+msgstr "msi-ec tidak mendukung firmware EC ini"
+
+msgid "The driver is loaded but offers no settings for this laptop."
+msgstr "Driver sudah dimuat, tetapi tidak menyediakan pengaturan untuk laptop ini."
+
+msgid "EC firmware {version}"
+msgstr "Firmware EC {version}"
+
+msgid "msi-ec from the official kernel: charge limits only"
+msgstr "msi-ec dari kernel resmi: hanya batas pengisian"
+
+msgid "Power, fan and keyboard settings need the msi-ec DKMS driver and Experimental features in Settings."
+msgstr "Pengaturan daya, kipas, dan keyboard butuh driver msi-ec versi DKMS dan Fitur eksperimental di Pengaturan."
+
+msgid "More MSI settings are available"
+msgstr "Ada pengaturan MSI tambahan"
+
+msgid "The msi-ec DKMS driver is in use"
+msgstr "Driver msi-ec versi DKMS sedang dipakai"
+
+msgid "Turn on Experimental features in Settings to use: {names}."
+msgstr "Nyalakan Fitur eksperimental di Pengaturan untuk memakai: {names}."
+
+msgid "Its settings are experimental: {names}."
+msgstr "Pengaturannya bersifat eksperimental: {names}."
+
+msgid "Charging stops at this level while plugged in."
+msgstr "Pengisian berhenti di level ini saat adaptor terpasang."
