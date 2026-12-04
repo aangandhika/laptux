@@ -1,0 +1,21 @@
+# Framework model data for Laptux. The format is described in laptux/core/devices.py.
+#
+# Framework puts the model in DMI product_name ("Laptop (12th Gen Intel Core)") and "Laptop" in
+# product_family. The ChromeOS EC drivers find the embedded controller by sys_vendor "Framework".
+# Add a [[device]] only with what you verified on the laptop itself, and mention the source in
+# your pull request.
+
+[[series]]
+id = "laptop16"
+label = "Laptop 16"
+keywords = ["laptop 16"]
+
+[[series]]
+id = "laptop12"
+label = "Laptop 12"
+keywords = ["laptop 12 "]
+
+[[series]]
+id = "laptop13"
+label = "Laptop 13"
+keywords = ["laptop 13", "gen intel core"]
