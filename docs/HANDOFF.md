@@ -2,6 +2,13 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-05: hardware test kit; Lenovo and MSI first
+
+- **Maintainer's priority:** Lenovo and MSI first, the laptops the maintainer owns (IdeaPad Gaming 3 15ACH6, Katana GF66 12UE). PK-X05 to PK-X12 stay in the roadmap but are not started until the maintainer asks. Their code is complete; what is missing is the real-hardware run (`docs/hardware/lenovo.md`, `docs/hardware/msi.md`).
+- **Test kit:** `tools/hardware_test.py` (PR #28), standard library only. It collects what a report needs, tries every setting through the CLI and reads it back from sysfs, asks the rest (`--lang id`), puts every setting back, and has `--after-reboot` and `--suspend`. It runs from a live session on a USB stick next to the `.deb`. `tests/test_hardware_test.py` runs it on the IdeaPad and MSI fixtures with the CLI in-process.
+- **The Katana GF66 is also the maintainer's Windows PC** (this development machine). The DKMS driver in a live session needs Secure Boot off; keep the BitLocker recovery key at hand (noted in `docs/hardware/msi.md`).
+- **Next:** when the maintainer brings back the `.tar.gz` files: unpack the captures as `tests/fixtures/sysfs/<vendor>/<model>-real/` (`synthetic = false`), write the results into `docs/hardware/`, open issues or fix what failed, and mark a model `verified` only where its checklist section passed. The release gate from the Phase 5 entry still waits for the maintainer.
+
 ## 2026-12-05: PK-X04 (fan curve model and ASUS firmware curves) done
 
 Branch `pk/pk-x04-asus-fan-curves`, at the maintainer's request. Research and decisions are in `docs/roadmap/packages/PK-X04.md`.
