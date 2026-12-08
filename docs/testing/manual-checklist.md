@@ -52,11 +52,12 @@ How to use it:
 **Keyboard and devices**
 
 - [ ] Keyboard backlight levels change from the app and from the keyboard hotkey, and the app follows the hotkey.
-- [ ] Microphone mute and touchpad switches work.
+- [ ] The microphone mute switch mutes and unmutes the microphone.
+- [ ] Touchpad Off (keep a mouse at hand, or use only the keyboard): "Keep this change?" appears; Enter, Escape or no answer for 15 seconds turns the touchpad back on, and only "Keep Change" keeps it off.
 
 **System and diagnostics**
 
-- [ ] System → Backends shows the backend in use for each setting.
+- [ ] System → Backends lists the driver or service in use for each setting (a read-only list).
 - [ ] System → Diagnostics shows no unexpected warning. "Copy report" puts the report on the clipboard.
 - [ ] Firmware updates: "Check now" answers (updates or "No firmware updates available").
 - [ ] `laptux doctor` and `laptux report` match the Diagnostics page.
@@ -83,7 +84,7 @@ How to use it:
 
 - [ ] "Conservation mode" (not "Long life") on the Battery page and the dashboard; with it on, charging stops at about 60–80% and the status says the battery is resting.
 - [ ] Rapid Charge (Linux 6.19+, if the firmware reports it): turning it on turns Conservation mode off; `laptux rapid off` while Conservation mode is on changes nothing.
-- [ ] Fn Lock follows Fn+Esc, and the app's switch changes the key row.
+- [ ] Fn Lock follows Fn+Esc within 3 seconds, and the app's switch changes the key row. A switch waits while its password window is open, so answer that first.
 - [ ] Always-on USB charges a phone while the laptop sleeps or is off.
 - [ ] Power modes follow Fn+Q.
 - [ ] Camera switch (if the model has the EC camera switch) turns the webcam off for every app.

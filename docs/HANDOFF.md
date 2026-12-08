@@ -2,6 +2,17 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: first real-hardware run (IdeaPad Gaming 3 15ACH6) and its fixes
+
+Branch `fix/lenovo-hardware-findings`. The kit ran on the maintainer's IdeaPad Gaming 3 15ACH6 (82K2, BIOS H3CN32WW V2.02, kernel 7.0.0-48) with AnduinOS 2.0.6 installed (not live), with the `.deb` built from `374e65a`: 30 passed, 9 failed, 4 skipped. The archive stays with the maintainer (`~/laptux-hasil-tes/` on that laptop).
+
+- **Six CLI failures were the kit, not the hardware:** every `laptux set` of a privileged setting timed out (exit 124 after 300 s) because the polkit window opened behind the terminal. polkit's `auth_admin_keep` is kept per calling process, so each `laptux set` asks again (the app asks once). The kit now says when a password window opens and what to do after a timeout.
+- **Touchpad lock-out (fixed):** this laptop has no `VPC2004:00/touchpad`, so the touchpad goes through GNOME. Turning it Off left the maintainer without a pointer until a mouse was found. SPEC.md §11.5 and `Feature.takes_away_pointer()`: the app now shows "Keep this change?" with a 15 s countdown (`widgets.KeepChangeDialog`); Enter, Escape and the countdown undo it. GUI smoke test 34/34.
+- **Fn+Esc:** `fn_lock` in sysfs follows Fn+Esc (watched 0→1→0→1 with the Esc LED) and the app's switch followed within 3 s when tried again. The failure during the run most likely came from a switch waiting for an unanswered password window (`Binding.sync` skips busy settings). The question now says so; not changed in code.
+- **Kit answers:** an arrow key put `ESC [ D` into a note. `readline` now edits the line and `plain()` removes escape sequences. The Backends question now says the page is a read-only list.
+- **Kernel log** (`dmesg` taken through pkexec afterwards): `ideapad_acpi` says "Unknown keyboard type: 1", "Keyboard backlight control not available", "DYTC interface is not available" and "conservation_mode attribute has been deprecated, see charge_types". `lenovo_wmi_other` loads but there is no fan target for curves.
+- **Next:** unpack the capture as `tests/fixtures/sysfs/lenovo/ideapad-gaming-3-real/` (`synthetic = false`) and write `docs/hardware/lenovo.md` from the archive; run the kit again with this branch for the CLI checks, the touchpad countdown, mic mute, "My device" without demo mode and the GPU Sleeping/Active line, then `--after-reboot` and `--suspend`. The Katana GF66 run is still to come.
+
 ## 2026-12-05: hardware test kit; Lenovo and MSI first
 
 - **Maintainer's priority:** Lenovo and MSI first, the laptops the maintainer owns (IdeaPad Gaming 3 15ACH6, Katana GF66 12UE). PK-X05 to PK-X12 stay in the roadmap but are not started until the maintainer asks. Their code is complete; what is missing is the real-hardware run (`docs/hardware/lenovo.md`, `docs/hardware/msi.md`).
