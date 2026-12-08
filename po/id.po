@@ -2056,3 +2056,15 @@ msgstr "Firmware tidak menerima kurva kipas ini."
 
 msgid "firmware, or {count} points TEMPERATURE:SPEED (°C and %) from cool to hot"
 msgstr "firmware, atau {count} titik SUHU:KECEPATAN (°C dan %) dari dingin ke panas"
+
+msgid "Keep this change?"
+msgstr "Pertahankan perubahan ini?"
+
+msgid "_Undo"
+msgstr "_Batalkan"
+
+msgid "_Keep Change"
+msgstr "_Pertahankan"
+
+msgid "{setting} is off now. If you can't point or click, press Esc or wait: it comes back on in {seconds} s."
+msgstr "{setting} sekarang mati. Bila Anda tidak bisa menggerakkan kursor atau mengklik, tekan Esc atau tunggu: akan menyala lagi dalam {seconds} detik."

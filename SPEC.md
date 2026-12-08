@@ -233,6 +233,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 ### 11.5 GUI
 - Halaman dikelompokkan per area: Daya, Baterai, Keyboard & Input, Grafis, Firmware, Diagnostik. Hanya fitur yang tersedia yang ditampilkan.
 - Badge "Eksperimental" pada fitur tier eksperimental. Toggle "Fitur eksperimental" di Preferensi menampilkan dialog peringatan sebelum aktif.
+- Perubahan yang bisa membuat pengguna kehilangan kursor (touchpad dimatikan, `Feature.takes_away_pointer()`) menampilkan dialog "Keep this change?" dengan hitung mundur 15 detik. Tanpa jawaban, atau dengan Enter dan Escape, nilai lama dipulihkan; hanya "Keep Change" mempertahankannya. Laptop tanpa mouse tidak boleh terkunci tanpa jalan kembali.
 - Mode demo memilih salah satu fixture. Laptop simulasi lama dikonversi menjadi fixture.
 - 9 tema dan bahasa yang sudah ada dipertahankan.
 

@@ -111,6 +111,14 @@ class Feature:
         """A caution shown after this value is applied (e.g. a fan mode that stops the fans), or ""."""
         return ""
 
+    def takes_away_pointer(self, value) -> bool:
+        """Could `value` leave the user without a pointer (a touchpad turned off)?
+
+        The app then asks whether to keep it and puts the old value back after a countdown
+        (SPEC.md §11.5), so a laptop without a mouse is never stuck.
+        """
+        return False
+
     # -- shared helpers ---------------------------------------------------
     def parse(self, raw):
         """Validate and normalise user input. Raises ValueError."""
