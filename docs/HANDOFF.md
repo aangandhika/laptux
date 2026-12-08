@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: real IdeaPad Gaming 3 fixture and hardware report
+
+Branch `fixture/ideapad-gaming-3-real`, after PR #30.
+
+- **Fixture:** `tests/fixtures/sysfs/lenovo/ideapad-gaming-3-real/`, the capture from the first run as recorded (`synthetic = false`), plus a `[demo]` table with the D-Bus and tool values from `laptux list --json` of the same run (the capture records sysfs only). In demo mode it gives the same seven settings, values, backends and choices as the laptop. `test_lenovo_parity.IdeapadGaming3Recorded`, `test_lenovo.IdeapadGaming3Recorded` and `test_hardware_test.IdeaPadRecorded` run on it. The synthetic `ideapad-gaming-3` stays the default demo profile; unlike the laptop it has a keyboard backlight and Always-on USB but no `fan_mode`.
+- **Found on the real tree:** battery maker and model arrive as hex text (`0x4C 0x32 …`); `power_supply.battery_name()` decodes them ("SMP L20M3PC2") for the Battery page. DYTC is missing; `platform_profile` comes from `lenovo-wmi-gamezone` with `custom`, under power-profiles-daemon.
+- **Kit:** `KERNEL_LOG` keeps the headline of kernel warnings (the run kept only a module list of one at 6 s); the keyboard backlight and Always-on USB questions are asked only when the setting exists; Lenovo fan modes are tried through the CLI (not `2`, Dust cleaning) and asked about.
+- **Report:** `docs/hardware/lenovo.md` has the DMI table, what Linux 7.0 offers, the results and what is still to do. Status stays unverified.
+- **Next:** rerun the kit on the laptop with `main`, then `--after-reboot`, `--suspend` and the uninstall; Rapid Charge, mic mute, "My device" and the NVIDIA line in the app. The Katana GF66 run is still to come.
+
 ## 2026-12-09: first real-hardware run (IdeaPad Gaming 3 15ACH6) and its fixes
 
 Branch `fix/lenovo-hardware-findings`. The kit ran on the maintainer's IdeaPad Gaming 3 15ACH6 (82K2, BIOS H3CN32WW V2.02, kernel 7.0.0-48) with AnduinOS 2.0.6 installed (not live), with the `.deb` built from `374e65a`: 30 passed, 9 failed, 4 skipped. The archive stays with the maintainer (`~/laptux-hasil-tes/` on that laptop).
