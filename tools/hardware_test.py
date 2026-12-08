@@ -59,8 +59,17 @@ PASS, FAIL, SKIP, INFO = "pass", "fail", "skip", "info"
 MARK = {PASS: "✔", FAIL: "✘", SKIP: "–", INFO: "ℹ"}
 
 
+#: Terminal escape sequences (an arrow key typed where the line can't be edited) and control characters.
+CONTROL = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|.)?|[\x00-\x08\x0b-\x1f\x7f]")
+
+
 def scrub(text: str) -> str:
     return UUID.sub("<uuid removed>", MAC.sub("<mac removed>", text))
+
+
+def plain(text: str) -> str:
+    """A typed answer without escape sequences, so `^[[D` never ends up in the report."""
+    return CONTROL.sub("", text)
 
 
 def slug(text: str) -> str:
@@ -89,6 +98,8 @@ class Test:
         self.results: list[tuple[str, str, str, str]] = []
         self.originals: dict[tuple[str, bool], str] = {}
         self.features: dict[str, dict] = {}
+        #: Settings whose change goes through the helper: each `laptux set` opens a password window.
+        self.privileged: set[str] = set()
         self.vendor = self._vendor()
         self.live = self._live()
         name = self.read("/sys/class/dmi/id/product_version" if self.vendor == "lenovo"
@@ -207,9 +218,9 @@ class Test:
                 answer = input(prompt).strip().lower()[:1]
             note = ""
             if answer == "n":
-                note = input(self.t("  What happened? ", "  Apa yang terjadi? ")).strip()
+                note = plain(input(self.t("  What happened? ", "  Apa yang terjadi? "))).strip()
             elif answer == "s":
-                note = input(self.t("  Why (optional): ", "  Kenapa (boleh kosong): ")).strip()
+                note = plain(input(self.t("  Why (optional): ", "  Kenapa (boleh kosong): "))).strip()
         except EOFError:
             self.no_input = True
             self.record(section, title, SKIP, self.t("no answer", "tidak dijawab"))
@@ -222,9 +233,24 @@ class Test:
     def load_features(self, experimental: bool = False) -> dict[str, dict]:
         result = self.laptux("list", "--json", experimental=experimental)
         try:
-            return {f["id"]: f for f in json.loads(result.out)}
+            features = {f["id"]: f for f in json.loads(result.out)}
         except (ValueError, TypeError, KeyError):
             return {}
+        self.privileged.update(fid for fid, f in features.items() if f.get("privileged"))
+        return features
+
+    def set_value(self, feature_id: str, value: str, experimental: bool = False) -> Result:
+        """`laptux set`, saying first when a password window opens: it can hide behind the terminal, and
+        polkit asks again for every command (the app asks once)."""
+        if feature_id in self.privileged:
+            self.say(f"  Password window for {feature_id} = {value} (it may be behind this terminal)",
+                     f"  Jendela password untuk {feature_id} = {value} (bisa tertutup terminal ini)")
+        result = self.laptux("set", feature_id, value, experimental=experimental)
+        if result.code == 124:
+            self.say("  No password in 5 minutes: look for the window, or type Ctrl+C to stop and put everything back.",
+                     "  Password tidak diisi dalam 5 menit: cari jendelanya, atau tekan Ctrl+C untuk berhenti dan "
+                     "mengembalikan semua setelan.")
+        return result
 
     def get(self, feature_id: str, experimental: bool = False) -> str:
         return self.laptux("get", feature_id, experimental=experimental).out.strip()
@@ -238,7 +264,7 @@ class Test:
         """Every setting the checks changed, as it was before."""
         for (feature_id, experimental), value in reversed(list(self.originals.items())):
             if value and self.get(feature_id, experimental) != value:
-                result = self.laptux("set", feature_id, value, experimental=experimental)
+                result = self.set_value(feature_id, value, experimental=experimental)
                 if result.code != 0:
                     self.say(f"Could not put {feature_id} back to {value}: {result.text}",
                              f"Tidak bisa mengembalikan {feature_id} ke {value}: {result.text}")
@@ -248,7 +274,7 @@ class Test:
                   sysfs: str | None = None, expect: str | None = None) -> bool:
         """Set a value through the CLI and read it back (and the sysfs file, when given)."""
         self.remember(feature_id, experimental)
-        result = self.laptux("set", feature_id, value, experimental=experimental)
+        result = self.set_value(feature_id, value, experimental=experimental)
         got = self.get(feature_id, experimental)
         ok, note = result.code == 0 and got == value, ""
         if result.code != 0:
@@ -526,7 +552,7 @@ class Test:
                              "back as soon as you answer.)",
                              "Mode kipas Silent: kipas berhenti dalam sekitar 10 detik? (Auto langsung "
                              "dikembalikan begitu kamu jawab.)")
-                self.laptux("set", "fan.mode", "auto", experimental=True)
+                self.set_value("fan.mode", "auto", experimental=True)
         if "fan.boost" in experimental:
             if self.try_value(section, "fan.boost", "on", experimental=True):
                 self.ask(section, "Cooler Boost on: do the fans spin up to full speed?",
@@ -596,10 +622,17 @@ class Test:
           "`nvidia-smi` jalan.")
         q("Devices", "Keyboard backlight hotkey: the app follows the new level.",
           "Hotkey lampu keyboard: aplikasi ikut menunjukkan level baru.")
-        q("Devices", "Microphone mute and touchpad switches work.", "Saklar mute mikrofon dan touchpad berfungsi.")
+        q("Devices", "The microphone mute switch mutes and unmutes the microphone.",
+          "Saklar mute mikrofon mematikan dan menyalakan mikrofon.")
+        q("Devices", "Touchpad Off (keep a mouse at hand, or use only the keyboard): 'Keep this change?' appears, and "
+          "without an answer the touchpad comes back on after 15 seconds.",
+          "Touchpad Off (siapkan mouse, atau pakai keyboard saja): muncul 'Keep this change?', dan tanpa jawaban "
+          "touchpad nyala lagi setelah 15 detik.")
         if self.vendor == "lenovo":
-            q("Devices", "Press Fn+Esc: Laptux's Fn Lock switch follows; switching it in the app changes the top row.",
-              "Tekan Fn+Esc: saklar Fn Lock di Laptux ikut berubah; mengubahnya di aplikasi mengubah baris atas.")
+            q("Devices", "Press Fn+Esc: within 3 seconds Laptux's Fn Lock switch follows (answer any open password "
+              "window first: the switch waits for it); switching it in the app changes the top row.",
+              "Tekan Fn+Esc: dalam 3 detik saklar Fn Lock di Laptux ikut berubah (jawab dulu jendela password yang "
+              "masih terbuka: saklar menunggunya); mengubahnya di aplikasi mengubah baris atas.")
             q("Devices", "Always-on USB on: a phone charges while the laptop sleeps. Skip if you have no time.",
               "Always-on USB nyala: HP tetap mengisi saat laptop tidur. Boleh dilewati.")
         if self.vendor == "msi" and self.msi_driver() == "dkms":
@@ -614,8 +647,10 @@ class Test:
         elif self.vendor == "msi" and self.msi_driver() == "missing":
             q("Devices", "The dashboard shows 'The msi-ec driver is not loaded' with a 'Learn more' link.",
               "Dashboard menampilkan 'The msi-ec driver is not loaded' dengan tautan 'Learn more'.")
-        q("System", "System → Backends shows a backend for each setting.",
-          "System → Backends menampilkan backend untuk tiap setelan.")
+        q("System", "System → Backends lists which driver or service each setting uses (a read-only list: nothing "
+          "to change there).",
+          "System → Backends menampilkan driver atau layanan yang dipakai tiap setelan (hanya daftar: tidak ada "
+          "yang bisa diubah di sana).")
         q("System", "System → Diagnostics: no warning you did not expect; 'Copy report' copies text.",
           "System → Diagnostics: tidak ada peringatan yang aneh; 'Copy report' menyalin teks.")
         q("System", "Firmware updates: 'Check now' answers.", "Firmware updates: 'Check now' memberi jawaban.")
@@ -737,6 +772,11 @@ def main(argv: list[str] | None = None) -> int:
         print("Run this as your user, not with sudo: Laptux asks for the password when it needs it.",
               file=sys.stderr)
         return 2
+    if sys.stdin.isatty():
+        try:
+            import readline  # noqa: F401  # arrow keys and editing in the typed answers
+        except ImportError:  # a Python built without it still works; plain() cleans the answers
+            pass
     test = Test(args)
     if not os.environ.get("LAPTUX_CLI") and shutil.which(test.cli[0]) is None and not args.collect_only:
         here = os.path.dirname(os.path.abspath(__file__))
