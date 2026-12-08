@@ -4,7 +4,7 @@ import unittest
 from laptux import helper
 from laptux.backends.generic.battery import ChargeTypes, parse_thresholds
 from laptux.backends.generic.devices import GnomeTouchpad, KbdBacklightSysfs
-from laptux.backends.generic.power_supply import ac_online, batteries
+from laptux.backends.generic.power_supply import ac_online, batteries, battery_name
 from laptux.core import privileged, registry, sysfs
 from laptux.core.device import device_info
 from laptux.core.model import END_THRESHOLD, START_THRESHOLD
@@ -215,6 +215,21 @@ class Generic(FakeMachineTest):
     def test_zero_cycle_count_is_unknown(self):
         (bat,) = batteries()
         self.assertIsNone(bat.cycle_count)
+
+
+class BatteryNames(FakeMachineTest):
+    profile = "ideapad-gaming-3-real"
+
+    def test_names_handed_over_as_hex_bytes(self):
+        # Recorded on the laptop: manufacturer "0x53 0x4D 0x50 0x00 0x32 0x30 ...", model "0x4C 0x32 0x30 ...".
+        (bat,) = batteries()
+        self.assertEqual((bat.manufacturer, bat.model), ("SMP", "L20M3PC2"))
+
+    def test_other_names_stay_as_they_are(self):
+        self.assertEqual(battery_name("LGC"), "LGC")
+        self.assertEqual(battery_name("5B10W51826 0x41"), "5B10W51826 0x41")
+        self.assertEqual(battery_name("0x00 0x00"), "")
+        self.assertEqual(battery_name("0x41 0x0A 0x42"), "AB")
 
 
 class PeripheralBatteries(FakeMachineTest):
