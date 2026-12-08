@@ -3,13 +3,13 @@ import unittest
 
 from laptux import helper
 from laptux.backends.generic.battery import ChargeTypes, parse_thresholds
-from laptux.backends.generic.devices import KbdBacklightSysfs
+from laptux.backends.generic.devices import GnomeTouchpad, KbdBacklightSysfs
 from laptux.backends.generic.power_supply import ac_online, batteries
 from laptux.core import privileged, registry, sysfs
 from laptux.core.device import device_info
 from laptux.core.model import END_THRESHOLD, START_THRESHOLD
 from laptux.core.privileged import EXIT_INVALID
-from laptux.vendors.lenovo.ideapad import IdeapadConservationLegacy
+from laptux.vendors.lenovo.ideapad import IdeapadConservationLegacy, TouchpadEC
 from tests.helpers import FakeMachineTest
 
 BAT = "/sys/class/power_supply/BAT0/"
@@ -241,6 +241,25 @@ class VanishedAttributes(FakeMachineTest):
         self.assertIsNone(feature.get())
         with self.assertRaises(sysfs.SysfsError):
             feature.set("1")
+
+
+class TakesAwayPointer(unittest.TestCase):
+    """SPEC.md §11.5: values that may leave a laptop without a pointer get the "Keep this change?" countdown."""
+
+    def test_touchpad_off_through_gnome(self):
+        feature = GnomeTouchpad()
+        self.assertTrue(feature.takes_away_pointer("disabled"))
+        self.assertFalse(feature.takes_away_pointer("enabled"))
+        self.assertFalse(feature.takes_away_pointer("disabled-on-external-mouse"))  # a mouse is there
+
+    def test_touchpad_off_in_the_embedded_controller(self):
+        feature = TouchpadEC()
+        self.assertTrue(feature.takes_away_pointer(False))
+        self.assertFalse(feature.takes_away_pointer(True))
+
+    def test_other_settings_never_ask(self):
+        self.assertFalse(KbdBacklightSysfs().takes_away_pointer("0"))
+        self.assertFalse(IdeapadConservationLegacy().takes_away_pointer("standard"))
 
 
 if __name__ == "__main__":

@@ -118,6 +118,11 @@ class TouchpadBase(Feature):
     category = "input"
     title = N_("Touchpad")
 
+    def takes_away_pointer(self, value) -> bool:
+        # Off as a switch (False) or through GNOME ("disabled"). "disabled-on-external-mouse" only
+        # turns it off while a mouse is there to take over.
+        return value is False or value == "disabled"
+
 
 class GnomeTouchpad(TouchpadBase, CommandFeature):
     kind = CHOICE

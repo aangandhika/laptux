@@ -25,6 +25,7 @@ from gi.repository import Gio, GLib  # noqa: E402
 from laptux.core import demo, i18n, registry, sysfs  # noqa: E402
 from laptux.core.commands import DemoStore  # noqa: E402
 from laptux.ui import app as app_module  # noqa: E402
+from laptux.ui import widgets  # noqa: E402
 from laptux.ui.pages import BiosPage  # noqa: E402
 from laptux.ui.tray import ID_CONSERVATION, ID_QUIT, ID_RAPID  # noqa: E402
 from laptux.ui.widgets import ChoiceGroupBinding, ModeButtonsBinding, SwitchBinding  # noqa: E402
@@ -152,6 +153,39 @@ def step3(window, bios):
 
 def step4(window):
     check("conservation turned on from the tray", "[Long_Life]" in open(charge_types).read())
+    touchpad = next(b for b in window.pages["devices"].bindings if b.feature_id == "input.touchpad")
+    touchpad.row.set_selected(touchpad.values.index("disabled"))
+    later(1.0, lambda: step4a(window, touchpad))
+
+
+def step4a(window, touchpad):
+    keep = window.keep_change_dialog
+    check("turning the touchpad off asks whether to keep it",
+          keep is not None and DemoStore.get("input.touchpad") == "disabled")
+    keep.dialog.emit("response", "keep")  # what Keep Change sends
+    keep.dialog.force_close()
+    later(1.0, lambda: step4b(window, touchpad))
+
+
+def step4b(window, touchpad):
+    check("Keep Change keeps the touchpad off",
+          window.keep_change_dialog is None and DemoStore.get("input.touchpad") == "disabled")
+    touchpad.row.set_selected(touchpad.values.index("enabled"))
+    later(1.0, lambda: step4c(window, touchpad))
+
+
+def step4c(window, touchpad):
+    check("turning the touchpad on asks nothing",
+          window.keep_change_dialog is None and DemoStore.get("input.touchpad") == "enabled")
+    widgets.KEEP_SECONDS = 1
+    touchpad.row.set_selected(touchpad.values.index("disabled"))
+    later(3.0, lambda: step4d(window, touchpad))
+
+
+def step4d(window, touchpad):
+    check("without an answer the touchpad comes back on after the countdown",
+          window.keep_change_dialog is None and DemoStore.get("input.touchpad") == "enabled"
+          and touchpad.values[touchpad.row.get_selected()] == "enabled")
     window.close()
     later(0.5, lambda: step5(window))
 

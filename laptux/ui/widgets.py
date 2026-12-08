@@ -57,6 +57,7 @@ class Binding:
             return
         self.set_busy(True)
         feature = self.feature
+        before = self.controller.values.get(self.feature_id)
 
         def done(ok, message):
             self.set_busy(False)
@@ -68,8 +69,77 @@ class Binding:
                 self.page.window.toast(feature.warning(value))
             self.sync()
             self.page.window.on_value_changed(self.feature_id)
+            if (ok and feature is not None and before is not None and feature.takes_away_pointer(value)
+                    and not feature.takes_away_pointer(before)):
+                KeepChangeDialog(self, before)
 
         self.controller.apply(self.feature_id, value, done)
+
+
+#: SPEC.md §11.5: how long a change that may take away the pointer waits for "Keep" before it is undone.
+KEEP_SECONDS = 15
+
+
+class KeepChangeDialog:
+    """Asks whether to keep a change that may leave the user without a pointer, such as a touchpad
+    turned off on a laptop without a mouse, and puts the old value back after a countdown, like GNOME
+    does after a display change. Enter, Escape and the countdown all undo it: only "Keep" keeps it."""
+
+    def __init__(self, binding: Binding, before):
+        self.binding, self.before = binding, before
+        self.left = KEEP_SECONDS
+        self.finished = False
+        window = binding.page.window
+        self.setting = _(binding.feature.title) if binding.feature is not None else ""
+        heading = _("Keep this change?")
+        legacy = not hasattr(Adw, "AlertDialog")  # libadwaita 1.4 only has the older MessageDialog
+        self.dialog = (Adw.MessageDialog.new(window, heading, self._body()) if legacy
+                       else Adw.AlertDialog.new(heading, self._body()))
+        self.dialog.add_response("undo", _("_Undo"))
+        self.dialog.add_response("keep", _("_Keep Change"))
+        self.dialog.set_response_appearance("undo", Adw.ResponseAppearance.SUGGESTED)
+        self.dialog.set_default_response("undo")
+        self.dialog.set_close_response("undo")
+        self.dialog.connect("response", lambda _dialog, response: self.finish(response, close=False))
+        self.timer = GLib.timeout_add_seconds(1, self._tick)
+        window.keep_change_dialog = self  # for tests; also keeps this object alive with the window
+        if legacy:
+            self.dialog.present()
+        else:
+            self.dialog.present(window)
+
+    def _body(self) -> str:
+        return _("{setting} is off now. If you can't point or click, press Esc or wait: it comes back on in "
+                 "{seconds} s.").format(setting=self.setting, seconds=self.left)
+
+    def _tick(self) -> bool:
+        if self.finished:
+            return False
+        self.left -= 1
+        if self.left <= 0:
+            self.timer = 0
+            self.finish("undo")
+            return False
+        self.dialog.set_body(self._body())
+        return True
+
+    def finish(self, response: str, close: bool = True) -> None:
+        """Runs once, whichever comes first: an answer, Escape or the end of the countdown."""
+        if self.finished:
+            return
+        self.finished = True
+        if self.timer:
+            GLib.source_remove(self.timer)
+            self.timer = 0
+        if close:
+            if hasattr(self.dialog, "force_close"):
+                self.dialog.force_close()
+            else:
+                self.dialog.close()
+        if getattr(self.binding.page.window, "keep_change_dialog", None) is self:
+            self.binding.page.window.keep_change_dialog = None
+        if response != "keep":
+            self.binding.apply(self.before)
 
 
 class SwitchBinding(Binding):

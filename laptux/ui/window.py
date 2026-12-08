@@ -24,6 +24,8 @@ class MainWindow(Adw.ApplicationWindow):
         self.start_page = start_page or app.prefs.get("last_page") or "dashboard"
         self.controller = Controller()
         self.pages = {}
+        #: The open "Keep this change?" countdown (widgets.KeepChangeDialog), if any.
+        self.keep_change_dialog = None
 
         self.toasts = Adw.ToastOverlay()
         self.split = Adw.NavigationSplitView(min_sidebar_width=220, max_sidebar_width=280)
