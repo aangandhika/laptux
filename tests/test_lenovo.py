@@ -25,8 +25,8 @@ def on_fixture(profile, read):
 
 class Naming(unittest.TestCase):
     def test_series_of_every_lenovo_fixture(self):
-        expected = {"ideapad-gaming-3": "ideapad", "ideapad-legacy": "ideapad", "legion-5": "legion",
-                    "thinkpad-t14": "thinkpad"}
+        expected = {"ideapad-gaming-3": "ideapad", "ideapad-gaming-3-real": "ideapad", "ideapad-legacy": "ideapad",
+                    "legion-5": "legion", "thinkpad-t14": "thinkpad"}
         for profile, series in expected.items():
             with self.subTest(profile):
                 found = on_fixture(profile, lambda: (device_info().series, device_info().vendor_id))
@@ -48,6 +48,12 @@ class IdeapadGaming3(FakeMachineTest):
         self.assertIn("Vendor support: Lenovo", titles)
         self.assertIn("About the IdeaPad Gaming 3 15ACH6", titles)
         self.assertIn("Note: No MUX switch", report.text())
+
+
+class IdeapadGaming3Recorded(IdeapadGaming3):
+    """The same checks on the capture from the maintainer's laptop (docs/hardware/lenovo.md)."""
+
+    profile = "ideapad-gaming-3-real"
 
 
 class PerModelRules(FakeMachineTest):

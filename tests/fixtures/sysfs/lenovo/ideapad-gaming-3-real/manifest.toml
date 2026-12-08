@@ -1,0 +1,6 @@
+name = "ideapad-gaming-3-real"
+description = "IdeaPad Gaming 3 15ACH6 (82K2), Ryzen 5 5600H + RTX 3050, BIOS H3CN32WW, AnduinOS 2.0.6, Linux 7.0 (recorded)"
+vendor = "lenovo"
+synthetic = false
+source = "laptux report --capture, Laptux 0.2.0, 2026-12-09, on the maintainer's laptop; [demo] from laptux list --json of the same test-kit run (docs/hardware/lenovo.md)"
+kernel = "7.0.0-48-generic"

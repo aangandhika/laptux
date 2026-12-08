@@ -24,6 +24,7 @@ from tests.helpers import FakeMachineTest
 
 VPC = "/sys/bus/platform/devices/VPC2004:00/"
 BAT = "/sys/class/power_supply/BAT0/"
+BAT1 = "/sys/class/power_supply/BAT1/"
 PROFILE = "/sys/firmware/acpi/platform_profile"
 LED = "/sys/class/leds/platform::kbd_backlight/brightness"
 
@@ -56,6 +57,18 @@ EXPECTED: dict[str, dict[str, Row]] = {
         "input.touchpad": Row("GnomeTouchpad", False, False, "enabled", "disabled-on-external-mouse"),
         "usb.always_on": Row("AlwaysOnUsb", True, True, "off", "on", VPC + "usb_charging", "1"),
         "audio.mic_mute": Row("MicMute", False, False, "off", "on"),
+    },
+    # Recorded on the maintainer's laptop (docs/hardware/lenovo.md): unlike the synthetic fixture above it has
+    # fan_mode, but no keyboard backlight ("Unknown keyboard type") and no usb_charging, and the battery is BAT1.
+    "ideapad-gaming-3-real": {
+        "battery.charge_mode": Row("ChargeTypes", True, True, "conservation", "rapid",
+                                   BAT1 + "charge_types", "[Fast] Standard Long_Life"),
+        "power.profile": Row("PowerProfilesDaemon", False, False, "balanced", "performance"),
+        "gpu.mode": Row("PrimeSelect", True, False, "on-demand", "nvidia"),
+        "keyboard.fn_lock": Row("FnLock", True, False, "off", "on", VPC + "fn_lock", "1"),
+        "input.touchpad": Row("GnomeTouchpad", False, False, "enabled", "disabled-on-external-mouse"),
+        "audio.mic_mute": Row("MicMute", False, False, "off", "on"),
+        "fan.mode": Row("FanMode", True, False, "0", "1", VPC + "fan_mode"),
     },
     "ideapad-legacy": {
         "battery.charge_mode": Row("IdeapadConservationLegacy", True, True, "standard", "conservation",
@@ -156,6 +169,23 @@ class IdeapadGaming3(Parity):
         feature = registry.resolve("battery.charge_mode")
         self.assertEqual(registry.choice_label(feature, "conservation", ""), "Conservation mode")
         self.assertEqual(registry.choice_label(feature, "rapid", ""), "Rapid Charge")
+
+
+class IdeapadGaming3Recorded(Parity):
+    profile = "ideapad-gaming-3-real"
+
+    def test_features(self):
+        self.check_features()
+
+    def test_cli_shortcuts(self):
+        self.check_cli_shortcuts()
+
+    def test_power_mode_through_power_profiles_daemon(self):
+        # The firmware profile comes from lenovo-wmi-gamezone (DYTC is not available on this laptop), with
+        # "custom" among its choices; power-profiles-daemon sits on top of it and stays the one Laptux uses.
+        self.assertEqual(self.read("/sys/class/platform-profile/platform-profile-0/name"), "lenovo-wmi-gamezone")
+        self.assertIn("custom", self.read(PROFILE + "_choices").split())
+        self.assertEqual(type(registry.resolve("power.profile")).__name__, "PowerProfilesDaemon")
 
 
 class IdeapadLegacy(Parity):
