@@ -4,7 +4,7 @@ What Laptux did on real laptops. A vendor or model may be marked `verified` only
 
 | File | Laptops | Status |
 |---|---|---|
-| [lenovo.md](lenovo.md) | IdeaPad Gaming 3 15ACH6 (the maintainer's) | unverified: not tested on Linux yet |
+| [lenovo.md](lenovo.md) | IdeaPad Gaming 3 15ACH6 (the maintainer's) | unverified: first run on AnduinOS 2.0.6 (Linux 7.0) on 9 December 2026, with the real fixture `ideapad-gaming-3-real`; rerun and restore checks to do |
 | [msi.md](msi.md) | Katana GF66 12UE (the maintainer's) | unverified: not tested on Linux yet |
 
 A report lists the model, BIOS and EC versions, the distribution and kernel, which settings work, and what failed, following [docs/testing/manual-checklist.md](../testing/manual-checklist.md). Attach the fixture from `laptux report --capture` when you can, or run the test kit, `python3 tools/hardware_test.py`, which collects all of it (with the capture) and walks you through the checklist.
