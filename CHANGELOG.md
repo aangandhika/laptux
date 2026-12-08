@@ -29,6 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The Charge thresholds group showed no Experimental badge for an experimental backend, and let the stop threshold go below what the backend accepts.
 - Results of background work (the Diagnostics checks on the System page) could appear seconds late while the window was busy drawing.
 - Right after a change, a setting could briefly show its old value again when a background refresh overlapped the write.
+- Turning the touchpad off in the app could leave a laptop without a mouse with no way to click it back on (found on an IdeaPad Gaming 3). The app now asks "Keep this change?" and turns the touchpad back on after 15 seconds unless "Keep Change" is chosen; Enter and Escape also undo it.
+- Hardware test kit: an arrow key typed into an answer put `^[[D` in the report. Answers can now be edited with the arrow keys, and escape sequences are removed. The kit also says each time a password window opens, since every `laptux set` asks again and the window can hide behind the terminal, and what to do when no password came within 5 minutes.
 
 ### Added
 
