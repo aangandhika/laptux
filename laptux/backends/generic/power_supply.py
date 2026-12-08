@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
 
 from ...core import sysfs
 
 POWER_SUPPLY = "/sys/class/power_supply"
+#: A name handed over as bytes: "0x4C 0x32 0x30 0x4D" (IdeaPad Gaming 3 15ACH6, upower shows the same).
+HEX_BYTES = re.compile(r"0x[0-9A-Fa-f]{2}(?: 0x[0-9A-Fa-f]{2})*")
 
 
 def battery_dirs() -> list[str]:
@@ -95,6 +98,14 @@ def _micro(directory: str, name: str) -> float | None:
     return None if value is None else value / 1_000_000
 
 
+def battery_name(text: str) -> str:
+    """A battery's maker or model as people read it: hex bytes are decoded up to the first NUL byte."""
+    if not HEX_BYTES.fullmatch(text):
+        return text
+    raw = bytes(int(token, 16) for token in text.split()).split(b"\0", 1)[0]
+    return "".join(char for char in raw.decode("latin-1") if char.isprintable()).strip()
+
+
 def read_battery(directory: str) -> BatteryInfo:
     info = BatteryInfo(name=os.path.basename(directory))
     info.status = sysfs.read(os.path.join(directory, "status"), "Unknown") or "Unknown"
@@ -102,8 +113,8 @@ def read_battery(directory: str) -> BatteryInfo:
     info.cycle_count = sysfs.read_int(os.path.join(directory, "cycle_count"))
     if info.cycle_count == 0:
         info.cycle_count = None  # most firmware reports 0 when it does not count cycles
-    info.manufacturer = sysfs.read(os.path.join(directory, "manufacturer"), "") or ""
-    info.model = sysfs.read(os.path.join(directory, "model_name"), "") or ""
+    info.manufacturer = battery_name(sysfs.read(os.path.join(directory, "manufacturer"), "") or "")
+    info.model = battery_name(sysfs.read(os.path.join(directory, "model_name"), "") or "")
     info.technology = sysfs.read(os.path.join(directory, "technology"), "") or ""
 
     voltage = _micro(directory, "voltage_now")
