@@ -92,6 +92,8 @@ class IdeaPad(KitTest):
         _folder, checks = self.run_kit("--lang", "id")
         self.assertIn("Conservation mode nyala dengan charger tercolok", checks)
         self.assertIn("Tekan Fn+Esc", checks)
+        self.assertIn("Hotkey lampu keyboard", checks)
+        self.assertIn("Always-on USB nyala", checks)
         self.assertNotIn("msi-ec", checks)
 
     def test_collect_only_changes_nothing(self):
@@ -106,6 +108,29 @@ class IdeaPad(KitTest):
         _folder, checks = self.run_kit("--after-reboot")
         self.assertIn("- [x] battery.charge_mode = conservation", checks)
         self.assertIn("FAIL keyboard.fn_lock = on — now 'off'", checks)
+
+
+class IdeaPadRecorded(KitTest):
+    """The capture from the maintainer's laptop: fan_mode, but no keyboard backlight and no Always-on USB."""
+
+    profile = "ideapad-gaming-3-real"
+
+    def test_every_check_passes_and_settings_come_back(self):
+        folder, checks = self.run_kit("--no-questions")
+        self.assertNotIn(f"{FAIL.upper()} ", checks)
+        for line in ("laptux set battery.charge_mode rapid", "laptux set keyboard.fn_lock on",
+                     "laptux set fan.mode 1", "laptux set fan.mode 4", "the note about the missing MUX switch"):
+            self.assertIn(line, checks)
+        self.assertNotIn("laptux set fan.mode 2", checks)  # Dust cleaning runs a cleaning cycle
+        self.assertNotIn("usb.always_on", checks)
+        self.assertEqual(self.read("/sys/bus/platform/devices/VPC2004:00/fan_mode"), "0")
+        self.assert_nothing_secret(folder)
+
+    def test_no_questions_about_settings_it_does_not_have(self):
+        _folder, checks = self.run_kit("--lang", "id")
+        self.assertNotIn("Hotkey lampu keyboard", checks)
+        self.assertNotIn("Always-on USB", checks)
+        self.assertIn("Fan mode di aplikasi", checks)
 
 
 class KatanaWithDkms(KitTest):
@@ -152,6 +177,24 @@ class Helpers(FakeMachineTest):
         self.assertEqual(hardware_test.plain('tetap "\x1b[D\x1b[Ddipakai'), 'tetap "dipakai')
         self.assertEqual(hardware_test.plain("word\x1b[1;5Cnext\x7f"), "wordnext")
         self.assertEqual(hardware_test.plain("tab\tand text"), "tab\tand text")
+
+    def test_kernel_log_keeps_the_headline_of_a_warning(self):
+        # The IdeaPad run kept only "Modules linked in: ... lenovo_wmi_other ..." of a warning at boot.
+        log = "\n".join([
+            "[    6.195900] ------------[ cut here ]------------",
+            "[    6.195910] WARNING: CPU: 3 PID: 412 at drivers/gpu/example.c:120 example_init+0x1c/0x40 [example]",
+            "[    6.195953] Modules linked in: btrtl lenovo_wmi_other nvidia(O)",
+            "[    6.196084] Hardware name: LENOVO 82K2/LNVNB161216, BIOS H3CN32WW(V2.02) 02/23/2022",
+            "[    6.196090] RIP: 0010:example_init+0x1c/0x40 [example]",
+            "[    6.196100] Call Trace:",
+            "[    6.196200] ---[ end trace 0000000000000000 ]---",
+            "[    7.000000] usb 1-1: new high-speed USB device number 2 using xhci_hcd",
+        ])
+        test = hardware_test.Test.__new__(hardware_test.Test)
+        test.root, test.lang = "", "en"
+        with mock.patch.object(hardware_test.Test, "run", return_value=Result(0, log, "")):
+            kept = test.kernel_log().splitlines()
+        self.assertEqual(kept, log.splitlines()[:-1])
 
     def test_hint_when_the_password_is_not_typed_in_time(self):
         test = hardware_test.Test.__new__(hardware_test.Test)

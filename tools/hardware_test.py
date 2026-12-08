@@ -46,7 +46,9 @@ DMI = ("sys_vendor", "product_name", "product_version", "product_family", "produ
 MODULES = re.compile(r"ideapad|lenovo|thinkpad|msi|asus|hp_wmi|dell|alienware|acer|platform_profile|wmi|nvidia|"
                      r"amdgpu|i915|^xe$")
 KERNEL_LOG = re.compile(r"msi|ideapad|lenovo|platform.profile|wmi|battery|power.supply|hwmon|thermal|dkms|"
-                        r"secure ?boot|lockdown", re.IGNORECASE)
+                        r"secure ?boot|lockdown|"
+                        # The headline of a kernel warning: without it only its module list is kept.
+                        r"cut here|WARNING:|BUG:|Oops|RIP:|Call Trace|end trace", re.IGNORECASE)
 SERVICES = ("power-profiles-daemon", "tuned", "tuned-ppd", "tlp", "auto-cpufreq", "thermald", "laptux-restore")
 SECURE_BOOT = "/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"
 MSI_EC = "/sys/devices/platform/msi-ec"
@@ -488,6 +490,12 @@ class Test:
             if feature_id in self.features:
                 sysfs = f"{vpc}/{attribute}" if vpc and self.exists(f"{vpc}/{attribute}") else None
                 self.toggle(section, feature_id, sysfs)
+        fan = self.features.get("fan.mode")
+        if fan:
+            # Read back through Laptux only: some firmware reports Super silent as 133 in sysfs. Dust cleaning (2)
+            # is left out: it runs a cleaning cycle.
+            for value in [choice for choice in fan.get("choices") or [] if choice != "2"]:
+                self.try_value(section, "fan.mode", value)
         self.put_back()
         doctor = self.laptux("doctor").text
         if "IdeaPad Gaming 3" in (self.read("/sys/class/dmi/id/product_version") or ""):
@@ -620,8 +628,9 @@ class Test:
           "`nvidia-smi` runs.",
           "Halaman Performance: GPU NVIDIA bertuliskan 'Sleeping' saat diam dan 'Active' saat game atau "
           "`nvidia-smi` jalan.")
-        q("Devices", "Keyboard backlight hotkey: the app follows the new level.",
-          "Hotkey lampu keyboard: aplikasi ikut menunjukkan level baru.")
+        if "keyboard.backlight" in self.features:
+            q("Devices", "Keyboard backlight hotkey: the app follows the new level.",
+              "Hotkey lampu keyboard: aplikasi ikut menunjukkan level baru.")
         q("Devices", "The microphone mute switch mutes and unmutes the microphone.",
           "Saklar mute mikrofon mematikan dan menyalakan mikrofon.")
         q("Devices", "Touchpad Off (keep a mouse at hand, or use only the keyboard): 'Keep this change?' appears, and "
@@ -633,8 +642,14 @@ class Test:
               "window first: the switch waits for it); switching it in the app changes the top row.",
               "Tekan Fn+Esc: dalam 3 detik saklar Fn Lock di Laptux ikut berubah (jawab dulu jendela password yang "
               "masih terbuka: saklar menunggunya); mengubahnya di aplikasi mengubah baris atas.")
-            q("Devices", "Always-on USB on: a phone charges while the laptop sleeps. Skip if you have no time.",
-              "Always-on USB nyala: HP tetap mengisi saat laptop tidur. Boleh dilewati.")
+            if "usb.always_on" in self.features:
+                q("Devices", "Always-on USB on: a phone charges while the laptop sleeps. Skip if you have no time.",
+                  "Always-on USB nyala: HP tetap mengisi saat laptop tidur. Boleh dilewati.")
+            if "fan.mode" in self.features:
+                q("Devices", "Fan mode in the app: Super silent is quieter than Efficient thermal dissipation (listen "
+                  "for a minute in each). Put it back afterwards.",
+                  "Fan mode di aplikasi: Super silent lebih senyap daripada Efficient thermal dissipation "
+                  "(dengarkan semenit di tiap mode). Kembalikan sesudahnya.")
         if self.vendor == "msi" and self.msi_driver() == "dkms":
             q("Devices", "With Experimental features off, the dashboard says 'More MSI settings are available' and the "
               "Devices page shows none of them.",
