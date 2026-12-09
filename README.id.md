@@ -6,6 +6,8 @@
 
 **Perawatan baterai, mode daya, dan semua saklar perangkat dalam satu aplikasi.** Laptux adalah jawaban open source dan asli Linux untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Laptux memakai interface resmi kernel. Saat ini laptop Lenovo, MSI, ASUS, Dell, HP, Acer, Samsung, Huawei, HONOR, Framework, dan Gigabyte sudah didukung, merek lain menyusul.
 
+**Dicolok seharian, penuh saat dibawa pergi:** Mode Konservasi menjaga baterai di level sehat, sekitar 60%, selama kamu bekerja dengan charger terpasang, dan Laptux membiarkannya terisi sampai 100% selama laptop dimatikan.
+
 > [!NOTE]
 > Laptux adalah proyek independen dan tidak berafiliasi dengan, didukung, atau disponsori oleh Lenovo, Micro-Star International (MSI), maupun produsen laptop lainnya. Semua merek dagang adalah milik pemiliknya masing-masing.
 
@@ -13,8 +15,9 @@
 
 ## Sorotan
 
-- 🔋 **Baterai awet bertahun-tahun.** Mode Konservasi, batas pengisian, dan mode pengisian menghentikan pengisian di level yang sehat selama laptop dicolok.
-- ⚡ **Baterai penuh saat kamu berangkat.** *Isi penuh saat laptop mati* menjaga batasnya selama kamu bekerja, lalu membiarkan baterai terisi sampai 100% selama laptop dimatikan. Tidak perlu lagi mengubahnya manual seperti di Windows.
+- 🔋 **Dicolok seharian, penuh saat dibawa pergi.** Laptop yang dicolok di 100% seharian membuat baterainya cepat aus. Nyalakan **Mode Konservasi** sekali saja: selama charger terpasang, baterai berhenti di sekitar 60% (sampai 80% di sebagian model) dan laptop mengambil daya langsung dari adaptor, jadi aman dicolok setiap hari.
+  Laptop mana pun memang terisi sampai 100% saat mati, tapi hanya bila tidak ada batas pengisian. Mode Konservasi tetap membatasi walau laptop mati, sehingga di Windows kamu harus mematikannya sebelum shutdown lalu menyalakannya lagi. Nyalakan **Isi penuh saat laptop mati** dan Laptux mengerjakan keduanya: batasnya diangkat saat shutdown, baterai terisi sampai 100% selama laptop mati, dan Mode Konservasi menyala lagi sendiri saat laptop dinyalakan.
+  Hasilnya: baterai awet bertahun-tahun di meja kerja, dan penuh saat laptop dibawa pergi, tanpa sekali pun mengubah setelan.
 - 🚀 **Mode daya sekali klik.** Senyap, Seimbang, dan Performa (sama dengan <kbd>Fn</kbd>+<kbd>Q</kbd>), plus mode khas merek seperti Extreme Mode, G-Mode, Turbo Acer, dan shift mode MSI.
 - 🎮 **Tahu apa yang dilakukan GPU-mu.** Lihat apakah GPU NVIDIA sedang tidur atau menyala dan memakan daya, tanpa membangunkannya. Pindah mode hybrid, NVIDIA, atau integrated.
 - ⌨️ **Semua saklar perangkat di satu tempat.** Fn Lock, lampu keyboard, touchpad, USB Selalu Aktif, saklar kamera, dan mikrofon.
@@ -74,7 +77,7 @@ cd laptux
 ./install.sh
 ```
 
-Untuk paket `.deb`, Arch, dan RPM, lihat bagian [Installation](README.md#installation).
+Paket `.deb` (Ubuntu dan turunannya), `.rpm` (Fedora), dan paket Arch dibangun lalu dites pasang-copot di CI, dan ikut di setiap rilis; caranya ada di bagian [Installation](README.md#installation). Tidak ada Flatpak, Snap, atau AppImage: Laptux butuh helper root, aturan polkit, dan unit systemd yang terpasang di sistem, sedangkan sandbox Flatpak dan Snap melarang menulis ke `/sys`, dan AppImage tidak bisa memasang file sistem itu.
 
 ## Cara pakai lewat terminal
 
