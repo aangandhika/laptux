@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from ..backends.generic.gpu import GpuInfo
 from ..backends.generic.power_supply import BatteryInfo
 from .i18n import N_, _
 
@@ -19,6 +20,20 @@ def format_duration(hours: float | None) -> str:
     if minutes < 60:
         return _("{minutes} min").format(minutes=minutes)
     return _("{hours} h {minutes} min").format(hours=minutes // 60, minutes=minutes % 60)
+
+
+def gpu_state(gpu: GpuInfo, ac: bool | None) -> tuple[str, str]:
+    """(label, colour) of a GPU's power state, for its pill on the dashboard and the Performance page.
+
+    A sleeping GPU is grey. An active discrete GPU is yellow on battery, where it costs battery life, and green on
+    the adapter, where it may work freely (the maintainer's choice, 9 December 2026). An active integrated GPU stays
+    grey: it drives the screen.
+    """
+    if gpu.runtime_status in ("", "unsupported") and not gpu.power_state:
+        return _("On"), "muted"
+    if gpu.sleeping or gpu.integrated:
+        return (_("Sleeping") if gpu.sleeping else _("Active")), "muted"
+    return _("Active"), ("warn" if ac is False else "good")
 
 
 def battery_state(bat: BatteryInfo | None, ac: bool | None, charge_mode: str | None,
