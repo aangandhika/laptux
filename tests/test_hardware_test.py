@@ -212,6 +212,37 @@ class Helpers(FakeMachineTest):
             kept = test.kernel_log().splitlines()
         self.assertEqual(kept, log.splitlines()[:-1])
 
+    def test_opens_the_app_for_the_questions(self):
+        test = hardware_test.Test.__new__(hardware_test.Test)
+        test.root, test.lang = "", "en"
+        out = io.StringIO()
+        with mock.patch.object(hardware_test.shutil, "which", return_value="/usr/bin/laptux-gui"), \
+                mock.patch.object(hardware_test.subprocess, "Popen") as popen, contextlib.redirect_stdout(out):
+            test.open_app()
+        popen.assert_called_once()
+        self.assertEqual(popen.call_args.args[0], ["/usr/bin/laptux-gui"])
+        self.assertTrue(popen.call_args.kwargs["start_new_session"])  # it stays open after the kit ends
+        self.assertIn("Laptux opens now", out.getvalue())
+
+    def test_says_how_to_open_the_app_when_it_cannot(self):
+        test = hardware_test.Test.__new__(hardware_test.Test)
+        test.root, test.lang = "", "id"
+        out = io.StringIO()
+        with mock.patch.object(hardware_test.shutil, "which", return_value="/usr/bin/laptux-gui"), \
+                mock.patch.object(hardware_test.subprocess, "Popen", side_effect=OSError("no display")), \
+                contextlib.redirect_stdout(out):
+            test.open_app()
+        self.assertIn("Buka Laptux dari daftar aplikasi", out.getvalue())
+
+    def test_no_app_started_on_a_recorded_laptop(self):
+        test = hardware_test.Test.__new__(hardware_test.Test)
+        test.root, test.lang = self.root, "en"
+        out = io.StringIO()
+        with mock.patch.object(hardware_test.subprocess, "Popen") as popen, contextlib.redirect_stdout(out):
+            test.open_app()
+        popen.assert_not_called()
+        self.assertIn("Open Laptux from the app grid", out.getvalue())
+
     def test_hint_when_the_password_is_not_typed_in_time(self):
         test = hardware_test.Test.__new__(hardware_test.Test)
         test.lang, test.privileged = "en", {"keyboard.fn_lock"}
