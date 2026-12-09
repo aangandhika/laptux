@@ -4,3 +4,5 @@ build/
 dist/
 *.deb
 *.pkg.tar.*
+# Results of tools/hardware_test.py run from a checkout (written next to the kit)
+tools/laptux-test-*
