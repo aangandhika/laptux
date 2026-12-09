@@ -2,12 +2,27 @@
 
 > Ini ringkasan berbahasa Indonesia. Dokumentasi utama dan paling lengkap ada di [README.md](README.md) (English).
 
-**Laptux, pusat kendali laptop untuk Linux.** Batas pengisian baterai, mode daya, dan pengaturan perangkat untuk laptopmu: alternatif open source untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Saat ini laptop Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework, HP OMEN dan Victus, Dell Alienware dan seri G, Acer Predator dan Nitro, ASUS, serta Gigabyte AERO dan AORUS sudah didukung, merek lain menyusul.
+### Kendalikan laptopmu di Linux.
+
+**Perawatan baterai, mode daya, dan semua saklar perangkat dalam satu aplikasi.** Laptux adalah jawaban open source dan asli Linux untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Laptux memakai interface resmi kernel. Saat ini laptop Lenovo, MSI, ASUS, Dell, HP, Acer, Samsung, Huawei, HONOR, Framework, dan Gigabyte sudah didukung, merek lain menyusul.
 
 > [!NOTE]
 > Laptux adalah proyek independen dan tidak berafiliasi dengan, didukung, atau disponsori oleh Lenovo, Micro-Star International (MSI), maupun produsen laptop lainnya. Semua merek dagang adalah milik pemiliknya masing-masing.
 
 ![Dasbor Laptux](docs/screenshots/dashboard-id.png)
+
+## Sorotan
+
+- 🔋 **Baterai awet bertahun-tahun.** Mode Konservasi, batas pengisian, dan mode pengisian menghentikan pengisian di level yang sehat selama laptop dicolok.
+- ⚡ **Baterai penuh saat kamu berangkat.** *Isi penuh saat laptop mati* menjaga batasnya selama kamu bekerja, lalu membiarkan baterai terisi sampai 100% selama laptop dimatikan. Tidak perlu lagi mengubahnya manual seperti di Windows.
+- 🚀 **Mode daya sekali klik.** Senyap, Seimbang, dan Performa (sama dengan <kbd>Fn</kbd>+<kbd>Q</kbd>), plus mode khas merek seperti Extreme Mode, G-Mode, Turbo Acer, dan shift mode MSI.
+- 🎮 **Tahu apa yang dilakukan GPU-mu.** Lihat apakah GPU NVIDIA sedang tidur atau menyala dan memakan daya, tanpa membangunkannya. Pindah mode hybrid, NVIDIA, atau integrated.
+- ⌨️ **Semua saklar perangkat di satu tempat.** Fn Lock, lampu keyboard, touchpad, USB Selalu Aktif, saklar kamera, dan mikrofon.
+- 🌡️ **Suhu dan kipas.** Suhu, kecepatan kipas, boost kipas, dan kurva kipas yang dijalankan firmware di ASUS ROG dan TUF.
+- 🛡️ **Aman sejak dirancang.** Hanya interface kernel resmi dan layanan desktop standar: tanpa modul kernel tambahan, tanpa menulis langsung ke embedded controller, tanpa `acpi_call`.
+- 🩺 **Menemukan masalahnya.** `laptux doctor` mengecek driver dan dukungan kernel, serta menyebut tool lain yang berebut pengaturan yang sama, seperti TLP atau auto-cpufreq.
+- 🧰 **Aplikasi, tray, dan terminal.** Aplikasi GTK 4 dan libadwaita, menu tray untuk perubahan cepat, dan perintah `laptux` dengan output JSON. 17 bahasa dan 9 tema warna.
+- ✅ **Diuji, bukan ditebak.** Setiap perubahan diuji di 26 laptop simulasi, satu di antaranya direkam dari hardware asli. IdeaPad Gaming 3 15ACH6 sudah [diverifikasi di laptopnya langsung](docs/hardware/lenovo.md).
 
 ## Kenapa ada aplikasi ini?
 
@@ -18,7 +33,7 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 ## Fitur utama
 
 - **Baterai:** Mode Konservasi, Pengisian Cepat, batas pengisian (ThinkPad), serta info kesehatan baterai, jumlah siklus, dan daya.
-- **Isi penuh saat laptop mati:** Mode Konservasi tetap menyala selama laptop dipakai, tapi baterai terisi sampai 100% selama laptop dimatikan dengan charger terpasang. Laptux mengangkat batasnya saat shutdown dan memasangnya lagi saat laptop dinyalakan, jadi tidak perlu lagi mematikan Mode Konservasi tiap mau shutdown seperti di Windows. Mati secara bawaan; [cara kerjanya](docs/vendors/generic.md#charge-to-full-while-off).
+- **Isi penuh saat laptop mati:** Mode Konservasi tetap menyala selama laptop dipakai, tapi baterai terisi sampai 100% selama laptop dimatikan dengan charger terpasang. Laptux mengangkat batasnya saat shutdown dan memasangnya lagi saat laptop dinyalakan, jadi tidak perlu lagi mematikan Mode Konservasi tiap mau shutdown seperti di Windows. Mati secara bawaan, dan sebelum dinyalakan muncul peringatan yang menjelaskan cara kerja dan risikonya. Hanya shutdown yang dihitung: restart atau sleep tetap memakai batasnya. [Cara kerjanya](docs/vendors/generic.md#charge-to-full-while-off).
 - **Performa:** mode daya Senyap / Seimbang / Performa (sama dengan Fn+Q), status dan mode GPU NVIDIA.
 - **Perangkat:** Fn Lock, USB Selalu Aktif, lampu keyboard, touchpad, kamera, mikrofon, dan mode kipas.
 - **MSI:** batas pengisian lewat driver `msi-ec`. Dengan driver msi-ec versi DKMS (di luar kernel resmi), tersedia juga shift mode (Eco, Comfort, Sport, Turbo), mode kipas, Cooler Boost, webcam, dan tukar posisi tombol Fn/Windows sebagai **fitur eksperimental**: tersembunyi sampai kamu nyalakan di Settings → Advanced (atau tambah `--experimental` di terminal), diberi badge "Experimental", dan tidak pernah dipasang ulang saat boot. Detail: [docs/vendors/msi.md](docs/vendors/msi.md).
