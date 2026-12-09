@@ -102,7 +102,21 @@ def step1():
     check("Charge to full while off offered next to Conservation mode, off by default",
           battery.full_charge_switch is not None and not battery.full_charge_switch.get_active())
     battery.full_charge_switch.set_active(True)
-    check("Charge to full while off saved", state.load()["full_charge_off"] is True)
+    check("a warning comes before Charge to full while off turns on",
+          battery.full_charge_dialog is not None and not battery.full_charge_switch.get_active())
+    dialog = battery.full_charge_dialog
+    dialog.emit("response", "cancel")  # what Cancel and Escape send
+    dialog.close()
+    check("cancelling that warning keeps it off", not state.load()["full_charge_off"]
+          and not battery.full_charge_switch.get_active())
+    battery.full_charge_switch.set_active(True)
+    dialog = battery.full_charge_dialog
+    dialog.emit("response", "enable")  # what Turn On sends
+    dialog.close()
+    check("Charge to full while off turned on and saved", state.load()["full_charge_off"] is True
+          and battery.full_charge_switch.get_active())
+    battery.full_charge_switch.set_active(False)
+    check("turning it off asks nothing", not state.load()["full_charge_off"] and battery.full_charge_dialog is None)
     radio = next(b for b in battery.bindings if isinstance(b, ChoiceGroupBinding) and b.feature_id == "battery.charge_mode")
     radio.checks["rapid"].set_active(True)
     later(1.0, lambda: step2(window))

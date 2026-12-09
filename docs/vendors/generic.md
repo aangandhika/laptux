@@ -24,7 +24,7 @@ Unknown tokens are shown as they are. A vendor plugin can rename the choices, fo
 
 ### Charge to full while off
 
-A charging mode such as Conservation mode is kept by the firmware, so it also holds while the laptop is off. With **Battery → Charge to full while off** on (off by default), Laptux lifts it when you shut down, so the battery charges to 100 % while the laptop is off, and puts it back when the laptop starts:
+A charging mode such as Conservation mode is kept by the firmware, so it also holds while the laptop is off. With **Battery → Charge to full while off** on, Laptux lifts it when you shut down, so the battery charges to 100 % while the laptop is off, and puts it back when the laptop starts. The switch is off by default: leave it off to keep the limit while the laptop is off too. Turning it on first shows a warning with the points below, and it only turns on after **Turn On**.
 
 - `laptux-shutdown.service` runs from boot without a process. Its stop command, `laptux-helper shutdown`, acts only when the system powers off: a reboot, halt or suspend changes nothing.
 - If `battery.charge_mode` is `conservation`, `adaptive`, `custom` or `bypass`, the helper saves that value in `/var/lib/laptux/state.json` (`lifted`) and writes `standard`. `laptux-restore.service` writes the saved value back at the next start, even with Battery → Startup turned off.

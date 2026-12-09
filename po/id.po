@@ -2072,5 +2072,11 @@ msgstr "{setting} sekarang mati. Bila Anda tidak bisa menggerakkan kursor atau m
 msgid "Charge to full while off"
 msgstr "Isi penuh saat laptop mati"
 
-msgid "Shut down with the charger in and the battery charges to 100%. The charging mode comes back when you start the laptop."
-msgstr "Matikan laptop dengan charger terpasang, baterai terisi sampai 100%. Mode pengisian kembali seperti semula saat laptop dinyalakan."
+msgid "Off: the charging mode also holds while the laptop is off. On: shut down with the charger in and the battery charges to 100%; the charging mode comes back when you start the laptop."
+msgstr "Mati: mode pengisian tetap berlaku saat laptop mati. Nyala: matikan laptop dengan charger terpasang, baterai terisi sampai 100%; mode pengisian kembali saat laptop dinyalakan."
+
+msgid "Charge to full while off?"
+msgstr "Isi penuh saat laptop mati?"
+
+msgid "When you shut the laptop down, Laptux turns the charging mode (such as Conservation mode) off, so the battery charges to 100% while the laptop is off and plugged in. When the laptop starts again, Laptux turns the charging mode back on.\n\nBefore you turn it on:\n• Only a shut down counts. A restart or sleep keeps the charging mode.\n• A battery that stays at 100% wears out faster. If you start the laptop with a full battery and keep it on the charger, the battery can stay near 100% until you unplug it. Leave this off if the laptop is on the charger most of the time.\n• Dual boot: if Windows or another system starts next, the charging mode stays off there until Linux starts again.\n• Holding the power button down or a power cut skips this step: the charging mode stays on."
+msgstr "Saat Anda mematikan laptop, Laptux mematikan mode pengisian (misalnya Mode Konservasi), sehingga baterai terisi sampai 100% selama laptop mati dan charger terpasang. Saat laptop dinyalakan lagi, Laptux menyalakan kembali mode pengisian.\n\nSebelum menyalakannya:\n• Hanya berlaku saat shutdown. Restart atau sleep tidak mengubah mode pengisian.\n• Baterai yang terus di 100% lebih cepat aus. Bila laptop dinyalakan dengan baterai penuh dan tetap dicolok, baterai bisa tetap mendekati 100% sampai charger dicabut. Biarkan pengaturan ini mati bila laptop lebih sering tercolok charger.\n• Dual boot: bila Windows atau sistem lain yang menyala berikutnya, mode pengisian tetap mati di sana sampai Linux menyala lagi.\n• Menahan tombol power atau listrik padam melewati langkah ini: mode pengisian tetap menyala."
