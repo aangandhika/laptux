@@ -1248,3 +1248,1111 @@ msgstr "ví dụ"
 
 msgid "{name} is already off."
 msgstr "{name} đã tắt rồi."
+
+#: laptux/backends/generic/battery.py:25
+msgid "Long life"
+msgstr "Tuổi thọ dài"
+
+#: laptux/backends/generic/battery.py:26
+msgid "Stops charging below 100% while plugged in; the firmware picks the level. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
+msgstr "Dừng sạc dưới 100% khi đang cắm sạc; firmware chọn mức. Khi đó laptop chạy thẳng từ bộ sạc và pin chỉ nghỉ. Phù hợp nhất nếu bạn cắm sạc cả ngày."
+
+#: laptux/backends/generic/battery.py:29
+msgid "Fast charging"
+msgstr "Sạc nhanh"
+
+#: laptux/backends/generic/firmware_attributes.py:95
+msgid "Other"
+msgstr "Khác"
+
+#: laptux/backends/generic/firmware_attributes.py:100
+msgid "Choice"
+msgstr "Lựa chọn"
+
+#: laptux/backends/generic/firmware_attributes.py:101
+msgid "Number"
+msgstr "Số"
+
+#: laptux/backends/generic/firmware_attributes.py:102
+msgid "Text"
+msgstr "Văn bản"
+
+#: laptux/backends/generic/firmware_attributes.py:103
+msgid "Ordered list"
+msgstr "Danh sách có thứ tự"
+
+#: laptux/backends/generic/firmware_attributes.py:83
+msgid "Security"
+msgstr "Bảo mật"
+
+#: laptux/backends/generic/firmware_attributes.py:85
+msgid "Boot"
+msgstr "Khởi động"
+
+#: laptux/backends/generic/firmware_attributes.py:86
+msgid "Virtualization"
+msgstr "Ảo hóa"
+
+#: laptux/backends/generic/firmware_attributes.py:87
+msgid "Network"
+msgstr "Mạng"
+
+#: laptux/backends/generic/firmware_attributes.py:89
+msgid "Ports and devices"
+msgstr "Cổng và thiết bị"
+
+#: laptux/backends/generic/firmware_attributes.py:92
+msgid "Battery and power"
+msgstr "Pin và nguồn"
+
+#: laptux/backends/generic/firmware_attributes.py:254
+msgid "{low} to {high}"
+msgstr "{low} đến {high}"
+
+#: laptux/backends/generic/firmware_attributes.py:258
+msgid "up to {count} characters"
+msgstr "tối đa {count} ký tự"
+
+#: laptux/backends/generic/firmware_attributes.py:255
+msgid "{range}, steps of {step}"
+msgstr "{range}, bước {step}"
+
+#: laptux/backends/generic/firmware_attributes.py:266
+msgid "default {value}"
+msgstr "mặc định {value}"
+
+#: laptux/backends/generic/power.py:31
+msgid "Low power"
+msgstr "Tiết kiệm điện"
+
+#: laptux/backends/generic/power.py:31
+msgid "The lowest power draw; slower. Best on battery."
+msgstr "Tiêu thụ điện thấp nhất; chậm hơn. Phù hợp nhất khi dùng pin."
+
+#: laptux/backends/generic/power.py:32
+msgid "Keeps the fans quiet with moderate power limits."
+msgstr "Giữ quạt êm với giới hạn công suất vừa phải."
+
+#: laptux/backends/generic/power.py:57
+msgid "Power limits and fan behaviour set by the firmware."
+msgstr "Giới hạn công suất và hoạt động của quạt do firmware đặt."
+
+#: laptux/cli/main.py:45
+msgid "stops charging below 100% while plugged in"
+msgstr "dừng sạc dưới 100% khi đang cắm sạc"
+
+#: laptux/cli/main.py:48
+msgid "alias: mode"
+msgstr "bí danh: mode"
+
+#: laptux/cli/main.py:55
+msgid "depends on the laptop"
+msgstr "tùy laptop"
+
+#: laptux/cli/main.py:61
+msgid "Fan boost"
+msgstr "Tăng tốc quạt"
+
+#: laptux/cli/main.py:62
+msgid "CPU fan boost"
+msgstr "Tăng tốc quạt CPU"
+
+#: laptux/cli/main.py:63
+msgid "GPU fan boost"
+msgstr "Tăng tốc quạt GPU"
+
+#: laptux/cli/main.py:64
+msgid "CPU fan curve"
+msgstr "Đường cong quạt CPU"
+
+#: laptux/cli/main.py:65
+msgid "GPU fan curve"
+msgstr "Đường cong quạt GPU"
+
+#: laptux/cli/main.py:66
+msgid "Middle fan curve"
+msgstr "Đường cong quạt giữa"
+
+#: laptux/cli/main.py:67
+msgid "Fn key position"
+msgstr "Vị trí phím Fn"
+
+#: laptux/cli/main.py:68
+msgid "Power on when opened"
+msgstr "Bật khi mở nắp"
+
+#: laptux/cli/main.py:69
+msgid "Block camera and microphone"
+msgstr "Chặn camera và micrô"
+
+#: laptux/cli/main.py:565
+msgid "everything Laptux sees, for bug and hardware reports"
+msgstr "mọi thứ Laptux thấy, dùng cho báo cáo lỗi và phần cứng"
+
+#: laptux/cli/main.py:570
+msgid "BIOS settings the firmware shows to Linux, read-only"
+msgstr "cài đặt BIOS mà firmware cho Linux thấy, chỉ đọc"
+
+#: laptux/cli/main.py:434
+msgid "This laptop's firmware exposes no BIOS settings to Linux."
+msgstr "Firmware của laptop này không cho Linux thấy cài đặt BIOS nào."
+
+#: laptux/cli/main.py:436
+msgid "BIOS settings (read-only)"
+msgstr "Cài đặt BIOS (chỉ đọc)"
+
+#: laptux/cli/main.py:457
+msgid "Values shown as “?” only root may read: sudo laptux bios"
+msgstr "Chỉ root mới đọc được các giá trị hiện là “?”: sudo laptux bios"
+
+#: laptux/cli/main.py:544
+msgid "also use experimental settings (drivers outside the official kernel) for this command; by default the choice made in the app's Settings applies"
+msgstr "dùng cả cài đặt thử nghiệm (driver ngoài kernel chính thức) cho lệnh này; mặc định áp dụng lựa chọn trong Cài đặt của ứng dụng"
+
+#: laptux/cli/main.py:568
+msgid "save the allowed sysfs files as an archive in DIR, without serial numbers, UUIDs or MAC addresses"
+msgstr "lưu các tệp sysfs được phép thành một tệp nén trong DIR, không có số sê-ri, UUID hay địa chỉ MAC"
+
+#: laptux/cli/main.py:572
+msgid "only settings whose name or value contains it"
+msgstr "chỉ các cài đặt có tên hoặc giá trị chứa chuỗi này"
+
+#: laptux/cli/main.py:195
+msgid "Sensors"
+msgstr "Cảm biến"
+
+#: laptux/cli/main.py:200
+msgid "Other tools that change these settings"
+msgstr "Công cụ khác thay đổi các cài đặt này"
+
+#: laptux/cli/main.py:387
+msgid "Saved {path}"
+msgstr "Đã lưu {path}"
+
+#: laptux/cli/main.py:454
+msgid "Changes wait for a restart of the computer."
+msgstr "Thay đổi sẽ có hiệu lực sau khi khởi động lại máy tính."
+
+#: laptux/cli/main.py:229
+msgid "tier"
+msgstr "cấp"
+
+#: laptux/cli/main.py:274
+msgid "{id} is an experimental setting on this machine. Turn on Experimental features in Settings, or add --experimental."
+msgstr "{id} là cài đặt thử nghiệm trên máy này. Hãy bật Tính năng thử nghiệm trong Cài đặt, hoặc thêm --experimental."
+
+#: laptux/cli/main.py:388
+msgid "Check what it contains before you attach it to an issue: tar -tzvf {path}"
+msgstr "Hãy kiểm tra nội dung trước khi đính kèm vào issue: tar -tzvf {path}"
+
+#: laptux/cli/main.py:442
+msgid "{source} · {count} settings"
+msgstr "{source} · {count} cài đặt"
+
+#: laptux/cli/main.py:223
+msgid "firmware, or {count} points TEMPERATURE:SPEED (°C and %) from cool to hot"
+msgstr "firmware, hoặc {count} điểm NHIỆT ĐỘ:TỐC ĐỘ (°C và %) từ mát đến nóng"
+
+#: laptux/core/conflicts.py:136
+msgid "UPower applies it at startup. That is fine with a charge limit, but if you want full or fast charging here, turn it off in Settings → Power."
+msgstr "UPower áp dụng nó khi khởi động. Với giới hạn sạc thì không sao, nhưng nếu bạn muốn sạc đầy hoặc sạc nhanh ở đây, hãy tắt nó trong Cài đặt → Nguồn."
+
+#: laptux/core/conflicts.py:146
+msgid "TLP also sets the power mode"
+msgstr "TLP cũng đặt chế độ nguồn"
+
+#: laptux/core/conflicts.py:147
+msgid "TLP changes platform_profile when the power source changes. Enable tlp-pd so that Laptux and the desktop switch TLP's profiles, or let only one tool set the power mode."
+msgstr "TLP thay đổi platform_profile khi nguồn điện thay đổi. Hãy bật tlp-pd để Laptux và màn hình nền chuyển hồ sơ của TLP, hoặc chỉ để một công cụ đặt chế độ nguồn."
+
+#: laptux/core/conflicts.py:169
+msgid "TuneD runs without tuned-ppd"
+msgstr "TuneD đang chạy mà không có tuned-ppd"
+
+#: laptux/core/conflicts.py:170
+msgid "TuneD profiles can change the power mode behind Laptux's back. Install tuned-ppd so that Laptux and the desktop switch TuneD profiles, or let only one tool set the power mode."
+msgstr "Hồ sơ TuneD có thể đổi chế độ nguồn mà Laptux không biết. Hãy cài tuned-ppd để Laptux và màn hình nền chuyển hồ sơ TuneD, hoặc chỉ để một công cụ đặt chế độ nguồn."
+
+#: laptux/core/conflicts.py:175
+msgid "power-profiles-daemon and tuned-ppd are both enabled"
+msgstr "power-profiles-daemon và tuned-ppd đều đang bật"
+
+#: laptux/core/conflicts.py:176
+msgid "Both provide the same power profiles service, and only one can run. Disable one of them."
+msgstr "Cả hai cung cấp cùng một dịch vụ hồ sơ nguồn, và chỉ một cái chạy được. Hãy tắt một trong hai."
+
+#: laptux/core/conflicts.py:180
+msgid "system76-power also manages power"
+msgstr "system76-power cũng quản lý nguồn"
+
+#: laptux/core/conflicts.py:181
+msgid "It sets power profiles, and charge thresholds on System76 laptops. Let only one tool change them."
+msgstr "Nó đặt hồ sơ nguồn, và ngưỡng sạc trên laptop System76. Chỉ để một công cụ thay đổi chúng."
+
+#: laptux/core/conflicts.py:191
+msgid "Div Acer Manager Max also manages this laptop"
+msgstr "Div Acer Manager Max cũng đang quản lý laptop này"
+
+#: laptux/core/conflicts.py:192
+msgid "Its daemon sets the power mode, the fan speeds and the battery limiter through Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them here."
+msgstr "Dịch vụ của nó đặt chế độ nguồn, tốc độ quạt và bộ giới hạn pin qua Linuwu-Sense. Mỗi lúc chỉ dùng một ứng dụng, hoặc dừng damx-daemon trước khi đổi chúng ở đây."
+
+#: laptux/core/conflicts.py:197
+msgid "GigaCenter also changes the charge limit and fan mode"
+msgstr "GigaCenter cũng thay đổi giới hạn sạc và chế độ quạt"
+
+#: laptux/core/conflicts.py:198
+msgid "It writes the embedded controller directly, so the values gigabyte-laptop-wmi and Laptux show can be wrong. Use one app at a time, or stop gigacenter-daemon."
+msgstr "Nó ghi thẳng vào bộ điều khiển nhúng, nên giá trị mà gigabyte-laptop-wmi và Laptux hiển thị có thể sai. Mỗi lúc chỉ dùng một ứng dụng, hoặc dừng gigacenter-daemon."
+
+#: laptux/core/conflicts.py:201
+msgid "supergfxd also switches the GPU mode"
+msgstr "supergfxd cũng chuyển chế độ GPU"
+
+#: laptux/core/conflicts.py:202
+msgid "Change the GPU mode with supergfxctl, or stop supergfxd before you change it here."
+msgstr "Hãy đổi chế độ GPU bằng supergfxctl, hoặc dừng supergfxd trước khi đổi ở đây."
+
+#: laptux/core/conflicts.py:154
+msgid "auto-cpufreq and power-profiles-daemon are both running"
+msgstr "auto-cpufreq và power-profiles-daemon đều đang chạy"
+
+#: laptux/core/conflicts.py:155
+msgid "They override each other's CPU settings. auto-cpufreq asks to mask power-profiles-daemon; keep only one of them."
+msgstr "Chúng ghi đè cài đặt CPU của nhau. auto-cpufreq yêu cầu mask power-profiles-daemon; chỉ giữ một trong hai."
+
+#: laptux/core/conflicts.py:159
+msgid "auto-cpufreq also sets the power mode"
+msgstr "auto-cpufreq cũng đặt chế độ nguồn"
+
+#: laptux/core/conflicts.py:164
+msgid "auto-cpufreq also controls battery charging"
+msgstr "auto-cpufreq cũng điều khiển việc sạc pin"
+
+#: laptux/core/conflicts.py:165
+msgid "Turn enable_thresholds off in /etc/auto-cpufreq.conf or let only one tool manage charging."
+msgstr "Hãy tắt enable_thresholds trong /etc/auto-cpufreq.conf hoặc chỉ để một công cụ quản lý việc sạc."
+
+#: laptux/core/conflicts.py:186
+msgid "asusd also manages this laptop"
+msgstr "asusd cũng đang quản lý laptop này"
+
+#: laptux/core/conflicts.py:187
+msgid "asusd sets the charge limit and the power mode. Change them with asusctl, or stop asusd before you change them here."
+msgstr "asusd đặt giới hạn sạc và chế độ nguồn. Hãy đổi chúng bằng asusctl, hoặc dừng asusd trước khi đổi ở đây."
+
+#: laptux/core/conflicts.py:160
+msgid "Remove platform_profile from /etc/auto-cpufreq.conf or let only one tool set the power mode: {lines}"
+msgstr "Hãy xóa platform_profile khỏi /etc/auto-cpufreq.conf hoặc chỉ để một công cụ đặt chế độ nguồn: {lines}"
+
+#: laptux/core/curves.py:86
+msgid "Expected firmware, or points such as 30:0,40:10,… (temperature in °C, then fan speed in %)."
+msgstr "Cần firmware, hoặc các điểm như 30:0,40:10,… (nhiệt độ theo °C, rồi tốc độ quạt theo %)."
+
+#: laptux/core/curves.py:125
+msgid "Firmware curve"
+msgstr "Đường cong của firmware"
+
+#: laptux/core/curves.py:125
+msgid "Custom curve"
+msgstr "Đường cong tùy chỉnh"
+
+#: laptux/core/curves.py:71
+msgid "Fan speeds must be between 0 and 100%."
+msgstr "Tốc độ quạt phải trong khoảng 0 đến 100%."
+
+#: laptux/core/curves.py:66
+msgid "This fan curve needs {count} points, got {got}."
+msgstr "Đường cong quạt này cần {count} điểm, nhận được {got}."
+
+#: laptux/core/curves.py:132
+msgid "{temperature} °C {speed}%"
+msgstr "{temperature} °C {speed}%"
+
+#: laptux/core/curves.py:69
+msgid "Temperatures must be between {low} and {high} °C."
+msgstr "Nhiệt độ phải trong khoảng {low} đến {high} °C."
+
+#: laptux/core/curves.py:74
+msgid "The temperatures of a fan curve must not go down ({first} °C, then {second} °C)."
+msgstr "Nhiệt độ của đường cong quạt không được giảm ({first} °C, rồi {second} °C)."
+
+#: laptux/core/curves.py:77
+msgid "The fan speeds of a fan curve must not go down ({first}%, then {second}%)."
+msgstr "Tốc độ quạt của đường cong quạt không được giảm ({first}%, rồi {second}%)."
+
+#: laptux/core/curves.py:81
+msgid "Too slow for a hot laptop: from {temperature} °C the fans must run at least {speed}%."
+msgstr "Quá chậm cho một laptop đang nóng: từ {temperature} °C quạt phải chạy ít nhất {speed}%."
+
+#: laptux/core/doctor.py:78
+msgid "No vendor plugin for this laptop"
+msgstr "Không có plugin của hãng cho laptop này"
+
+#: laptux/core/doctor.py:79
+msgid "Standard Linux interfaces are used where available."
+msgstr "Các giao diện chuẩn của Linux được dùng khi có."
+
+#: laptux/core/doctor.py:76
+msgid "Vendor support: {name}"
+msgstr "Hỗ trợ của hãng: {name}"
+
+#: laptux/core/doctor.py:43
+msgid "About the {model}"
+msgstr "Giới thiệu {model}"
+
+#: laptux/core/manifest.py:73
+msgid "The value is out of range."
+msgstr "Giá trị nằm ngoài phạm vi."
+
+#: laptux/core/manifest.py:72
+msgid "The hardware does not offer this value."
+msgstr "Phần cứng không cung cấp giá trị này."
+
+#: laptux/core/manifest.py:53
+msgid "{id} cannot be changed by the helper."
+msgstr "Trình trợ giúp không thể thay đổi {id}."
+
+#: laptux/core/manifest.py:91
+msgid "Refused to write {path}: not in the write manifest."
+msgstr "Đã từ chối ghi {path}: không có trong danh sách ghi."
+
+#: laptux/core/manifest.py:93
+msgid "Refused to write {path}: it leads outside /sys."
+msgstr "Đã từ chối ghi {path}: đường dẫn đi ra ngoài /sys."
+
+#: laptux/core/summary.py:10
+msgid "Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their respective owners."
+msgstr "Laptux là một dự án độc lập, không liên kết, không được xác nhận hay tài trợ bởi Lenovo, Micro-Star International (MSI) hay bất kỳ hãng laptop nào khác. Mọi nhãn hiệu thuộc về chủ sở hữu tương ứng."
+
+#: laptux/core/summary.py:57
+msgid "{mode} is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
+msgstr "{mode} đang giữ pin ở mức giới hạn. Laptop đang chạy thẳng từ bộ sạc và pin đang nghỉ."
+
+#: laptux/core/summary.py:67
+msgid "{mode} is on."
+msgstr "{mode} đang bật."
+
+#: laptux/core/summary.py:69
+msgid "Charging will stop at the limit of {mode}."
+msgstr "Việc sạc sẽ dừng ở mức giới hạn của {mode}."
+
+#: laptux/ui/pages.py:602
+msgid "Used"
+msgstr "Đang dùng"
+
+#: laptux/ui/pages.py:602
+msgid "Available, not used"
+msgstr "Có sẵn, không dùng"
+
+#: laptux/ui/pages.py:603
+msgid "Not available"
+msgstr "Không có"
+
+#: laptux/ui/pages.py:603
+msgid "Turned off for this model"
+msgstr "Đã tắt cho mẫu máy này"
+
+#: laptux/ui/pages.py:604
+msgid "Experimental, turned off in Settings"
+msgstr "Thử nghiệm, đã tắt trong Cài đặt"
+
+#: laptux/ui/pages.py:376
+msgid "Charge to full while off?"
+msgstr "Sạc đầy khi tắt máy?"
+
+#: laptux/ui/pages.py:377
+msgid "When you shut the laptop down, Laptux turns the charging mode (such as Conservation mode) off, so the battery charges to 100% while the laptop is off and plugged in. When the laptop starts again, Laptux turns the charging mode back on.\n\nBefore you turn it on:\n• Only a shut down counts. A restart or sleep keeps the charging mode.\n• A battery that stays at 100% wears out faster. If you start the laptop with a full battery and keep it on the charger, the battery can stay near 100% until you unplug it. Leave this off if the laptop is on the charger most of the time.\n• Dual boot: if Windows or another system starts next, the charging mode stays off there until Linux starts again.\n• Holding the power button down or a power cut skips this step: the charging mode stays on."
+msgstr "Khi bạn tắt laptop, Laptux tắt chế độ sạc (như Chế độ bảo vệ pin), để pin sạc đến 100% trong lúc laptop tắt và cắm sạc. Khi laptop khởi động lại, Laptux bật lại chế độ sạc.\n\nTrước khi bật:\n• Chỉ tắt máy mới tính. Khởi động lại hoặc ngủ vẫn giữ chế độ sạc.\n• Pin luôn ở 100% sẽ chai nhanh hơn. Nếu bạn bật laptop khi pin đầy và vẫn cắm sạc, pin có thể ở gần 100% cho đến khi bạn rút sạc. Hãy để tắt nếu laptop hầu như lúc nào cũng cắm sạc.\n• Khởi động kép: nếu Windows hay hệ điều hành khác khởi động tiếp theo, chế độ sạc vẫn tắt ở đó cho đến khi Linux khởi động lại.\n• Nhấn giữ nút nguồn hoặc mất điện sẽ bỏ qua bước này: chế độ sạc vẫn bật."
+
+#: laptux/ui/pages.py:894
+msgid "Turn on experimental features?"
+msgstr "Bật tính năng thử nghiệm?"
+
+#: laptux/ui/pages.py:895
+msgid "These features use a driver that isn't part of the official kernel. They may be unstable on some models. Turn them on only if you understand the risk."
+msgstr "Các tính năng này dùng một driver không thuộc kernel chính thức. Chúng có thể không ổn định trên một số mẫu máy. Chỉ bật khi bạn hiểu rủi ro."
+
+#: laptux/ui/pages.py:935
+msgid "BIOS settings"
+msgstr "Cài đặt BIOS"
+
+#: laptux/ui/pages.py:391
+msgid "_Cancel"
+msgstr "_Hủy"
+
+#: laptux/ui/pages.py:392
+msgid "_Turn On"
+msgstr "_Bật"
+
+#: laptux/ui/pages.py:958
+msgid "Reading BIOS settings…"
+msgstr "Đang đọc cài đặt BIOS…"
+
+#: laptux/ui/pages.py:310
+msgid "Charging stops at this level while plugged in."
+msgstr "Khi cắm sạc, việc sạc dừng ở mức này."
+
+#: laptux/ui/pages.py:510
+msgid "Temperatures and fans"
+msgstr "Nhiệt độ và quạt"
+
+#: laptux/ui/pages.py:511
+msgid "Read from the hardware monitors (hwmon) every 2 seconds while this window is open."
+msgstr "Đọc từ bộ giám sát phần cứng (hwmon) mỗi 2 giây khi cửa sổ này đang mở."
+
+#: laptux/ui/pages.py:613
+msgid "Backends"
+msgstr "Backend"
+
+#: laptux/ui/pages.py:614
+msgid "Each setting uses the first backend that works: the laptop maker's plugin first, then standard Linux interfaces."
+msgstr "Mỗi cài đặt dùng backend đầu tiên hoạt động: trước tiên là plugin của hãng laptop, sau đó là các giao diện chuẩn của Linux."
+
+#: laptux/ui/pages.py:656
+msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from your laptop maker's support website."
+msgstr "Được kiểm tra qua fwupd và LVFS. Nếu mẫu máy của bạn không có ở đó, hãy lấy bản cập nhật BIOS từ trang hỗ trợ của hãng laptop."
+
+#: laptux/ui/pages.py:810
+msgid "Advanced"
+msgstr "Nâng cao"
+
+#: laptux/ui/pages.py:813
+msgid "Experimental features"
+msgstr "Tính năng thử nghiệm"
+
+#: laptux/ui/pages.py:945
+msgid "What the firmware shows to Linux. Laptux only reads these settings; change them in the BIOS setup."
+msgstr "Những gì firmware cho Linux thấy. Laptux chỉ đọc các cài đặt này; hãy thay đổi chúng trong trình cài đặt BIOS."
+
+#: laptux/ui/pages.py:947
+msgid "Search BIOS settings"
+msgstr "Tìm cài đặt BIOS"
+
+#: laptux/ui/pages.py:950
+msgid "Read again"
+msgstr "Đọc lại"
+
+#: laptux/ui/pages.py:971
+msgid "No BIOS settings could be read."
+msgstr "Không đọc được cài đặt BIOS nào."
+
+#: laptux/ui/pages.py:296
+msgid "Charge to full while off"
+msgstr "Sạc đầy khi tắt máy"
+
+#: laptux/ui/pages.py:297
+msgid "Off: the charging mode also holds while the laptop is off. On: shut down with the charger in and the battery charges to 100%; the charging mode comes back when you start the laptop."
+msgstr "Tắt: chế độ sạc vẫn áp dụng khi laptop tắt. Bật: tắt máy khi đang cắm sạc và pin sẽ sạc đến 100%; chế độ sạc trở lại khi bạn mở laptop."
+
+#: laptux/ui/pages.py:352
+msgid "Most firmware remembers them anyway; this is a safety net."
+msgstr "Hầu hết firmware vẫn nhớ chúng; đây là lớp bảo vệ thêm."
+
+#: laptux/ui/pages.py:816
+msgid "Settings of drivers that aren't part of the official kernel. This laptop has none."
+msgstr "Cài đặt của các driver không thuộc kernel chính thức. Laptop này không có."
+
+#: laptux/ui/pages.py:975
+msgid "{count} values only root may read. Run “sudo laptux bios” in a terminal to see them."
+msgstr "{count} giá trị chỉ root mới đọc được. Chạy “sudo laptux bios” trong terminal để xem."
+
+#: laptux/ui/pages.py:201
+msgid "Stop charging below 100% while plugged in. Recommended if the charger is connected all day."
+msgstr "Dừng sạc dưới 100% khi đang cắm sạc. Nên dùng nếu cắm sạc cả ngày."
+
+#: laptux/ui/pages.py:231
+msgid "Learn more"
+msgstr "Tìm hiểu thêm"
+
+#: laptux/ui/pages.py:622
+msgid "Not available on this laptop"
+msgstr "Không có trên laptop này"
+
+#: laptux/ui/pages.py:997
+msgid "Needs root"
+msgstr "Cần root"
+
+#: laptux/ui/pages.py:814
+msgid "Settings of drivers that aren't part of the official kernel. On this laptop: {names}."
+msgstr "Cài đặt của các driver không thuộc kernel chính thức. Trên laptop này: {names}."
+
+#: laptux/ui/pages.py:991
+msgid "Restart pending"
+msgstr "Đang chờ khởi động lại"
+
+#: laptux/ui/widgets.py:18
+msgid "Experimental"
+msgstr "Thử nghiệm"
+
+#: laptux/ui/widgets.py:19
+msgid "Uses a driver that isn't part of the official kernel."
+msgstr "Dùng một driver không thuộc kernel chính thức."
+
+#: laptux/ui/widgets.py:94
+msgid "Keep this change?"
+msgstr "Giữ thay đổi này?"
+
+#: laptux/ui/widgets.py:98
+msgid "_Undo"
+msgstr "_Hoàn tác"
+
+#: laptux/ui/widgets.py:99
+msgid "_Keep Change"
+msgstr "_Giữ thay đổi"
+
+#: laptux/ui/widgets.py:112
+msgid "{setting} is off now. If you can't point or click, press Esc or wait: it comes back on in {seconds} s."
+msgstr "{setting} hiện đang tắt. Nếu bạn không trỏ hoặc nhấp được, hãy nhấn Esc hoặc chờ: nó sẽ bật lại sau {seconds} giây."
+
+#: laptux/ui/widgets.py:360
+msgid "Full speed"
+msgstr "Tốc độ tối đa"
+
+#: laptux/ui/widgets.py:367
+msgid "Apply fan boost"
+msgstr "Áp dụng tăng tốc quạt"
+
+#: laptux/ui/widgets.py:498
+msgid "Current mode: {mode}"
+msgstr "Chế độ hiện tại: {mode}"
+
+#: laptux/vendors/acer/__init__.py:49
+msgid "Limit to 80%"
+msgstr "Giới hạn 80%"
+
+#: laptux/vendors/acer/__init__.py:50
+msgid "Acer's battery health mode: stops charging at 80% to make the battery last longer. Best if you keep the charger connected all day."
+msgstr "Chế độ bảo vệ pin của Acer: dừng sạc ở 80% để pin bền hơn. Phù hợp nhất nếu bạn cắm sạc cả ngày."
+
+#: laptux/vendors/acer/backends.py:35
+msgid "Maximum fan speed"
+msgstr "Tốc độ quạt tối đa"
+
+#: laptux/vendors/acer/backends.py:36
+msgid "Runs the fans at full speed. Loud. Turn it off to give control back to the firmware."
+msgstr "Chạy quạt ở tốc độ tối đa. Ồn. Tắt đi để trả quyền điều khiển cho firmware."
+
+#: laptux/vendors/acer/devices.toml
+msgid "Eco"
+msgstr "Eco"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Lowest power draw and fan noise. Best on battery."
+msgstr "Tiêu thụ điện và tiếng quạt thấp nhất. Phù hợp nhất khi dùng pin."
+
+#: laptux/vendors/acer/devices.toml
+msgid "More power than Balanced, with faster fans."
+msgstr "Nhiều công suất hơn Cân bằng, với quạt nhanh hơn."
+
+#: laptux/vendors/acer/devices.toml
+msgid "Turbo"
+msgstr "Turbo"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Maximum CPU and GPU power with fast fans. Loud; best when plugged in."
+msgstr "Công suất CPU và GPU tối đa với quạt nhanh. Ồn; tốt nhất khi cắm sạc."
+
+#: laptux/vendors/acer/support.py:61
+msgid "Power modes, fan readings and fan control of Predator and Nitro laptops come from it."
+msgstr "Chế độ nguồn, số đo quạt và điều khiển quạt của laptop Predator và Nitro đến từ driver này."
+
+#: laptux/vendors/acer/support.py:50
+msgid "More Acer settings are available"
+msgstr "Có thêm cài đặt Acer"
+
+#: laptux/vendors/acer/support.py:64
+msgid "No power modes from acer-wmi"
+msgstr "acer-wmi không cung cấp chế độ nguồn"
+
+#: laptux/vendors/acer/support.py:65
+msgid "The driver offers them only on the models it lists, and a newer kernel may add yours. The Acer page of the documentation explains the module option predator_v4."
+msgstr "Driver chỉ cung cấp chúng cho các mẫu trong danh sách của nó, và kernel mới hơn có thể thêm mẫu của bạn. Trang Acer trong tài liệu giải thích tùy chọn module predator_v4."
+
+#: laptux/vendors/acer/support.py:54
+msgid "Linuwu-Sense is in use"
+msgstr "Linuwu-Sense đang được dùng"
+
+#: laptux/vendors/acer/support.py:60
+msgid "The {driver} driver is not loaded"
+msgstr "Driver {driver} chưa được nạp"
+
+#: laptux/vendors/acer/support.py:51
+msgid "Linuwu-Sense is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "Linuwu-Sense đã được nạp. Hãy bật Tính năng thử nghiệm trong Cài đặt để dùng: {names}."
+
+#: laptux/vendors/acer/support.py:55
+msgid "It replaces acer-wmi. Its settings are experimental: {names}."
+msgstr "Nó thay thế acer-wmi. Các cài đặt của nó là thử nghiệm: {names}."
+
+#: laptux/vendors/asus/backends.py:48
+msgid "Log out and back in to finish switching the GPU mode."
+msgstr "Đăng xuất rồi đăng nhập lại để hoàn tất chuyển chế độ GPU."
+
+#: laptux/vendors/asus/backends.py:49
+msgid "Restart the computer to finish switching the GPU mode."
+msgstr "Khởi động lại máy tính để hoàn tất chuyển chế độ GPU."
+
+#: laptux/vendors/asus/backends.py:50
+msgid "Switch to Integrated first, then to this mode."
+msgstr "Chuyển sang Tích hợp trước, rồi sang chế độ này."
+
+#: laptux/vendors/asus/backends.py:51
+msgid "Turn the external GPU off first."
+msgstr "Hãy tắt GPU rời bên ngoài trước."
+
+#: laptux/vendors/asus/backends.py:121
+msgid "Switched by supergfxd. Some changes need you to log out or restart."
+msgstr "Được chuyển bởi supergfxd. Một số thay đổi cần đăng xuất hoặc khởi động lại."
+
+#: laptux/vendors/asus/backends.py:39
+msgid "Hybrid without modeset"
+msgstr "Lai không có modeset"
+
+#: laptux/vendors/asus/backends.py:40
+msgid "Like Hybrid, for systems that boot with nvidia-drm.modeset=0."
+msgstr "Giống Lai, cho hệ thống khởi động với nvidia-drm.modeset=0."
+
+#: laptux/vendors/asus/backends.py:41
+msgid "VFIO"
+msgstr "VFIO"
+
+#: laptux/vendors/asus/backends.py:41
+msgid "The NVIDIA GPU is handed to a virtual machine."
+msgstr "GPU NVIDIA được giao cho một máy ảo."
+
+#: laptux/vendors/asus/backends.py:42
+msgid "External GPU"
+msgstr "GPU ngoài"
+
+#: laptux/vendors/asus/backends.py:42
+msgid "Uses the ASUS XG Mobile external GPU."
+msgstr "Dùng GPU ngoài ASUS XG Mobile."
+
+#: laptux/vendors/asus/backends.py:43
+msgid "Discrete GPU (MUX)"
+msgstr "GPU rời (MUX)"
+
+#: laptux/vendors/asus/backends.py:44
+msgid "The NVIDIA GPU drives the display through the MUX switch. Change it in asusctl or the firmware."
+msgstr "GPU NVIDIA xuất hình qua công tắc MUX. Hãy đổi trong asusctl hoặc firmware."
+
+#: laptux/vendors/asus/backends.py:56
+msgid "Laptux cannot reach {daemon}, which manages this setting. Change it with {tool}, or see the ASUS page of the documentation."
+msgstr "Laptux không kết nối được {daemon}, dịch vụ quản lý cài đặt này. Hãy đổi bằng {tool}, hoặc xem trang ASUS trong tài liệu."
+
+#: laptux/vendors/asus/fancurves.py:194
+msgid "The CPU fan's speed at each temperature, run by the firmware."
+msgstr "Tốc độ quạt CPU ở mỗi mức nhiệt độ, do firmware thực hiện."
+
+#: laptux/vendors/asus/fancurves.py:195
+msgid "The GPU fan's speed at each temperature, run by the firmware."
+msgstr "Tốc độ quạt GPU ở mỗi mức nhiệt độ, do firmware thực hiện."
+
+#: laptux/vendors/asus/fancurves.py:196
+msgid "The middle fan's speed at each temperature, run by the firmware."
+msgstr "Tốc độ quạt giữa ở mỗi mức nhiệt độ, do firmware thực hiện."
+
+#: laptux/vendors/asus/fancurves.py:113
+msgid "The firmware did not take the fan curve."
+msgstr "Firmware không nhận đường cong quạt."
+
+#: laptux/vendors/asus/support.py:55
+msgid "The charge limit and power modes of ASUS laptops come from it."
+msgstr "Giới hạn sạc và chế độ nguồn của laptop ASUS đến từ nó."
+
+#: laptux/vendors/asus/support.py:58
+msgid "Some ASUS settings stay with asusctl"
+msgstr "Một số cài đặt ASUS vẫn nằm ở asusctl"
+
+#: laptux/vendors/asus/support.py:59
+msgid "Laptux changes the charge limit, the power mode and the fan curves through asusd. Keyboard lighting, panel overdrive, power limits and the AniMe display stay with asusctl and ROG Control Center."
+msgstr "Laptux thay đổi giới hạn sạc, chế độ nguồn và đường cong quạt qua asusd. Đèn bàn phím, overdrive màn hình, giới hạn công suất và màn hình AniMe vẫn nằm ở asusctl và ROG Control Center."
+
+#: laptux/vendors/asus/support.py:68
+msgid "asusd manages the charge limit, the power mode and the fan curves, so Laptux leaves them alone. Laptux needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or wheel."
+msgstr "asusd quản lý giới hạn sạc, chế độ nguồn và đường cong quạt, nên Laptux không động vào. Laptux cần asusctl 6.1 trở lên, và người dùng của bạn phải thuộc một trong các nhóm adm, sudo, users hoặc wheel."
+
+#: laptux/vendors/asus/support.py:73
+msgid "supergfxd switches the GPU mode, so Laptux leaves it alone. Your user must be in one of the groups adm, sudo, users or wheel."
+msgstr "supergfxd chuyển chế độ GPU, nên Laptux không động vào. Người dùng của bạn phải thuộc một trong các nhóm adm, sudo, users hoặc wheel."
+
+#: laptux/vendors/asus/support.py:63
+msgid "asusctl offers more ASUS settings"
+msgstr "asusctl có thêm cài đặt ASUS"
+
+#: laptux/vendors/asus/support.py:64
+msgid "Keyboard lighting, panel overdrive and power limits of ROG and TUF laptops are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it."
+msgstr "Đèn bàn phím, overdrive màn hình và giới hạn công suất của laptop ROG và TUF nằm ở asusctl (asus-linux.org). Khi nó chạy, Laptux thay đổi cài đặt của nó thông qua nó."
+
+#: laptux/vendors/asus/support.py:67
+msgid "Laptux cannot reach {daemon}"
+msgstr "Laptux không kết nối được {daemon}"
+
+#: laptux/vendors/dell/__init__.py:48
+msgid "Primarily AC use"
+msgstr "Chủ yếu dùng cắm điện"
+
+#: laptux/vendors/dell/__init__.py:49
+msgid "LAN only"
+msgstr "Chỉ LAN"
+
+#: laptux/vendors/dell/__init__.py:49
+msgid "LAN with PXE boot"
+msgstr "LAN có khởi động PXE"
+
+#: laptux/vendors/dell/__init__.py:50
+msgid "WLAN only"
+msgstr "Chỉ WLAN"
+
+#: laptux/vendors/dell/__init__.py:50
+msgid "LAN or WLAN"
+msgstr "LAN hoặc WLAN"
+
+#: laptux/vendors/dell/__init__.py:51
+msgid "Last state"
+msgstr "Trạng thái cuối"
+
+#: laptux/vendors/dell/backends.py:99
+msgid "Raises the CPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "Tăng quạt CPU lên trên tốc độ của firmware. 0% giữ đường cong của firmware, 100% là tốc độ tối đa."
+
+#: laptux/vendors/dell/backends.py:106
+msgid "Raises the GPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "Tăng quạt GPU lên trên tốc độ của firmware. 0% giữ đường cong của firmware, 100% là tốc độ tối đa."
+
+#: laptux/vendors/dell/backends.py:92
+msgid "{percent}%"
+msgstr "{percent}%"
+
+#: laptux/vendors/dell/devices.toml
+msgid "G-Mode"
+msgstr "G-Mode"
+
+#: laptux/vendors/dell/devices.toml
+msgid "Dell's G-Mode: the highest power limits and fast fans. Loud; best when plugged in."
+msgstr "G-Mode của Dell: giới hạn công suất cao nhất và quạt nhanh. Ồn; tốt nhất khi cắm sạc."
+
+#: laptux/vendors/dell/support.py:54
+msgid "Power modes, fan readings and fan boost of Alienware and Dell G laptops come from it."
+msgstr "Chế độ nguồn, số đo quạt và tăng tốc quạt của laptop Alienware và Dell G đến từ driver này."
+
+#: laptux/vendors/dell/support.py:57
+msgid "No power modes or fan boost from alienware-wmi"
+msgstr "alienware-wmi không cung cấp chế độ nguồn hay tăng tốc quạt"
+
+#: laptux/vendors/dell/support.py:58
+msgid "The driver offers them only on the models it lists. Kernels before 6.18 list single models; newer ones match whole product lines: Alienware m, x, Aurora and Area-51, and Dell G15, G16, G3 and G5."
+msgstr "Driver chỉ cung cấp chúng cho các mẫu trong danh sách của nó. Kernel trước 6.18 liệt kê từng mẫu; bản mới hơn bao gồm cả dòng sản phẩm: Alienware m, x, Aurora và Area-51, và Dell G15, G16, G3 và G5."
+
+#: laptux/vendors/framework/support.py:56
+msgid "Framework laptops reach their embedded controller through it: charge control, fan readings and the keyboard backlight need it."
+msgstr "Laptop Framework truy cập bộ điều khiển nhúng qua driver này: điều khiển sạc, số đo quạt và đèn nền bàn phím đều cần nó."
+
+#: laptux/vendors/framework/support.py:62
+msgid "Reported by the ChromeOS EC driver."
+msgstr "Được báo bởi driver ChromeOS EC."
+
+#: laptux/vendors/framework/support.py:64
+msgid "The charge limit is kept by the Framework firmware"
+msgstr "Giới hạn sạc do firmware Framework giữ"
+
+#: laptux/vendors/framework/support.py:65
+msgid "This embedded controller has Framework's own charge limit, so the kernel's standard interface stays off. Set the limit in the BIOS setup or with framework_tool."
+msgstr "Bộ điều khiển nhúng này có giới hạn sạc riêng của Framework, nên giao diện chuẩn của kernel vẫn tắt. Hãy đặt giới hạn trong trình cài đặt BIOS hoặc bằng framework_tool."
+
+#: laptux/vendors/framework/support.py:61
+msgid "EC firmware {version}"
+msgstr "Firmware EC {version}"
+
+#: laptux/vendors/gigabyte/backends.py:85
+msgid "Fan behaviour of the embedded controller, through gigabyte-laptop-wmi."
+msgstr "Hoạt động quạt của bộ điều khiển nhúng, qua gigabyte-laptop-wmi."
+
+#: laptux/vendors/gigabyte/backends.py:34
+msgid "Normal"
+msgstr "Bình thường"
+
+#: laptux/vendors/gigabyte/backends.py:34
+msgid "The firmware's own fan speeds."
+msgstr "Tốc độ quạt riêng của firmware."
+
+#: laptux/vendors/gigabyte/backends.py:35
+msgid "Silent"
+msgstr "Im lặng"
+
+#: laptux/vendors/gigabyte/backends.py:35
+msgid "Quieter fans; the laptop may run slower when it gets warm."
+msgstr "Quạt êm hơn; laptop có thể chạy chậm hơn khi nóng lên."
+
+#: laptux/vendors/gigabyte/backends.py:36
+msgid "Gaming"
+msgstr "Chơi game"
+
+#: laptux/vendors/gigabyte/backends.py:36
+msgid "Faster fans for long, heavy loads."
+msgstr "Quạt nhanh hơn cho tải nặng kéo dài."
+
+#: laptux/vendors/gigabyte/backends.py:38
+msgid "Auto maximum"
+msgstr "Tối đa tự động"
+
+#: laptux/vendors/gigabyte/backends.py:39
+msgid "Fixed speed"
+msgstr "Tốc độ cố định"
+
+#: laptux/vendors/gigabyte/support.py:48
+msgid "More Gigabyte settings are available"
+msgstr "Có thêm cài đặt Gigabyte"
+
+#: laptux/vendors/gigabyte/support.py:56
+msgid "gigabyte-laptop-wmi adds more settings"
+msgstr "gigabyte-laptop-wmi thêm nhiều cài đặt"
+
+#: laptux/vendors/gigabyte/support.py:57
+msgid "AERO and AORUS laptops have no driver in the official kernel. The out-of-tree module gigabyte-laptop-wmi adds a charge limit and fan modes, which Laptux offers as experimental settings."
+msgstr "Laptop AERO và AORUS không có driver trong kernel chính thức. Module ngoài gigabyte-laptop-wmi thêm giới hạn sạc và chế độ quạt, mà Laptux cung cấp dưới dạng cài đặt thử nghiệm."
+
+#: laptux/vendors/gigabyte/support.py:52
+msgid "gigabyte-laptop-wmi is in use"
+msgstr "gigabyte-laptop-wmi đang được dùng"
+
+#: laptux/vendors/gigabyte/support.py:49
+msgid "gigabyte-laptop-wmi is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "gigabyte-laptop-wmi đã được nạp. Hãy bật Tính năng thử nghiệm trong Cài đặt để dùng: {names}."
+
+#: laptux/vendors/gigabyte/support.py:53
+msgid "It is not part of the official kernel. Its settings are experimental: {names}."
+msgstr "Nó không thuộc kernel chính thức. Các cài đặt của nó là thử nghiệm: {names}."
+
+#: laptux/vendors/hp/support.py:40
+msgid "Power modes and fan readings of OMEN and Victus laptops come from it."
+msgstr "Chế độ nguồn và số đo quạt của laptop OMEN và Victus đến từ driver này."
+
+#: laptux/vendors/huawei/backends.py:23
+msgid "Swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr "Chuyển hàng phím F1–F12 giữa phím tắt và phím chức năng chuẩn."
+
+#: laptux/vendors/huawei/support.py:46
+msgid "Charge thresholds and Fn Lock come from it (Linux 5.5 and newer)."
+msgstr "Ngưỡng sạc và Khóa Fn đến từ driver này (Linux 5.5 trở lên)."
+
+#: laptux/vendors/huawei/support.py:49
+msgid "This model does not offer charge thresholds to Linux"
+msgstr "Mẫu máy này không cung cấp ngưỡng sạc cho Linux"
+
+#: laptux/vendors/huawei/support.py:50
+msgid "The huawei-wmi driver is loaded, but the firmware did not answer its threshold query."
+msgstr "Driver huawei-wmi đã được nạp, nhưng firmware không trả lời truy vấn ngưỡng của nó."
+
+#: laptux/vendors/huawei/support.py:52
+msgid "Fn Lock on newer models needs Linux 7.3 or newer"
+msgstr "Khóa Fn trên các mẫu mới cần Linux 7.3 trở lên"
+
+#: laptux/vendors/huawei/support.py:53
+msgid "Models such as the MateBook 14 2024 switch Fn Lock through new ACPI methods."
+msgstr "Các mẫu như MateBook 14 2024 chuyển Khóa Fn qua các phương thức ACPI mới."
+
+#: laptux/vendors/lenovo/devices.toml
+msgid "No MUX switch: the built-in screen always runs on the integrated GPU. The GPU mode only decides when the NVIDIA GPU may start."
+msgstr "Không có công tắc MUX: màn hình tích hợp luôn chạy bằng GPU tích hợp. Chế độ GPU chỉ quyết định khi nào GPU NVIDIA được khởi động."
+
+#: laptux/vendors/msi/__init__.py:49
+msgid "Percent. MSI firmware starts charging again 10% below this limit."
+msgstr "Phần trăm. Firmware MSI sạc lại khi pin thấp hơn giới hạn này 10%."
+
+#: laptux/vendors/msi/devices.toml
+msgid "With recent BIOS versions (E1583IMS.112) this board reports EC firmware 1583EMS1.111. The msi-ec driver of the official kernel only knows 1583EMS1.109 for this board, so even the charge limit then needs the msi-ec DKMS driver."
+msgstr "Với các phiên bản BIOS gần đây (E1583IMS.112), bo mạch này báo firmware EC 1583EMS1.111. Driver msi-ec của kernel chính thức chỉ biết 1583EMS1.109 cho bo mạch này, nên khi đó ngay cả giới hạn sạc cũng cần driver msi-ec DKMS."
+
+#: laptux/vendors/msi/ec.py:126
+msgid "MSI shift mode, set in the embedded controller. The power mode in your desktop's quick settings is a separate setting."
+msgstr "Shift mode của MSI, đặt trong bộ điều khiển nhúng. Chế độ nguồn trong cài đặt nhanh của màn hình nền là một cài đặt riêng."
+
+#: laptux/vendors/msi/ec.py:159
+msgid "Fan behaviour set in the embedded controller. Silent turns the fans off."
+msgstr "Hoạt động quạt đặt trong bộ điều khiển nhúng. Im lặng sẽ tắt quạt."
+
+#: laptux/vendors/msi/ec.py:178
+msgid "Cooler Boost"
+msgstr "Cooler Boost"
+
+#: laptux/vendors/msi/ec.py:179
+msgid "Runs the fans at full speed for maximum cooling. Loud."
+msgstr "Chạy quạt ở tốc độ tối đa để làm mát tối đa. Ồn."
+
+#: laptux/vendors/msi/ec.py:188
+msgid "Switch the built-in webcam on or off, like the webcam key."
+msgstr "Bật hoặc tắt webcam tích hợp, giống phím webcam."
+
+#: laptux/vendors/msi/ec.py:205
+msgid "Fn and Windows keys"
+msgstr "Phím Fn và Windows"
+
+#: laptux/vendors/msi/ec.py:206
+msgid "Swaps the Fn key and the Windows key."
+msgstr "Đổi chỗ phím Fn và phím Windows."
+
+#: laptux/vendors/msi/ec.py:115
+msgid "Lowest clock speeds and power draw. Best on battery."
+msgstr "Xung nhịp và tiêu thụ điện thấp nhất. Phù hợp nhất khi dùng pin."
+
+#: laptux/vendors/msi/ec.py:116
+msgid "Comfort"
+msgstr "Comfort"
+
+#: laptux/vendors/msi/ec.py:116
+msgid "Balanced clock speeds and fan noise for everyday use."
+msgstr "Xung nhịp và tiếng quạt cân bằng cho dùng hằng ngày."
+
+#: laptux/vendors/msi/ec.py:117
+msgid "Sport"
+msgstr "Sport"
+
+#: laptux/vendors/msi/ec.py:117
+msgid "Full clock speeds for demanding work."
+msgstr "Xung nhịp tối đa cho công việc nặng."
+
+#: laptux/vendors/msi/ec.py:118
+msgid "Highest power limits, with overclocking. Loud and hot; best when plugged in."
+msgstr "Giới hạn công suất cao nhất, có ép xung. Ồn và nóng; tốt nhất khi cắm sạc."
+
+#: laptux/vendors/msi/ec.py:131
+msgid "Not set"
+msgstr "Chưa đặt"
+
+#: laptux/vendors/msi/ec.py:147
+msgid "Auto"
+msgstr "Tự động"
+
+#: laptux/vendors/msi/ec.py:147
+msgid "The firmware sets the fan speed from the temperature."
+msgstr "Firmware đặt tốc độ quạt theo nhiệt độ."
+
+#: laptux/vendors/msi/ec.py:148
+msgid "Silent (fans off)"
+msgstr "Im lặng (tắt quạt)"
+
+#: laptux/vendors/msi/ec.py:148
+msgid "Stops the fans. The laptop can overheat: use it only for light work and keep an eye on the temperatures."
+msgstr "Dừng quạt. Laptop có thể quá nhiệt: chỉ dùng cho việc nhẹ và theo dõi nhiệt độ."
+
+#: laptux/vendors/msi/ec.py:150
+msgid "Basic"
+msgstr "Cơ bản"
+
+#: laptux/vendors/msi/ec.py:150
+msgid "One fixed fan speed stored in the firmware."
+msgstr "Một tốc độ quạt cố định lưu trong firmware."
+
+#: laptux/vendors/msi/ec.py:151
+msgid "The fan curve stored in the firmware."
+msgstr "Đường cong quạt lưu trong firmware."
+
+#: laptux/vendors/msi/ec.py:194
+msgid "Fn left, Windows right"
+msgstr "Fn bên trái, Windows bên phải"
+
+#: laptux/vendors/msi/ec.py:194
+msgid "The Fn key sits to the left of the Windows key."
+msgstr "Phím Fn nằm bên trái phím Windows."
+
+#: laptux/vendors/msi/ec.py:195
+msgid "Fn right, Windows left"
+msgstr "Fn bên phải, Windows bên trái"
+
+#: laptux/vendors/msi/ec.py:195
+msgid "The Fn key sits to the right of the Windows key."
+msgstr "Phím Fn nằm bên phải phím Windows."
+
+#: laptux/vendors/msi/ec.py:171
+msgid "The fans are off. Watch the temperatures and switch back to Auto under load."
+msgstr "Quạt đang tắt. Hãy theo dõi nhiệt độ và chuyển lại Tự động khi chạy tải nặng."
+
+#: laptux/vendors/msi/support.py:53
+msgid "Reported by the msi-ec driver."
+msgstr "Được báo bởi driver msi-ec."
+
+#: laptux/vendors/msi/support.py:76
+msgid "MControlCenter is installed"
+msgstr "MControlCenter đã được cài"
+
+#: laptux/vendors/msi/support.py:77
+msgid "It changes the same msi-ec settings as Laptux. Use one app at a time, or they will undo each other's changes."
+msgstr "Nó thay đổi cùng các cài đặt msi-ec như Laptux. Mỗi lúc chỉ dùng một ứng dụng, nếu không chúng sẽ hoàn tác thay đổi của nhau."
+
+#: laptux/vendors/msi/support.py:56
+msgid "The msi-ec driver is not loaded"
+msgstr "Driver msi-ec chưa được nạp"
+
+#: laptux/vendors/msi/support.py:57
+msgid "Either it is not installed, or it does not support the EC firmware of this laptop. MSI charge limits need it."
+msgstr "Hoặc nó chưa được cài, hoặc nó không hỗ trợ firmware EC của laptop này. Giới hạn sạc MSI cần nó."
+
+#: laptux/vendors/msi/support.py:64
+msgid "msi-ec does not support this EC firmware"
+msgstr "msi-ec không hỗ trợ firmware EC này"
+
+#: laptux/vendors/msi/support.py:65
+msgid "The driver is loaded but offers no settings for this laptop."
+msgstr "Driver đã được nạp nhưng không cung cấp cài đặt nào cho laptop này."
+
+#: laptux/vendors/msi/support.py:60
+msgid "msi-ec from the official kernel: charge limits only"
+msgstr "msi-ec từ kernel chính thức: chỉ giới hạn sạc"
+
+#: laptux/vendors/msi/support.py:61
+msgid "Power, fan and keyboard settings need the msi-ec DKMS driver and Experimental features in Settings."
+msgstr "Cài đặt nguồn, quạt và bàn phím cần driver msi-ec DKMS và Tính năng thử nghiệm trong Cài đặt."
+
+#: laptux/vendors/msi/support.py:69
+msgid "More MSI settings are available"
+msgstr "Có thêm cài đặt MSI"
+
+#: laptux/vendors/msi/support.py:73
+msgid "The msi-ec DKMS driver is in use"
+msgstr "Driver msi-ec DKMS đang được dùng"
+
+#: laptux/vendors/msi/support.py:70
+msgid "Turn on Experimental features in Settings to use: {names}."
+msgstr "Hãy bật Tính năng thử nghiệm trong Cài đặt để dùng: {names}."
+
+#: laptux/vendors/msi/support.py:74
+msgid "Its settings are experimental: {names}."
+msgstr "Các cài đặt của nó là thử nghiệm: {names}."
+
+#: laptux/vendors/samsung/__init__.py:43
+msgid "Also switchable with Fn+F11."
+msgstr "Cũng chuyển được bằng Fn+F11."
+
+#: laptux/vendors/samsung/__init__.py:53
+msgid "Fn+F9 changes it from the keyboard."
+msgstr "Fn+F9 thay đổi nó từ bàn phím."
+
+#: laptux/vendors/samsung/__init__.py:54
+msgid "Percent. Samsung's Windows apps call this Battery Saver and use 50 to 90; 100 turns it off."
+msgstr "Phần trăm. Ứng dụng Windows của Samsung gọi đây là Tiết kiệm pin và dùng 50 đến 90; 100 là tắt."
+
+#: laptux/vendors/samsung/__init__.py:46
+msgid "Quiet fans with a little more performance than Silent."
+msgstr "Quạt êm với hiệu năng nhỉnh hơn Im lặng một chút."
+
+#: laptux/vendors/samsung/__init__.py:47
+msgid "Optimized"
+msgstr "Tối ưu"
+
+#: laptux/vendors/samsung/__init__.py:49
+msgid "High performance"
+msgstr "Hiệu năng cao"
+
+#: laptux/vendors/samsung/firmware.py:25
+msgid "Starts the laptop when you open the lid."
+msgstr "Bật laptop khi bạn mở nắp."
+
+#: laptux/vendors/samsung/firmware.py:35
+msgid "Turns off the built-in camera and microphone for every app, like Fn+F10."
+msgstr "Tắt camera và micrô tích hợp cho mọi ứng dụng, giống Fn+F10."
+
+#: laptux/vendors/samsung/support.py:38
+msgid "It needs Linux 6.15 or newer. Power modes, the charge limit and the keyboard backlight of Galaxy Books come from it."
+msgstr "Cần Linux 6.15 trở lên. Chế độ nguồn, giới hạn sạc và đèn nền bàn phím của Galaxy Book đến từ nó."

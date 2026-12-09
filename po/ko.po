@@ -1248,3 +1248,1111 @@ msgstr "예시"
 
 msgid "{name} is already off."
 msgstr "{name}은(는) 이미 꺼져 있습니다."
+
+#: laptux/backends/generic/battery.py:25
+msgid "Long life"
+msgstr "수명 연장"
+
+#: laptux/backends/generic/battery.py:26
+msgid "Stops charging below 100% while plugged in; the firmware picks the level. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
+msgstr "전원이 연결된 동안 100% 미만에서 충전을 멈춥니다. 수준은 펌웨어가 정합니다. 그러면 노트북은 어댑터 전원으로 바로 동작하고 배터리는 쉬기만 합니다. 하루 종일 충전기를 꽂아 두는 경우에 가장 좋습니다."
+
+#: laptux/backends/generic/battery.py:29
+msgid "Fast charging"
+msgstr "빠른 충전"
+
+#: laptux/backends/generic/firmware_attributes.py:95
+msgid "Other"
+msgstr "기타"
+
+#: laptux/backends/generic/firmware_attributes.py:100
+msgid "Choice"
+msgstr "선택"
+
+#: laptux/backends/generic/firmware_attributes.py:101
+msgid "Number"
+msgstr "숫자"
+
+#: laptux/backends/generic/firmware_attributes.py:102
+msgid "Text"
+msgstr "텍스트"
+
+#: laptux/backends/generic/firmware_attributes.py:103
+msgid "Ordered list"
+msgstr "순서 있는 목록"
+
+#: laptux/backends/generic/firmware_attributes.py:83
+msgid "Security"
+msgstr "보안"
+
+#: laptux/backends/generic/firmware_attributes.py:85
+msgid "Boot"
+msgstr "부팅"
+
+#: laptux/backends/generic/firmware_attributes.py:86
+msgid "Virtualization"
+msgstr "가상화"
+
+#: laptux/backends/generic/firmware_attributes.py:87
+msgid "Network"
+msgstr "네트워크"
+
+#: laptux/backends/generic/firmware_attributes.py:89
+msgid "Ports and devices"
+msgstr "포트 및 장치"
+
+#: laptux/backends/generic/firmware_attributes.py:92
+msgid "Battery and power"
+msgstr "배터리 및 전원"
+
+#: laptux/backends/generic/firmware_attributes.py:254
+msgid "{low} to {high}"
+msgstr "{low}~{high}"
+
+#: laptux/backends/generic/firmware_attributes.py:258
+msgid "up to {count} characters"
+msgstr "최대 {count}자"
+
+#: laptux/backends/generic/firmware_attributes.py:255
+msgid "{range}, steps of {step}"
+msgstr "{range}, {step} 단위"
+
+#: laptux/backends/generic/firmware_attributes.py:266
+msgid "default {value}"
+msgstr "기본값 {value}"
+
+#: laptux/backends/generic/power.py:31
+msgid "Low power"
+msgstr "저전력"
+
+#: laptux/backends/generic/power.py:31
+msgid "The lowest power draw; slower. Best on battery."
+msgstr "전력 소모가 가장 적고 느립니다. 배터리 사용 시에 가장 좋습니다."
+
+#: laptux/backends/generic/power.py:32
+msgid "Keeps the fans quiet with moderate power limits."
+msgstr "적당한 전력 제한으로 팬을 조용하게 유지합니다."
+
+#: laptux/backends/generic/power.py:57
+msgid "Power limits and fan behaviour set by the firmware."
+msgstr "전력 제한과 팬 동작을 펌웨어가 정합니다."
+
+#: laptux/cli/main.py:45
+msgid "stops charging below 100% while plugged in"
+msgstr "전원이 연결된 동안 100% 미만에서 충전을 멈춤"
+
+#: laptux/cli/main.py:48
+msgid "alias: mode"
+msgstr "별칭: mode"
+
+#: laptux/cli/main.py:55
+msgid "depends on the laptop"
+msgstr "노트북에 따라 다름"
+
+#: laptux/cli/main.py:61
+msgid "Fan boost"
+msgstr "팬 부스트"
+
+#: laptux/cli/main.py:62
+msgid "CPU fan boost"
+msgstr "CPU 팬 부스트"
+
+#: laptux/cli/main.py:63
+msgid "GPU fan boost"
+msgstr "GPU 팬 부스트"
+
+#: laptux/cli/main.py:64
+msgid "CPU fan curve"
+msgstr "CPU 팬 곡선"
+
+#: laptux/cli/main.py:65
+msgid "GPU fan curve"
+msgstr "GPU 팬 곡선"
+
+#: laptux/cli/main.py:66
+msgid "Middle fan curve"
+msgstr "가운데 팬 곡선"
+
+#: laptux/cli/main.py:67
+msgid "Fn key position"
+msgstr "Fn 키 위치"
+
+#: laptux/cli/main.py:68
+msgid "Power on when opened"
+msgstr "열면 전원 켜기"
+
+#: laptux/cli/main.py:69
+msgid "Block camera and microphone"
+msgstr "카메라와 마이크 차단"
+
+#: laptux/cli/main.py:565
+msgid "everything Laptux sees, for bug and hardware reports"
+msgstr "Laptux가 보는 모든 것, 버그 및 하드웨어 보고용"
+
+#: laptux/cli/main.py:570
+msgid "BIOS settings the firmware shows to Linux, read-only"
+msgstr "펌웨어가 Linux에 보여 주는 BIOS 설정, 읽기 전용"
+
+#: laptux/cli/main.py:434
+msgid "This laptop's firmware exposes no BIOS settings to Linux."
+msgstr "이 노트북의 펌웨어는 Linux에 BIOS 설정을 보여 주지 않습니다."
+
+#: laptux/cli/main.py:436
+msgid "BIOS settings (read-only)"
+msgstr "BIOS 설정 (읽기 전용)"
+
+#: laptux/cli/main.py:457
+msgid "Values shown as “?” only root may read: sudo laptux bios"
+msgstr "“?”로 표시된 값은 root만 읽을 수 있습니다: sudo laptux bios"
+
+#: laptux/cli/main.py:544
+msgid "also use experimental settings (drivers outside the official kernel) for this command; by default the choice made in the app's Settings applies"
+msgstr "이 명령에 실험적 설정(공식 커널 밖의 드라이버)도 사용합니다. 기본적으로 앱 설정에서 고른 값이 적용됩니다"
+
+#: laptux/cli/main.py:568
+msgid "save the allowed sysfs files as an archive in DIR, without serial numbers, UUIDs or MAC addresses"
+msgstr "허용된 sysfs 파일을 일련번호, UUID, MAC 주소 없이 DIR에 압축 파일로 저장"
+
+#: laptux/cli/main.py:572
+msgid "only settings whose name or value contains it"
+msgstr "이름이나 값에 이 문자열이 들어 있는 설정만"
+
+#: laptux/cli/main.py:195
+msgid "Sensors"
+msgstr "센서"
+
+#: laptux/cli/main.py:200
+msgid "Other tools that change these settings"
+msgstr "이 설정을 바꾸는 다른 도구"
+
+#: laptux/cli/main.py:387
+msgid "Saved {path}"
+msgstr "{path}에 저장했습니다"
+
+#: laptux/cli/main.py:454
+msgid "Changes wait for a restart of the computer."
+msgstr "변경 사항은 컴퓨터를 다시 시작하면 적용됩니다."
+
+#: laptux/cli/main.py:229
+msgid "tier"
+msgstr "등급"
+
+#: laptux/cli/main.py:274
+msgid "{id} is an experimental setting on this machine. Turn on Experimental features in Settings, or add --experimental."
+msgstr "{id}은(는) 이 컴퓨터에서 실험적 설정입니다. 설정에서 실험적 기능을 켜거나 --experimental을 추가하세요."
+
+#: laptux/cli/main.py:388
+msgid "Check what it contains before you attach it to an issue: tar -tzvf {path}"
+msgstr "이슈에 첨부하기 전에 내용을 확인하세요: tar -tzvf {path}"
+
+#: laptux/cli/main.py:442
+msgid "{source} · {count} settings"
+msgstr "{source} · 설정 {count}개"
+
+#: laptux/cli/main.py:223
+msgid "firmware, or {count} points TEMPERATURE:SPEED (°C and %) from cool to hot"
+msgstr "firmware, 또는 낮은 온도에서 높은 온도로 {count}개 지점의 온도:속도 (°C와 %)"
+
+#: laptux/core/conflicts.py:136
+msgid "UPower applies it at startup. That is fine with a charge limit, but if you want full or fast charging here, turn it off in Settings → Power."
+msgstr "UPower가 시작할 때 적용합니다. 충전 한도와 함께라면 괜찮지만, 여기서 완전 충전이나 빠른 충전을 원하면 설정 → 전원에서 끄세요."
+
+#: laptux/core/conflicts.py:146
+msgid "TLP also sets the power mode"
+msgstr "TLP도 전원 모드를 설정합니다"
+
+#: laptux/core/conflicts.py:147
+msgid "TLP changes platform_profile when the power source changes. Enable tlp-pd so that Laptux and the desktop switch TLP's profiles, or let only one tool set the power mode."
+msgstr "TLP는 전원이 바뀌면 platform_profile을 바꿉니다. Laptux와 데스크톱이 TLP 프로필을 전환하도록 tlp-pd를 켜거나, 전원 모드는 한 도구만 설정하게 하세요."
+
+#: laptux/core/conflicts.py:169
+msgid "TuneD runs without tuned-ppd"
+msgstr "TuneD가 tuned-ppd 없이 실행 중입니다"
+
+#: laptux/core/conflicts.py:170
+msgid "TuneD profiles can change the power mode behind Laptux's back. Install tuned-ppd so that Laptux and the desktop switch TuneD profiles, or let only one tool set the power mode."
+msgstr "TuneD 프로필이 Laptux 모르게 전원 모드를 바꿀 수 있습니다. Laptux와 데스크톱이 TuneD 프로필을 전환하도록 tuned-ppd를 설치하거나, 전원 모드는 한 도구만 설정하게 하세요."
+
+#: laptux/core/conflicts.py:175
+msgid "power-profiles-daemon and tuned-ppd are both enabled"
+msgstr "power-profiles-daemon과 tuned-ppd가 모두 켜져 있습니다"
+
+#: laptux/core/conflicts.py:176
+msgid "Both provide the same power profiles service, and only one can run. Disable one of them."
+msgstr "둘 다 같은 전원 프로필 서비스를 제공하며 하나만 실행될 수 있습니다. 하나를 끄세요."
+
+#: laptux/core/conflicts.py:180
+msgid "system76-power also manages power"
+msgstr "system76-power도 전원을 관리합니다"
+
+#: laptux/core/conflicts.py:181
+msgid "It sets power profiles, and charge thresholds on System76 laptops. Let only one tool change them."
+msgstr "전원 프로필과, System76 노트북에서는 충전 임계값을 설정합니다. 한 도구만 바꾸게 하세요."
+
+#: laptux/core/conflicts.py:191
+msgid "Div Acer Manager Max also manages this laptop"
+msgstr "Div Acer Manager Max도 이 노트북을 관리합니다"
+
+#: laptux/core/conflicts.py:192
+msgid "Its daemon sets the power mode, the fan speeds and the battery limiter through Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them here."
+msgstr "이 데몬은 Linuwu-Sense를 통해 전원 모드, 팬 속도, 배터리 제한을 설정합니다. 앱은 한 번에 하나만 쓰거나, 여기서 바꾸기 전에 damx-daemon을 멈추세요."
+
+#: laptux/core/conflicts.py:197
+msgid "GigaCenter also changes the charge limit and fan mode"
+msgstr "GigaCenter도 충전 한도와 팬 모드를 바꿉니다"
+
+#: laptux/core/conflicts.py:198
+msgid "It writes the embedded controller directly, so the values gigabyte-laptop-wmi and Laptux show can be wrong. Use one app at a time, or stop gigacenter-daemon."
+msgstr "임베디드 컨트롤러에 직접 쓰기 때문에 gigabyte-laptop-wmi와 Laptux가 보여 주는 값이 틀릴 수 있습니다. 앱은 한 번에 하나만 쓰거나 gigacenter-daemon을 멈추세요."
+
+#: laptux/core/conflicts.py:201
+msgid "supergfxd also switches the GPU mode"
+msgstr "supergfxd도 GPU 모드를 전환합니다"
+
+#: laptux/core/conflicts.py:202
+msgid "Change the GPU mode with supergfxctl, or stop supergfxd before you change it here."
+msgstr "GPU 모드는 supergfxctl로 바꾸거나, 여기서 바꾸기 전에 supergfxd를 멈추세요."
+
+#: laptux/core/conflicts.py:154
+msgid "auto-cpufreq and power-profiles-daemon are both running"
+msgstr "auto-cpufreq와 power-profiles-daemon이 모두 실행 중입니다"
+
+#: laptux/core/conflicts.py:155
+msgid "They override each other's CPU settings. auto-cpufreq asks to mask power-profiles-daemon; keep only one of them."
+msgstr "서로의 CPU 설정을 덮어씁니다. auto-cpufreq는 power-profiles-daemon을 마스크하라고 요구합니다. 둘 중 하나만 남기세요."
+
+#: laptux/core/conflicts.py:159
+msgid "auto-cpufreq also sets the power mode"
+msgstr "auto-cpufreq도 전원 모드를 설정합니다"
+
+#: laptux/core/conflicts.py:164
+msgid "auto-cpufreq also controls battery charging"
+msgstr "auto-cpufreq도 배터리 충전을 제어합니다"
+
+#: laptux/core/conflicts.py:165
+msgid "Turn enable_thresholds off in /etc/auto-cpufreq.conf or let only one tool manage charging."
+msgstr "/etc/auto-cpufreq.conf에서 enable_thresholds를 끄거나, 충전은 한 도구만 관리하게 하세요."
+
+#: laptux/core/conflicts.py:186
+msgid "asusd also manages this laptop"
+msgstr "asusd도 이 노트북을 관리합니다"
+
+#: laptux/core/conflicts.py:187
+msgid "asusd sets the charge limit and the power mode. Change them with asusctl, or stop asusd before you change them here."
+msgstr "asusd는 충전 한도와 전원 모드를 설정합니다. asusctl로 바꾸거나, 여기서 바꾸기 전에 asusd를 멈추세요."
+
+#: laptux/core/conflicts.py:160
+msgid "Remove platform_profile from /etc/auto-cpufreq.conf or let only one tool set the power mode: {lines}"
+msgstr "/etc/auto-cpufreq.conf에서 platform_profile을 지우거나, 전원 모드는 한 도구만 설정하게 하세요: {lines}"
+
+#: laptux/core/curves.py:86
+msgid "Expected firmware, or points such as 30:0,40:10,… (temperature in °C, then fan speed in %)."
+msgstr "firmware 또는 30:0,40:10,… 같은 지점이 필요합니다 (°C 단위 온도, 그다음 % 단위 팬 속도)."
+
+#: laptux/core/curves.py:125
+msgid "Firmware curve"
+msgstr "펌웨어 곡선"
+
+#: laptux/core/curves.py:125
+msgid "Custom curve"
+msgstr "사용자 지정 곡선"
+
+#: laptux/core/curves.py:71
+msgid "Fan speeds must be between 0 and 100%."
+msgstr "팬 속도는 0~100% 사이여야 합니다."
+
+#: laptux/core/curves.py:66
+msgid "This fan curve needs {count} points, got {got}."
+msgstr "이 팬 곡선에는 지점 {count}개가 필요한데 {got}개를 받았습니다."
+
+#: laptux/core/curves.py:132
+msgid "{temperature} °C {speed}%"
+msgstr "{temperature} °C {speed}%"
+
+#: laptux/core/curves.py:69
+msgid "Temperatures must be between {low} and {high} °C."
+msgstr "온도는 {low}~{high} °C 사이여야 합니다."
+
+#: laptux/core/curves.py:74
+msgid "The temperatures of a fan curve must not go down ({first} °C, then {second} °C)."
+msgstr "팬 곡선의 온도는 내려가면 안 됩니다 ({first} °C 다음 {second} °C)."
+
+#: laptux/core/curves.py:77
+msgid "The fan speeds of a fan curve must not go down ({first}%, then {second}%)."
+msgstr "팬 곡선의 팬 속도는 내려가면 안 됩니다 ({first}% 다음 {second}%)."
+
+#: laptux/core/curves.py:81
+msgid "Too slow for a hot laptop: from {temperature} °C the fans must run at least {speed}%."
+msgstr "뜨거운 노트북에는 너무 느립니다: {temperature} °C부터는 팬이 최소 {speed}%로 돌아야 합니다."
+
+#: laptux/core/doctor.py:78
+msgid "No vendor plugin for this laptop"
+msgstr "이 노트북용 제조사 플러그인이 없습니다"
+
+#: laptux/core/doctor.py:79
+msgid "Standard Linux interfaces are used where available."
+msgstr "가능한 곳에서는 Linux 표준 인터페이스를 사용합니다."
+
+#: laptux/core/doctor.py:76
+msgid "Vendor support: {name}"
+msgstr "제조사 지원: {name}"
+
+#: laptux/core/doctor.py:43
+msgid "About the {model}"
+msgstr "{model} 정보"
+
+#: laptux/core/manifest.py:73
+msgid "The value is out of range."
+msgstr "값이 범위를 벗어났습니다."
+
+#: laptux/core/manifest.py:72
+msgid "The hardware does not offer this value."
+msgstr "하드웨어가 이 값을 제공하지 않습니다."
+
+#: laptux/core/manifest.py:53
+msgid "{id} cannot be changed by the helper."
+msgstr "도우미는 {id}을(를) 바꿀 수 없습니다."
+
+#: laptux/core/manifest.py:91
+msgid "Refused to write {path}: not in the write manifest."
+msgstr "{path}에 쓰기를 거부했습니다: 쓰기 목록에 없습니다."
+
+#: laptux/core/manifest.py:93
+msgid "Refused to write {path}: it leads outside /sys."
+msgstr "{path}에 쓰기를 거부했습니다: /sys 밖을 가리킵니다."
+
+#: laptux/core/summary.py:10
+msgid "Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their respective owners."
+msgstr "Laptux는 독립 프로젝트이며 Lenovo, Micro-Star International (MSI) 또는 다른 노트북 제조사와 제휴하거나 그들의 보증이나 후원을 받지 않습니다. 모든 상표는 각 소유자에게 있습니다."
+
+#: laptux/core/summary.py:57
+msgid "{mode} is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
+msgstr "{mode}이(가) 배터리를 한도에 맞춰 유지하고 있습니다. 노트북은 어댑터 전원으로 바로 동작하고 배터리는 쉬고 있습니다."
+
+#: laptux/core/summary.py:67
+msgid "{mode} is on."
+msgstr "{mode}이(가) 켜져 있습니다."
+
+#: laptux/core/summary.py:69
+msgid "Charging will stop at the limit of {mode}."
+msgstr "{mode}의 한도에서 충전이 멈춥니다."
+
+#: laptux/ui/pages.py:602
+msgid "Used"
+msgstr "사용 중"
+
+#: laptux/ui/pages.py:602
+msgid "Available, not used"
+msgstr "사용 가능, 사용 안 함"
+
+#: laptux/ui/pages.py:603
+msgid "Not available"
+msgstr "사용 불가"
+
+#: laptux/ui/pages.py:603
+msgid "Turned off for this model"
+msgstr "이 모델에서 꺼짐"
+
+#: laptux/ui/pages.py:604
+msgid "Experimental, turned off in Settings"
+msgstr "실험적, 설정에서 꺼짐"
+
+#: laptux/ui/pages.py:376
+msgid "Charge to full while off?"
+msgstr "꺼져 있을 때 완전히 충전할까요?"
+
+#: laptux/ui/pages.py:377
+msgid "When you shut the laptop down, Laptux turns the charging mode (such as Conservation mode) off, so the battery charges to 100% while the laptop is off and plugged in. When the laptop starts again, Laptux turns the charging mode back on.\n\nBefore you turn it on:\n• Only a shut down counts. A restart or sleep keeps the charging mode.\n• A battery that stays at 100% wears out faster. If you start the laptop with a full battery and keep it on the charger, the battery can stay near 100% until you unplug it. Leave this off if the laptop is on the charger most of the time.\n• Dual boot: if Windows or another system starts next, the charging mode stays off there until Linux starts again.\n• Holding the power button down or a power cut skips this step: the charging mode stays on."
+msgstr "노트북을 종료하면 Laptux가 충전 모드(배터리 보호 모드 등)를 꺼서, 노트북이 꺼진 채 전원에 연결되어 있는 동안 배터리가 100%까지 충전됩니다. 노트북을 다시 켜면 Laptux가 충전 모드를 다시 켭니다.\n\n켜기 전에:\n• 종료만 해당됩니다. 다시 시작이나 절전은 충전 모드를 그대로 둡니다.\n• 100%로 머무는 배터리는 더 빨리 닳습니다. 배터리가 가득 찬 상태로 노트북을 켜고 충전기에 꽂아 두면, 뽑을 때까지 배터리가 100% 가까이 머물 수 있습니다. 노트북을 대부분 충전기에 꽂아 쓴다면 이 기능은 꺼 두세요.\n• 듀얼 부팅: 다음에 Windows나 다른 시스템이 켜지면, Linux가 다시 켜질 때까지 그쪽에서는 충전 모드가 꺼진 상태로 남습니다.\n• 전원 버튼을 길게 누르거나 정전이 되면 이 단계를 건너뜁니다: 충전 모드는 켜진 채로 남습니다."
+
+#: laptux/ui/pages.py:894
+msgid "Turn on experimental features?"
+msgstr "실험적 기능을 켤까요?"
+
+#: laptux/ui/pages.py:895
+msgid "These features use a driver that isn't part of the official kernel. They may be unstable on some models. Turn them on only if you understand the risk."
+msgstr "이 기능은 공식 커널에 포함되지 않은 드라이버를 사용합니다. 일부 모델에서는 불안정할 수 있습니다. 위험을 이해할 때만 켜세요."
+
+#: laptux/ui/pages.py:935
+msgid "BIOS settings"
+msgstr "BIOS 설정"
+
+#: laptux/ui/pages.py:391
+msgid "_Cancel"
+msgstr "취소(_C)"
+
+#: laptux/ui/pages.py:392
+msgid "_Turn On"
+msgstr "켜기(_T)"
+
+#: laptux/ui/pages.py:958
+msgid "Reading BIOS settings…"
+msgstr "BIOS 설정을 읽는 중…"
+
+#: laptux/ui/pages.py:310
+msgid "Charging stops at this level while plugged in."
+msgstr "전원이 연결된 동안 이 수준에서 충전이 멈춥니다."
+
+#: laptux/ui/pages.py:510
+msgid "Temperatures and fans"
+msgstr "온도와 팬"
+
+#: laptux/ui/pages.py:511
+msgid "Read from the hardware monitors (hwmon) every 2 seconds while this window is open."
+msgstr "이 창이 열려 있는 동안 2초마다 하드웨어 모니터(hwmon)에서 읽습니다."
+
+#: laptux/ui/pages.py:613
+msgid "Backends"
+msgstr "백엔드"
+
+#: laptux/ui/pages.py:614
+msgid "Each setting uses the first backend that works: the laptop maker's plugin first, then standard Linux interfaces."
+msgstr "각 설정은 작동하는 첫 번째 백엔드를 사용합니다: 먼저 노트북 제조사의 플러그인, 그다음 Linux 표준 인터페이스입니다."
+
+#: laptux/ui/pages.py:656
+msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from your laptop maker's support website."
+msgstr "fwupd와 LVFS로 확인합니다. 모델이 그곳에 없으면 노트북 제조사의 지원 웹사이트에서 BIOS 업데이트를 받으세요."
+
+#: laptux/ui/pages.py:810
+msgid "Advanced"
+msgstr "고급"
+
+#: laptux/ui/pages.py:813
+msgid "Experimental features"
+msgstr "실험적 기능"
+
+#: laptux/ui/pages.py:945
+msgid "What the firmware shows to Linux. Laptux only reads these settings; change them in the BIOS setup."
+msgstr "펌웨어가 Linux에 보여 주는 내용입니다. Laptux는 이 설정을 읽기만 합니다. 변경은 BIOS 설정 화면에서 하세요."
+
+#: laptux/ui/pages.py:947
+msgid "Search BIOS settings"
+msgstr "BIOS 설정 검색"
+
+#: laptux/ui/pages.py:950
+msgid "Read again"
+msgstr "다시 읽기"
+
+#: laptux/ui/pages.py:971
+msgid "No BIOS settings could be read."
+msgstr "BIOS 설정을 하나도 읽지 못했습니다."
+
+#: laptux/ui/pages.py:296
+msgid "Charge to full while off"
+msgstr "꺼져 있을 때 완전히 충전"
+
+#: laptux/ui/pages.py:297
+msgid "Off: the charging mode also holds while the laptop is off. On: shut down with the charger in and the battery charges to 100%; the charging mode comes back when you start the laptop."
+msgstr "끔: 노트북이 꺼져 있어도 충전 모드가 유지됩니다. 켬: 충전기를 꽂은 채 종료하면 배터리가 100%까지 충전되고, 노트북을 켜면 충전 모드가 돌아옵니다."
+
+#: laptux/ui/pages.py:352
+msgid "Most firmware remembers them anyway; this is a safety net."
+msgstr "대부분의 펌웨어는 어차피 기억합니다. 이것은 안전장치입니다."
+
+#: laptux/ui/pages.py:816
+msgid "Settings of drivers that aren't part of the official kernel. This laptop has none."
+msgstr "공식 커널에 포함되지 않은 드라이버의 설정입니다. 이 노트북에는 없습니다."
+
+#: laptux/ui/pages.py:975
+msgid "{count} values only root may read. Run “sudo laptux bios” in a terminal to see them."
+msgstr "값 {count}개는 root만 읽을 수 있습니다. 보려면 터미널에서 “sudo laptux bios”를 실행하세요."
+
+#: laptux/ui/pages.py:201
+msgid "Stop charging below 100% while plugged in. Recommended if the charger is connected all day."
+msgstr "전원이 연결된 동안 100% 미만에서 충전을 멈춥니다. 하루 종일 충전기를 꽂아 둔다면 권장합니다."
+
+#: laptux/ui/pages.py:231
+msgid "Learn more"
+msgstr "자세히 알아보기"
+
+#: laptux/ui/pages.py:622
+msgid "Not available on this laptop"
+msgstr "이 노트북에서는 사용할 수 없음"
+
+#: laptux/ui/pages.py:997
+msgid "Needs root"
+msgstr "root 필요"
+
+#: laptux/ui/pages.py:814
+msgid "Settings of drivers that aren't part of the official kernel. On this laptop: {names}."
+msgstr "공식 커널에 포함되지 않은 드라이버의 설정입니다. 이 노트북에서는: {names}."
+
+#: laptux/ui/pages.py:991
+msgid "Restart pending"
+msgstr "다시 시작 대기 중"
+
+#: laptux/ui/widgets.py:18
+msgid "Experimental"
+msgstr "실험적"
+
+#: laptux/ui/widgets.py:19
+msgid "Uses a driver that isn't part of the official kernel."
+msgstr "공식 커널에 포함되지 않은 드라이버를 사용합니다."
+
+#: laptux/ui/widgets.py:94
+msgid "Keep this change?"
+msgstr "이 변경을 유지할까요?"
+
+#: laptux/ui/widgets.py:98
+msgid "_Undo"
+msgstr "실행 취소(_U)"
+
+#: laptux/ui/widgets.py:99
+msgid "_Keep Change"
+msgstr "변경 유지(_K)"
+
+#: laptux/ui/widgets.py:112
+msgid "{setting} is off now. If you can't point or click, press Esc or wait: it comes back on in {seconds} s."
+msgstr "{setting}이(가) 지금 꺼졌습니다. 포인터를 움직이거나 클릭할 수 없으면 Esc를 누르거나 기다리세요: {seconds}초 후에 다시 켜집니다."
+
+#: laptux/ui/widgets.py:360
+msgid "Full speed"
+msgstr "최고 속도"
+
+#: laptux/ui/widgets.py:367
+msgid "Apply fan boost"
+msgstr "팬 부스트 적용"
+
+#: laptux/ui/widgets.py:498
+msgid "Current mode: {mode}"
+msgstr "현재 모드: {mode}"
+
+#: laptux/vendors/acer/__init__.py:49
+msgid "Limit to 80%"
+msgstr "80%로 제한"
+
+#: laptux/vendors/acer/__init__.py:50
+msgid "Acer's battery health mode: stops charging at 80% to make the battery last longer. Best if you keep the charger connected all day."
+msgstr "Acer 배터리 상태 모드: 배터리를 더 오래 쓰도록 80%에서 충전을 멈춥니다. 하루 종일 충전기를 꽂아 두는 경우에 가장 좋습니다."
+
+#: laptux/vendors/acer/backends.py:35
+msgid "Maximum fan speed"
+msgstr "최대 팬 속도"
+
+#: laptux/vendors/acer/backends.py:36
+msgid "Runs the fans at full speed. Loud. Turn it off to give control back to the firmware."
+msgstr "팬을 최고 속도로 돌립니다. 시끄럽습니다. 끄면 제어권이 펌웨어로 돌아갑니다."
+
+#: laptux/vendors/acer/devices.toml
+msgid "Eco"
+msgstr "에코"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Lowest power draw and fan noise. Best on battery."
+msgstr "전력 소모와 팬 소음이 가장 적습니다. 배터리 사용 시에 가장 좋습니다."
+
+#: laptux/vendors/acer/devices.toml
+msgid "More power than Balanced, with faster fans."
+msgstr "균형보다 성능이 높고 팬이 더 빠릅니다."
+
+#: laptux/vendors/acer/devices.toml
+msgid "Turbo"
+msgstr "터보"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Maximum CPU and GPU power with fast fans. Loud; best when plugged in."
+msgstr "빠른 팬과 함께 CPU와 GPU를 최대 성능으로. 시끄럽습니다. 전원 연결 시에 가장 좋습니다."
+
+#: laptux/vendors/acer/support.py:61
+msgid "Power modes, fan readings and fan control of Predator and Nitro laptops come from it."
+msgstr "Predator와 Nitro 노트북의 전원 모드, 팬 측정값, 팬 제어는 이 드라이버에서 옵니다."
+
+#: laptux/vendors/acer/support.py:50
+msgid "More Acer settings are available"
+msgstr "Acer 설정이 더 있습니다"
+
+#: laptux/vendors/acer/support.py:64
+msgid "No power modes from acer-wmi"
+msgstr "acer-wmi에서 전원 모드를 제공하지 않습니다"
+
+#: laptux/vendors/acer/support.py:65
+msgid "The driver offers them only on the models it lists, and a newer kernel may add yours. The Acer page of the documentation explains the module option predator_v4."
+msgstr "이 드라이버는 목록에 있는 모델에서만 제공하며, 더 새로운 커널에서 사용자의 모델이 추가될 수 있습니다. 문서의 Acer 페이지에서 모듈 옵션 predator_v4를 설명합니다."
+
+#: laptux/vendors/acer/support.py:54
+msgid "Linuwu-Sense is in use"
+msgstr "Linuwu-Sense를 사용 중입니다"
+
+#: laptux/vendors/acer/support.py:60
+msgid "The {driver} driver is not loaded"
+msgstr "{driver} 드라이버가 로드되지 않았습니다"
+
+#: laptux/vendors/acer/support.py:51
+msgid "Linuwu-Sense is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "Linuwu-Sense가 로드되었습니다. 다음을 사용하려면 설정에서 실험적 기능을 켜세요: {names}."
+
+#: laptux/vendors/acer/support.py:55
+msgid "It replaces acer-wmi. Its settings are experimental: {names}."
+msgstr "acer-wmi를 대신합니다. 이 드라이버의 설정은 실험적입니다: {names}."
+
+#: laptux/vendors/asus/backends.py:48
+msgid "Log out and back in to finish switching the GPU mode."
+msgstr "GPU 모드 전환을 마치려면 로그아웃했다가 다시 로그인하세요."
+
+#: laptux/vendors/asus/backends.py:49
+msgid "Restart the computer to finish switching the GPU mode."
+msgstr "GPU 모드 전환을 마치려면 컴퓨터를 다시 시작하세요."
+
+#: laptux/vendors/asus/backends.py:50
+msgid "Switch to Integrated first, then to this mode."
+msgstr "먼저 내장으로 바꾼 다음 이 모드로 바꾸세요."
+
+#: laptux/vendors/asus/backends.py:51
+msgid "Turn the external GPU off first."
+msgstr "먼저 외부 GPU를 끄세요."
+
+#: laptux/vendors/asus/backends.py:121
+msgid "Switched by supergfxd. Some changes need you to log out or restart."
+msgstr "supergfxd가 전환합니다. 일부 변경은 로그아웃이나 다시 시작이 필요합니다."
+
+#: laptux/vendors/asus/backends.py:39
+msgid "Hybrid without modeset"
+msgstr "하이브리드 (modeset 없음)"
+
+#: laptux/vendors/asus/backends.py:40
+msgid "Like Hybrid, for systems that boot with nvidia-drm.modeset=0."
+msgstr "하이브리드와 같으며, nvidia-drm.modeset=0으로 부팅하는 시스템용입니다."
+
+#: laptux/vendors/asus/backends.py:41
+msgid "VFIO"
+msgstr "VFIO"
+
+#: laptux/vendors/asus/backends.py:41
+msgid "The NVIDIA GPU is handed to a virtual machine."
+msgstr "NVIDIA GPU를 가상 머신에 넘겨줍니다."
+
+#: laptux/vendors/asus/backends.py:42
+msgid "External GPU"
+msgstr "외부 GPU"
+
+#: laptux/vendors/asus/backends.py:42
+msgid "Uses the ASUS XG Mobile external GPU."
+msgstr "ASUS XG Mobile 외부 GPU를 사용합니다."
+
+#: laptux/vendors/asus/backends.py:43
+msgid "Discrete GPU (MUX)"
+msgstr "외장 GPU (MUX)"
+
+#: laptux/vendors/asus/backends.py:44
+msgid "The NVIDIA GPU drives the display through the MUX switch. Change it in asusctl or the firmware."
+msgstr "NVIDIA GPU가 MUX 스위치를 통해 화면을 구동합니다. asusctl이나 펌웨어에서 바꾸세요."
+
+#: laptux/vendors/asus/backends.py:56
+msgid "Laptux cannot reach {daemon}, which manages this setting. Change it with {tool}, or see the ASUS page of the documentation."
+msgstr "Laptux가 이 설정을 관리하는 {daemon}에 연결할 수 없습니다. {tool}(으)로 바꾸거나 문서의 ASUS 페이지를 참고하세요."
+
+#: laptux/vendors/asus/fancurves.py:194
+msgid "The CPU fan's speed at each temperature, run by the firmware."
+msgstr "각 온도에서의 CPU 팬 속도로, 펌웨어가 실행합니다."
+
+#: laptux/vendors/asus/fancurves.py:195
+msgid "The GPU fan's speed at each temperature, run by the firmware."
+msgstr "각 온도에서의 GPU 팬 속도로, 펌웨어가 실행합니다."
+
+#: laptux/vendors/asus/fancurves.py:196
+msgid "The middle fan's speed at each temperature, run by the firmware."
+msgstr "각 온도에서의 가운데 팬 속도로, 펌웨어가 실행합니다."
+
+#: laptux/vendors/asus/fancurves.py:113
+msgid "The firmware did not take the fan curve."
+msgstr "펌웨어가 팬 곡선을 받아들이지 않았습니다."
+
+#: laptux/vendors/asus/support.py:55
+msgid "The charge limit and power modes of ASUS laptops come from it."
+msgstr "ASUS 노트북의 충전 한도와 전원 모드는 이 드라이버에서 옵니다."
+
+#: laptux/vendors/asus/support.py:58
+msgid "Some ASUS settings stay with asusctl"
+msgstr "일부 ASUS 설정은 asusctl에 남습니다"
+
+#: laptux/vendors/asus/support.py:59
+msgid "Laptux changes the charge limit, the power mode and the fan curves through asusd. Keyboard lighting, panel overdrive, power limits and the AniMe display stay with asusctl and ROG Control Center."
+msgstr "Laptux는 asusd를 통해 충전 한도, 전원 모드, 팬 곡선을 바꿉니다. 키보드 조명, 패널 오버드라이브, 전력 제한, AniMe 디스플레이는 asusctl과 ROG Control Center에 남습니다."
+
+#: laptux/vendors/asus/support.py:68
+msgid "asusd manages the charge limit, the power mode and the fan curves, so Laptux leaves them alone. Laptux needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or wheel."
+msgstr "asusd가 충전 한도, 전원 모드, 팬 곡선을 관리하므로 Laptux는 건드리지 않습니다. Laptux에는 asusctl 6.1 이상이 필요하고, 사용자가 adm, sudo, users, wheel 그룹 중 하나에 속해야 합니다."
+
+#: laptux/vendors/asus/support.py:73
+msgid "supergfxd switches the GPU mode, so Laptux leaves it alone. Your user must be in one of the groups adm, sudo, users or wheel."
+msgstr "supergfxd가 GPU 모드를 전환하므로 Laptux는 건드리지 않습니다. 사용자가 adm, sudo, users, wheel 그룹 중 하나에 속해야 합니다."
+
+#: laptux/vendors/asus/support.py:63
+msgid "asusctl offers more ASUS settings"
+msgstr "asusctl에서 더 많은 ASUS 설정을 제공합니다"
+
+#: laptux/vendors/asus/support.py:64
+msgid "Keyboard lighting, panel overdrive and power limits of ROG and TUF laptops are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it."
+msgstr "ROG와 TUF 노트북의 키보드 조명, 패널 오버드라이브, 전력 제한은 asusctl(asus-linux.org)에 있습니다. asusctl이 실행 중이면 Laptux가 이를 통해 설정을 바꿉니다."
+
+#: laptux/vendors/asus/support.py:67
+msgid "Laptux cannot reach {daemon}"
+msgstr "Laptux가 {daemon}에 연결할 수 없습니다"
+
+#: laptux/vendors/dell/__init__.py:48
+msgid "Primarily AC use"
+msgstr "주로 AC 전원 사용"
+
+#: laptux/vendors/dell/__init__.py:49
+msgid "LAN only"
+msgstr "LAN만"
+
+#: laptux/vendors/dell/__init__.py:49
+msgid "LAN with PXE boot"
+msgstr "PXE 부팅을 포함한 LAN"
+
+#: laptux/vendors/dell/__init__.py:50
+msgid "WLAN only"
+msgstr "WLAN만"
+
+#: laptux/vendors/dell/__init__.py:50
+msgid "LAN or WLAN"
+msgstr "LAN 또는 WLAN"
+
+#: laptux/vendors/dell/__init__.py:51
+msgid "Last state"
+msgstr "마지막 상태"
+
+#: laptux/vendors/dell/backends.py:99
+msgid "Raises the CPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "CPU 팬을 펌웨어 속도보다 높입니다. 0%는 펌웨어 곡선을 유지하고, 100%는 최고 속도입니다."
+
+#: laptux/vendors/dell/backends.py:106
+msgid "Raises the GPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "GPU 팬을 펌웨어 속도보다 높입니다. 0%는 펌웨어 곡선을 유지하고, 100%는 최고 속도입니다."
+
+#: laptux/vendors/dell/backends.py:92
+msgid "{percent}%"
+msgstr "{percent}%"
+
+#: laptux/vendors/dell/devices.toml
+msgid "G-Mode"
+msgstr "G 모드"
+
+#: laptux/vendors/dell/devices.toml
+msgid "Dell's G-Mode: the highest power limits and fast fans. Loud; best when plugged in."
+msgstr "Dell의 G 모드: 가장 높은 전력 제한과 빠른 팬. 시끄럽습니다. 전원 연결 시에 가장 좋습니다."
+
+#: laptux/vendors/dell/support.py:54
+msgid "Power modes, fan readings and fan boost of Alienware and Dell G laptops come from it."
+msgstr "Alienware와 Dell G 노트북의 전원 모드, 팬 측정값, 팬 부스트는 이 드라이버에서 옵니다."
+
+#: laptux/vendors/dell/support.py:57
+msgid "No power modes or fan boost from alienware-wmi"
+msgstr "alienware-wmi에서 전원 모드나 팬 부스트를 제공하지 않습니다"
+
+#: laptux/vendors/dell/support.py:58
+msgid "The driver offers them only on the models it lists. Kernels before 6.18 list single models; newer ones match whole product lines: Alienware m, x, Aurora and Area-51, and Dell G15, G16, G3 and G5."
+msgstr "이 드라이버는 목록에 있는 모델에서만 제공합니다. 6.18 이전 커널은 개별 모델을 나열하고, 이후 커널은 제품군 전체를 지원합니다: Alienware m, x, Aurora, Area-51, Dell G15, G16, G3, G5."
+
+#: laptux/vendors/framework/support.py:56
+msgid "Framework laptops reach their embedded controller through it: charge control, fan readings and the keyboard backlight need it."
+msgstr "Framework 노트북은 이 드라이버를 통해 임베디드 컨트롤러에 접근합니다: 충전 제어, 팬 측정값, 키보드 백라이트에 필요합니다."
+
+#: laptux/vendors/framework/support.py:62
+msgid "Reported by the ChromeOS EC driver."
+msgstr "ChromeOS EC 드라이버가 보고한 값입니다."
+
+#: laptux/vendors/framework/support.py:64
+msgid "The charge limit is kept by the Framework firmware"
+msgstr "충전 한도는 Framework 펌웨어가 관리합니다"
+
+#: laptux/vendors/framework/support.py:65
+msgid "This embedded controller has Framework's own charge limit, so the kernel's standard interface stays off. Set the limit in the BIOS setup or with framework_tool."
+msgstr "이 임베디드 컨트롤러에는 Framework 고유의 충전 한도가 있어 커널 표준 인터페이스는 꺼져 있습니다. 한도는 BIOS 설정 화면이나 framework_tool로 설정하세요."
+
+#: laptux/vendors/framework/support.py:61
+msgid "EC firmware {version}"
+msgstr "EC 펌웨어 {version}"
+
+#: laptux/vendors/gigabyte/backends.py:85
+msgid "Fan behaviour of the embedded controller, through gigabyte-laptop-wmi."
+msgstr "gigabyte-laptop-wmi를 통한 임베디드 컨트롤러의 팬 동작입니다."
+
+#: laptux/vendors/gigabyte/backends.py:34
+msgid "Normal"
+msgstr "보통"
+
+#: laptux/vendors/gigabyte/backends.py:34
+msgid "The firmware's own fan speeds."
+msgstr "펌웨어 자체의 팬 속도입니다."
+
+#: laptux/vendors/gigabyte/backends.py:35
+msgid "Silent"
+msgstr "무소음"
+
+#: laptux/vendors/gigabyte/backends.py:35
+msgid "Quieter fans; the laptop may run slower when it gets warm."
+msgstr "팬을 더 조용하게 합니다. 뜨거워지면 노트북이 느려질 수 있습니다."
+
+#: laptux/vendors/gigabyte/backends.py:36
+msgid "Gaming"
+msgstr "게이밍"
+
+#: laptux/vendors/gigabyte/backends.py:36
+msgid "Faster fans for long, heavy loads."
+msgstr "길고 무거운 작업을 위해 팬을 더 빠르게 돌립니다."
+
+#: laptux/vendors/gigabyte/backends.py:38
+msgid "Auto maximum"
+msgstr "자동 최대"
+
+#: laptux/vendors/gigabyte/backends.py:39
+msgid "Fixed speed"
+msgstr "고정 속도"
+
+#: laptux/vendors/gigabyte/support.py:48
+msgid "More Gigabyte settings are available"
+msgstr "Gigabyte 설정이 더 있습니다"
+
+#: laptux/vendors/gigabyte/support.py:56
+msgid "gigabyte-laptop-wmi adds more settings"
+msgstr "gigabyte-laptop-wmi가 설정을 더 추가합니다"
+
+#: laptux/vendors/gigabyte/support.py:57
+msgid "AERO and AORUS laptops have no driver in the official kernel. The out-of-tree module gigabyte-laptop-wmi adds a charge limit and fan modes, which Laptux offers as experimental settings."
+msgstr "AERO와 AORUS 노트북에는 공식 커널 드라이버가 없습니다. 외부 모듈 gigabyte-laptop-wmi가 충전 한도와 팬 모드를 추가하며, Laptux는 이를 실험적 설정으로 제공합니다."
+
+#: laptux/vendors/gigabyte/support.py:52
+msgid "gigabyte-laptop-wmi is in use"
+msgstr "gigabyte-laptop-wmi를 사용 중입니다"
+
+#: laptux/vendors/gigabyte/support.py:49
+msgid "gigabyte-laptop-wmi is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "gigabyte-laptop-wmi가 로드되었습니다. 다음을 사용하려면 설정에서 실험적 기능을 켜세요: {names}."
+
+#: laptux/vendors/gigabyte/support.py:53
+msgid "It is not part of the official kernel. Its settings are experimental: {names}."
+msgstr "공식 커널에 포함되지 않습니다. 이 드라이버의 설정은 실험적입니다: {names}."
+
+#: laptux/vendors/hp/support.py:40
+msgid "Power modes and fan readings of OMEN and Victus laptops come from it."
+msgstr "OMEN과 Victus 노트북의 전원 모드와 팬 측정값은 이 드라이버에서 옵니다."
+
+#: laptux/vendors/huawei/backends.py:23
+msgid "Swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr "F1–F12 줄을 단축키와 표준 기능 키 사이에서 바꿉니다."
+
+#: laptux/vendors/huawei/support.py:46
+msgid "Charge thresholds and Fn Lock come from it (Linux 5.5 and newer)."
+msgstr "충전 임계값과 Fn 잠금은 이 드라이버에서 옵니다 (Linux 5.5 이상)."
+
+#: laptux/vendors/huawei/support.py:49
+msgid "This model does not offer charge thresholds to Linux"
+msgstr "이 모델은 Linux에 충전 임계값을 제공하지 않습니다"
+
+#: laptux/vendors/huawei/support.py:50
+msgid "The huawei-wmi driver is loaded, but the firmware did not answer its threshold query."
+msgstr "huawei-wmi 드라이버는 로드되었지만, 펌웨어가 임계값 조회에 응답하지 않았습니다."
+
+#: laptux/vendors/huawei/support.py:52
+msgid "Fn Lock on newer models needs Linux 7.3 or newer"
+msgstr "새 모델의 Fn 잠금에는 Linux 7.3 이상이 필요합니다"
+
+#: laptux/vendors/huawei/support.py:53
+msgid "Models such as the MateBook 14 2024 switch Fn Lock through new ACPI methods."
+msgstr "MateBook 14 2024 같은 모델은 새 ACPI 메서드로 Fn 잠금을 전환합니다."
+
+#: laptux/vendors/lenovo/devices.toml
+msgid "No MUX switch: the built-in screen always runs on the integrated GPU. The GPU mode only decides when the NVIDIA GPU may start."
+msgstr "MUX 스위치 없음: 내장 화면은 항상 내장 GPU로 동작합니다. GPU 모드는 NVIDIA GPU가 언제 켜질 수 있는지만 정합니다."
+
+#: laptux/vendors/msi/__init__.py:49
+msgid "Percent. MSI firmware starts charging again 10% below this limit."
+msgstr "퍼센트. MSI 펌웨어는 이 한도보다 10% 낮아지면 다시 충전합니다."
+
+#: laptux/vendors/msi/devices.toml
+msgid "With recent BIOS versions (E1583IMS.112) this board reports EC firmware 1583EMS1.111. The msi-ec driver of the official kernel only knows 1583EMS1.109 for this board, so even the charge limit then needs the msi-ec DKMS driver."
+msgstr "최근 BIOS 버전(E1583IMS.112)에서 이 보드는 EC 펌웨어 1583EMS1.111을 보고합니다. 공식 커널의 msi-ec 드라이버는 이 보드에 대해 1583EMS1.109만 알기 때문에, 그 경우에는 충전 한도에도 msi-ec DKMS 드라이버가 필요합니다."
+
+#: laptux/vendors/msi/ec.py:126
+msgid "MSI shift mode, set in the embedded controller. The power mode in your desktop's quick settings is a separate setting."
+msgstr "임베디드 컨트롤러에 설정되는 MSI 시프트 모드입니다. 데스크톱 빠른 설정의 전원 모드는 별도의 설정입니다."
+
+#: laptux/vendors/msi/ec.py:159
+msgid "Fan behaviour set in the embedded controller. Silent turns the fans off."
+msgstr "임베디드 컨트롤러에 설정되는 팬 동작입니다. 무소음은 팬을 끕니다."
+
+#: laptux/vendors/msi/ec.py:178
+msgid "Cooler Boost"
+msgstr "Cooler Boost"
+
+#: laptux/vendors/msi/ec.py:179
+msgid "Runs the fans at full speed for maximum cooling. Loud."
+msgstr "최대한 식히도록 팬을 최고 속도로 돌립니다. 시끄럽습니다."
+
+#: laptux/vendors/msi/ec.py:188
+msgid "Switch the built-in webcam on or off, like the webcam key."
+msgstr "웹캠 키처럼 내장 웹캠을 켜거나 끕니다."
+
+#: laptux/vendors/msi/ec.py:205
+msgid "Fn and Windows keys"
+msgstr "Fn 키와 Windows 키"
+
+#: laptux/vendors/msi/ec.py:206
+msgid "Swaps the Fn key and the Windows key."
+msgstr "Fn 키와 Windows 키를 서로 바꿉니다."
+
+#: laptux/vendors/msi/ec.py:115
+msgid "Lowest clock speeds and power draw. Best on battery."
+msgstr "클럭과 전력 소모가 가장 낮습니다. 배터리 사용 시에 가장 좋습니다."
+
+#: laptux/vendors/msi/ec.py:116
+msgid "Comfort"
+msgstr "Comfort"
+
+#: laptux/vendors/msi/ec.py:116
+msgid "Balanced clock speeds and fan noise for everyday use."
+msgstr "일상 사용을 위해 클럭과 팬 소음의 균형을 맞춥니다."
+
+#: laptux/vendors/msi/ec.py:117
+msgid "Sport"
+msgstr "Sport"
+
+#: laptux/vendors/msi/ec.py:117
+msgid "Full clock speeds for demanding work."
+msgstr "고된 작업을 위한 최대 클럭입니다."
+
+#: laptux/vendors/msi/ec.py:118
+msgid "Highest power limits, with overclocking. Loud and hot; best when plugged in."
+msgstr "오버클럭과 함께 가장 높은 전력 제한. 시끄럽고 뜨겁습니다. 전원 연결 시에 가장 좋습니다."
+
+#: laptux/vendors/msi/ec.py:131
+msgid "Not set"
+msgstr "설정 안 됨"
+
+#: laptux/vendors/msi/ec.py:147
+msgid "Auto"
+msgstr "자동"
+
+#: laptux/vendors/msi/ec.py:147
+msgid "The firmware sets the fan speed from the temperature."
+msgstr "펌웨어가 온도에 따라 팬 속도를 정합니다."
+
+#: laptux/vendors/msi/ec.py:148
+msgid "Silent (fans off)"
+msgstr "무소음 (팬 꺼짐)"
+
+#: laptux/vendors/msi/ec.py:148
+msgid "Stops the fans. The laptop can overheat: use it only for light work and keep an eye on the temperatures."
+msgstr "팬을 멈춥니다. 노트북이 과열될 수 있습니다: 가벼운 작업에만 쓰고 온도를 지켜보세요."
+
+#: laptux/vendors/msi/ec.py:150
+msgid "Basic"
+msgstr "기본"
+
+#: laptux/vendors/msi/ec.py:150
+msgid "One fixed fan speed stored in the firmware."
+msgstr "펌웨어에 저장된 고정 팬 속도 하나입니다."
+
+#: laptux/vendors/msi/ec.py:151
+msgid "The fan curve stored in the firmware."
+msgstr "펌웨어에 저장된 팬 곡선입니다."
+
+#: laptux/vendors/msi/ec.py:194
+msgid "Fn left, Windows right"
+msgstr "Fn 왼쪽, Windows 오른쪽"
+
+#: laptux/vendors/msi/ec.py:194
+msgid "The Fn key sits to the left of the Windows key."
+msgstr "Fn 키가 Windows 키 왼쪽에 있습니다."
+
+#: laptux/vendors/msi/ec.py:195
+msgid "Fn right, Windows left"
+msgstr "Fn 오른쪽, Windows 왼쪽"
+
+#: laptux/vendors/msi/ec.py:195
+msgid "The Fn key sits to the right of the Windows key."
+msgstr "Fn 키가 Windows 키 오른쪽에 있습니다."
+
+#: laptux/vendors/msi/ec.py:171
+msgid "The fans are off. Watch the temperatures and switch back to Auto under load."
+msgstr "팬이 꺼져 있습니다. 온도를 지켜보고 부하가 걸리면 자동으로 되돌리세요."
+
+#: laptux/vendors/msi/support.py:53
+msgid "Reported by the msi-ec driver."
+msgstr "msi-ec 드라이버가 보고한 값입니다."
+
+#: laptux/vendors/msi/support.py:76
+msgid "MControlCenter is installed"
+msgstr "MControlCenter가 설치되어 있습니다"
+
+#: laptux/vendors/msi/support.py:77
+msgid "It changes the same msi-ec settings as Laptux. Use one app at a time, or they will undo each other's changes."
+msgstr "Laptux와 같은 msi-ec 설정을 바꿉니다. 앱은 한 번에 하나만 쓰세요. 그렇지 않으면 서로의 변경을 되돌립니다."
+
+#: laptux/vendors/msi/support.py:56
+msgid "The msi-ec driver is not loaded"
+msgstr "msi-ec 드라이버가 로드되지 않았습니다"
+
+#: laptux/vendors/msi/support.py:57
+msgid "Either it is not installed, or it does not support the EC firmware of this laptop. MSI charge limits need it."
+msgstr "설치되지 않았거나 이 노트북의 EC 펌웨어를 지원하지 않습니다. MSI 충전 한도에는 이 드라이버가 필요합니다."
+
+#: laptux/vendors/msi/support.py:64
+msgid "msi-ec does not support this EC firmware"
+msgstr "msi-ec가 이 EC 펌웨어를 지원하지 않습니다"
+
+#: laptux/vendors/msi/support.py:65
+msgid "The driver is loaded but offers no settings for this laptop."
+msgstr "드라이버는 로드되었지만 이 노트북에 대한 설정을 제공하지 않습니다."
+
+#: laptux/vendors/msi/support.py:60
+msgid "msi-ec from the official kernel: charge limits only"
+msgstr "공식 커널의 msi-ec: 충전 한도만"
+
+#: laptux/vendors/msi/support.py:61
+msgid "Power, fan and keyboard settings need the msi-ec DKMS driver and Experimental features in Settings."
+msgstr "전원, 팬, 키보드 설정에는 msi-ec DKMS 드라이버와 설정의 실험적 기능이 필요합니다."
+
+#: laptux/vendors/msi/support.py:69
+msgid "More MSI settings are available"
+msgstr "MSI 설정이 더 있습니다"
+
+#: laptux/vendors/msi/support.py:73
+msgid "The msi-ec DKMS driver is in use"
+msgstr "msi-ec DKMS 드라이버를 사용 중입니다"
+
+#: laptux/vendors/msi/support.py:70
+msgid "Turn on Experimental features in Settings to use: {names}."
+msgstr "다음을 사용하려면 설정에서 실험적 기능을 켜세요: {names}."
+
+#: laptux/vendors/msi/support.py:74
+msgid "Its settings are experimental: {names}."
+msgstr "이 드라이버의 설정은 실험적입니다: {names}."
+
+#: laptux/vendors/samsung/__init__.py:43
+msgid "Also switchable with Fn+F11."
+msgstr "Fn+F11로도 전환할 수 있습니다."
+
+#: laptux/vendors/samsung/__init__.py:53
+msgid "Fn+F9 changes it from the keyboard."
+msgstr "키보드의 Fn+F9로 바꿀 수 있습니다."
+
+#: laptux/vendors/samsung/__init__.py:54
+msgid "Percent. Samsung's Windows apps call this Battery Saver and use 50 to 90; 100 turns it off."
+msgstr "퍼센트. Samsung의 Windows 앱은 이를 배터리 절약이라고 부르며 50~90을 씁니다. 100이면 꺼집니다."
+
+#: laptux/vendors/samsung/__init__.py:46
+msgid "Quiet fans with a little more performance than Silent."
+msgstr "무소음보다 성능이 조금 더 높은 조용한 팬 설정입니다."
+
+#: laptux/vendors/samsung/__init__.py:47
+msgid "Optimized"
+msgstr "최적화"
+
+#: laptux/vendors/samsung/__init__.py:49
+msgid "High performance"
+msgstr "고성능"
+
+#: laptux/vendors/samsung/firmware.py:25
+msgid "Starts the laptop when you open the lid."
+msgstr "덮개를 열면 노트북을 켭니다."
+
+#: laptux/vendors/samsung/firmware.py:35
+msgid "Turns off the built-in camera and microphone for every app, like Fn+F10."
+msgstr "Fn+F10처럼 모든 앱에서 내장 카메라와 마이크를 끕니다."
+
+#: laptux/vendors/samsung/support.py:38
+msgid "It needs Linux 6.15 or newer. Power modes, the charge limit and the keyboard backlight of Galaxy Books come from it."
+msgstr "Linux 6.15 이상이 필요합니다. Galaxy Book의 전원 모드, 충전 한도, 키보드 백라이트는 이 드라이버에서 옵니다."
