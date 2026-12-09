@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- `laptux-restore.service` did not run at boot, and `laptux-shutdown.service` did not run at a power off, where power-profiles-daemon (or TLP) is ordered after `multi-user.target`, as on the IdeaPad Gaming 3 with AnduinOS: their `After=` on those services made an ordering cycle, which systemd broke by dropping the Laptux unit. They are now ordered only after units that start earlier.
 - The root directory of the `.deb` package had mode 0700.
 - Choosing the `custom` power mode on a Legion always failed, because the kernel only reports that mode. It is now shown as "Current mode: Custom" and no longer offered.
 - A setting whose driver disappeared now fails with a clear error instead of a Python `TypeError`.

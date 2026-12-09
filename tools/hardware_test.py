@@ -734,6 +734,16 @@ class Test:
                                           "sesi live melupakan semuanya saat reboot"), SKIP)
             return
         self.compare_saved("Restore")
+        # The settings can also come back because the firmware keeps them: check that the unit really ran.
+        if not self.root:
+            started = self.system(["systemctl", "show", "laptux-restore.service", "-p",
+                                   "ExecMainStartTimestampMonotonic", "--value"]).out.strip()
+            self.record("Restore", self.t("laptux-restore.service ran at this boot",
+                                          "laptux-restore.service jalan saat boot ini"),
+                        PASS if started not in ("", "0") else FAIL,
+                        "" if started not in ("", "0") else self.t(
+                            "not started: look for an ordering cycle in journalctl -b",
+                            "tidak jalan: cari ordering cycle di journalctl -b"))
         journal = self.system(["journalctl", "-b", "-u", "laptux-restore", "--no-pager"])
         self.write("restore-journal.txt", journal.text)
 

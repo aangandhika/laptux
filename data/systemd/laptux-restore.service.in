@@ -1,7 +1,10 @@
 [Unit]
 Description=Laptux: re-apply saved battery and device settings
 ConditionPathExists=/var/lib/laptux/state.json
-After=systemd-modules-load.service upower.service power-profiles-daemon.service tlp.service
+# Only units that start before multi-user.target: power-profiles-daemon and TLP are ordered after it on
+# some systems, and an After= on them made an ordering cycle that systemd broke by dropping this unit
+# (tests/test_units.py). Drivers that load late are waited for by --wait.
+After=systemd-modules-load.service
 
 [Service]
 Type=oneshot
