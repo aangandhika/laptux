@@ -5,6 +5,7 @@ Notes for the next agent session. Newest entry first. The order of authority is 
 ## 2026-12-09: v0.2.0 released
 
 The maintainer pushed the tag `v0.2.0` on `main` (000f5d7) themselves. The Release workflow (run 48293414673) passed every CI job and published https://github.com/aangandhika/laptux/releases/tag/v0.2.0 as `github-actions[bot]`.
+- The maintainer wants the release title to be the bare tag, as Orca does (`v1.4.301`). The v0.2.0 release was renamed from "Laptux 0.2.0" to `v0.2.0`, and `release.yml` now titles every release with the tag.
 - Files: `laptux_0.2.0_all.deb`, `laptux-0.2.0-1.fc45.noarch.rpm`, `laptux-0.2.0-1-any.pkg.tar.zst`, `laptux-0.2.0.tar.gz` and `SHA256SUMS`. All of them were downloaded again and pass `sha256sum -c`.
 - **Next:** the Katana GF66 12UE run (`docs/hardware/msi.md`). Native-speaker review of the 15 machine-made catalogs is welcome.
 
