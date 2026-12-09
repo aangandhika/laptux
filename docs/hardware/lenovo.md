@@ -4,7 +4,7 @@ Real-hardware notes for Lenovo laptops, as SPEC.md §9 requires before a model m
 
 ## IdeaPad Gaming 3 15ACH6 (the maintainer's laptop)
 
-**Status: unverified.** Two runs of the test kit on 9 December 2026: the six settings Laptux offers match the laptop, every CLI check passes, and what the runs found is fixed (PRs #30, #31 and #32). Still to do before `verified`: the questions in the app (the second run skipped them), Rapid Charge from the app, the reboot and suspend checks, and the uninstall (see [Still to do](#still-to-do)).
+**Status: unverified.** Three runs of the test kit on 9 December 2026, then the suspend and reboot checks: the six settings Laptux offers match the laptop, every check of the third run passed, and Conservation mode came back after a suspend and a reboot. What the runs found is fixed (PRs #30 to #33). Still to do before `verified`: the uninstall, and where Conservation mode stops charging (see [Still to do](#still-to-do)).
 
 | Field | Value | Source |
 |---|---|---|
@@ -31,6 +31,7 @@ Real-hardware notes for Lenovo laptops, as SPEC.md §9 requires before a model m
 - **Touchpad:** an I2C HID touchpad (`MSFT0002:00 04F3:31AD`), switched through GNOME, since the EC has no touchpad switch.
 - **Graphics:** no MUX switch (the `devices.toml` note). `prime-select` offers `on-demand`, `nvidia` and `intel`, where `intel` means the integrated GPU, AMD here.
 - **Battery names as bytes:** the firmware hands over the maker and model as hex text (`0x4C 0x32 0x30 …`, upower shows the same). Laptux decodes it to "SMP L20M3PC2".
+- **Screen brightness after a reboot** (not Laptux): `amdgpu` and `nvidia` load at the same time, and the one that registers first takes the lower DRM card number, so the AMD backlight was `amdgpu_bl2` on one boot and `amdgpu_bl1` on the next. systemd-backlight saves the brightness under the name it had at shutdown, finds nothing under the new name at boot, and leaves the screen at 100 %. Loading `amdgpu` first keeps the name `amdgpu_bl1`: a file in `/etc/modprobe.d/` with `softdep nvidia pre: amdgpu` followed by nvidia's own soft dependencies (`modinfo -F softdep nvidia`), since only the first softdep line for a module applies. With it, the brightness came back after a reboot (9 December 2026).
 
 ### Results (9 December 2026)
 
@@ -67,12 +68,22 @@ Same laptop, `.deb` built from `f089bbb` (PRs #30 and #31): 19 passed, 3 failed,
 - **The app questions were skipped:** the kit only said to open Laptux, and the window was waited for; "My device" was marked failed for that reason. The kit now opens Laptux itself (PR #32).
 - **Kernel log:** the warning at boot is now kept whole: `WARNING: arch/x86/kernel/cpu/bugs.c:3790 at __warn_thunk` from `modprobe` 6.2 s in, while `nvidia_modeset` (out of tree, tainted `O`), `amdgpu`, `kvm_amd` and `snd_rpl_pci_acp6x` were loading. It is the CPU mitigations' check for an unpatched return thunk, most likely tripped by the NVIDIA module, the one out-of-tree module loading then. It does not involve `ideapad_laptop` or Laptux.
 
+### Third run and the restore checks (9 December 2026)
+
+`.deb` built from `99bf3d0` (after PR #32): 40 passed, 0 failed, 2 skipped.
+
+- **The app:** Laptux opened by itself for the questions, and each one passed. That covers "My device" without "Demo mode", every page, a narrow window, keyboard-only use, screen reader names, and the Battery page against `upower -d` with its status texts. It also covers one password prompt and Cancel in the app, "Conservation mode" with the battery resting, mic mute, the touchpad's "Keep this change?" countdown, Fn+Esc, Fn+Q, the Performance page refresh, no CPU use from the tray, Backends, Diagnostics, firmware updates, the tray menu, Indonesian and Arabic, and the themes. Fan mode is gone from the Devices page. Rapid Charge and Conservation mode are one setting (`charge_types`), so choosing one replaces the other; the CLI checks passed for each.
+- **The NVIDIA line** was skipped in the run and checked by hand afterwards. It said "Active" while `nvidia-smi -l 1` ran. It said "Sleeping" again about 9 seconds after that stopped, when `power/runtime_status` went back to `suspended`.
+  - **Colours:** at the maintainer's request (PR #33), grey while sleeping, yellow when active on battery, and green with the charger in. Checked on the laptop.
+  - **`nvidia-smi` error:** `nvidia-smi -l 1` stopped with "Unexpected NVML event" when the charger was pulled or plugged in. That is how nvidia-smi handles a change of power source, not Laptux.
+- **Suspend** (`--suspend`, `.deb` from `0e6e2df`): the laptop went into `deep` sleep and woke, and Conservation mode was still on.
+- **Reboot:** with Start at login on, Laptux started in the tray without a window. `--after-reboot` found Conservation mode restored.
+- **Skipped:** the NVIDIA question (see above), and Start at login (checked at the reboot).
+
 ### Still to do
 
-1. Run the kit again with the current `main`: `python3 tools/hardware_test.py --lang id`. It opens Laptux for the questions about the app, which the second run skipped.
-2. In the app: Rapid Charge turns Conservation mode off; mic mute; "My device" without "Demo mode"; the NVIDIA line while `nvidia-smi` runs; no Fan mode on the Devices page.
-3. Conservation mode from a battery below 60 %: where does charging stop?
-4. `--after-reboot` and `--suspend`; then the uninstall, section 6 of [docs/testing/manual-checklist.md](../testing/manual-checklist.md).
-5. Mark the model verified only if section 4 of the checklist passes.
+1. The uninstall, section 6 of [docs/testing/manual-checklist.md](../testing/manual-checklist.md): `sudo apt purge laptux` removes everything, and reinstalling works.
+2. Conservation mode from a battery below 60 %: where does charging stop? Section 4 of the checklist expects about 60–80 %.
+3. If both pass, mark the model `verified` here, in [README.md](README.md) and in the README support table.
 
 Without the kit, follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–4 and 6, and record the results here.
