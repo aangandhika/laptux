@@ -22,7 +22,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gio, GLib  # noqa: E402
 
-from laptux.core import demo, i18n, registry, sysfs  # noqa: E402
+from laptux.core import demo, i18n, registry, state, sysfs  # noqa: E402
 from laptux.core.commands import DemoStore  # noqa: E402
 from laptux.ui import app as app_module  # noqa: E402
 from laptux.ui import widgets  # noqa: E402
@@ -99,6 +99,10 @@ def step1():
     check("conflicting tools shown on the dashboard",
           "TLP and power-profiles-daemon are both running" in window.pages["dashboard"].notice_titles)
     battery = window.pages["battery"]
+    check("Charge to full while off offered next to Conservation mode, off by default",
+          battery.full_charge_switch is not None and not battery.full_charge_switch.get_active())
+    battery.full_charge_switch.set_active(True)
+    check("Charge to full while off saved", state.load()["full_charge_off"] is True)
     radio = next(b for b in battery.bindings if isinstance(b, ChoiceGroupBinding) and b.feature_id == "battery.charge_mode")
     radio.checks["rapid"].set_active(True)
     later(1.0, lambda: step2(window))

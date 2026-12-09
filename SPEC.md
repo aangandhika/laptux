@@ -92,7 +92,7 @@ Versi minimum yang dipakai repo saat ini HARUS dicatat di `docs/AUDIT.md` pada F
 | Action polkit | `io.github.aangandhika.Laptux.helper` |
 | Konfigurasi UI | `~/.config/laptux/ui.json` |
 | State | `/var/lib/laptux/state.json` |
-| Unit systemd | `laptux-restore.service` dan hook `system-sleep/laptux` |
+| Unit systemd | `laptux-restore.service`, `laptux-shutdown.service`, dan hook `system-sleep/laptux` |
 | Domain gettext | `laptux` |
 | Environment variable | prefiks `LAPTUX_` |
 | Paket distro | `laptux` |
@@ -240,6 +240,12 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 ### 11.6 Restore
 - Unit systemd memulihkan fitur `persistent` dari `state.json` saat boot dan setelah resume.
 - Fitur yang tidak tersedia dilewati dan dicatat ke journal. Unit tidak gagal hanya karena satu fitur gagal.
+- **Isi penuh saat laptop mati** (PK-X13, `laptux/core/offcharge.py`). Mode pengisian seperti Conservation mode disimpan firmware dan tetap berlaku saat laptop mati. Di Windows, pengguna harus mematikannya sebelum shutdown supaya baterai penuh. Pengaturan ini (default mati, `state.json` → `full_charge_off`) membuat helper mengangkat batasnya hanya saat sistem power off:
+  - `laptux-shutdown.service` aktif sejak boot tanpa proses. Perintah stop-nya, `laptux-helper shutdown`, berjalan saat shutdown, sebelum mount dilepas.
+  - Helper hanya bertindak bila ada job start untuk `poweroff.target` (`systemctl list-jobs`). Reboot, halt, dan suspend tidak mengubah apa pun.
+  - Bila `battery.charge_mode` sedang membatasi (`conservation`, `adaptive`, `custom`, `bypass`) dan firmware menawarkan `standard`, helper lebih dulu mencatat nilainya di `state.json` → `lifted`, lalu menulis `standard`.
+  - Restore berikutnya memasang kembali nilai di `lifted` dan menghapusnya, walaupun restore pengaturan tersimpan dimatikan. Nilai yang fiturnya belum ada di mesin ini tetap disimpan untuk boot berikutnya. Nilai yang diubah pengguna lewat `set` menggantikan nilai di `lifted`.
+  - Batas start/stop tidak diangkat: batas start di atas level baterai membuat baterai tetap tidak mengisi, dan belum ada laporan hardware soal perilaku tiap firmware.
 
 ### 11.7 Kontribusi perangkat
 - Issue form GitHub "Device support request" yang meminta output `laptux report --json` dan, opsional, arsip `--capture`.
@@ -260,7 +266,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 | Variabel mode demo yang sudah ada | sama seperti sekarang | Prefiks diganti menjadi `LAPTUX_`. |
 | `ui.json` → `experimental_features` | `false` | Menampilkan fitur tier eksperimental. |
 | `ui.json` → tema, bahasa | sama seperti sekarang | — |
-| `state.json` | — | Nilai tersimpan per ID fitur untuk restore. |
+| `state.json` | — | Nilai tersimpan per ID fitur untuk restore (`settings`, `restore`), serta `full_charge_off` dan `lifted` untuk isi penuh saat laptop mati (§11.6). |
 
 ## 14. Antarmuka pengguna
 
@@ -294,6 +300,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 
 - **Tetap Python + GTK 4/libadwaita.** Alasan: pemelihara menguasai Python dan kodenya sudah ada. Ditolak: menulis ulang di Rust seperti asusctl, karena biayanya besar dan tidak memberi fitur baru.
 - **Helper pkexec + unit restore, tanpa daemon sistem di v1.** Alasan: permukaan serangan dan proses latar tetap kecil. Ditolak: daemon root permanen. Ditinjau ulang di PK-X03 (5 Desember 2026): tetap berlaku untuk semua pengaturan, dengan satu pengecualian, yaitu service fan curve di bawah.
+- **Isi penuh saat laptop mati lewat perintah stop unit yang aktif sejak boot, hanya saat power off** (PK-X13, 9 Desember 2026). Unit ini tanpa proses latar, jadi keputusan "tanpa daemon" di atas tetap berlaku. Ditolak: unit yang dipicu `poweroff.target`, karena saat itu mount seperti `/var` bisa sudah dilepas. Ditolak juga: mengangkat batas saat reboot, karena di laptop dual boot Windows berikutnya ikut mengisi penuh.
 - **Disusun per kemampuan: backend generic + plugin vendor.** Ditolak: aplikasi terpisah per merek, karena kode duplikat dan perawatan berlipat.
 - **Data perangkat TOML per vendor.** Ditolak: hardcode di Python, karena kontributor harus menulis kode. Ditolak juga satu file global, karena memicu konflik saat worktree paralel.
 - **Fitur yang memakai atribut khusus modul out-of-tree hanya tier eksperimental, dan aplikasi tidak memasang modul kernel.** Atribut standar kernel tetap stable walaupun disediakan modul out-of-tree (§9). Ditolak: installer DKMS bawaan, karena berisiko dengan Secure Boot dan pembaruan kernel, dan menambah beban dukungan.
@@ -352,6 +359,7 @@ Frontmatter: `id`, `title`, `size` (S/M/L), `status` (`todo` / `in-progress` / `
 | PK-X10 | Fan curve di Acer Predator dan Nitro | S | `acer-wmi` (Linux 6.19+): `pwmN`, `pwmN_enable` | Bergantung pada PK-X07 |
 | PK-X11 | Fan curve di ThinkPad | S | `thinkpad_acpi`: `pwm1`, `pwm1_enable`, `fan_watchdog`; opsi modul `fan_control=1` dipasang pengguna sendiri | Bergantung pada PK-X07 |
 | PK-X12 | Fan curve di HP OMEN dan Victus | S | `hp-wmi`: `pwm1_enable` 1 dengan `pwm1`/`pwm2` (board dengan tabel kipas) | Eksperimental; baru dikerjakan setelah ada laporan hardware dari board Victus S atau OMEN; bergantung pada PK-X07 |
+| PK-X13 | Isi penuh saat laptop mati | S | `power_supply` `charge_types` (dan `conservation_mode` lama) lewat `battery.charge_mode`; systemd `ExecStop=`, `systemctl list-jobs` | Diminta pemelihara setelah IdeaPad Gaming 3 verified (§11.6) |
 
 Aturan paket vendor tanpa hardware:
 - Sumber kebenaran adalah dokumentasi kernel (`docs.kernel.org/admin-guide/laptops/…`) dan kode driver untuk versi kernel target, dicek lewat Context7 atau web saat itu juga, bukan dari ingatan.

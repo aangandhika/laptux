@@ -147,7 +147,7 @@ Every refusal has a test in `tests/test_helper.py`.
 
 ### Restore
 
-`laptux-restore.service` runs `laptux-helper restore --wait 20` at boot, and `/usr/lib/systemd/system-sleep/laptux` runs it after resume. The helper re-applies only persistent, privileged settings whose current value differs, or that the backend asks to write every time (`Feature.write_again()`: asus-wmi fan curves, whose enabled flag can outlive the firmware's curve). It waits for drivers that load late. Experimental backends are never persistent and restore never selects them.
+`laptux-restore.service` runs `laptux-helper restore --wait 20` at boot, and `/usr/lib/systemd/system-sleep/laptux` runs it after resume. `laptux-shutdown.service` is active from boot without a process; its stop command `laptux-helper shutdown` lifts a limiting charging mode at a power off when "Charge to full while off" is on, and the next restore puts it back (`laptux/core/offcharge.py`, SPEC.md §11.6). The helper re-applies only persistent, privileged settings whose current value differs, or that the backend asks to write every time (`Feature.write_again()`: asus-wmi fan curves, whose enabled flag can outlive the firmware's curve). It waits for drivers that load late. Experimental backends are never persistent and restore never selects them.
 
 ## The GUI
 

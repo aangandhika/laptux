@@ -2,6 +2,15 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: Charge to full while off (PK-X13)
+
+Branch `feat/full-charge-when-off`. The maintainer asked for Conservation mode to stay on while the laptop runs and still charge to 100 % while it is off, without turning it off before every shut down as on Windows.
+
+- `laptux/core/offcharge.py`; `state.json` keys `full_charge_off` and `lifted`; helper commands `set-full-charge-off on|off` and `shutdown`; restore puts lifted values back even with restoring off.
+- `laptux-shutdown.service` (oneshot, `RemainAfterExit=yes`, only `ExecStop=`), installed and started by every package and `install.sh`; the kit checks that it is active.
+- Battery page switch "Charge to full while off", GUI smoke test, `id.po` complete. SPEC.md §11.6, §13, §16, §17; docs in `docs/vendors/generic.md`.
+- **Next:** the real-hardware check on the IdeaPad Gaming 3 (PK-X13 last step): shut down with Conservation mode on and the charger in, then start; record it in `docs/hardware/lenovo.md` and mark PK-X13 done.
+
 ## 2026-12-09: IdeaPad Gaming 3 15ACH6 verified
 
 Branch `docs/ideapad-gaming-3-verified`, after PR #35. From 50 % with the charger in and Conservation mode on, charging stopped at 60 % and stayed at 0 W (logged every 30 s; `docs/hardware/lenovo.md`). With that, section 4 of the checklist passed, and the model is `verified` in `docs/hardware/`, `docs/vendors/lenovo.md` and both READMEs. Other Lenovo models stay unverified.

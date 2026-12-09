@@ -22,6 +22,7 @@ How to use it:
 - [ ] `laptux --version` prints the release version; `laptux --help` works in a terminal without a display (`ssh` or a TTY).
 - [ ] `stat -c %a /usr/libexec/laptux/laptux-helper` prints `755`.
 - [ ] `systemctl status laptux-restore.service` shows the unit (enabled).
+- [ ] `systemctl is-active laptux-shutdown.service` prints `active`.
 - [ ] Laptux appears in the app grid with its icon.
 
 ## 3. Both laptops
@@ -68,6 +69,7 @@ How to use it:
 - [ ] Change the charge setting, reboot: it is back (`journalctl -u laptux-restore` shows what was restored).
 - [ ] Suspend and resume: the charge setting is still there.
 - [ ] Battery → Startup → turning restore off stops it at the next boot.
+- [ ] Where the charging mode can be lifted: Battery → Charge to full while off on, Conservation mode (or another limit) on, battery below the limit, charger in. Shut down for a while, then start: the battery is above the limit, and the mode is on again (`journalctl -b -1 -u laptux-shutdown` and `journalctl -b -u laptux-restore`). A reboot instead of a shut down keeps the mode.
 
 **Tray, languages and themes**
 

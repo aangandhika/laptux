@@ -55,6 +55,7 @@ Fast Standard [Long_Life]
 - The `ideapad_laptop` driver adds this attribute to the battery since Linux 6.17. It talks to the ACPI `GBMD`/`SBMC` methods of the `VPC2004` device.
 - `Fast` (Rapid Charge) exists since Linux 6.19, and only when the firmware reports support (GBMD bit 17).
 - The driver keeps Rapid Charge and Conservation mode mutually exclusive, as Lenovo Vantage does.
+- Conservation mode is kept by the firmware while the laptop is off. On Windows it has to be turned off before shutting down to charge to 100 %; Laptux can do that by itself at every shut down and turn it on again at the next start: [Charge to full while off](generic.md#charge-to-full-while-off).
 
 ### `conservation_mode` (legacy, Linux 4.14+)
 

@@ -18,6 +18,7 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 ## Fitur utama
 
 - **Baterai:** Mode Konservasi, Pengisian Cepat, batas pengisian (ThinkPad), serta info kesehatan baterai, jumlah siklus, dan daya.
+- **Isi penuh saat laptop mati:** Mode Konservasi tetap menyala selama laptop dipakai, tapi baterai terisi sampai 100% selama laptop dimatikan dengan charger terpasang. Laptux mengangkat batasnya saat shutdown dan memasangnya lagi saat laptop dinyalakan, jadi tidak perlu lagi mematikan Mode Konservasi tiap mau shutdown seperti di Windows. Mati secara bawaan; [cara kerjanya](docs/vendors/generic.md#charge-to-full-while-off).
 - **Performa:** mode daya Senyap / Seimbang / Performa (sama dengan Fn+Q), status dan mode GPU NVIDIA.
 - **Perangkat:** Fn Lock, USB Selalu Aktif, lampu keyboard, touchpad, kamera, mikrofon, dan mode kipas.
 - **MSI:** batas pengisian lewat driver `msi-ec`. Dengan driver msi-ec versi DKMS (di luar kernel resmi), tersedia juga shift mode (Eco, Comfort, Sport, Turbo), mode kipas, Cooler Boost, webcam, dan tukar posisi tombol Fn/Windows sebagai **fitur eksperimental**: tersembunyi sampai kamu nyalakan di Settings → Advanced (atau tambah `--experimental` di terminal), diberi badge "Experimental", dan tidak pernah dipasang ulang saat boot. Detail: [docs/vendors/msi.md](docs/vendors/msi.md).

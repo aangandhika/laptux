@@ -2068,3 +2068,9 @@ msgstr "_Pertahankan"
 
 msgid "{setting} is off now. If you can't point or click, press Esc or wait: it comes back on in {seconds} s."
 msgstr "{setting} sekarang mati. Bila Anda tidak bisa menggerakkan kursor atau mengklik, tekan Esc atau tunggu: akan menyala lagi dalam {seconds} detik."
+
+msgid "Charge to full while off"
+msgstr "Isi penuh saat laptop mati"
+
+msgid "Shut down with the charger in and the battery charges to 100%. The charging mode comes back when you start the laptop."
+msgstr "Matikan laptop dengan charger terpasang, baterai terisi sampai 100%. Mode pengisian kembali seperti semula saat laptop dinyalakan."
