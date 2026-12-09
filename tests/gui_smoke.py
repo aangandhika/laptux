@@ -104,10 +104,8 @@ def step1():
     battery.full_charge_switch.set_active(True)
     check("a warning comes before Charge to full while off turns on",
           battery.full_charge_dialog is not None and not battery.full_charge_switch.get_active())
-    dialog = battery.full_charge_dialog
-    dialog.emit("response", "cancel")  # what Cancel and Escape send
-    close_dialog(dialog)
-    later(1.0, lambda: step1a(window, battery))  # let the dialog finish closing before the next one
+    # Answer once the dialog is shown, as a person would: libadwaita 1.5 ignores closing one that isn't yet.
+    later(1.0, lambda: step1a(window, battery))
 
 
 def close_dialog(dialog):
@@ -123,9 +121,20 @@ def open_dialog(window):
 
 
 def step1a(window, battery):
+    dialog = battery.full_charge_dialog
+    dialog.emit("response", "cancel")  # what Cancel and Escape send
+    close_dialog(dialog)
+    later(1.0, lambda: step1a2(window, battery))
+
+
+def step1a2(window, battery):
     check("cancelling that warning keeps it off", not state.load()["full_charge_off"]
-          and not battery.full_charge_switch.get_active())
+          and not battery.full_charge_switch.get_active() and open_dialog(window) is None)
     battery.full_charge_switch.set_active(True)
+    later(1.0, lambda: step1a3(window, battery))
+
+
+def step1a3(window, battery):
     dialog = battery.full_charge_dialog
     dialog.emit("response", "enable")  # what Turn On sends
     close_dialog(dialog)
@@ -134,7 +143,7 @@ def step1a(window, battery):
 
 def step1b(window, battery):
     check("Charge to full while off turned on and saved", state.load()["full_charge_off"] is True
-          and battery.full_charge_switch.get_active() and battery.full_charge_dialog is None)
+          and battery.full_charge_switch.get_active() and open_dialog(window) is None)
     battery.full_charge_switch.set_active(False)
     check("turning it off asks nothing", not state.load()["full_charge_off"] and battery.full_charge_dialog is None)
     radio = next(b for b in battery.bindings if isinstance(b, ChoiceGroupBinding) and b.feature_id == "battery.charge_mode")
