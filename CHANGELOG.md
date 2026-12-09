@@ -36,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Hardware test kit: a kernel warning kept only its module list in `kernel-log.txt`; its headline and trace markers are kept now. The kit no longer asks about a keyboard backlight or Always-on USB on a laptop without them, and tries the Lenovo fan modes (all but Dust cleaning).
 - IdeaPad Gaming 3 15ACH6: Fan mode is no longer shown. The firmware ignores `fan_mode` (a written value reads back as Super silent), and the fans follow the power mode (Fn+Q).
 - Hardware test kit: it opens the Laptux window for the questions about the app. A run skipped all of them, waiting for the window to open by itself.
+- Start at login: the autostart entry now names its program in `TryExec`, so session managers skip it once Laptux is uninstalled. A package cannot remove the entry from the user's config.
 
 ### Added
 
