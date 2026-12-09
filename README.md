@@ -8,6 +8,8 @@
 
 **Battery care, power modes and every device switch in one app.** Laptux is the open-source, Linux-native answer to Windows-only vendor apps such as Lenovo Vantage. It is built on the kernel's own interfaces, works on Lenovo, MSI, ASUS, Dell, HP, Acer, Samsung, Huawei, HONOR, Framework and Gigabyte laptops today, and more brands are on the way.
 
+**Plugged in all day, full when you leave:** Conservation mode keeps the battery at a healthy level, about 60%, while you work on the charger, and Laptux lets it charge to 100% while the laptop is shut down.
+
 [![CI](https://github.com/aangandhika/laptux/actions/workflows/ci.yml/badge.svg)](https://github.com/aangandhika/laptux/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](#requirements)
@@ -36,21 +38,19 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <h3>🔋 A battery that lasts for years</h3>
-      Keeping a laptop on the charger at 100% wears the battery out. Conservation mode, charge thresholds and charging modes stop charging at a healthy level while you work plugged in.
-    </td>
-    <td width="50%" valign="top">
-      <h3>⚡ A full battery when you leave</h3>
-      <b>Charge to full while off</b> keeps the limit while you work and lets the battery charge to 100% while the laptop is shut down. Laptux turns the limit off at shut down and back on at the next start, so you never toggle it by hand, as you have to on Windows.
+    <td colspan="2" valign="top">
+      <h3>🔋 Plugged in all day, full when you leave</h3>
+      A laptop that sits on the charger at 100% all day wears its battery out. Turn on <b>Conservation mode</b> once: whenever the charger is in, the battery stops at about 60% (up to 80% on some models) and the laptop runs straight from the adapter. You can leave it plugged in every day without worrying about the battery.<br><br>
+      Every laptop charges to 100% while it is off, but only when nothing limits the charge. Conservation mode keeps limiting it even then, so on Windows you have to turn it off before you shut down and on again afterwards. Turn on <b>Charge to full while off</b> and Laptux does both for you. At shut down it lifts the limit, and the battery charges to 100% while the laptop is off. At the next start, Conservation mode is back on by itself.<br><br>
+      <b>The result:</b> a battery that lasts for years at the desk, and a full one when you pick up the laptop and go. You never have to touch a setting.
     </td>
   </tr>
   <tr>
-    <td valign="top">
+    <td width="50%" valign="top">
       <h3>🚀 Power modes at a click</h3>
       Quiet, Balanced and Performance, the same as <kbd>Fn</kbd>+<kbd>Q</kbd>, from the app, the tray or the terminal. Brand modes are included where the laptop has them: Extreme Mode, G-Mode, Acer Turbo and MSI shift modes.
     </td>
-    <td valign="top">
+    <td width="50%" valign="top">
       <h3>🎮 Know what your GPU is doing</h3>
       See at a glance whether the NVIDIA GPU sleeps or is awake and drawing power. Checking never wakes it, and live telemetry shows while it runs. Switch between hybrid, NVIDIA and integrated mode.
     </td>
@@ -330,6 +330,8 @@ The script:
 
 ### Distribution packages
 
+Every change is built, installed and removed again in clean containers: the `.deb` on Ubuntu 26.04, the `.rpm` on Fedora 45 and the Arch package on Arch Linux. Each release carries all three, with the source tarball and checksums.
+
 <details>
 <summary><b>Debian, Ubuntu, Linux Mint, Pop!_OS, AnduinOS (.deb)</b></summary>
 
@@ -342,22 +344,26 @@ sudo apt install ./dist/laptux_*_all.deb
 </details>
 
 <details>
+<summary><b>Fedora (.rpm)</b></summary>
+
+Download the `.rpm` from the [latest release](https://github.com/aangandhika/laptux/releases/latest), or build it yourself (needs `rpm-build` and `systemd-rpm-macros`):
+
+```bash
+packaging/rpm/build-rpm.sh
+sudo dnf install ./dist/laptux-*.noarch.rpm
+```
+
+The spec is [`packaging/rpm/laptux.spec`](packaging/rpm/laptux.spec). Fedora is where it is built and tested. On openSUSE, use `./install.sh` until someone checks the package names there.
+</details>
+
+<details>
 <summary><b>Arch Linux, CachyOS, EndeavourOS, Manjaro</b></summary>
+
+Download the `.pkg.tar.zst` from the [latest release](https://github.com/aangandhika/laptux/releases/latest) and install it with `sudo pacman -U laptux-*.pkg.tar.zst`, or build and install it in one step:
 
 ```bash
 cd packaging/arch
 makepkg -si
-```
-</details>
-
-<details>
-<summary><b>Fedora, openSUSE (RPM)</b></summary>
-
-See [`packaging/rpm/laptux.spec`](packaging/rpm/laptux.spec):
-
-```bash
-git archive --prefix=laptux-0.2.0/ -o ~/rpmbuild/SOURCES/laptux-0.2.0.tar.gz HEAD
-rpmbuild -bb packaging/rpm/laptux.spec
 ```
 </details>
 
@@ -570,6 +576,17 @@ Another tool sets it too: TLP without `tlp-pd`, auto-cpufreq with `platform_prof
 </details>
 
 <details>
+<summary><b>Is there a Flatpak, Snap or AppImage?</b></summary>
+
+No, and not by accident. Laptux changes firmware settings through a small root helper, a polkit rule and two systemd units. All of them have to be installed on the system itself:
+
+- Flatpak and Snap apps run in a sandbox that may not write to `/sys` or start `pkexec`.
+- An AppImage cannot install a polkit policy or a systemd unit.
+
+Any of them would ship a Laptux that cannot change a battery setting, or one that asks you to install those system files by hand. On any distribution with systemd and polkit, `./install.sh` does it for you, and the `.deb`, `.rpm` and Arch packages cover the main families.
+</details>
+
+<details>
 <summary><b>Does it work on Wayland?</b></summary>
 
 Yes. Nothing depends on X11. The touchpad toggle uses GNOME's settings and the tray uses D-Bus.
@@ -627,7 +644,7 @@ Also planned:
 
 - [ ] Backend for the mainline `lenovo-wmi-other` firmware-attributes interface: Legion/LOQ power limits and fan control
 - [ ] Notifications when battery health drops
-- [ ] Flathub or another sandboxed package. This is hard because the app needs host sysfs and pkexec.
+- [ ] Packages in distribution repositories (AUR, a Fedora COPR, a PPA), so updates come with the system's own updates
 - [ ] More real-hardware test reports, collected in a compatibility list
 - [ ] Native-speaker review of all translations
 
