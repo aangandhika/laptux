@@ -2,6 +2,14 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: IdeaPad Gaming 3 restore checks and report
+
+Branch `docs/ideapad-restore-checks`, after PR #33. `docs/hardware/lenovo.md` has the third run (40 passed, 0 failed, 2 skipped), the NVIDIA line checked by hand, `--suspend` and `--after-reboot` (Conservation mode kept and restored), and Start at login.
+
+- **Brightness at 100 % after a reboot** was not Laptux. `amdgpu` and `nvidia` raced for the DRM card number, so the backlight name changed between boots and systemd-backlight found no saved value. The fix on the laptop is `softdep nvidia pre: amdgpu` in `/etc/modprobe.d/`, with nvidia's own softdeps repeated, and it is noted in the report.
+- **Kit results:** run from a checkout, the kit writes its folder next to itself (`tools/`); `.gitignore` now ignores `tools/laptux-test-*`.
+- **Next:** the uninstall (checklist section 6) and the Conservation mode stop level from below 60 %, then `verified`. The Katana GF66 run is still to come.
+
 ## 2026-12-09: GPU state colours (maintainer's choice)
 
 Branch `feat/gpu-pill-colors`, after PR #32. Third kit run on the IdeaPad (after PR #32): 40 passed, 0 failed, 2 skipped (the NVIDIA line, then checked by hand: "Active" while `nvidia-smi -l 1` ran, "Sleeping" again about 9 s after it stopped; and "Start at login", left for the reboot check). Not yet in `docs/hardware/lenovo.md`: it goes in with the suspend and reboot results.
