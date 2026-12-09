@@ -1248,3 +1248,1111 @@ msgstr "ตัวอย่าง"
 
 msgid "{name} is already off."
 msgstr "{name} ปิดอยู่แล้ว"
+
+#: laptux/backends/generic/battery.py:25
+msgid "Long life"
+msgstr "อายุการใช้งานยาว"
+
+#: laptux/backends/generic/battery.py:26
+msgid "Stops charging below 100% while plugged in; the firmware picks the level. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
+msgstr "หยุดชาร์จก่อนถึง 100% ขณะเสียบปลั๊ก โดยเฟิร์มแวร์เป็นผู้เลือกระดับ จากนั้นแล็ปท็อปจะใช้ไฟจากอะแดปเตอร์โดยตรงและแบตเตอรี่ได้พัก เหมาะที่สุดหากคุณเสียบสายชาร์จไว้ทั้งวัน"
+
+#: laptux/backends/generic/battery.py:29
+msgid "Fast charging"
+msgstr "ชาร์จเร็ว"
+
+#: laptux/backends/generic/firmware_attributes.py:95
+msgid "Other"
+msgstr "อื่น ๆ"
+
+#: laptux/backends/generic/firmware_attributes.py:100
+msgid "Choice"
+msgstr "ตัวเลือก"
+
+#: laptux/backends/generic/firmware_attributes.py:101
+msgid "Number"
+msgstr "ตัวเลข"
+
+#: laptux/backends/generic/firmware_attributes.py:102
+msgid "Text"
+msgstr "ข้อความ"
+
+#: laptux/backends/generic/firmware_attributes.py:103
+msgid "Ordered list"
+msgstr "รายการแบบเรียงลำดับ"
+
+#: laptux/backends/generic/firmware_attributes.py:83
+msgid "Security"
+msgstr "ความปลอดภัย"
+
+#: laptux/backends/generic/firmware_attributes.py:85
+msgid "Boot"
+msgstr "การบูต"
+
+#: laptux/backends/generic/firmware_attributes.py:86
+msgid "Virtualization"
+msgstr "การจำลองเสมือน"
+
+#: laptux/backends/generic/firmware_attributes.py:87
+msgid "Network"
+msgstr "เครือข่าย"
+
+#: laptux/backends/generic/firmware_attributes.py:89
+msgid "Ports and devices"
+msgstr "พอร์ตและอุปกรณ์"
+
+#: laptux/backends/generic/firmware_attributes.py:92
+msgid "Battery and power"
+msgstr "แบตเตอรี่และพลังงาน"
+
+#: laptux/backends/generic/firmware_attributes.py:254
+msgid "{low} to {high}"
+msgstr "{low} ถึง {high}"
+
+#: laptux/backends/generic/firmware_attributes.py:258
+msgid "up to {count} characters"
+msgstr "ไม่เกิน {count} ตัวอักษร"
+
+#: laptux/backends/generic/firmware_attributes.py:255
+msgid "{range}, steps of {step}"
+msgstr "{range} ทีละ {step}"
+
+#: laptux/backends/generic/firmware_attributes.py:266
+msgid "default {value}"
+msgstr "ค่าเริ่มต้น {value}"
+
+#: laptux/backends/generic/power.py:31
+msgid "Low power"
+msgstr "ประหยัดพลังงาน"
+
+#: laptux/backends/generic/power.py:31
+msgid "The lowest power draw; slower. Best on battery."
+msgstr "ใช้พลังงานน้อยที่สุด แต่ช้าลง เหมาะที่สุดเมื่อใช้แบตเตอรี่"
+
+#: laptux/backends/generic/power.py:32
+msgid "Keeps the fans quiet with moderate power limits."
+msgstr "ให้พัดลมเงียบด้วยขีดจำกัดพลังงานระดับปานกลาง"
+
+#: laptux/backends/generic/power.py:57
+msgid "Power limits and fan behaviour set by the firmware."
+msgstr "ขีดจำกัดพลังงานและการทำงานของพัดลมกำหนดโดยเฟิร์มแวร์"
+
+#: laptux/cli/main.py:45
+msgid "stops charging below 100% while plugged in"
+msgstr "หยุดชาร์จก่อนถึง 100% ขณะเสียบปลั๊ก"
+
+#: laptux/cli/main.py:48
+msgid "alias: mode"
+msgstr "ชื่อแทน: mode"
+
+#: laptux/cli/main.py:55
+msgid "depends on the laptop"
+msgstr "ขึ้นอยู่กับแล็ปท็อป"
+
+#: laptux/cli/main.py:61
+msgid "Fan boost"
+msgstr "เร่งพัดลม"
+
+#: laptux/cli/main.py:62
+msgid "CPU fan boost"
+msgstr "เร่งพัดลม CPU"
+
+#: laptux/cli/main.py:63
+msgid "GPU fan boost"
+msgstr "เร่งพัดลม GPU"
+
+#: laptux/cli/main.py:64
+msgid "CPU fan curve"
+msgstr "กราฟพัดลม CPU"
+
+#: laptux/cli/main.py:65
+msgid "GPU fan curve"
+msgstr "กราฟพัดลม GPU"
+
+#: laptux/cli/main.py:66
+msgid "Middle fan curve"
+msgstr "กราฟพัดลมตัวกลาง"
+
+#: laptux/cli/main.py:67
+msgid "Fn key position"
+msgstr "ตำแหน่งปุ่ม Fn"
+
+#: laptux/cli/main.py:68
+msgid "Power on when opened"
+msgstr "เปิดเครื่องเมื่อเปิดฝา"
+
+#: laptux/cli/main.py:69
+msgid "Block camera and microphone"
+msgstr "บล็อกกล้องและไมโครโฟน"
+
+#: laptux/cli/main.py:565
+msgid "everything Laptux sees, for bug and hardware reports"
+msgstr "ทุกอย่างที่ Laptux เห็น สำหรับรายงานบั๊กและฮาร์ดแวร์"
+
+#: laptux/cli/main.py:570
+msgid "BIOS settings the firmware shows to Linux, read-only"
+msgstr "การตั้งค่า BIOS ที่เฟิร์มแวร์แสดงให้ Linux เห็น อ่านได้อย่างเดียว"
+
+#: laptux/cli/main.py:434
+msgid "This laptop's firmware exposes no BIOS settings to Linux."
+msgstr "เฟิร์มแวร์ของแล็ปท็อปเครื่องนี้ไม่แสดงการตั้งค่า BIOS ให้ Linux เห็น"
+
+#: laptux/cli/main.py:436
+msgid "BIOS settings (read-only)"
+msgstr "การตั้งค่า BIOS (อ่านได้อย่างเดียว)"
+
+#: laptux/cli/main.py:457
+msgid "Values shown as “?” only root may read: sudo laptux bios"
+msgstr "ค่าที่แสดงเป็น “?” อ่านได้เฉพาะ root: sudo laptux bios"
+
+#: laptux/cli/main.py:544
+msgid "also use experimental settings (drivers outside the official kernel) for this command; by default the choice made in the app's Settings applies"
+msgstr "ใช้การตั้งค่าทดลอง (ไดรเวอร์นอกเคอร์เนลทางการ) กับคำสั่งนี้ด้วย ค่าเริ่มต้นจะใช้ตัวเลือกในการตั้งค่าของแอป"
+
+#: laptux/cli/main.py:568
+msgid "save the allowed sysfs files as an archive in DIR, without serial numbers, UUIDs or MAC addresses"
+msgstr "บันทึกไฟล์ sysfs ที่อนุญาตเป็นไฟล์บีบอัดใน DIR โดยไม่มีหมายเลขซีเรียล UUID หรือที่อยู่ MAC"
+
+#: laptux/cli/main.py:572
+msgid "only settings whose name or value contains it"
+msgstr "เฉพาะการตั้งค่าที่ชื่อหรือค่ามีข้อความนี้"
+
+#: laptux/cli/main.py:195
+msgid "Sensors"
+msgstr "เซ็นเซอร์"
+
+#: laptux/cli/main.py:200
+msgid "Other tools that change these settings"
+msgstr "เครื่องมืออื่นที่เปลี่ยนการตั้งค่าเหล่านี้"
+
+#: laptux/cli/main.py:387
+msgid "Saved {path}"
+msgstr "บันทึก {path} แล้ว"
+
+#: laptux/cli/main.py:454
+msgid "Changes wait for a restart of the computer."
+msgstr "การเปลี่ยนแปลงจะมีผลหลังรีสตาร์ตคอมพิวเตอร์"
+
+#: laptux/cli/main.py:229
+msgid "tier"
+msgstr "ระดับ"
+
+#: laptux/cli/main.py:274
+msgid "{id} is an experimental setting on this machine. Turn on Experimental features in Settings, or add --experimental."
+msgstr "{id} เป็นการตั้งค่าทดลองบนเครื่องนี้ เปิดฟีเจอร์ทดลองในการตั้งค่า หรือเพิ่ม --experimental"
+
+#: laptux/cli/main.py:388
+msgid "Check what it contains before you attach it to an issue: tar -tzvf {path}"
+msgstr "ตรวจสอบเนื้อหาก่อนแนบไปกับ issue: tar -tzvf {path}"
+
+#: laptux/cli/main.py:442
+msgid "{source} · {count} settings"
+msgstr "{source} · {count} การตั้งค่า"
+
+#: laptux/cli/main.py:223
+msgid "firmware, or {count} points TEMPERATURE:SPEED (°C and %) from cool to hot"
+msgstr "firmware หรือ {count} จุด อุณหภูมิ:ความเร็ว (°C และ %) จากเย็นไปร้อน"
+
+#: laptux/core/conflicts.py:136
+msgid "UPower applies it at startup. That is fine with a charge limit, but if you want full or fast charging here, turn it off in Settings → Power."
+msgstr "UPower ใช้ค่านี้ตอนเริ่มระบบ ไม่มีปัญหาหากใช้ขีดจำกัดการชาร์จ แต่ถ้าคุณต้องการชาร์จเต็มหรือชาร์จเร็วที่นี่ ให้ปิดใน การตั้งค่า → พลังงาน"
+
+#: laptux/core/conflicts.py:146
+msgid "TLP also sets the power mode"
+msgstr "TLP ก็ตั้งโหมดพลังงานด้วย"
+
+#: laptux/core/conflicts.py:147
+msgid "TLP changes platform_profile when the power source changes. Enable tlp-pd so that Laptux and the desktop switch TLP's profiles, or let only one tool set the power mode."
+msgstr "TLP เปลี่ยน platform_profile เมื่อแหล่งพลังงานเปลี่ยน เปิด tlp-pd เพื่อให้ Laptux และเดสก์ท็อปสลับโปรไฟล์ของ TLP หรือให้มีเครื่องมือเดียวที่ตั้งโหมดพลังงาน"
+
+#: laptux/core/conflicts.py:169
+msgid "TuneD runs without tuned-ppd"
+msgstr "TuneD ทำงานโดยไม่มี tuned-ppd"
+
+#: laptux/core/conflicts.py:170
+msgid "TuneD profiles can change the power mode behind Laptux's back. Install tuned-ppd so that Laptux and the desktop switch TuneD profiles, or let only one tool set the power mode."
+msgstr "โปรไฟล์ TuneD อาจเปลี่ยนโหมดพลังงานโดยที่ Laptux ไม่รู้ ติดตั้ง tuned-ppd เพื่อให้ Laptux และเดสก์ท็อปสลับโปรไฟล์ TuneD หรือให้มีเครื่องมือเดียวที่ตั้งโหมดพลังงาน"
+
+#: laptux/core/conflicts.py:175
+msgid "power-profiles-daemon and tuned-ppd are both enabled"
+msgstr "power-profiles-daemon และ tuned-ppd เปิดอยู่ทั้งคู่"
+
+#: laptux/core/conflicts.py:176
+msgid "Both provide the same power profiles service, and only one can run. Disable one of them."
+msgstr "ทั้งสองให้บริการโปรไฟล์พลังงานเดียวกัน และทำงานได้เพียงตัวเดียว ปิดตัวใดตัวหนึ่ง"
+
+#: laptux/core/conflicts.py:180
+msgid "system76-power also manages power"
+msgstr "system76-power ก็จัดการพลังงานด้วย"
+
+#: laptux/core/conflicts.py:181
+msgid "It sets power profiles, and charge thresholds on System76 laptops. Let only one tool change them."
+msgstr "มันตั้งโปรไฟล์พลังงาน และเกณฑ์การชาร์จบนแล็ปท็อป System76 ให้มีเครื่องมือเดียวที่เปลี่ยนค่าเหล่านี้"
+
+#: laptux/core/conflicts.py:191
+msgid "Div Acer Manager Max also manages this laptop"
+msgstr "Div Acer Manager Max ก็จัดการแล็ปท็อปเครื่องนี้ด้วย"
+
+#: laptux/core/conflicts.py:192
+msgid "Its daemon sets the power mode, the fan speeds and the battery limiter through Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them here."
+msgstr "เดมอนของมันตั้งโหมดพลังงาน ความเร็วพัดลม และตัวจำกัดแบตเตอรี่ผ่าน Linuwu-Sense ใช้แอปทีละตัว หรือหยุด damx-daemon ก่อนเปลี่ยนค่าที่นี่"
+
+#: laptux/core/conflicts.py:197
+msgid "GigaCenter also changes the charge limit and fan mode"
+msgstr "GigaCenter ก็เปลี่ยนขีดจำกัดการชาร์จและโหมดพัดลมด้วย"
+
+#: laptux/core/conflicts.py:198
+msgid "It writes the embedded controller directly, so the values gigabyte-laptop-wmi and Laptux show can be wrong. Use one app at a time, or stop gigacenter-daemon."
+msgstr "มันเขียนลงตัวควบคุมฝังตัวโดยตรง ค่าที่ gigabyte-laptop-wmi และ Laptux แสดงจึงอาจผิด ใช้แอปทีละตัว หรือหยุด gigacenter-daemon"
+
+#: laptux/core/conflicts.py:201
+msgid "supergfxd also switches the GPU mode"
+msgstr "supergfxd ก็สลับโหมด GPU ด้วย"
+
+#: laptux/core/conflicts.py:202
+msgid "Change the GPU mode with supergfxctl, or stop supergfxd before you change it here."
+msgstr "เปลี่ยนโหมด GPU ด้วย supergfxctl หรือหยุด supergfxd ก่อนเปลี่ยนที่นี่"
+
+#: laptux/core/conflicts.py:154
+msgid "auto-cpufreq and power-profiles-daemon are both running"
+msgstr "auto-cpufreq และ power-profiles-daemon ทำงานอยู่ทั้งคู่"
+
+#: laptux/core/conflicts.py:155
+msgid "They override each other's CPU settings. auto-cpufreq asks to mask power-profiles-daemon; keep only one of them."
+msgstr "ทั้งสองเขียนทับการตั้งค่า CPU ของกันและกัน auto-cpufreq ขอให้ mask power-profiles-daemon เก็บไว้เพียงตัวเดียว"
+
+#: laptux/core/conflicts.py:159
+msgid "auto-cpufreq also sets the power mode"
+msgstr "auto-cpufreq ก็ตั้งโหมดพลังงานด้วย"
+
+#: laptux/core/conflicts.py:164
+msgid "auto-cpufreq also controls battery charging"
+msgstr "auto-cpufreq ก็ควบคุมการชาร์จแบตเตอรี่ด้วย"
+
+#: laptux/core/conflicts.py:165
+msgid "Turn enable_thresholds off in /etc/auto-cpufreq.conf or let only one tool manage charging."
+msgstr "ปิด enable_thresholds ใน /etc/auto-cpufreq.conf หรือให้มีเครื่องมือเดียวที่จัดการการชาร์จ"
+
+#: laptux/core/conflicts.py:186
+msgid "asusd also manages this laptop"
+msgstr "asusd ก็จัดการแล็ปท็อปเครื่องนี้ด้วย"
+
+#: laptux/core/conflicts.py:187
+msgid "asusd sets the charge limit and the power mode. Change them with asusctl, or stop asusd before you change them here."
+msgstr "asusd ตั้งขีดจำกัดการชาร์จและโหมดพลังงาน เปลี่ยนค่าเหล่านี้ด้วย asusctl หรือหยุด asusd ก่อนเปลี่ยนที่นี่"
+
+#: laptux/core/conflicts.py:160
+msgid "Remove platform_profile from /etc/auto-cpufreq.conf or let only one tool set the power mode: {lines}"
+msgstr "ลบ platform_profile ออกจาก /etc/auto-cpufreq.conf หรือให้มีเครื่องมือเดียวที่ตั้งโหมดพลังงาน: {lines}"
+
+#: laptux/core/curves.py:86
+msgid "Expected firmware, or points such as 30:0,40:10,… (temperature in °C, then fan speed in %)."
+msgstr "ต้องเป็น firmware หรือจุดแบบ 30:0,40:10,… (อุณหภูมิเป็น °C ตามด้วยความเร็วพัดลมเป็น %)"
+
+#: laptux/core/curves.py:125
+msgid "Firmware curve"
+msgstr "กราฟของเฟิร์มแวร์"
+
+#: laptux/core/curves.py:125
+msgid "Custom curve"
+msgstr "กราฟกำหนดเอง"
+
+#: laptux/core/curves.py:71
+msgid "Fan speeds must be between 0 and 100%."
+msgstr "ความเร็วพัดลมต้องอยู่ระหว่าง 0 ถึง 100%"
+
+#: laptux/core/curves.py:66
+msgid "This fan curve needs {count} points, got {got}."
+msgstr "กราฟพัดลมนี้ต้องมี {count} จุด แต่ได้ {got} จุด"
+
+#: laptux/core/curves.py:132
+msgid "{temperature} °C {speed}%"
+msgstr "{temperature} °C {speed}%"
+
+#: laptux/core/curves.py:69
+msgid "Temperatures must be between {low} and {high} °C."
+msgstr "อุณหภูมิต้องอยู่ระหว่าง {low} ถึง {high} °C"
+
+#: laptux/core/curves.py:74
+msgid "The temperatures of a fan curve must not go down ({first} °C, then {second} °C)."
+msgstr "อุณหภูมิในกราฟพัดลมต้องไม่ลดลง ({first} °C แล้วเป็น {second} °C)"
+
+#: laptux/core/curves.py:77
+msgid "The fan speeds of a fan curve must not go down ({first}%, then {second}%)."
+msgstr "ความเร็วในกราฟพัดลมต้องไม่ลดลง ({first}% แล้วเป็น {second}%)"
+
+#: laptux/core/curves.py:81
+msgid "Too slow for a hot laptop: from {temperature} °C the fans must run at least {speed}%."
+msgstr "ช้าเกินไปสำหรับแล็ปท็อปที่ร้อน: ตั้งแต่ {temperature} °C พัดลมต้องหมุนอย่างน้อย {speed}%"
+
+#: laptux/core/doctor.py:78
+msgid "No vendor plugin for this laptop"
+msgstr "ไม่มีปลั๊กอินของผู้ผลิตสำหรับแล็ปท็อปเครื่องนี้"
+
+#: laptux/core/doctor.py:79
+msgid "Standard Linux interfaces are used where available."
+msgstr "ใช้อินเทอร์เฟซมาตรฐานของ Linux เมื่อมีให้ใช้"
+
+#: laptux/core/doctor.py:76
+msgid "Vendor support: {name}"
+msgstr "การรองรับจากผู้ผลิต: {name}"
+
+#: laptux/core/doctor.py:43
+msgid "About the {model}"
+msgstr "เกี่ยวกับ {model}"
+
+#: laptux/core/manifest.py:73
+msgid "The value is out of range."
+msgstr "ค่าอยู่นอกช่วง"
+
+#: laptux/core/manifest.py:72
+msgid "The hardware does not offer this value."
+msgstr "ฮาร์ดแวร์ไม่มีค่านี้ให้เลือก"
+
+#: laptux/core/manifest.py:53
+msgid "{id} cannot be changed by the helper."
+msgstr "ตัวช่วยไม่สามารถเปลี่ยน {id} ได้"
+
+#: laptux/core/manifest.py:91
+msgid "Refused to write {path}: not in the write manifest."
+msgstr "ปฏิเสธการเขียน {path}: ไม่อยู่ในรายการที่อนุญาตให้เขียน"
+
+#: laptux/core/manifest.py:93
+msgid "Refused to write {path}: it leads outside /sys."
+msgstr "ปฏิเสธการเขียน {path}: พาธพาออกนอก /sys"
+
+#: laptux/core/summary.py:10
+msgid "Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their respective owners."
+msgstr "Laptux เป็นโปรเจกต์อิสระ ไม่มีส่วนเกี่ยวข้อง ไม่ได้รับการรับรองหรือการสนับสนุนจาก Lenovo, Micro-Star International (MSI) หรือผู้ผลิตแล็ปท็อปรายอื่นใด เครื่องหมายการค้าทั้งหมดเป็นของเจ้าของแต่ละราย"
+
+#: laptux/core/summary.py:57
+msgid "{mode} is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
+msgstr "{mode} กำลังรักษาแบตเตอรี่ไว้ที่ขีดจำกัด แล็ปท็อปใช้ไฟจากอะแดปเตอร์โดยตรงและแบตเตอรี่กำลังพัก"
+
+#: laptux/core/summary.py:67
+msgid "{mode} is on."
+msgstr "{mode} เปิดอยู่"
+
+#: laptux/core/summary.py:69
+msgid "Charging will stop at the limit of {mode}."
+msgstr "การชาร์จจะหยุดที่ขีดจำกัดของ {mode}"
+
+#: laptux/ui/pages.py:602
+msgid "Used"
+msgstr "ใช้อยู่"
+
+#: laptux/ui/pages.py:602
+msgid "Available, not used"
+msgstr "มีให้ใช้ ไม่ได้ใช้"
+
+#: laptux/ui/pages.py:603
+msgid "Not available"
+msgstr "ไม่มีให้ใช้"
+
+#: laptux/ui/pages.py:603
+msgid "Turned off for this model"
+msgstr "ปิดไว้สำหรับรุ่นนี้"
+
+#: laptux/ui/pages.py:604
+msgid "Experimental, turned off in Settings"
+msgstr "ทดลอง ปิดอยู่ในการตั้งค่า"
+
+#: laptux/ui/pages.py:376
+msgid "Charge to full while off?"
+msgstr "ชาร์จเต็มขณะปิดเครื่องไหม?"
+
+#: laptux/ui/pages.py:377
+msgid "When you shut the laptop down, Laptux turns the charging mode (such as Conservation mode) off, so the battery charges to 100% while the laptop is off and plugged in. When the laptop starts again, Laptux turns the charging mode back on.\n\nBefore you turn it on:\n• Only a shut down counts. A restart or sleep keeps the charging mode.\n• A battery that stays at 100% wears out faster. If you start the laptop with a full battery and keep it on the charger, the battery can stay near 100% until you unplug it. Leave this off if the laptop is on the charger most of the time.\n• Dual boot: if Windows or another system starts next, the charging mode stays off there until Linux starts again.\n• Holding the power button down or a power cut skips this step: the charging mode stays on."
+msgstr "เมื่อคุณปิดแล็ปท็อป Laptux จะปิดโหมดการชาร์จ (เช่น โหมดถนอมแบตเตอรี่) เพื่อให้แบตเตอรี่ชาร์จถึง 100% ขณะแล็ปท็อปปิดอยู่และเสียบปลั๊ก เมื่อเปิดแล็ปท็อปอีกครั้ง Laptux จะเปิดโหมดการชาร์จกลับคืน\n\nก่อนเปิดใช้:\n• นับเฉพาะการปิดเครื่อง การรีสตาร์ตหรือสลีปยังคงใช้โหมดการชาร์จ\n• แบตเตอรี่ที่อยู่ที่ 100% นาน ๆ จะเสื่อมเร็วขึ้น หากคุณเปิดแล็ปท็อปขณะแบตเตอรี่เต็มและเสียบสายชาร์จไว้ แบตเตอรี่อาจอยู่ใกล้ 100% จนกว่าคุณจะถอดปลั๊ก ปล่อยตัวเลือกนี้ปิดไว้หากแล็ปท็อปเสียบสายชาร์จเกือบตลอดเวลา\n• ดูอัลบูต: หาก Windows หรือระบบอื่นเปิดขึ้นถัดไป โหมดการชาร์จจะยังปิดอยู่ในระบบนั้นจนกว่า Linux จะเปิดอีกครั้ง\n• การกดปุ่มเปิดปิดค้างไว้หรือไฟดับจะข้ามขั้นตอนนี้: โหมดการชาร์จยังคงเปิดอยู่"
+
+#: laptux/ui/pages.py:894
+msgid "Turn on experimental features?"
+msgstr "เปิดฟีเจอร์ทดลองไหม?"
+
+#: laptux/ui/pages.py:895
+msgid "These features use a driver that isn't part of the official kernel. They may be unstable on some models. Turn them on only if you understand the risk."
+msgstr "ฟีเจอร์เหล่านี้ใช้ไดรเวอร์ที่ไม่ได้อยู่ในเคอร์เนลทางการ อาจไม่เสถียรในบางรุ่น เปิดใช้เฉพาะเมื่อคุณเข้าใจความเสี่ยง"
+
+#: laptux/ui/pages.py:935
+msgid "BIOS settings"
+msgstr "การตั้งค่า BIOS"
+
+#: laptux/ui/pages.py:391
+msgid "_Cancel"
+msgstr "_ยกเลิก"
+
+#: laptux/ui/pages.py:392
+msgid "_Turn On"
+msgstr "_เปิด"
+
+#: laptux/ui/pages.py:958
+msgid "Reading BIOS settings…"
+msgstr "กำลังอ่านการตั้งค่า BIOS…"
+
+#: laptux/ui/pages.py:310
+msgid "Charging stops at this level while plugged in."
+msgstr "การชาร์จจะหยุดที่ระดับนี้ขณะเสียบปลั๊ก"
+
+#: laptux/ui/pages.py:510
+msgid "Temperatures and fans"
+msgstr "อุณหภูมิและพัดลม"
+
+#: laptux/ui/pages.py:511
+msgid "Read from the hardware monitors (hwmon) every 2 seconds while this window is open."
+msgstr "อ่านจากตัวตรวจวัดฮาร์ดแวร์ (hwmon) ทุก 2 วินาทีขณะหน้าต่างนี้เปิดอยู่"
+
+#: laptux/ui/pages.py:613
+msgid "Backends"
+msgstr "แบ็กเอนด์"
+
+#: laptux/ui/pages.py:614
+msgid "Each setting uses the first backend that works: the laptop maker's plugin first, then standard Linux interfaces."
+msgstr "การตั้งค่าแต่ละรายการใช้แบ็กเอนด์แรกที่ใช้งานได้: ปลั๊กอินของผู้ผลิตแล็ปท็อปก่อน แล้วจึงเป็นอินเทอร์เฟซมาตรฐานของ Linux"
+
+#: laptux/ui/pages.py:656
+msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from your laptop maker's support website."
+msgstr "ตรวจสอบผ่าน fwupd และ LVFS หากไม่มีรุ่นของคุณในนั้น ให้รับอัปเดต BIOS จากเว็บไซต์ฝ่ายสนับสนุนของผู้ผลิตแล็ปท็อป"
+
+#: laptux/ui/pages.py:810
+msgid "Advanced"
+msgstr "ขั้นสูง"
+
+#: laptux/ui/pages.py:813
+msgid "Experimental features"
+msgstr "ฟีเจอร์ทดลอง"
+
+#: laptux/ui/pages.py:945
+msgid "What the firmware shows to Linux. Laptux only reads these settings; change them in the BIOS setup."
+msgstr "สิ่งที่เฟิร์มแวร์แสดงให้ Linux เห็น Laptux อ่านการตั้งค่าเหล่านี้เท่านั้น ให้เปลี่ยนในหน้าตั้งค่า BIOS"
+
+#: laptux/ui/pages.py:947
+msgid "Search BIOS settings"
+msgstr "ค้นหาการตั้งค่า BIOS"
+
+#: laptux/ui/pages.py:950
+msgid "Read again"
+msgstr "อ่านอีกครั้ง"
+
+#: laptux/ui/pages.py:971
+msgid "No BIOS settings could be read."
+msgstr "อ่านการตั้งค่า BIOS ไม่ได้เลย"
+
+#: laptux/ui/pages.py:296
+msgid "Charge to full while off"
+msgstr "ชาร์จเต็มขณะปิดเครื่อง"
+
+#: laptux/ui/pages.py:297
+msgid "Off: the charging mode also holds while the laptop is off. On: shut down with the charger in and the battery charges to 100%; the charging mode comes back when you start the laptop."
+msgstr "ปิด: โหมดการชาร์จมีผลแม้ปิดเครื่องอยู่ เปิด: ปิดเครื่องขณะเสียบสายชาร์จ แล้วแบตเตอรี่จะชาร์จถึง 100% และโหมดการชาร์จจะกลับมาเมื่อคุณเปิดแล็ปท็อป"
+
+#: laptux/ui/pages.py:352
+msgid "Most firmware remembers them anyway; this is a safety net."
+msgstr "เฟิร์มแวร์ส่วนใหญ่จำค่าเหล่านี้ไว้อยู่แล้ว นี่เป็นเพียงการป้องกันเพิ่มเติม"
+
+#: laptux/ui/pages.py:816
+msgid "Settings of drivers that aren't part of the official kernel. This laptop has none."
+msgstr "การตั้งค่าของไดรเวอร์ที่ไม่ได้อยู่ในเคอร์เนลทางการ แล็ปท็อปเครื่องนี้ไม่มี"
+
+#: laptux/ui/pages.py:975
+msgid "{count} values only root may read. Run “sudo laptux bios” in a terminal to see them."
+msgstr "มี {count} ค่าที่อ่านได้เฉพาะ root เรียกใช้ “sudo laptux bios” ในเทอร์มินัลเพื่อดู"
+
+#: laptux/ui/pages.py:201
+msgid "Stop charging below 100% while plugged in. Recommended if the charger is connected all day."
+msgstr "หยุดชาร์จก่อนถึง 100% ขณะเสียบปลั๊ก แนะนำหากเสียบสายชาร์จไว้ทั้งวัน"
+
+#: laptux/ui/pages.py:231
+msgid "Learn more"
+msgstr "เรียนรู้เพิ่มเติม"
+
+#: laptux/ui/pages.py:622
+msgid "Not available on this laptop"
+msgstr "ไม่มีบนแล็ปท็อปเครื่องนี้"
+
+#: laptux/ui/pages.py:997
+msgid "Needs root"
+msgstr "ต้องใช้ root"
+
+#: laptux/ui/pages.py:814
+msgid "Settings of drivers that aren't part of the official kernel. On this laptop: {names}."
+msgstr "การตั้งค่าของไดรเวอร์ที่ไม่ได้อยู่ในเคอร์เนลทางการ บนแล็ปท็อปเครื่องนี้: {names}"
+
+#: laptux/ui/pages.py:991
+msgid "Restart pending"
+msgstr "รอรีสตาร์ต"
+
+#: laptux/ui/widgets.py:18
+msgid "Experimental"
+msgstr "ทดลอง"
+
+#: laptux/ui/widgets.py:19
+msgid "Uses a driver that isn't part of the official kernel."
+msgstr "ใช้ไดรเวอร์ที่ไม่ได้อยู่ในเคอร์เนลทางการ"
+
+#: laptux/ui/widgets.py:94
+msgid "Keep this change?"
+msgstr "เก็บการเปลี่ยนแปลงนี้ไหม?"
+
+#: laptux/ui/widgets.py:98
+msgid "_Undo"
+msgstr "_เลิกทำ"
+
+#: laptux/ui/widgets.py:99
+msgid "_Keep Change"
+msgstr "_เก็บการเปลี่ยนแปลง"
+
+#: laptux/ui/widgets.py:112
+msgid "{setting} is off now. If you can't point or click, press Esc or wait: it comes back on in {seconds} s."
+msgstr "ปิด {setting} แล้ว หากคุณชี้หรือคลิกไม่ได้ ให้กด Esc หรือรอ: จะเปิดกลับใน {seconds} วินาที"
+
+#: laptux/ui/widgets.py:360
+msgid "Full speed"
+msgstr "ความเร็วสูงสุด"
+
+#: laptux/ui/widgets.py:367
+msgid "Apply fan boost"
+msgstr "ใช้การเร่งพัดลม"
+
+#: laptux/ui/widgets.py:498
+msgid "Current mode: {mode}"
+msgstr "โหมดปัจจุบัน: {mode}"
+
+#: laptux/vendors/acer/__init__.py:49
+msgid "Limit to 80%"
+msgstr "จำกัดที่ 80%"
+
+#: laptux/vendors/acer/__init__.py:50
+msgid "Acer's battery health mode: stops charging at 80% to make the battery last longer. Best if you keep the charger connected all day."
+msgstr "โหมดถนอมแบตเตอรี่ของ Acer: หยุดชาร์จที่ 80% เพื่อให้แบตเตอรี่ใช้ได้นานขึ้น เหมาะที่สุดหากคุณเสียบสายชาร์จไว้ทั้งวัน"
+
+#: laptux/vendors/acer/backends.py:35
+msgid "Maximum fan speed"
+msgstr "ความเร็วพัดลมสูงสุด"
+
+#: laptux/vendors/acer/backends.py:36
+msgid "Runs the fans at full speed. Loud. Turn it off to give control back to the firmware."
+msgstr "ให้พัดลมหมุนเต็มความเร็ว เสียงดัง ปิดเพื่อคืนการควบคุมให้เฟิร์มแวร์"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Eco"
+msgstr "ประหยัด"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Lowest power draw and fan noise. Best on battery."
+msgstr "ใช้พลังงานและพัดลมเสียงเบาที่สุด เหมาะที่สุดเมื่อใช้แบตเตอรี่"
+
+#: laptux/vendors/acer/devices.toml
+msgid "More power than Balanced, with faster fans."
+msgstr "พลังมากกว่าสมดุล พร้อมพัดลมที่เร็วขึ้น"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Turbo"
+msgstr "เทอร์โบ"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Maximum CPU and GPU power with fast fans. Loud; best when plugged in."
+msgstr "พลัง CPU และ GPU สูงสุดพร้อมพัดลมเร็ว เสียงดัง เหมาะเมื่อเสียบปลั๊ก"
+
+#: laptux/vendors/acer/support.py:61
+msgid "Power modes, fan readings and fan control of Predator and Nitro laptops come from it."
+msgstr "โหมดพลังงาน ค่าพัดลม และการควบคุมพัดลมของแล็ปท็อป Predator และ Nitro มาจากไดรเวอร์นี้"
+
+#: laptux/vendors/acer/support.py:50
+msgid "More Acer settings are available"
+msgstr "มีการตั้งค่า Acer เพิ่มเติม"
+
+#: laptux/vendors/acer/support.py:64
+msgid "No power modes from acer-wmi"
+msgstr "acer-wmi ไม่มีโหมดพลังงานให้"
+
+#: laptux/vendors/acer/support.py:65
+msgid "The driver offers them only on the models it lists, and a newer kernel may add yours. The Acer page of the documentation explains the module option predator_v4."
+msgstr "ไดรเวอร์มีให้เฉพาะรุ่นที่อยู่ในรายการ และเคอร์เนลที่ใหม่กว่าอาจเพิ่มรุ่นของคุณ หน้า Acer ในเอกสารอธิบายตัวเลือกโมดูล predator_v4"
+
+#: laptux/vendors/acer/support.py:54
+msgid "Linuwu-Sense is in use"
+msgstr "กำลังใช้ Linuwu-Sense"
+
+#: laptux/vendors/acer/support.py:60
+msgid "The {driver} driver is not loaded"
+msgstr "ไม่ได้โหลดไดรเวอร์ {driver}"
+
+#: laptux/vendors/acer/support.py:51
+msgid "Linuwu-Sense is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "โหลด Linuwu-Sense แล้ว เปิดฟีเจอร์ทดลองในการตั้งค่าเพื่อใช้: {names}"
+
+#: laptux/vendors/acer/support.py:55
+msgid "It replaces acer-wmi. Its settings are experimental: {names}."
+msgstr "ใช้แทน acer-wmi การตั้งค่าของมันเป็นแบบทดลอง: {names}"
+
+#: laptux/vendors/asus/backends.py:48
+msgid "Log out and back in to finish switching the GPU mode."
+msgstr "ออกจากระบบแล้วเข้าใหม่เพื่อสลับโหมด GPU ให้เสร็จ"
+
+#: laptux/vendors/asus/backends.py:49
+msgid "Restart the computer to finish switching the GPU mode."
+msgstr "รีสตาร์ตคอมพิวเตอร์เพื่อสลับโหมด GPU ให้เสร็จ"
+
+#: laptux/vendors/asus/backends.py:50
+msgid "Switch to Integrated first, then to this mode."
+msgstr "สลับเป็นในตัวก่อน แล้วจึงสลับมาโหมดนี้"
+
+#: laptux/vendors/asus/backends.py:51
+msgid "Turn the external GPU off first."
+msgstr "ปิด GPU ภายนอกก่อน"
+
+#: laptux/vendors/asus/backends.py:121
+msgid "Switched by supergfxd. Some changes need you to log out or restart."
+msgstr "สลับโดย supergfxd การเปลี่ยนแปลงบางอย่างต้องออกจากระบบหรือรีสตาร์ต"
+
+#: laptux/vendors/asus/backends.py:39
+msgid "Hybrid without modeset"
+msgstr "ไฮบริดแบบไม่มี modeset"
+
+#: laptux/vendors/asus/backends.py:40
+msgid "Like Hybrid, for systems that boot with nvidia-drm.modeset=0."
+msgstr "เหมือนไฮบริด สำหรับระบบที่บูตด้วย nvidia-drm.modeset=0"
+
+#: laptux/vendors/asus/backends.py:41
+msgid "VFIO"
+msgstr "VFIO"
+
+#: laptux/vendors/asus/backends.py:41
+msgid "The NVIDIA GPU is handed to a virtual machine."
+msgstr "GPU NVIDIA ถูกส่งต่อให้เครื่องเสมือน"
+
+#: laptux/vendors/asus/backends.py:42
+msgid "External GPU"
+msgstr "GPU ภายนอก"
+
+#: laptux/vendors/asus/backends.py:42
+msgid "Uses the ASUS XG Mobile external GPU."
+msgstr "ใช้ GPU ภายนอก ASUS XG Mobile"
+
+#: laptux/vendors/asus/backends.py:43
+msgid "Discrete GPU (MUX)"
+msgstr "GPU แยก (MUX)"
+
+#: laptux/vendors/asus/backends.py:44
+msgid "The NVIDIA GPU drives the display through the MUX switch. Change it in asusctl or the firmware."
+msgstr "GPU NVIDIA ขับหน้าจอผ่านสวิตช์ MUX เปลี่ยนได้ใน asusctl หรือเฟิร์มแวร์"
+
+#: laptux/vendors/asus/backends.py:56
+msgid "Laptux cannot reach {daemon}, which manages this setting. Change it with {tool}, or see the ASUS page of the documentation."
+msgstr "Laptux เชื่อมต่อ {daemon} ซึ่งจัดการการตั้งค่านี้ไม่ได้ เปลี่ยนด้วย {tool} หรือดูหน้า ASUS ในเอกสาร"
+
+#: laptux/vendors/asus/fancurves.py:194
+msgid "The CPU fan's speed at each temperature, run by the firmware."
+msgstr "ความเร็วพัดลม CPU ที่แต่ละอุณหภูมิ โดยเฟิร์มแวร์เป็นผู้ควบคุม"
+
+#: laptux/vendors/asus/fancurves.py:195
+msgid "The GPU fan's speed at each temperature, run by the firmware."
+msgstr "ความเร็วพัดลม GPU ที่แต่ละอุณหภูมิ โดยเฟิร์มแวร์เป็นผู้ควบคุม"
+
+#: laptux/vendors/asus/fancurves.py:196
+msgid "The middle fan's speed at each temperature, run by the firmware."
+msgstr "ความเร็วพัดลมตัวกลางที่แต่ละอุณหภูมิ โดยเฟิร์มแวร์เป็นผู้ควบคุม"
+
+#: laptux/vendors/asus/fancurves.py:113
+msgid "The firmware did not take the fan curve."
+msgstr "เฟิร์มแวร์ไม่รับกราฟพัดลมนี้"
+
+#: laptux/vendors/asus/support.py:55
+msgid "The charge limit and power modes of ASUS laptops come from it."
+msgstr "ขีดจำกัดการชาร์จและโหมดพลังงานของแล็ปท็อป ASUS มาจากไดรเวอร์นี้"
+
+#: laptux/vendors/asus/support.py:58
+msgid "Some ASUS settings stay with asusctl"
+msgstr "การตั้งค่า ASUS บางส่วนยังอยู่ที่ asusctl"
+
+#: laptux/vendors/asus/support.py:59
+msgid "Laptux changes the charge limit, the power mode and the fan curves through asusd. Keyboard lighting, panel overdrive, power limits and the AniMe display stay with asusctl and ROG Control Center."
+msgstr "Laptux เปลี่ยนขีดจำกัดการชาร์จ โหมดพลังงาน และกราฟพัดลมผ่าน asusd ไฟคีย์บอร์ด panel overdrive ขีดจำกัดพลังงาน และจอ AniMe ยังอยู่ที่ asusctl และ ROG Control Center"
+
+#: laptux/vendors/asus/support.py:68
+msgid "asusd manages the charge limit, the power mode and the fan curves, so Laptux leaves them alone. Laptux needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or wheel."
+msgstr "asusd จัดการขีดจำกัดการชาร์จ โหมดพลังงาน และกราฟพัดลม Laptux จึงไม่แตะต้อง Laptux ต้องใช้ asusctl 6.1 ขึ้นไป และผู้ใช้ของคุณต้องอยู่ในกลุ่ม adm, sudo, users หรือ wheel กลุ่มใดกลุ่มหนึ่ง"
+
+#: laptux/vendors/asus/support.py:73
+msgid "supergfxd switches the GPU mode, so Laptux leaves it alone. Your user must be in one of the groups adm, sudo, users or wheel."
+msgstr "supergfxd สลับโหมด GPU Laptux จึงไม่แตะต้อง ผู้ใช้ของคุณต้องอยู่ในกลุ่ม adm, sudo, users หรือ wheel กลุ่มใดกลุ่มหนึ่ง"
+
+#: laptux/vendors/asus/support.py:63
+msgid "asusctl offers more ASUS settings"
+msgstr "asusctl มีการตั้งค่า ASUS เพิ่มเติม"
+
+#: laptux/vendors/asus/support.py:64
+msgid "Keyboard lighting, panel overdrive and power limits of ROG and TUF laptops are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it."
+msgstr "ไฟคีย์บอร์ด panel overdrive และขีดจำกัดพลังงานของแล็ปท็อป ROG และ TUF อยู่ใน asusctl (asus-linux.org) เมื่อมันทำงานอยู่ Laptux จะเปลี่ยนการตั้งค่าผ่านมัน"
+
+#: laptux/vendors/asus/support.py:67
+msgid "Laptux cannot reach {daemon}"
+msgstr "Laptux เชื่อมต่อ {daemon} ไม่ได้"
+
+#: laptux/vendors/dell/__init__.py:48
+msgid "Primarily AC use"
+msgstr "ใช้ไฟบ้านเป็นหลัก"
+
+#: laptux/vendors/dell/__init__.py:49
+msgid "LAN only"
+msgstr "LAN เท่านั้น"
+
+#: laptux/vendors/dell/__init__.py:49
+msgid "LAN with PXE boot"
+msgstr "LAN พร้อมบูต PXE"
+
+#: laptux/vendors/dell/__init__.py:50
+msgid "WLAN only"
+msgstr "WLAN เท่านั้น"
+
+#: laptux/vendors/dell/__init__.py:50
+msgid "LAN or WLAN"
+msgstr "LAN หรือ WLAN"
+
+#: laptux/vendors/dell/__init__.py:51
+msgid "Last state"
+msgstr "สถานะล่าสุด"
+
+#: laptux/vendors/dell/backends.py:99
+msgid "Raises the CPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "เพิ่มความเร็วพัดลม CPU ให้สูงกว่าที่เฟิร์มแวร์กำหนด 0% คงกราฟของเฟิร์มแวร์ไว้ 100% คือความเร็วสูงสุด"
+
+#: laptux/vendors/dell/backends.py:106
+msgid "Raises the GPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "เพิ่มความเร็วพัดลม GPU ให้สูงกว่าที่เฟิร์มแวร์กำหนด 0% คงกราฟของเฟิร์มแวร์ไว้ 100% คือความเร็วสูงสุด"
+
+#: laptux/vendors/dell/backends.py:92
+msgid "{percent}%"
+msgstr "{percent}%"
+
+#: laptux/vendors/dell/devices.toml
+msgid "G-Mode"
+msgstr "G-Mode"
+
+#: laptux/vendors/dell/devices.toml
+msgid "Dell's G-Mode: the highest power limits and fast fans. Loud; best when plugged in."
+msgstr "G-Mode ของ Dell: ขีดจำกัดพลังงานสูงสุดและพัดลมเร็ว เสียงดัง เหมาะเมื่อเสียบปลั๊ก"
+
+#: laptux/vendors/dell/support.py:54
+msgid "Power modes, fan readings and fan boost of Alienware and Dell G laptops come from it."
+msgstr "โหมดพลังงาน ค่าพัดลม และการเร่งพัดลมของแล็ปท็อป Alienware และ Dell G มาจากไดรเวอร์นี้"
+
+#: laptux/vendors/dell/support.py:57
+msgid "No power modes or fan boost from alienware-wmi"
+msgstr "alienware-wmi ไม่มีโหมดพลังงานหรือการเร่งพัดลมให้"
+
+#: laptux/vendors/dell/support.py:58
+msgid "The driver offers them only on the models it lists. Kernels before 6.18 list single models; newer ones match whole product lines: Alienware m, x, Aurora and Area-51, and Dell G15, G16, G3 and G5."
+msgstr "ไดรเวอร์มีให้เฉพาะรุ่นที่อยู่ในรายการ เคอร์เนลก่อน 6.18 ระบุทีละรุ่น ส่วนรุ่นใหม่กว่าครอบคลุมทั้งไลน์ผลิตภัณฑ์: Alienware m, x, Aurora และ Area-51 รวมถึง Dell G15, G16, G3 และ G5"
+
+#: laptux/vendors/framework/support.py:56
+msgid "Framework laptops reach their embedded controller through it: charge control, fan readings and the keyboard backlight need it."
+msgstr "แล็ปท็อป Framework เข้าถึงตัวควบคุมฝังตัวผ่านไดรเวอร์นี้: การควบคุมการชาร์จ ค่าพัดลม และไฟคีย์บอร์ดต้องใช้มัน"
+
+#: laptux/vendors/framework/support.py:62
+msgid "Reported by the ChromeOS EC driver."
+msgstr "รายงานโดยไดรเวอร์ ChromeOS EC"
+
+#: laptux/vendors/framework/support.py:64
+msgid "The charge limit is kept by the Framework firmware"
+msgstr "ขีดจำกัดการชาร์จถูกจัดการโดยเฟิร์มแวร์ Framework"
+
+#: laptux/vendors/framework/support.py:65
+msgid "This embedded controller has Framework's own charge limit, so the kernel's standard interface stays off. Set the limit in the BIOS setup or with framework_tool."
+msgstr "ตัวควบคุมฝังตัวนี้มีขีดจำกัดการชาร์จของ Framework เอง อินเทอร์เฟซมาตรฐานของเคอร์เนลจึงปิดอยู่ ตั้งขีดจำกัดในหน้าตั้งค่า BIOS หรือด้วย framework_tool"
+
+#: laptux/vendors/framework/support.py:61
+msgid "EC firmware {version}"
+msgstr "เฟิร์มแวร์ EC {version}"
+
+#: laptux/vendors/gigabyte/backends.py:85
+msgid "Fan behaviour of the embedded controller, through gigabyte-laptop-wmi."
+msgstr "การทำงานของพัดลมจากตัวควบคุมฝังตัว ผ่าน gigabyte-laptop-wmi"
+
+#: laptux/vendors/gigabyte/backends.py:34
+msgid "Normal"
+msgstr "ปกติ"
+
+#: laptux/vendors/gigabyte/backends.py:34
+msgid "The firmware's own fan speeds."
+msgstr "ความเร็วพัดลมของเฟิร์มแวร์เอง"
+
+#: laptux/vendors/gigabyte/backends.py:35
+msgid "Silent"
+msgstr "เงียบสนิท"
+
+#: laptux/vendors/gigabyte/backends.py:35
+msgid "Quieter fans; the laptop may run slower when it gets warm."
+msgstr "พัดลมเงียบกว่า แล็ปท็อปอาจทำงานช้าลงเมื่อร้อน"
+
+#: laptux/vendors/gigabyte/backends.py:36
+msgid "Gaming"
+msgstr "เกมมิ่ง"
+
+#: laptux/vendors/gigabyte/backends.py:36
+msgid "Faster fans for long, heavy loads."
+msgstr "พัดลมเร็วขึ้นสำหรับงานหนักต่อเนื่องนาน ๆ"
+
+#: laptux/vendors/gigabyte/backends.py:38
+msgid "Auto maximum"
+msgstr "สูงสุดอัตโนมัติ"
+
+#: laptux/vendors/gigabyte/backends.py:39
+msgid "Fixed speed"
+msgstr "ความเร็วคงที่"
+
+#: laptux/vendors/gigabyte/support.py:48
+msgid "More Gigabyte settings are available"
+msgstr "มีการตั้งค่า Gigabyte เพิ่มเติม"
+
+#: laptux/vendors/gigabyte/support.py:56
+msgid "gigabyte-laptop-wmi adds more settings"
+msgstr "gigabyte-laptop-wmi เพิ่มการตั้งค่าอื่น ๆ"
+
+#: laptux/vendors/gigabyte/support.py:57
+msgid "AERO and AORUS laptops have no driver in the official kernel. The out-of-tree module gigabyte-laptop-wmi adds a charge limit and fan modes, which Laptux offers as experimental settings."
+msgstr "แล็ปท็อป AERO และ AORUS ไม่มีไดรเวอร์ในเคอร์เนลทางการ โมดูลภายนอก gigabyte-laptop-wmi เพิ่มขีดจำกัดการชาร์จและโหมดพัดลม ซึ่ง Laptux มีให้เป็นการตั้งค่าทดลอง"
+
+#: laptux/vendors/gigabyte/support.py:52
+msgid "gigabyte-laptop-wmi is in use"
+msgstr "กำลังใช้ gigabyte-laptop-wmi"
+
+#: laptux/vendors/gigabyte/support.py:49
+msgid "gigabyte-laptop-wmi is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "โหลด gigabyte-laptop-wmi แล้ว เปิดฟีเจอร์ทดลองในการตั้งค่าเพื่อใช้: {names}"
+
+#: laptux/vendors/gigabyte/support.py:53
+msgid "It is not part of the official kernel. Its settings are experimental: {names}."
+msgstr "มันไม่ได้อยู่ในเคอร์เนลทางการ การตั้งค่าของมันเป็นแบบทดลอง: {names}"
+
+#: laptux/vendors/hp/support.py:40
+msgid "Power modes and fan readings of OMEN and Victus laptops come from it."
+msgstr "โหมดพลังงานและค่าพัดลมของแล็ปท็อป OMEN และ Victus มาจากไดรเวอร์นี้"
+
+#: laptux/vendors/huawei/backends.py:23
+msgid "Swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr "สลับแถว F1–F12 ระหว่างปุ่มลัดกับปุ่มฟังก์ชันมาตรฐาน"
+
+#: laptux/vendors/huawei/support.py:46
+msgid "Charge thresholds and Fn Lock come from it (Linux 5.5 and newer)."
+msgstr "เกณฑ์การชาร์จและล็อก Fn มาจากไดรเวอร์นี้ (Linux 5.5 ขึ้นไป)"
+
+#: laptux/vendors/huawei/support.py:49
+msgid "This model does not offer charge thresholds to Linux"
+msgstr "รุ่นนี้ไม่มีเกณฑ์การชาร์จให้ Linux"
+
+#: laptux/vendors/huawei/support.py:50
+msgid "The huawei-wmi driver is loaded, but the firmware did not answer its threshold query."
+msgstr "โหลดไดรเวอร์ huawei-wmi แล้ว แต่เฟิร์มแวร์ไม่ตอบคำขอเกณฑ์ของมัน"
+
+#: laptux/vendors/huawei/support.py:52
+msgid "Fn Lock on newer models needs Linux 7.3 or newer"
+msgstr "ล็อก Fn บนรุ่นใหม่ต้องใช้ Linux 7.3 ขึ้นไป"
+
+#: laptux/vendors/huawei/support.py:53
+msgid "Models such as the MateBook 14 2024 switch Fn Lock through new ACPI methods."
+msgstr "รุ่นอย่าง MateBook 14 2024 สลับล็อก Fn ผ่านเมธอด ACPI ใหม่"
+
+#: laptux/vendors/lenovo/devices.toml
+msgid "No MUX switch: the built-in screen always runs on the integrated GPU. The GPU mode only decides when the NVIDIA GPU may start."
+msgstr "ไม่มีสวิตช์ MUX: หน้าจอในตัวใช้ GPU ในตัวเสมอ โหมด GPU กำหนดเพียงว่า GPU NVIDIA จะเริ่มทำงานได้เมื่อใด"
+
+#: laptux/vendors/msi/__init__.py:49
+msgid "Percent. MSI firmware starts charging again 10% below this limit."
+msgstr "เปอร์เซ็นต์ เฟิร์มแวร์ MSI จะเริ่มชาร์จอีกครั้งเมื่อต่ำกว่าขีดจำกัดนี้ 10%"
+
+#: laptux/vendors/msi/devices.toml
+msgid "With recent BIOS versions (E1583IMS.112) this board reports EC firmware 1583EMS1.111. The msi-ec driver of the official kernel only knows 1583EMS1.109 for this board, so even the charge limit then needs the msi-ec DKMS driver."
+msgstr "กับ BIOS เวอร์ชันใหม่ (E1583IMS.112) บอร์ดนี้รายงานเฟิร์มแวร์ EC 1583EMS1.111 ไดรเวอร์ msi-ec ของเคอร์เนลทางการรู้จักเพียง 1583EMS1.109 สำหรับบอร์ดนี้ ดังนั้นแม้แต่ขีดจำกัดการชาร์จก็ต้องใช้ไดรเวอร์ msi-ec DKMS"
+
+#: laptux/vendors/msi/ec.py:126
+msgid "MSI shift mode, set in the embedded controller. The power mode in your desktop's quick settings is a separate setting."
+msgstr "Shift mode ของ MSI ตั้งในตัวควบคุมฝังตัว โหมดพลังงานในการตั้งค่าด่วนของเดสก์ท็อปเป็นการตั้งค่าแยกต่างหาก"
+
+#: laptux/vendors/msi/ec.py:159
+msgid "Fan behaviour set in the embedded controller. Silent turns the fans off."
+msgstr "การทำงานของพัดลมที่ตั้งในตัวควบคุมฝังตัว เงียบสนิทจะปิดพัดลม"
+
+#: laptux/vendors/msi/ec.py:178
+msgid "Cooler Boost"
+msgstr "Cooler Boost"
+
+#: laptux/vendors/msi/ec.py:179
+msgid "Runs the fans at full speed for maximum cooling. Loud."
+msgstr "ให้พัดลมหมุนเต็มความเร็วเพื่อระบายความร้อนสูงสุด เสียงดัง"
+
+#: laptux/vendors/msi/ec.py:188
+msgid "Switch the built-in webcam on or off, like the webcam key."
+msgstr "เปิดหรือปิดเว็บแคมในตัว เหมือนปุ่มเว็บแคม"
+
+#: laptux/vendors/msi/ec.py:205
+msgid "Fn and Windows keys"
+msgstr "ปุ่ม Fn และ Windows"
+
+#: laptux/vendors/msi/ec.py:206
+msgid "Swaps the Fn key and the Windows key."
+msgstr "สลับปุ่ม Fn กับปุ่ม Windows"
+
+#: laptux/vendors/msi/ec.py:115
+msgid "Lowest clock speeds and power draw. Best on battery."
+msgstr "สัญญาณนาฬิกาและการใช้พลังงานต่ำที่สุด เหมาะที่สุดเมื่อใช้แบตเตอรี่"
+
+#: laptux/vendors/msi/ec.py:116
+msgid "Comfort"
+msgstr "Comfort"
+
+#: laptux/vendors/msi/ec.py:116
+msgid "Balanced clock speeds and fan noise for everyday use."
+msgstr "สัญญาณนาฬิกาและเสียงพัดลมที่สมดุลสำหรับใช้งานทุกวัน"
+
+#: laptux/vendors/msi/ec.py:117
+msgid "Sport"
+msgstr "Sport"
+
+#: laptux/vendors/msi/ec.py:117
+msgid "Full clock speeds for demanding work."
+msgstr "สัญญาณนาฬิกาเต็มที่สำหรับงานหนัก"
+
+#: laptux/vendors/msi/ec.py:118
+msgid "Highest power limits, with overclocking. Loud and hot; best when plugged in."
+msgstr "ขีดจำกัดพลังงานสูงสุดพร้อมโอเวอร์คล็อก เสียงดังและร้อน เหมาะเมื่อเสียบปลั๊ก"
+
+#: laptux/vendors/msi/ec.py:131
+msgid "Not set"
+msgstr "ไม่ได้ตั้ง"
+
+#: laptux/vendors/msi/ec.py:147
+msgid "Auto"
+msgstr "อัตโนมัติ"
+
+#: laptux/vendors/msi/ec.py:147
+msgid "The firmware sets the fan speed from the temperature."
+msgstr "เฟิร์มแวร์ตั้งความเร็วพัดลมตามอุณหภูมิ"
+
+#: laptux/vendors/msi/ec.py:148
+msgid "Silent (fans off)"
+msgstr "เงียบสนิท (ปิดพัดลม)"
+
+#: laptux/vendors/msi/ec.py:148
+msgid "Stops the fans. The laptop can overheat: use it only for light work and keep an eye on the temperatures."
+msgstr "หยุดพัดลม แล็ปท็อปอาจร้อนเกินไป: ใช้เฉพาะงานเบาและคอยดูอุณหภูมิ"
+
+#: laptux/vendors/msi/ec.py:150
+msgid "Basic"
+msgstr "พื้นฐาน"
+
+#: laptux/vendors/msi/ec.py:150
+msgid "One fixed fan speed stored in the firmware."
+msgstr "ความเร็วพัดลมคงที่หนึ่งค่าที่บันทึกในเฟิร์มแวร์"
+
+#: laptux/vendors/msi/ec.py:151
+msgid "The fan curve stored in the firmware."
+msgstr "กราฟพัดลมที่บันทึกในเฟิร์มแวร์"
+
+#: laptux/vendors/msi/ec.py:194
+msgid "Fn left, Windows right"
+msgstr "Fn ซ้าย Windows ขวา"
+
+#: laptux/vendors/msi/ec.py:194
+msgid "The Fn key sits to the left of the Windows key."
+msgstr "ปุ่ม Fn อยู่ทางซ้ายของปุ่ม Windows"
+
+#: laptux/vendors/msi/ec.py:195
+msgid "Fn right, Windows left"
+msgstr "Fn ขวา Windows ซ้าย"
+
+#: laptux/vendors/msi/ec.py:195
+msgid "The Fn key sits to the right of the Windows key."
+msgstr "ปุ่ม Fn อยู่ทางขวาของปุ่ม Windows"
+
+#: laptux/vendors/msi/ec.py:171
+msgid "The fans are off. Watch the temperatures and switch back to Auto under load."
+msgstr "พัดลมปิดอยู่ คอยดูอุณหภูมิ และสลับกลับเป็นอัตโนมัติเมื่อมีงานหนัก"
+
+#: laptux/vendors/msi/support.py:53
+msgid "Reported by the msi-ec driver."
+msgstr "รายงานโดยไดรเวอร์ msi-ec"
+
+#: laptux/vendors/msi/support.py:76
+msgid "MControlCenter is installed"
+msgstr "ติดตั้ง MControlCenter อยู่"
+
+#: laptux/vendors/msi/support.py:77
+msgid "It changes the same msi-ec settings as Laptux. Use one app at a time, or they will undo each other's changes."
+msgstr "มันเปลี่ยนการตั้งค่า msi-ec ชุดเดียวกับ Laptux ใช้แอปทีละตัว ไม่เช่นนั้นจะยกเลิกการเปลี่ยนแปลงของกันและกัน"
+
+#: laptux/vendors/msi/support.py:56
+msgid "The msi-ec driver is not loaded"
+msgstr "ไม่ได้โหลดไดรเวอร์ msi-ec"
+
+#: laptux/vendors/msi/support.py:57
+msgid "Either it is not installed, or it does not support the EC firmware of this laptop. MSI charge limits need it."
+msgstr "อาจยังไม่ได้ติดตั้ง หรือไม่รองรับเฟิร์มแวร์ EC ของแล็ปท็อปเครื่องนี้ ขีดจำกัดการชาร์จของ MSI ต้องใช้มัน"
+
+#: laptux/vendors/msi/support.py:64
+msgid "msi-ec does not support this EC firmware"
+msgstr "msi-ec ไม่รองรับเฟิร์มแวร์ EC นี้"
+
+#: laptux/vendors/msi/support.py:65
+msgid "The driver is loaded but offers no settings for this laptop."
+msgstr "โหลดไดรเวอร์แล้ว แต่ไม่มีการตั้งค่าสำหรับแล็ปท็อปเครื่องนี้"
+
+#: laptux/vendors/msi/support.py:60
+msgid "msi-ec from the official kernel: charge limits only"
+msgstr "msi-ec จากเคอร์เนลทางการ: เฉพาะขีดจำกัดการชาร์จ"
+
+#: laptux/vendors/msi/support.py:61
+msgid "Power, fan and keyboard settings need the msi-ec DKMS driver and Experimental features in Settings."
+msgstr "การตั้งค่าพลังงาน พัดลม และคีย์บอร์ดต้องใช้ไดรเวอร์ msi-ec DKMS และฟีเจอร์ทดลองในการตั้งค่า"
+
+#: laptux/vendors/msi/support.py:69
+msgid "More MSI settings are available"
+msgstr "มีการตั้งค่า MSI เพิ่มเติม"
+
+#: laptux/vendors/msi/support.py:73
+msgid "The msi-ec DKMS driver is in use"
+msgstr "กำลังใช้ไดรเวอร์ msi-ec DKMS"
+
+#: laptux/vendors/msi/support.py:70
+msgid "Turn on Experimental features in Settings to use: {names}."
+msgstr "เปิดฟีเจอร์ทดลองในการตั้งค่าเพื่อใช้: {names}"
+
+#: laptux/vendors/msi/support.py:74
+msgid "Its settings are experimental: {names}."
+msgstr "การตั้งค่าของมันเป็นแบบทดลอง: {names}"
+
+#: laptux/vendors/samsung/__init__.py:43
+msgid "Also switchable with Fn+F11."
+msgstr "สลับได้ด้วย Fn+F11 เช่นกัน"
+
+#: laptux/vendors/samsung/__init__.py:53
+msgid "Fn+F9 changes it from the keyboard."
+msgstr "Fn+F9 เปลี่ยนค่านี้จากคีย์บอร์ด"
+
+#: laptux/vendors/samsung/__init__.py:54
+msgid "Percent. Samsung's Windows apps call this Battery Saver and use 50 to 90; 100 turns it off."
+msgstr "เปอร์เซ็นต์ แอป Windows ของ Samsung เรียกสิ่งนี้ว่า Battery Saver และใช้ 50 ถึง 90 ส่วน 100 คือปิด"
+
+#: laptux/vendors/samsung/__init__.py:46
+msgid "Quiet fans with a little more performance than Silent."
+msgstr "พัดลมเงียบ พร้อมประสิทธิภาพสูงกว่าเงียบสนิทเล็กน้อย"
+
+#: laptux/vendors/samsung/__init__.py:47
+msgid "Optimized"
+msgstr "ปรับให้เหมาะสม"
+
+#: laptux/vendors/samsung/__init__.py:49
+msgid "High performance"
+msgstr "ประสิทธิภาพสูง"
+
+#: laptux/vendors/samsung/firmware.py:25
+msgid "Starts the laptop when you open the lid."
+msgstr "เปิดแล็ปท็อปเมื่อคุณเปิดฝา"
+
+#: laptux/vendors/samsung/firmware.py:35
+msgid "Turns off the built-in camera and microphone for every app, like Fn+F10."
+msgstr "ปิดกล้องและไมโครโฟนในตัวสำหรับทุกแอป เหมือน Fn+F10"
+
+#: laptux/vendors/samsung/support.py:38
+msgid "It needs Linux 6.15 or newer. Power modes, the charge limit and the keyboard backlight of Galaxy Books come from it."
+msgstr "ต้องใช้ Linux 6.15 ขึ้นไป โหมดพลังงาน ขีดจำกัดการชาร์จ และไฟคีย์บอร์ดของ Galaxy Book มาจากไดรเวอร์นี้"

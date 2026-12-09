@@ -1248,3 +1248,1111 @@ msgstr "उदाहरण"
 
 msgid "{name} is already off."
 msgstr "{name} पहले से बंद है।"
+
+#: laptux/backends/generic/battery.py:25
+msgid "Long life"
+msgstr "लंबी उम्र"
+
+#: laptux/backends/generic/battery.py:26
+msgid "Stops charging below 100% while plugged in; the firmware picks the level. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
+msgstr "प्लग लगे रहते 100% से पहले चार्जिंग रोक देता है; स्तर फ़र्मवेयर तय करता है। तब लैपटॉप सीधे अडैप्टर से चलता है और बैटरी बस आराम करती है। अगर चार्जर दिन भर लगा रहता है तो यह सबसे अच्छा है।"
+
+#: laptux/backends/generic/battery.py:29
+msgid "Fast charging"
+msgstr "तेज़ चार्जिंग"
+
+#: laptux/backends/generic/firmware_attributes.py:95
+msgid "Other"
+msgstr "अन्य"
+
+#: laptux/backends/generic/firmware_attributes.py:100
+msgid "Choice"
+msgstr "विकल्प"
+
+#: laptux/backends/generic/firmware_attributes.py:101
+msgid "Number"
+msgstr "संख्या"
+
+#: laptux/backends/generic/firmware_attributes.py:102
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: laptux/backends/generic/firmware_attributes.py:103
+msgid "Ordered list"
+msgstr "क्रमबद्ध सूची"
+
+#: laptux/backends/generic/firmware_attributes.py:83
+msgid "Security"
+msgstr "सुरक्षा"
+
+#: laptux/backends/generic/firmware_attributes.py:85
+msgid "Boot"
+msgstr "बूट"
+
+#: laptux/backends/generic/firmware_attributes.py:86
+msgid "Virtualization"
+msgstr "वर्चुअलाइज़ेशन"
+
+#: laptux/backends/generic/firmware_attributes.py:87
+msgid "Network"
+msgstr "नेटवर्क"
+
+#: laptux/backends/generic/firmware_attributes.py:89
+msgid "Ports and devices"
+msgstr "पोर्ट और डिवाइस"
+
+#: laptux/backends/generic/firmware_attributes.py:92
+msgid "Battery and power"
+msgstr "बैटरी और पावर"
+
+#: laptux/backends/generic/firmware_attributes.py:254
+msgid "{low} to {high}"
+msgstr "{low} से {high}"
+
+#: laptux/backends/generic/firmware_attributes.py:258
+msgid "up to {count} characters"
+msgstr "अधिकतम {count} अक्षर"
+
+#: laptux/backends/generic/firmware_attributes.py:255
+msgid "{range}, steps of {step}"
+msgstr "{range}, {step} के चरणों में"
+
+#: laptux/backends/generic/firmware_attributes.py:266
+msgid "default {value}"
+msgstr "डिफ़ॉल्ट {value}"
+
+#: laptux/backends/generic/power.py:31
+msgid "Low power"
+msgstr "कम पावर"
+
+#: laptux/backends/generic/power.py:31
+msgid "The lowest power draw; slower. Best on battery."
+msgstr "सबसे कम बिजली खपत; धीमा। बैटरी पर सबसे अच्छा।"
+
+#: laptux/backends/generic/power.py:32
+msgid "Keeps the fans quiet with moderate power limits."
+msgstr "मध्यम पावर सीमाओं के साथ फ़ैन शांत रखता है।"
+
+#: laptux/backends/generic/power.py:57
+msgid "Power limits and fan behaviour set by the firmware."
+msgstr "पावर सीमाएँ और फ़ैन का व्यवहार फ़र्मवेयर तय करता है।"
+
+#: laptux/cli/main.py:45
+msgid "stops charging below 100% while plugged in"
+msgstr "प्लग लगे रहते 100% से पहले चार्जिंग रोकता है"
+
+#: laptux/cli/main.py:48
+msgid "alias: mode"
+msgstr "उपनाम: mode"
+
+#: laptux/cli/main.py:55
+msgid "depends on the laptop"
+msgstr "लैपटॉप पर निर्भर"
+
+#: laptux/cli/main.py:61
+msgid "Fan boost"
+msgstr "फ़ैन बूस्ट"
+
+#: laptux/cli/main.py:62
+msgid "CPU fan boost"
+msgstr "CPU फ़ैन बूस्ट"
+
+#: laptux/cli/main.py:63
+msgid "GPU fan boost"
+msgstr "GPU फ़ैन बूस्ट"
+
+#: laptux/cli/main.py:64
+msgid "CPU fan curve"
+msgstr "CPU फ़ैन कर्व"
+
+#: laptux/cli/main.py:65
+msgid "GPU fan curve"
+msgstr "GPU फ़ैन कर्व"
+
+#: laptux/cli/main.py:66
+msgid "Middle fan curve"
+msgstr "बीच वाले फ़ैन का कर्व"
+
+#: laptux/cli/main.py:67
+msgid "Fn key position"
+msgstr "Fn कुंजी की जगह"
+
+#: laptux/cli/main.py:68
+msgid "Power on when opened"
+msgstr "खोलने पर चालू करें"
+
+#: laptux/cli/main.py:69
+msgid "Block camera and microphone"
+msgstr "कैमरा और माइक्रोफ़ोन ब्लॉक करें"
+
+#: laptux/cli/main.py:565
+msgid "everything Laptux sees, for bug and hardware reports"
+msgstr "Laptux जो कुछ भी देखता है, बग और हार्डवेयर रिपोर्ट के लिए"
+
+#: laptux/cli/main.py:570
+msgid "BIOS settings the firmware shows to Linux, read-only"
+msgstr "फ़र्मवेयर Linux को जो BIOS सेटिंग्स दिखाता है, सिर्फ़ पढ़ने के लिए"
+
+#: laptux/cli/main.py:434
+msgid "This laptop's firmware exposes no BIOS settings to Linux."
+msgstr "इस लैपटॉप का फ़र्मवेयर Linux को कोई BIOS सेटिंग नहीं दिखाता।"
+
+#: laptux/cli/main.py:436
+msgid "BIOS settings (read-only)"
+msgstr "BIOS सेटिंग्स (सिर्फ़ पढ़ने के लिए)"
+
+#: laptux/cli/main.py:457
+msgid "Values shown as “?” only root may read: sudo laptux bios"
+msgstr "“?” के रूप में दिखे मान सिर्फ़ root पढ़ सकता है: sudo laptux bios"
+
+#: laptux/cli/main.py:544
+msgid "also use experimental settings (drivers outside the official kernel) for this command; by default the choice made in the app's Settings applies"
+msgstr "इस कमांड के लिए प्रायोगिक सेटिंग्स (आधिकारिक कर्नेल से बाहर के ड्राइवर) भी इस्तेमाल करें; डिफ़ॉल्ट रूप से ऐप की सेटिंग्स में चुना गया विकल्प लागू होता है"
+
+#: laptux/cli/main.py:568
+msgid "save the allowed sysfs files as an archive in DIR, without serial numbers, UUIDs or MAC addresses"
+msgstr "अनुमत sysfs फ़ाइलों को DIR में आर्काइव के रूप में सहेजें, बिना सीरियल नंबर, UUID या MAC पते के"
+
+#: laptux/cli/main.py:572
+msgid "only settings whose name or value contains it"
+msgstr "सिर्फ़ वे सेटिंग्स जिनके नाम या मान में यह हो"
+
+#: laptux/cli/main.py:195
+msgid "Sensors"
+msgstr "सेंसर"
+
+#: laptux/cli/main.py:200
+msgid "Other tools that change these settings"
+msgstr "इन सेटिंग्स को बदलने वाले दूसरे टूल"
+
+#: laptux/cli/main.py:387
+msgid "Saved {path}"
+msgstr "{path} सहेजा गया"
+
+#: laptux/cli/main.py:454
+msgid "Changes wait for a restart of the computer."
+msgstr "बदलाव कंप्यूटर रीस्टार्ट होने के बाद लागू होंगे।"
+
+#: laptux/cli/main.py:229
+msgid "tier"
+msgstr "श्रेणी"
+
+#: laptux/cli/main.py:274
+msgid "{id} is an experimental setting on this machine. Turn on Experimental features in Settings, or add --experimental."
+msgstr "इस मशीन पर {id} एक प्रायोगिक सेटिंग है। सेटिंग्स में प्रायोगिक सुविधाएँ चालू करें, या --experimental जोड़ें।"
+
+#: laptux/cli/main.py:388
+msgid "Check what it contains before you attach it to an issue: tar -tzvf {path}"
+msgstr "किसी issue में जोड़ने से पहले इसकी सामग्री जाँच लें: tar -tzvf {path}"
+
+#: laptux/cli/main.py:442
+msgid "{source} · {count} settings"
+msgstr "{source} · {count} सेटिंग्स"
+
+#: laptux/cli/main.py:223
+msgid "firmware, or {count} points TEMPERATURE:SPEED (°C and %) from cool to hot"
+msgstr "firmware, या ठंडे से गर्म तक {count} बिंदु तापमान:गति (°C और %)"
+
+#: laptux/core/conflicts.py:136
+msgid "UPower applies it at startup. That is fine with a charge limit, but if you want full or fast charging here, turn it off in Settings → Power."
+msgstr "UPower इसे स्टार्टअप पर लागू करता है। चार्ज सीमा के साथ यह ठीक है, लेकिन अगर आप यहाँ पूरी या तेज़ चार्जिंग चाहते हैं, तो इसे सेटिंग्स → पावर में बंद करें।"
+
+#: laptux/core/conflicts.py:146
+msgid "TLP also sets the power mode"
+msgstr "TLP भी पावर मोड सेट करता है"
+
+#: laptux/core/conflicts.py:147
+msgid "TLP changes platform_profile when the power source changes. Enable tlp-pd so that Laptux and the desktop switch TLP's profiles, or let only one tool set the power mode."
+msgstr "पावर स्रोत बदलने पर TLP platform_profile बदल देता है। tlp-pd चालू करें ताकि Laptux और डेस्कटॉप TLP की प्रोफ़ाइलें बदलें, या पावर मोड सिर्फ़ एक टूल को सेट करने दें।"
+
+#: laptux/core/conflicts.py:169
+msgid "TuneD runs without tuned-ppd"
+msgstr "TuneD, tuned-ppd के बिना चल रहा है"
+
+#: laptux/core/conflicts.py:170
+msgid "TuneD profiles can change the power mode behind Laptux's back. Install tuned-ppd so that Laptux and the desktop switch TuneD profiles, or let only one tool set the power mode."
+msgstr "TuneD प्रोफ़ाइलें Laptux की जानकारी के बिना पावर मोड बदल सकती हैं। tuned-ppd इंस्टॉल करें ताकि Laptux और डेस्कटॉप TuneD प्रोफ़ाइलें बदलें, या पावर मोड सिर्फ़ एक टूल को सेट करने दें।"
+
+#: laptux/core/conflicts.py:175
+msgid "power-profiles-daemon and tuned-ppd are both enabled"
+msgstr "power-profiles-daemon और tuned-ppd दोनों चालू हैं"
+
+#: laptux/core/conflicts.py:176
+msgid "Both provide the same power profiles service, and only one can run. Disable one of them."
+msgstr "दोनों एक ही पावर प्रोफ़ाइल सेवा देते हैं, और सिर्फ़ एक ही चल सकता है। इनमें से एक को बंद करें।"
+
+#: laptux/core/conflicts.py:180
+msgid "system76-power also manages power"
+msgstr "system76-power भी पावर संभालता है"
+
+#: laptux/core/conflicts.py:181
+msgid "It sets power profiles, and charge thresholds on System76 laptops. Let only one tool change them."
+msgstr "यह पावर प्रोफ़ाइलें, और System76 लैपटॉप पर चार्ज सीमाएँ सेट करता है। इन्हें सिर्फ़ एक टूल को बदलने दें।"
+
+#: laptux/core/conflicts.py:191
+msgid "Div Acer Manager Max also manages this laptop"
+msgstr "Div Acer Manager Max भी इस लैपटॉप को संभालता है"
+
+#: laptux/core/conflicts.py:192
+msgid "Its daemon sets the power mode, the fan speeds and the battery limiter through Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them here."
+msgstr "इसका डेमन Linuwu-Sense के ज़रिए पावर मोड, फ़ैन की गति और बैटरी लिमिटर सेट करता है। एक समय में एक ही ऐप इस्तेमाल करें, या इन्हें यहाँ बदलने से पहले damx-daemon रोकें।"
+
+#: laptux/core/conflicts.py:197
+msgid "GigaCenter also changes the charge limit and fan mode"
+msgstr "GigaCenter भी चार्ज सीमा और फ़ैन मोड बदलता है"
+
+#: laptux/core/conflicts.py:198
+msgid "It writes the embedded controller directly, so the values gigabyte-laptop-wmi and Laptux show can be wrong. Use one app at a time, or stop gigacenter-daemon."
+msgstr "यह सीधे एम्बेडेड कंट्रोलर में लिखता है, इसलिए gigabyte-laptop-wmi और Laptux जो मान दिखाते हैं वे गलत हो सकते हैं। एक समय में एक ही ऐप इस्तेमाल करें, या gigacenter-daemon रोकें।"
+
+#: laptux/core/conflicts.py:201
+msgid "supergfxd also switches the GPU mode"
+msgstr "supergfxd भी GPU मोड बदलता है"
+
+#: laptux/core/conflicts.py:202
+msgid "Change the GPU mode with supergfxctl, or stop supergfxd before you change it here."
+msgstr "GPU मोड supergfxctl से बदलें, या इसे यहाँ बदलने से पहले supergfxd रोकें।"
+
+#: laptux/core/conflicts.py:154
+msgid "auto-cpufreq and power-profiles-daemon are both running"
+msgstr "auto-cpufreq और power-profiles-daemon दोनों चल रहे हैं"
+
+#: laptux/core/conflicts.py:155
+msgid "They override each other's CPU settings. auto-cpufreq asks to mask power-profiles-daemon; keep only one of them."
+msgstr "ये एक-दूसरे की CPU सेटिंग्स बदल देते हैं। auto-cpufreq, power-profiles-daemon को mask करने को कहता है; इनमें से सिर्फ़ एक रखें।"
+
+#: laptux/core/conflicts.py:159
+msgid "auto-cpufreq also sets the power mode"
+msgstr "auto-cpufreq भी पावर मोड सेट करता है"
+
+#: laptux/core/conflicts.py:164
+msgid "auto-cpufreq also controls battery charging"
+msgstr "auto-cpufreq भी बैटरी चार्जिंग नियंत्रित करता है"
+
+#: laptux/core/conflicts.py:165
+msgid "Turn enable_thresholds off in /etc/auto-cpufreq.conf or let only one tool manage charging."
+msgstr "/etc/auto-cpufreq.conf में enable_thresholds बंद करें या चार्जिंग सिर्फ़ एक टूल को संभालने दें।"
+
+#: laptux/core/conflicts.py:186
+msgid "asusd also manages this laptop"
+msgstr "asusd भी इस लैपटॉप को संभालता है"
+
+#: laptux/core/conflicts.py:187
+msgid "asusd sets the charge limit and the power mode. Change them with asusctl, or stop asusd before you change them here."
+msgstr "asusd चार्ज सीमा और पावर मोड सेट करता है। इन्हें asusctl से बदलें, या यहाँ बदलने से पहले asusd रोकें।"
+
+#: laptux/core/conflicts.py:160
+msgid "Remove platform_profile from /etc/auto-cpufreq.conf or let only one tool set the power mode: {lines}"
+msgstr "/etc/auto-cpufreq.conf से platform_profile हटाएँ या पावर मोड सिर्फ़ एक टूल को सेट करने दें: {lines}"
+
+#: laptux/core/curves.py:86
+msgid "Expected firmware, or points such as 30:0,40:10,… (temperature in °C, then fan speed in %)."
+msgstr "firmware, या 30:0,40:10,… जैसे बिंदु अपेक्षित हैं (पहले °C में तापमान, फिर % में फ़ैन की गति)।"
+
+#: laptux/core/curves.py:125
+msgid "Firmware curve"
+msgstr "फ़र्मवेयर कर्व"
+
+#: laptux/core/curves.py:125
+msgid "Custom curve"
+msgstr "कस्टम कर्व"
+
+#: laptux/core/curves.py:71
+msgid "Fan speeds must be between 0 and 100%."
+msgstr "फ़ैन की गति 0 से 100% के बीच होनी चाहिए।"
+
+#: laptux/core/curves.py:66
+msgid "This fan curve needs {count} points, got {got}."
+msgstr "इस फ़ैन कर्व को {count} बिंदु चाहिए, मिले {got}।"
+
+#: laptux/core/curves.py:132
+msgid "{temperature} °C {speed}%"
+msgstr "{temperature} °C {speed}%"
+
+#: laptux/core/curves.py:69
+msgid "Temperatures must be between {low} and {high} °C."
+msgstr "तापमान {low} से {high} °C के बीच होना चाहिए।"
+
+#: laptux/core/curves.py:74
+msgid "The temperatures of a fan curve must not go down ({first} °C, then {second} °C)."
+msgstr "फ़ैन कर्व का तापमान घटना नहीं चाहिए ({first} °C, फिर {second} °C)।"
+
+#: laptux/core/curves.py:77
+msgid "The fan speeds of a fan curve must not go down ({first}%, then {second}%)."
+msgstr "फ़ैन कर्व की गति घटनी नहीं चाहिए ({first}%, फिर {second}%)।"
+
+#: laptux/core/curves.py:81
+msgid "Too slow for a hot laptop: from {temperature} °C the fans must run at least {speed}%."
+msgstr "गर्म लैपटॉप के लिए बहुत धीमा: {temperature} °C से फ़ैन कम से कम {speed}% पर चलने चाहिए।"
+
+#: laptux/core/doctor.py:78
+msgid "No vendor plugin for this laptop"
+msgstr "इस लैपटॉप के लिए कोई निर्माता प्लगइन नहीं"
+
+#: laptux/core/doctor.py:79
+msgid "Standard Linux interfaces are used where available."
+msgstr "जहाँ उपलब्ध हों, Linux के मानक इंटरफ़ेस इस्तेमाल होते हैं।"
+
+#: laptux/core/doctor.py:76
+msgid "Vendor support: {name}"
+msgstr "निर्माता सहायता: {name}"
+
+#: laptux/core/doctor.py:43
+msgid "About the {model}"
+msgstr "{model} के बारे में"
+
+#: laptux/core/manifest.py:73
+msgid "The value is out of range."
+msgstr "मान सीमा से बाहर है।"
+
+#: laptux/core/manifest.py:72
+msgid "The hardware does not offer this value."
+msgstr "हार्डवेयर यह मान नहीं देता।"
+
+#: laptux/core/manifest.py:53
+msgid "{id} cannot be changed by the helper."
+msgstr "हेल्पर {id} नहीं बदल सकता।"
+
+#: laptux/core/manifest.py:91
+msgid "Refused to write {path}: not in the write manifest."
+msgstr "{path} में लिखना अस्वीकार किया गया: यह राइट मैनिफ़ेस्ट में नहीं है।"
+
+#: laptux/core/manifest.py:93
+msgid "Refused to write {path}: it leads outside /sys."
+msgstr "{path} में लिखना अस्वीकार किया गया: यह /sys के बाहर ले जाता है।"
+
+#: laptux/core/summary.py:10
+msgid "Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their respective owners."
+msgstr "Laptux एक स्वतंत्र प्रोजेक्ट है और Lenovo, Micro-Star International (MSI) या किसी अन्य लैपटॉप निर्माता से संबद्ध, समर्थित या प्रायोजित नहीं है। सभी ट्रेडमार्क उनके संबंधित मालिकों के हैं।"
+
+#: laptux/core/summary.py:57
+msgid "{mode} is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
+msgstr "{mode} बैटरी को उसकी सीमा पर रोके हुए है। लैपटॉप सीधे अडैप्टर से चल रहा है और बैटरी आराम कर रही है।"
+
+#: laptux/core/summary.py:67
+msgid "{mode} is on."
+msgstr "{mode} चालू है।"
+
+#: laptux/core/summary.py:69
+msgid "Charging will stop at the limit of {mode}."
+msgstr "चार्जिंग {mode} की सीमा पर रुक जाएगी।"
+
+#: laptux/ui/pages.py:602
+msgid "Used"
+msgstr "इस्तेमाल में"
+
+#: laptux/ui/pages.py:602
+msgid "Available, not used"
+msgstr "उपलब्ध, इस्तेमाल में नहीं"
+
+#: laptux/ui/pages.py:603
+msgid "Not available"
+msgstr "उपलब्ध नहीं"
+
+#: laptux/ui/pages.py:603
+msgid "Turned off for this model"
+msgstr "इस मॉडल के लिए बंद"
+
+#: laptux/ui/pages.py:604
+msgid "Experimental, turned off in Settings"
+msgstr "प्रायोगिक, सेटिंग्स में बंद"
+
+#: laptux/ui/pages.py:376
+msgid "Charge to full while off?"
+msgstr "बंद रहते हुए पूरा चार्ज करें?"
+
+#: laptux/ui/pages.py:377
+msgid "When you shut the laptop down, Laptux turns the charging mode (such as Conservation mode) off, so the battery charges to 100% while the laptop is off and plugged in. When the laptop starts again, Laptux turns the charging mode back on.\n\nBefore you turn it on:\n• Only a shut down counts. A restart or sleep keeps the charging mode.\n• A battery that stays at 100% wears out faster. If you start the laptop with a full battery and keep it on the charger, the battery can stay near 100% until you unplug it. Leave this off if the laptop is on the charger most of the time.\n• Dual boot: if Windows or another system starts next, the charging mode stays off there until Linux starts again.\n• Holding the power button down or a power cut skips this step: the charging mode stays on."
+msgstr "जब आप लैपटॉप शट डाउन करते हैं, तो Laptux चार्जिंग मोड (जैसे संरक्षण मोड) बंद कर देता है, ताकि लैपटॉप बंद और प्लग लगे रहते बैटरी 100% तक चार्ज हो। लैपटॉप फिर से चालू होने पर Laptux चार्जिंग मोड वापस चालू कर देता है।\n\nचालू करने से पहले:\n• सिर्फ़ शट डाउन गिना जाता है। रीस्टार्ट या स्लीप में चार्जिंग मोड बना रहता है।\n• 100% पर टिकी बैटरी जल्दी घिसती है। अगर आप पूरी भरी बैटरी के साथ लैपटॉप चालू करते हैं और उसे चार्जर पर रखते हैं, तो प्लग निकालने तक बैटरी 100% के आसपास रह सकती है। अगर लैपटॉप ज़्यादातर समय चार्जर पर रहता है, तो इसे बंद ही रहने दें।\n• डुअल बूट: अगर अगली बार Windows या कोई दूसरा सिस्टम चालू होता है, तो Linux के फिर से चालू होने तक वहाँ चार्जिंग मोड बंद रहता है।\n• पावर बटन देर तक दबाने या बिजली जाने पर यह कदम छूट जाता है: चार्जिंग मोड चालू रहता है।"
+
+#: laptux/ui/pages.py:894
+msgid "Turn on experimental features?"
+msgstr "प्रायोगिक सुविधाएँ चालू करें?"
+
+#: laptux/ui/pages.py:895
+msgid "These features use a driver that isn't part of the official kernel. They may be unstable on some models. Turn them on only if you understand the risk."
+msgstr "ये सुविधाएँ ऐसा ड्राइवर इस्तेमाल करती हैं जो आधिकारिक कर्नेल का हिस्सा नहीं है। कुछ मॉडलों पर ये अस्थिर हो सकती हैं। इन्हें तभी चालू करें जब आप जोखिम समझते हों।"
+
+#: laptux/ui/pages.py:935
+msgid "BIOS settings"
+msgstr "BIOS सेटिंग्स"
+
+#: laptux/ui/pages.py:391
+msgid "_Cancel"
+msgstr "_रद्द करें"
+
+#: laptux/ui/pages.py:392
+msgid "_Turn On"
+msgstr "_चालू करें"
+
+#: laptux/ui/pages.py:958
+msgid "Reading BIOS settings…"
+msgstr "BIOS सेटिंग्स पढ़ी जा रही हैं…"
+
+#: laptux/ui/pages.py:310
+msgid "Charging stops at this level while plugged in."
+msgstr "प्लग लगे रहते चार्जिंग इस स्तर पर रुकती है।"
+
+#: laptux/ui/pages.py:510
+msgid "Temperatures and fans"
+msgstr "तापमान और फ़ैन"
+
+#: laptux/ui/pages.py:511
+msgid "Read from the hardware monitors (hwmon) every 2 seconds while this window is open."
+msgstr "यह विंडो खुली रहने तक हर 2 सेकंड में हार्डवेयर मॉनिटर (hwmon) से पढ़ा जाता है।"
+
+#: laptux/ui/pages.py:613
+msgid "Backends"
+msgstr "बैकएंड"
+
+#: laptux/ui/pages.py:614
+msgid "Each setting uses the first backend that works: the laptop maker's plugin first, then standard Linux interfaces."
+msgstr "हर सेटिंग पहला काम करने वाला बैकएंड इस्तेमाल करती है: पहले लैपटॉप निर्माता का प्लगइन, फिर Linux के मानक इंटरफ़ेस।"
+
+#: laptux/ui/pages.py:656
+msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from your laptop maker's support website."
+msgstr "fwupd और LVFS के ज़रिए जाँचा जाता है। अगर आपका मॉडल वहाँ नहीं है, तो BIOS अपडेट अपने लैपटॉप निर्माता की सपोर्ट वेबसाइट से लें।"
+
+#: laptux/ui/pages.py:810
+msgid "Advanced"
+msgstr "उन्नत"
+
+#: laptux/ui/pages.py:813
+msgid "Experimental features"
+msgstr "प्रायोगिक सुविधाएँ"
+
+#: laptux/ui/pages.py:945
+msgid "What the firmware shows to Linux. Laptux only reads these settings; change them in the BIOS setup."
+msgstr "फ़र्मवेयर Linux को जो दिखाता है। Laptux इन सेटिंग्स को सिर्फ़ पढ़ता है; इन्हें BIOS सेटअप में बदलें।"
+
+#: laptux/ui/pages.py:947
+msgid "Search BIOS settings"
+msgstr "BIOS सेटिंग्स खोजें"
+
+#: laptux/ui/pages.py:950
+msgid "Read again"
+msgstr "फिर से पढ़ें"
+
+#: laptux/ui/pages.py:971
+msgid "No BIOS settings could be read."
+msgstr "कोई BIOS सेटिंग पढ़ी नहीं जा सकी।"
+
+#: laptux/ui/pages.py:296
+msgid "Charge to full while off"
+msgstr "बंद रहते हुए पूरा चार्ज करें"
+
+#: laptux/ui/pages.py:297
+msgid "Off: the charging mode also holds while the laptop is off. On: shut down with the charger in and the battery charges to 100%; the charging mode comes back when you start the laptop."
+msgstr "बंद: लैपटॉप बंद होने पर भी चार्जिंग मोड लागू रहता है। चालू: चार्जर लगाकर शट डाउन करें और बैटरी 100% तक चार्ज होगी; लैपटॉप चालू करने पर चार्जिंग मोड वापस आ जाता है।"
+
+#: laptux/ui/pages.py:352
+msgid "Most firmware remembers them anyway; this is a safety net."
+msgstr "ज़्यादातर फ़र्मवेयर इन्हें वैसे भी याद रखते हैं; यह एक अतिरिक्त सुरक्षा है।"
+
+#: laptux/ui/pages.py:816
+msgid "Settings of drivers that aren't part of the official kernel. This laptop has none."
+msgstr "उन ड्राइवरों की सेटिंग्स जो आधिकारिक कर्नेल का हिस्सा नहीं हैं। इस लैपटॉप पर कोई नहीं है।"
+
+#: laptux/ui/pages.py:975
+msgid "{count} values only root may read. Run “sudo laptux bios” in a terminal to see them."
+msgstr "{count} मान सिर्फ़ root पढ़ सकता है। इन्हें देखने के लिए टर्मिनल में “sudo laptux bios” चलाएँ।"
+
+#: laptux/ui/pages.py:201
+msgid "Stop charging below 100% while plugged in. Recommended if the charger is connected all day."
+msgstr "प्लग लगे रहते 100% से पहले चार्जिंग रोकें। अगर चार्जर दिन भर लगा रहता है तो सुझाया जाता है।"
+
+#: laptux/ui/pages.py:231
+msgid "Learn more"
+msgstr "और जानें"
+
+#: laptux/ui/pages.py:622
+msgid "Not available on this laptop"
+msgstr "इस लैपटॉप पर उपलब्ध नहीं"
+
+#: laptux/ui/pages.py:997
+msgid "Needs root"
+msgstr "root चाहिए"
+
+#: laptux/ui/pages.py:814
+msgid "Settings of drivers that aren't part of the official kernel. On this laptop: {names}."
+msgstr "उन ड्राइवरों की सेटिंग्स जो आधिकारिक कर्नेल का हिस्सा नहीं हैं। इस लैपटॉप पर: {names}।"
+
+#: laptux/ui/pages.py:991
+msgid "Restart pending"
+msgstr "रीस्टार्ट बाकी है"
+
+#: laptux/ui/widgets.py:18
+msgid "Experimental"
+msgstr "प्रायोगिक"
+
+#: laptux/ui/widgets.py:19
+msgid "Uses a driver that isn't part of the official kernel."
+msgstr "ऐसा ड्राइवर इस्तेमाल करता है जो आधिकारिक कर्नेल का हिस्सा नहीं है।"
+
+#: laptux/ui/widgets.py:94
+msgid "Keep this change?"
+msgstr "यह बदलाव रखें?"
+
+#: laptux/ui/widgets.py:98
+msgid "_Undo"
+msgstr "_पूर्ववत करें"
+
+#: laptux/ui/widgets.py:99
+msgid "_Keep Change"
+msgstr "बदलाव _रखें"
+
+#: laptux/ui/widgets.py:112
+msgid "{setting} is off now. If you can't point or click, press Esc or wait: it comes back on in {seconds} s."
+msgstr "{setting} अब बंद है। अगर आप पॉइंट या क्लिक नहीं कर पा रहे हैं, तो Esc दबाएँ या रुकें: यह {seconds} सेकंड में फिर चालू हो जाएगा।"
+
+#: laptux/ui/widgets.py:360
+msgid "Full speed"
+msgstr "पूरी गति"
+
+#: laptux/ui/widgets.py:367
+msgid "Apply fan boost"
+msgstr "फ़ैन बूस्ट लागू करें"
+
+#: laptux/ui/widgets.py:498
+msgid "Current mode: {mode}"
+msgstr "मौजूदा मोड: {mode}"
+
+#: laptux/vendors/acer/__init__.py:49
+msgid "Limit to 80%"
+msgstr "80% तक सीमित करें"
+
+#: laptux/vendors/acer/__init__.py:50
+msgid "Acer's battery health mode: stops charging at 80% to make the battery last longer. Best if you keep the charger connected all day."
+msgstr "Acer का बैटरी हेल्थ मोड: बैटरी ज़्यादा दिन चले, इसके लिए 80% पर चार्जिंग रोकता है। अगर चार्जर दिन भर लगा रहता है तो यह सबसे अच्छा है।"
+
+#: laptux/vendors/acer/backends.py:35
+msgid "Maximum fan speed"
+msgstr "अधिकतम फ़ैन गति"
+
+#: laptux/vendors/acer/backends.py:36
+msgid "Runs the fans at full speed. Loud. Turn it off to give control back to the firmware."
+msgstr "फ़ैन को पूरी गति पर चलाता है। शोर ज़्यादा। नियंत्रण फ़र्मवेयर को लौटाने के लिए इसे बंद करें।"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Eco"
+msgstr "इको"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Lowest power draw and fan noise. Best on battery."
+msgstr "सबसे कम बिजली खपत और फ़ैन का शोर। बैटरी पर सबसे अच्छा।"
+
+#: laptux/vendors/acer/devices.toml
+msgid "More power than Balanced, with faster fans."
+msgstr "संतुलित से ज़्यादा पावर, तेज़ फ़ैन के साथ।"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Turbo"
+msgstr "टर्बो"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Maximum CPU and GPU power with fast fans. Loud; best when plugged in."
+msgstr "तेज़ फ़ैन के साथ अधिकतम CPU और GPU पावर। शोर ज़्यादा; प्लग लगे रहते सबसे अच्छा।"
+
+#: laptux/vendors/acer/support.py:61
+msgid "Power modes, fan readings and fan control of Predator and Nitro laptops come from it."
+msgstr "Predator और Nitro लैपटॉप के पावर मोड, फ़ैन रीडिंग और फ़ैन नियंत्रण इसी से आते हैं।"
+
+#: laptux/vendors/acer/support.py:50
+msgid "More Acer settings are available"
+msgstr "Acer की और सेटिंग्स उपलब्ध हैं"
+
+#: laptux/vendors/acer/support.py:64
+msgid "No power modes from acer-wmi"
+msgstr "acer-wmi से कोई पावर मोड नहीं"
+
+#: laptux/vendors/acer/support.py:65
+msgid "The driver offers them only on the models it lists, and a newer kernel may add yours. The Acer page of the documentation explains the module option predator_v4."
+msgstr "ड्राइवर इन्हें सिर्फ़ अपनी सूची के मॉडलों पर देता है, और नया कर्नेल आपका मॉडल जोड़ सकता है। दस्तावेज़ का Acer पेज मॉड्यूल विकल्प predator_v4 समझाता है।"
+
+#: laptux/vendors/acer/support.py:54
+msgid "Linuwu-Sense is in use"
+msgstr "Linuwu-Sense इस्तेमाल में है"
+
+#: laptux/vendors/acer/support.py:60
+msgid "The {driver} driver is not loaded"
+msgstr "{driver} ड्राइवर लोड नहीं है"
+
+#: laptux/vendors/acer/support.py:51
+msgid "Linuwu-Sense is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "Linuwu-Sense लोड है। इस्तेमाल करने के लिए सेटिंग्स में प्रायोगिक सुविधाएँ चालू करें: {names}।"
+
+#: laptux/vendors/acer/support.py:55
+msgid "It replaces acer-wmi. Its settings are experimental: {names}."
+msgstr "यह acer-wmi की जगह लेता है। इसकी सेटिंग्स प्रायोगिक हैं: {names}।"
+
+#: laptux/vendors/asus/backends.py:48
+msgid "Log out and back in to finish switching the GPU mode."
+msgstr "GPU मोड बदलना पूरा करने के लिए लॉग आउट करके फिर से लॉग इन करें।"
+
+#: laptux/vendors/asus/backends.py:49
+msgid "Restart the computer to finish switching the GPU mode."
+msgstr "GPU मोड बदलना पूरा करने के लिए कंप्यूटर रीस्टार्ट करें।"
+
+#: laptux/vendors/asus/backends.py:50
+msgid "Switch to Integrated first, then to this mode."
+msgstr "पहले इंटीग्रेटेड पर जाएँ, फिर इस मोड पर।"
+
+#: laptux/vendors/asus/backends.py:51
+msgid "Turn the external GPU off first."
+msgstr "पहले बाहरी GPU बंद करें।"
+
+#: laptux/vendors/asus/backends.py:121
+msgid "Switched by supergfxd. Some changes need you to log out or restart."
+msgstr "supergfxd से बदला जाता है। कुछ बदलावों के लिए लॉग आउट या रीस्टार्ट ज़रूरी है।"
+
+#: laptux/vendors/asus/backends.py:39
+msgid "Hybrid without modeset"
+msgstr "हाइब्रिड, बिना modeset"
+
+#: laptux/vendors/asus/backends.py:40
+msgid "Like Hybrid, for systems that boot with nvidia-drm.modeset=0."
+msgstr "हाइब्रिड जैसा, उन सिस्टम के लिए जो nvidia-drm.modeset=0 के साथ बूट होते हैं।"
+
+#: laptux/vendors/asus/backends.py:41
+msgid "VFIO"
+msgstr "VFIO"
+
+#: laptux/vendors/asus/backends.py:41
+msgid "The NVIDIA GPU is handed to a virtual machine."
+msgstr "NVIDIA GPU एक वर्चुअल मशीन को सौंपा जाता है।"
+
+#: laptux/vendors/asus/backends.py:42
+msgid "External GPU"
+msgstr "बाहरी GPU"
+
+#: laptux/vendors/asus/backends.py:42
+msgid "Uses the ASUS XG Mobile external GPU."
+msgstr "ASUS XG Mobile बाहरी GPU इस्तेमाल करता है।"
+
+#: laptux/vendors/asus/backends.py:43
+msgid "Discrete GPU (MUX)"
+msgstr "डेडिकेटेड GPU (MUX)"
+
+#: laptux/vendors/asus/backends.py:44
+msgid "The NVIDIA GPU drives the display through the MUX switch. Change it in asusctl or the firmware."
+msgstr "NVIDIA GPU, MUX स्विच के ज़रिए डिस्प्ले चलाता है। इसे asusctl या फ़र्मवेयर में बदलें।"
+
+#: laptux/vendors/asus/backends.py:56
+msgid "Laptux cannot reach {daemon}, which manages this setting. Change it with {tool}, or see the ASUS page of the documentation."
+msgstr "Laptux {daemon} तक नहीं पहुँच पा रहा, जो यह सेटिंग संभालता है। इसे {tool} से बदलें, या दस्तावेज़ का ASUS पेज देखें।"
+
+#: laptux/vendors/asus/fancurves.py:194
+msgid "The CPU fan's speed at each temperature, run by the firmware."
+msgstr "हर तापमान पर CPU फ़ैन की गति, जिसे फ़र्मवेयर चलाता है।"
+
+#: laptux/vendors/asus/fancurves.py:195
+msgid "The GPU fan's speed at each temperature, run by the firmware."
+msgstr "हर तापमान पर GPU फ़ैन की गति, जिसे फ़र्मवेयर चलाता है।"
+
+#: laptux/vendors/asus/fancurves.py:196
+msgid "The middle fan's speed at each temperature, run by the firmware."
+msgstr "हर तापमान पर बीच वाले फ़ैन की गति, जिसे फ़र्मवेयर चलाता है।"
+
+#: laptux/vendors/asus/fancurves.py:113
+msgid "The firmware did not take the fan curve."
+msgstr "फ़र्मवेयर ने फ़ैन कर्व स्वीकार नहीं किया।"
+
+#: laptux/vendors/asus/support.py:55
+msgid "The charge limit and power modes of ASUS laptops come from it."
+msgstr "ASUS लैपटॉप की चार्ज सीमा और पावर मोड इसी से आते हैं।"
+
+#: laptux/vendors/asus/support.py:58
+msgid "Some ASUS settings stay with asusctl"
+msgstr "ASUS की कुछ सेटिंग्स asusctl में ही रहती हैं"
+
+#: laptux/vendors/asus/support.py:59
+msgid "Laptux changes the charge limit, the power mode and the fan curves through asusd. Keyboard lighting, panel overdrive, power limits and the AniMe display stay with asusctl and ROG Control Center."
+msgstr "Laptux चार्ज सीमा, पावर मोड और फ़ैन कर्व asusd के ज़रिए बदलता है। कीबोर्ड लाइटिंग, पैनल ओवरड्राइव, पावर सीमाएँ और AniMe डिस्प्ले asusctl और ROG Control Center में ही रहते हैं।"
+
+#: laptux/vendors/asus/support.py:68
+msgid "asusd manages the charge limit, the power mode and the fan curves, so Laptux leaves them alone. Laptux needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or wheel."
+msgstr "asusd चार्ज सीमा, पावर मोड और फ़ैन कर्व संभालता है, इसलिए Laptux इन्हें नहीं छूता। Laptux को asusctl 6.1 या नया चाहिए, और आपका यूज़र adm, sudo, users या wheel समूहों में से किसी एक में होना चाहिए।"
+
+#: laptux/vendors/asus/support.py:73
+msgid "supergfxd switches the GPU mode, so Laptux leaves it alone. Your user must be in one of the groups adm, sudo, users or wheel."
+msgstr "supergfxd GPU मोड बदलता है, इसलिए Laptux इसे नहीं छूता। आपका यूज़र adm, sudo, users या wheel समूहों में से किसी एक में होना चाहिए।"
+
+#: laptux/vendors/asus/support.py:63
+msgid "asusctl offers more ASUS settings"
+msgstr "asusctl में ASUS की और सेटिंग्स हैं"
+
+#: laptux/vendors/asus/support.py:64
+msgid "Keyboard lighting, panel overdrive and power limits of ROG and TUF laptops are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it."
+msgstr "ROG और TUF लैपटॉप की कीबोर्ड लाइटिंग, पैनल ओवरड्राइव और पावर सीमाएँ asusctl (asus-linux.org) में हैं। जब यह चल रहा हो, तो Laptux इसकी सेटिंग्स इसी के ज़रिए बदलता है।"
+
+#: laptux/vendors/asus/support.py:67
+msgid "Laptux cannot reach {daemon}"
+msgstr "Laptux {daemon} तक नहीं पहुँच पा रहा"
+
+#: laptux/vendors/dell/__init__.py:48
+msgid "Primarily AC use"
+msgstr "ज़्यादातर AC पावर पर इस्तेमाल"
+
+#: laptux/vendors/dell/__init__.py:49
+msgid "LAN only"
+msgstr "सिर्फ़ LAN"
+
+#: laptux/vendors/dell/__init__.py:49
+msgid "LAN with PXE boot"
+msgstr "PXE बूट के साथ LAN"
+
+#: laptux/vendors/dell/__init__.py:50
+msgid "WLAN only"
+msgstr "सिर्फ़ WLAN"
+
+#: laptux/vendors/dell/__init__.py:50
+msgid "LAN or WLAN"
+msgstr "LAN या WLAN"
+
+#: laptux/vendors/dell/__init__.py:51
+msgid "Last state"
+msgstr "आखिरी स्थिति"
+
+#: laptux/vendors/dell/backends.py:99
+msgid "Raises the CPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "CPU फ़ैन को फ़र्मवेयर की गति से ऊपर ले जाता है। 0% फ़र्मवेयर का कर्व रखता है, 100% पूरी गति है।"
+
+#: laptux/vendors/dell/backends.py:106
+msgid "Raises the GPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "GPU फ़ैन को फ़र्मवेयर की गति से ऊपर ले जाता है। 0% फ़र्मवेयर का कर्व रखता है, 100% पूरी गति है।"
+
+#: laptux/vendors/dell/backends.py:92
+msgid "{percent}%"
+msgstr "{percent}%"
+
+#: laptux/vendors/dell/devices.toml
+msgid "G-Mode"
+msgstr "G-Mode"
+
+#: laptux/vendors/dell/devices.toml
+msgid "Dell's G-Mode: the highest power limits and fast fans. Loud; best when plugged in."
+msgstr "Dell का G-Mode: सबसे ऊँची पावर सीमाएँ और तेज़ फ़ैन। शोर ज़्यादा; प्लग लगे रहते सबसे अच्छा।"
+
+#: laptux/vendors/dell/support.py:54
+msgid "Power modes, fan readings and fan boost of Alienware and Dell G laptops come from it."
+msgstr "Alienware और Dell G लैपटॉप के पावर मोड, फ़ैन रीडिंग और फ़ैन बूस्ट इसी से आते हैं।"
+
+#: laptux/vendors/dell/support.py:57
+msgid "No power modes or fan boost from alienware-wmi"
+msgstr "alienware-wmi से कोई पावर मोड या फ़ैन बूस्ट नहीं"
+
+#: laptux/vendors/dell/support.py:58
+msgid "The driver offers them only on the models it lists. Kernels before 6.18 list single models; newer ones match whole product lines: Alienware m, x, Aurora and Area-51, and Dell G15, G16, G3 and G5."
+msgstr "ड्राइवर इन्हें सिर्फ़ अपनी सूची के मॉडलों पर देता है। 6.18 से पहले के कर्नेल अलग-अलग मॉडल गिनाते हैं; नए कर्नेल पूरी प्रोडक्ट लाइन पहचानते हैं: Alienware m, x, Aurora और Area-51, और Dell G15, G16, G3 और G5।"
+
+#: laptux/vendors/framework/support.py:56
+msgid "Framework laptops reach their embedded controller through it: charge control, fan readings and the keyboard backlight need it."
+msgstr "Framework लैपटॉप इसी के ज़रिए अपने एम्बेडेड कंट्रोलर तक पहुँचते हैं: चार्ज नियंत्रण, फ़ैन रीडिंग और कीबोर्ड बैकलाइट को इसकी ज़रूरत होती है।"
+
+#: laptux/vendors/framework/support.py:62
+msgid "Reported by the ChromeOS EC driver."
+msgstr "ChromeOS EC ड्राइवर से मिली जानकारी।"
+
+#: laptux/vendors/framework/support.py:64
+msgid "The charge limit is kept by the Framework firmware"
+msgstr "चार्ज सीमा Framework फ़र्मवेयर संभालता है"
+
+#: laptux/vendors/framework/support.py:65
+msgid "This embedded controller has Framework's own charge limit, so the kernel's standard interface stays off. Set the limit in the BIOS setup or with framework_tool."
+msgstr "इस एम्बेडेड कंट्रोलर में Framework की अपनी चार्ज सीमा है, इसलिए कर्नेल का मानक इंटरफ़ेस बंद रहता है। सीमा BIOS सेटअप में या framework_tool से सेट करें।"
+
+#: laptux/vendors/framework/support.py:61
+msgid "EC firmware {version}"
+msgstr "EC फ़र्मवेयर {version}"
+
+#: laptux/vendors/gigabyte/backends.py:85
+msgid "Fan behaviour of the embedded controller, through gigabyte-laptop-wmi."
+msgstr "एम्बेडेड कंट्रोलर का फ़ैन व्यवहार, gigabyte-laptop-wmi के ज़रिए।"
+
+#: laptux/vendors/gigabyte/backends.py:34
+msgid "Normal"
+msgstr "सामान्य"
+
+#: laptux/vendors/gigabyte/backends.py:34
+msgid "The firmware's own fan speeds."
+msgstr "फ़र्मवेयर की अपनी फ़ैन गतियाँ।"
+
+#: laptux/vendors/gigabyte/backends.py:35
+msgid "Silent"
+msgstr "साइलेंट"
+
+#: laptux/vendors/gigabyte/backends.py:35
+msgid "Quieter fans; the laptop may run slower when it gets warm."
+msgstr "शांत फ़ैन; गर्म होने पर लैपटॉप धीमा चल सकता है।"
+
+#: laptux/vendors/gigabyte/backends.py:36
+msgid "Gaming"
+msgstr "गेमिंग"
+
+#: laptux/vendors/gigabyte/backends.py:36
+msgid "Faster fans for long, heavy loads."
+msgstr "लंबे, भारी काम के लिए तेज़ फ़ैन।"
+
+#: laptux/vendors/gigabyte/backends.py:38
+msgid "Auto maximum"
+msgstr "स्वचालित अधिकतम"
+
+#: laptux/vendors/gigabyte/backends.py:39
+msgid "Fixed speed"
+msgstr "स्थिर गति"
+
+#: laptux/vendors/gigabyte/support.py:48
+msgid "More Gigabyte settings are available"
+msgstr "Gigabyte की और सेटिंग्स उपलब्ध हैं"
+
+#: laptux/vendors/gigabyte/support.py:56
+msgid "gigabyte-laptop-wmi adds more settings"
+msgstr "gigabyte-laptop-wmi और सेटिंग्स जोड़ता है"
+
+#: laptux/vendors/gigabyte/support.py:57
+msgid "AERO and AORUS laptops have no driver in the official kernel. The out-of-tree module gigabyte-laptop-wmi adds a charge limit and fan modes, which Laptux offers as experimental settings."
+msgstr "AERO और AORUS लैपटॉप के लिए आधिकारिक कर्नेल में कोई ड्राइवर नहीं है। कर्नेल से बाहर का मॉड्यूल gigabyte-laptop-wmi चार्ज सीमा और फ़ैन मोड जोड़ता है, जिन्हें Laptux प्रायोगिक सेटिंग्स के रूप में देता है।"
+
+#: laptux/vendors/gigabyte/support.py:52
+msgid "gigabyte-laptop-wmi is in use"
+msgstr "gigabyte-laptop-wmi इस्तेमाल में है"
+
+#: laptux/vendors/gigabyte/support.py:49
+msgid "gigabyte-laptop-wmi is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "gigabyte-laptop-wmi लोड है। इस्तेमाल करने के लिए सेटिंग्स में प्रायोगिक सुविधाएँ चालू करें: {names}।"
+
+#: laptux/vendors/gigabyte/support.py:53
+msgid "It is not part of the official kernel. Its settings are experimental: {names}."
+msgstr "यह आधिकारिक कर्नेल का हिस्सा नहीं है। इसकी सेटिंग्स प्रायोगिक हैं: {names}।"
+
+#: laptux/vendors/hp/support.py:40
+msgid "Power modes and fan readings of OMEN and Victus laptops come from it."
+msgstr "OMEN और Victus लैपटॉप के पावर मोड और फ़ैन रीडिंग इसी से आते हैं।"
+
+#: laptux/vendors/huawei/backends.py:23
+msgid "Swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr "F1–F12 पंक्ति को हॉटकी और मानक फ़ंक्शन कुंजियों के बीच बदलता है।"
+
+#: laptux/vendors/huawei/support.py:46
+msgid "Charge thresholds and Fn Lock come from it (Linux 5.5 and newer)."
+msgstr "चार्ज सीमाएँ और Fn लॉक इसी से आते हैं (Linux 5.5 और नया)।"
+
+#: laptux/vendors/huawei/support.py:49
+msgid "This model does not offer charge thresholds to Linux"
+msgstr "यह मॉडल Linux को चार्ज सीमाएँ नहीं देता"
+
+#: laptux/vendors/huawei/support.py:50
+msgid "The huawei-wmi driver is loaded, but the firmware did not answer its threshold query."
+msgstr "huawei-wmi ड्राइवर लोड है, लेकिन फ़र्मवेयर ने उसकी सीमा वाली पूछताछ का जवाब नहीं दिया।"
+
+#: laptux/vendors/huawei/support.py:52
+msgid "Fn Lock on newer models needs Linux 7.3 or newer"
+msgstr "नए मॉडलों पर Fn लॉक के लिए Linux 7.3 या नया चाहिए"
+
+#: laptux/vendors/huawei/support.py:53
+msgid "Models such as the MateBook 14 2024 switch Fn Lock through new ACPI methods."
+msgstr "MateBook 14 2024 जैसे मॉडल नए ACPI तरीकों से Fn लॉक बदलते हैं।"
+
+#: laptux/vendors/lenovo/devices.toml
+msgid "No MUX switch: the built-in screen always runs on the integrated GPU. The GPU mode only decides when the NVIDIA GPU may start."
+msgstr "कोई MUX स्विच नहीं: बिल्ट-इन स्क्रीन हमेशा इंटीग्रेटेड GPU पर चलती है। GPU मोड सिर्फ़ यह तय करता है कि NVIDIA GPU कब शुरू हो सकता है।"
+
+#: laptux/vendors/msi/__init__.py:49
+msgid "Percent. MSI firmware starts charging again 10% below this limit."
+msgstr "प्रतिशत। MSI फ़र्मवेयर इस सीमा से 10% नीचे आने पर फिर से चार्ज करना शुरू करता है।"
+
+#: laptux/vendors/msi/devices.toml
+msgid "With recent BIOS versions (E1583IMS.112) this board reports EC firmware 1583EMS1.111. The msi-ec driver of the official kernel only knows 1583EMS1.109 for this board, so even the charge limit then needs the msi-ec DKMS driver."
+msgstr "हाल के BIOS संस्करणों (E1583IMS.112) के साथ यह बोर्ड EC फ़र्मवेयर 1583EMS1.111 बताता है। आधिकारिक कर्नेल का msi-ec ड्राइवर इस बोर्ड के लिए सिर्फ़ 1583EMS1.109 जानता है, इसलिए तब चार्ज सीमा के लिए भी msi-ec DKMS ड्राइवर चाहिए।"
+
+#: laptux/vendors/msi/ec.py:126
+msgid "MSI shift mode, set in the embedded controller. The power mode in your desktop's quick settings is a separate setting."
+msgstr "MSI शिफ़्ट मोड, एम्बेडेड कंट्रोलर में सेट होता है। आपके डेस्कटॉप की क्विक सेटिंग्स का पावर मोड एक अलग सेटिंग है।"
+
+#: laptux/vendors/msi/ec.py:159
+msgid "Fan behaviour set in the embedded controller. Silent turns the fans off."
+msgstr "एम्बेडेड कंट्रोलर में सेट फ़ैन व्यवहार। साइलेंट फ़ैन बंद कर देता है।"
+
+#: laptux/vendors/msi/ec.py:178
+msgid "Cooler Boost"
+msgstr "Cooler Boost"
+
+#: laptux/vendors/msi/ec.py:179
+msgid "Runs the fans at full speed for maximum cooling. Loud."
+msgstr "अधिकतम ठंडक के लिए फ़ैन को पूरी गति पर चलाता है। शोर ज़्यादा।"
+
+#: laptux/vendors/msi/ec.py:188
+msgid "Switch the built-in webcam on or off, like the webcam key."
+msgstr "बिल्ट-इन वेबकैम को चालू या बंद करता है, वेबकैम कुंजी की तरह।"
+
+#: laptux/vendors/msi/ec.py:205
+msgid "Fn and Windows keys"
+msgstr "Fn और Windows कुंजियाँ"
+
+#: laptux/vendors/msi/ec.py:206
+msgid "Swaps the Fn key and the Windows key."
+msgstr "Fn कुंजी और Windows कुंजी की अदला-बदली करता है।"
+
+#: laptux/vendors/msi/ec.py:115
+msgid "Lowest clock speeds and power draw. Best on battery."
+msgstr "सबसे कम क्लॉक स्पीड और बिजली खपत। बैटरी पर सबसे अच्छा।"
+
+#: laptux/vendors/msi/ec.py:116
+msgid "Comfort"
+msgstr "Comfort"
+
+#: laptux/vendors/msi/ec.py:116
+msgid "Balanced clock speeds and fan noise for everyday use."
+msgstr "रोज़मर्रा के इस्तेमाल के लिए संतुलित क्लॉक स्पीड और फ़ैन का शोर।"
+
+#: laptux/vendors/msi/ec.py:117
+msgid "Sport"
+msgstr "Sport"
+
+#: laptux/vendors/msi/ec.py:117
+msgid "Full clock speeds for demanding work."
+msgstr "भारी काम के लिए पूरी क्लॉक स्पीड।"
+
+#: laptux/vendors/msi/ec.py:118
+msgid "Highest power limits, with overclocking. Loud and hot; best when plugged in."
+msgstr "ओवरक्लॉकिंग के साथ सबसे ऊँची पावर सीमाएँ। शोर और गर्मी ज़्यादा; प्लग लगे रहते सबसे अच्छा।"
+
+#: laptux/vendors/msi/ec.py:131
+msgid "Not set"
+msgstr "सेट नहीं"
+
+#: laptux/vendors/msi/ec.py:147
+msgid "Auto"
+msgstr "स्वचालित"
+
+#: laptux/vendors/msi/ec.py:147
+msgid "The firmware sets the fan speed from the temperature."
+msgstr "फ़र्मवेयर तापमान के हिसाब से फ़ैन की गति तय करता है।"
+
+#: laptux/vendors/msi/ec.py:148
+msgid "Silent (fans off)"
+msgstr "साइलेंट (फ़ैन बंद)"
+
+#: laptux/vendors/msi/ec.py:148
+msgid "Stops the fans. The laptop can overheat: use it only for light work and keep an eye on the temperatures."
+msgstr "फ़ैन रोक देता है। लैपटॉप ज़्यादा गर्म हो सकता है: इसे सिर्फ़ हल्के काम के लिए इस्तेमाल करें और तापमान पर नज़र रखें।"
+
+#: laptux/vendors/msi/ec.py:150
+msgid "Basic"
+msgstr "बेसिक"
+
+#: laptux/vendors/msi/ec.py:150
+msgid "One fixed fan speed stored in the firmware."
+msgstr "फ़र्मवेयर में सहेजी गई एक स्थिर फ़ैन गति।"
+
+#: laptux/vendors/msi/ec.py:151
+msgid "The fan curve stored in the firmware."
+msgstr "फ़र्मवेयर में सहेजा गया फ़ैन कर्व।"
+
+#: laptux/vendors/msi/ec.py:194
+msgid "Fn left, Windows right"
+msgstr "Fn बाएँ, Windows दाएँ"
+
+#: laptux/vendors/msi/ec.py:194
+msgid "The Fn key sits to the left of the Windows key."
+msgstr "Fn कुंजी Windows कुंजी के बाईं ओर है।"
+
+#: laptux/vendors/msi/ec.py:195
+msgid "Fn right, Windows left"
+msgstr "Fn दाएँ, Windows बाएँ"
+
+#: laptux/vendors/msi/ec.py:195
+msgid "The Fn key sits to the right of the Windows key."
+msgstr "Fn कुंजी Windows कुंजी के दाईं ओर है।"
+
+#: laptux/vendors/msi/ec.py:171
+msgid "The fans are off. Watch the temperatures and switch back to Auto under load."
+msgstr "फ़ैन बंद हैं। तापमान पर नज़र रखें और भारी काम के समय स्वचालित पर वापस जाएँ।"
+
+#: laptux/vendors/msi/support.py:53
+msgid "Reported by the msi-ec driver."
+msgstr "msi-ec ड्राइवर से मिली जानकारी।"
+
+#: laptux/vendors/msi/support.py:76
+msgid "MControlCenter is installed"
+msgstr "MControlCenter इंस्टॉल है"
+
+#: laptux/vendors/msi/support.py:77
+msgid "It changes the same msi-ec settings as Laptux. Use one app at a time, or they will undo each other's changes."
+msgstr "यह वही msi-ec सेटिंग्स बदलता है जो Laptux बदलता है। एक समय में एक ही ऐप इस्तेमाल करें, नहीं तो वे एक-दूसरे के बदलाव पलट देंगे।"
+
+#: laptux/vendors/msi/support.py:56
+msgid "The msi-ec driver is not loaded"
+msgstr "msi-ec ड्राइवर लोड नहीं है"
+
+#: laptux/vendors/msi/support.py:57
+msgid "Either it is not installed, or it does not support the EC firmware of this laptop. MSI charge limits need it."
+msgstr "या तो यह इंस्टॉल नहीं है, या यह इस लैपटॉप के EC फ़र्मवेयर को सपोर्ट नहीं करता। MSI चार्ज सीमाओं के लिए इसकी ज़रूरत है।"
+
+#: laptux/vendors/msi/support.py:64
+msgid "msi-ec does not support this EC firmware"
+msgstr "msi-ec इस EC फ़र्मवेयर को सपोर्ट नहीं करता"
+
+#: laptux/vendors/msi/support.py:65
+msgid "The driver is loaded but offers no settings for this laptop."
+msgstr "ड्राइवर लोड है लेकिन इस लैपटॉप के लिए कोई सेटिंग नहीं देता।"
+
+#: laptux/vendors/msi/support.py:60
+msgid "msi-ec from the official kernel: charge limits only"
+msgstr "आधिकारिक कर्नेल का msi-ec: सिर्फ़ चार्ज सीमाएँ"
+
+#: laptux/vendors/msi/support.py:61
+msgid "Power, fan and keyboard settings need the msi-ec DKMS driver and Experimental features in Settings."
+msgstr "पावर, फ़ैन और कीबोर्ड सेटिंग्स के लिए msi-ec DKMS ड्राइवर और सेटिंग्स में प्रायोगिक सुविधाएँ चाहिए।"
+
+#: laptux/vendors/msi/support.py:69
+msgid "More MSI settings are available"
+msgstr "MSI की और सेटिंग्स उपलब्ध हैं"
+
+#: laptux/vendors/msi/support.py:73
+msgid "The msi-ec DKMS driver is in use"
+msgstr "msi-ec DKMS ड्राइवर इस्तेमाल में है"
+
+#: laptux/vendors/msi/support.py:70
+msgid "Turn on Experimental features in Settings to use: {names}."
+msgstr "इस्तेमाल करने के लिए सेटिंग्स में प्रायोगिक सुविधाएँ चालू करें: {names}।"
+
+#: laptux/vendors/msi/support.py:74
+msgid "Its settings are experimental: {names}."
+msgstr "इसकी सेटिंग्स प्रायोगिक हैं: {names}।"
+
+#: laptux/vendors/samsung/__init__.py:43
+msgid "Also switchable with Fn+F11."
+msgstr "Fn+F11 से भी बदला जा सकता है।"
+
+#: laptux/vendors/samsung/__init__.py:53
+msgid "Fn+F9 changes it from the keyboard."
+msgstr "Fn+F9 इसे कीबोर्ड से बदलता है।"
+
+#: laptux/vendors/samsung/__init__.py:54
+msgid "Percent. Samsung's Windows apps call this Battery Saver and use 50 to 90; 100 turns it off."
+msgstr "प्रतिशत। Samsung के Windows ऐप इसे Battery Saver कहते हैं और 50 से 90 इस्तेमाल करते हैं; 100 इसे बंद कर देता है।"
+
+#: laptux/vendors/samsung/__init__.py:46
+msgid "Quiet fans with a little more performance than Silent."
+msgstr "शांत फ़ैन, साइलेंट से थोड़े ज़्यादा परफ़ॉर्मेंस के साथ।"
+
+#: laptux/vendors/samsung/__init__.py:47
+msgid "Optimized"
+msgstr "ऑप्टिमाइज़्ड"
+
+#: laptux/vendors/samsung/__init__.py:49
+msgid "High performance"
+msgstr "हाई परफ़ॉर्मेंस"
+
+#: laptux/vendors/samsung/firmware.py:25
+msgid "Starts the laptop when you open the lid."
+msgstr "ढक्कन खोलने पर लैपटॉप चालू करता है।"
+
+#: laptux/vendors/samsung/firmware.py:35
+msgid "Turns off the built-in camera and microphone for every app, like Fn+F10."
+msgstr "सभी ऐप के लिए बिल्ट-इन कैमरा और माइक्रोफ़ोन बंद करता है, Fn+F10 की तरह।"
+
+#: laptux/vendors/samsung/support.py:38
+msgid "It needs Linux 6.15 or newer. Power modes, the charge limit and the keyboard backlight of Galaxy Books come from it."
+msgstr "इसके लिए Linux 6.15 या नया चाहिए। Galaxy Book के पावर मोड, चार्ज सीमा और कीबोर्ड बैकलाइट इसी से आते हैं।"

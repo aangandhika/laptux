@@ -1248,3 +1248,1111 @@ msgstr "示例"
 
 msgid "{name} is already off."
 msgstr "{name}已经关闭。"
+
+#: laptux/backends/generic/battery.py:25
+msgid "Long life"
+msgstr "长寿命"
+
+#: laptux/backends/generic/battery.py:26
+msgid "Stops charging below 100% while plugged in; the firmware picks the level. The laptop then runs straight from the adapter and the battery only rests. Best if you keep the charger connected all day."
+msgstr "接通电源时在 100% 以下停止充电，具体电量由固件决定。笔记本随后直接由适配器供电，电池只是静置。适合整天插着充电器使用。"
+
+#: laptux/backends/generic/battery.py:29
+msgid "Fast charging"
+msgstr "快速充电"
+
+#: laptux/backends/generic/firmware_attributes.py:95
+msgid "Other"
+msgstr "其他"
+
+#: laptux/backends/generic/firmware_attributes.py:100
+msgid "Choice"
+msgstr "选项"
+
+#: laptux/backends/generic/firmware_attributes.py:101
+msgid "Number"
+msgstr "数字"
+
+#: laptux/backends/generic/firmware_attributes.py:102
+msgid "Text"
+msgstr "文本"
+
+#: laptux/backends/generic/firmware_attributes.py:103
+msgid "Ordered list"
+msgstr "有序列表"
+
+#: laptux/backends/generic/firmware_attributes.py:83
+msgid "Security"
+msgstr "安全"
+
+#: laptux/backends/generic/firmware_attributes.py:85
+msgid "Boot"
+msgstr "启动"
+
+#: laptux/backends/generic/firmware_attributes.py:86
+msgid "Virtualization"
+msgstr "虚拟化"
+
+#: laptux/backends/generic/firmware_attributes.py:87
+msgid "Network"
+msgstr "网络"
+
+#: laptux/backends/generic/firmware_attributes.py:89
+msgid "Ports and devices"
+msgstr "端口和设备"
+
+#: laptux/backends/generic/firmware_attributes.py:92
+msgid "Battery and power"
+msgstr "电池和电源"
+
+#: laptux/backends/generic/firmware_attributes.py:254
+msgid "{low} to {high}"
+msgstr "{low} 到 {high}"
+
+#: laptux/backends/generic/firmware_attributes.py:258
+msgid "up to {count} characters"
+msgstr "最多 {count} 个字符"
+
+#: laptux/backends/generic/firmware_attributes.py:255
+msgid "{range}, steps of {step}"
+msgstr "{range}，步长 {step}"
+
+#: laptux/backends/generic/firmware_attributes.py:266
+msgid "default {value}"
+msgstr "默认 {value}"
+
+#: laptux/backends/generic/power.py:31
+msgid "Low power"
+msgstr "低功耗"
+
+#: laptux/backends/generic/power.py:31
+msgid "The lowest power draw; slower. Best on battery."
+msgstr "功耗最低，速度较慢。最适合使用电池时。"
+
+#: laptux/backends/generic/power.py:32
+msgid "Keeps the fans quiet with moderate power limits."
+msgstr "以适中的功率限制让风扇保持安静。"
+
+#: laptux/backends/generic/power.py:57
+msgid "Power limits and fan behaviour set by the firmware."
+msgstr "功率限制和风扇行为由固件决定。"
+
+#: laptux/cli/main.py:45
+msgid "stops charging below 100% while plugged in"
+msgstr "接通电源时在 100% 以下停止充电"
+
+#: laptux/cli/main.py:48
+msgid "alias: mode"
+msgstr "别名：mode"
+
+#: laptux/cli/main.py:55
+msgid "depends on the laptop"
+msgstr "取决于笔记本"
+
+#: laptux/cli/main.py:61
+msgid "Fan boost"
+msgstr "风扇加速"
+
+#: laptux/cli/main.py:62
+msgid "CPU fan boost"
+msgstr "CPU 风扇加速"
+
+#: laptux/cli/main.py:63
+msgid "GPU fan boost"
+msgstr "GPU 风扇加速"
+
+#: laptux/cli/main.py:64
+msgid "CPU fan curve"
+msgstr "CPU 风扇曲线"
+
+#: laptux/cli/main.py:65
+msgid "GPU fan curve"
+msgstr "GPU 风扇曲线"
+
+#: laptux/cli/main.py:66
+msgid "Middle fan curve"
+msgstr "中间风扇曲线"
+
+#: laptux/cli/main.py:67
+msgid "Fn key position"
+msgstr "Fn 键位置"
+
+#: laptux/cli/main.py:68
+msgid "Power on when opened"
+msgstr "开盖开机"
+
+#: laptux/cli/main.py:69
+msgid "Block camera and microphone"
+msgstr "屏蔽摄像头和麦克风"
+
+#: laptux/cli/main.py:565
+msgid "everything Laptux sees, for bug and hardware reports"
+msgstr "Laptux 看到的一切，用于错误和硬件报告"
+
+#: laptux/cli/main.py:570
+msgid "BIOS settings the firmware shows to Linux, read-only"
+msgstr "固件向 Linux 显示的 BIOS 设置，只读"
+
+#: laptux/cli/main.py:434
+msgid "This laptop's firmware exposes no BIOS settings to Linux."
+msgstr "这台笔记本的固件没有向 Linux 显示任何 BIOS 设置。"
+
+#: laptux/cli/main.py:436
+msgid "BIOS settings (read-only)"
+msgstr "BIOS 设置（只读）"
+
+#: laptux/cli/main.py:457
+msgid "Values shown as “?” only root may read: sudo laptux bios"
+msgstr "显示为“?”的值只有 root 能读取：sudo laptux bios"
+
+#: laptux/cli/main.py:544
+msgid "also use experimental settings (drivers outside the official kernel) for this command; by default the choice made in the app's Settings applies"
+msgstr "此命令也使用实验性设置（官方内核之外的驱动）；默认采用应用设置中的选择"
+
+#: laptux/cli/main.py:568
+msgid "save the allowed sysfs files as an archive in DIR, without serial numbers, UUIDs or MAC addresses"
+msgstr "将允许的 sysfs 文件保存为 DIR 中的归档，不含序列号、UUID 或 MAC 地址"
+
+#: laptux/cli/main.py:572
+msgid "only settings whose name or value contains it"
+msgstr "只显示名称或值包含它的设置"
+
+#: laptux/cli/main.py:195
+msgid "Sensors"
+msgstr "传感器"
+
+#: laptux/cli/main.py:200
+msgid "Other tools that change these settings"
+msgstr "会更改这些设置的其他工具"
+
+#: laptux/cli/main.py:387
+msgid "Saved {path}"
+msgstr "已保存 {path}"
+
+#: laptux/cli/main.py:454
+msgid "Changes wait for a restart of the computer."
+msgstr "更改将在电脑重启后生效。"
+
+#: laptux/cli/main.py:229
+msgid "tier"
+msgstr "级别"
+
+#: laptux/cli/main.py:274
+msgid "{id} is an experimental setting on this machine. Turn on Experimental features in Settings, or add --experimental."
+msgstr "{id} 在这台机器上是实验性设置。请在设置中开启“实验性功能”，或加上 --experimental。"
+
+#: laptux/cli/main.py:388
+msgid "Check what it contains before you attach it to an issue: tar -tzvf {path}"
+msgstr "附加到问题报告前请先检查内容：tar -tzvf {path}"
+
+#: laptux/cli/main.py:442
+msgid "{source} · {count} settings"
+msgstr "{source} · {count} 项设置"
+
+#: laptux/cli/main.py:223
+msgid "firmware, or {count} points TEMPERATURE:SPEED (°C and %) from cool to hot"
+msgstr "firmware，或从低温到高温的 {count} 个 温度:转速 点（°C 和 %）"
+
+#: laptux/core/conflicts.py:136
+msgid "UPower applies it at startup. That is fine with a charge limit, but if you want full or fast charging here, turn it off in Settings → Power."
+msgstr "UPower 会在启动时应用它。配合充电上限没有问题，但如果你想在这里充满或快速充电，请在“设置 → 电源”中关闭它。"
+
+#: laptux/core/conflicts.py:146
+msgid "TLP also sets the power mode"
+msgstr "TLP 也在设置电源模式"
+
+#: laptux/core/conflicts.py:147
+msgid "TLP changes platform_profile when the power source changes. Enable tlp-pd so that Laptux and the desktop switch TLP's profiles, or let only one tool set the power mode."
+msgstr "电源来源变化时，TLP 会更改 platform_profile。请启用 tlp-pd，让 Laptux 和桌面切换 TLP 的配置，或只让一个工具设置电源模式。"
+
+#: laptux/core/conflicts.py:169
+msgid "TuneD runs without tuned-ppd"
+msgstr "TuneD 在没有 tuned-ppd 的情况下运行"
+
+#: laptux/core/conflicts.py:170
+msgid "TuneD profiles can change the power mode behind Laptux's back. Install tuned-ppd so that Laptux and the desktop switch TuneD profiles, or let only one tool set the power mode."
+msgstr "TuneD 配置可能会绕过 Laptux 更改电源模式。请安装 tuned-ppd，让 Laptux 和桌面切换 TuneD 配置，或只让一个工具设置电源模式。"
+
+#: laptux/core/conflicts.py:175
+msgid "power-profiles-daemon and tuned-ppd are both enabled"
+msgstr "power-profiles-daemon 和 tuned-ppd 都已启用"
+
+#: laptux/core/conflicts.py:176
+msgid "Both provide the same power profiles service, and only one can run. Disable one of them."
+msgstr "两者提供相同的电源配置服务，且只能运行一个。请禁用其中一个。"
+
+#: laptux/core/conflicts.py:180
+msgid "system76-power also manages power"
+msgstr "system76-power 也在管理电源"
+
+#: laptux/core/conflicts.py:181
+msgid "It sets power profiles, and charge thresholds on System76 laptops. Let only one tool change them."
+msgstr "它会设置电源配置，并在 System76 笔记本上设置充电阈值。请只让一个工具更改它们。"
+
+#: laptux/core/conflicts.py:191
+msgid "Div Acer Manager Max also manages this laptop"
+msgstr "Div Acer Manager Max 也在管理这台笔记本"
+
+#: laptux/core/conflicts.py:192
+msgid "Its daemon sets the power mode, the fan speeds and the battery limiter through Linuwu-Sense. Use one app at a time, or stop damx-daemon before you change them here."
+msgstr "它的守护进程通过 Linuwu-Sense 设置电源模式、风扇转速和电池限制。请一次只用一个应用，或在这里更改前先停止 damx-daemon。"
+
+#: laptux/core/conflicts.py:197
+msgid "GigaCenter also changes the charge limit and fan mode"
+msgstr "GigaCenter 也在更改充电上限和风扇模式"
+
+#: laptux/core/conflicts.py:198
+msgid "It writes the embedded controller directly, so the values gigabyte-laptop-wmi and Laptux show can be wrong. Use one app at a time, or stop gigacenter-daemon."
+msgstr "它直接写入嵌入式控制器，因此 gigabyte-laptop-wmi 和 Laptux 显示的值可能不准确。请一次只用一个应用，或停止 gigacenter-daemon。"
+
+#: laptux/core/conflicts.py:201
+msgid "supergfxd also switches the GPU mode"
+msgstr "supergfxd 也在切换显卡模式"
+
+#: laptux/core/conflicts.py:202
+msgid "Change the GPU mode with supergfxctl, or stop supergfxd before you change it here."
+msgstr "请用 supergfxctl 更改显卡模式，或在这里更改前先停止 supergfxd。"
+
+#: laptux/core/conflicts.py:154
+msgid "auto-cpufreq and power-profiles-daemon are both running"
+msgstr "auto-cpufreq 和 power-profiles-daemon 都在运行"
+
+#: laptux/core/conflicts.py:155
+msgid "They override each other's CPU settings. auto-cpufreq asks to mask power-profiles-daemon; keep only one of them."
+msgstr "它们会互相覆盖 CPU 设置。auto-cpufreq 要求屏蔽 power-profiles-daemon；请只保留其中一个。"
+
+#: laptux/core/conflicts.py:159
+msgid "auto-cpufreq also sets the power mode"
+msgstr "auto-cpufreq 也在设置电源模式"
+
+#: laptux/core/conflicts.py:164
+msgid "auto-cpufreq also controls battery charging"
+msgstr "auto-cpufreq 也在控制电池充电"
+
+#: laptux/core/conflicts.py:165
+msgid "Turn enable_thresholds off in /etc/auto-cpufreq.conf or let only one tool manage charging."
+msgstr "请在 /etc/auto-cpufreq.conf 中关闭 enable_thresholds，或只让一个工具管理充电。"
+
+#: laptux/core/conflicts.py:186
+msgid "asusd also manages this laptop"
+msgstr "asusd 也在管理这台笔记本"
+
+#: laptux/core/conflicts.py:187
+msgid "asusd sets the charge limit and the power mode. Change them with asusctl, or stop asusd before you change them here."
+msgstr "asusd 会设置充电上限和电源模式。请用 asusctl 更改它们，或在这里更改前先停止 asusd。"
+
+#: laptux/core/conflicts.py:160
+msgid "Remove platform_profile from /etc/auto-cpufreq.conf or let only one tool set the power mode: {lines}"
+msgstr "请从 /etc/auto-cpufreq.conf 中删除 platform_profile，或只让一个工具设置电源模式：{lines}"
+
+#: laptux/core/curves.py:86
+msgid "Expected firmware, or points such as 30:0,40:10,… (temperature in °C, then fan speed in %)."
+msgstr "应为 firmware，或类似 30:0,40:10,… 的点（先是 °C 温度，再是 % 风扇转速）。"
+
+#: laptux/core/curves.py:125
+msgid "Firmware curve"
+msgstr "固件曲线"
+
+#: laptux/core/curves.py:125
+msgid "Custom curve"
+msgstr "自定义曲线"
+
+#: laptux/core/curves.py:71
+msgid "Fan speeds must be between 0 and 100%."
+msgstr "风扇转速必须在 0 到 100% 之间。"
+
+#: laptux/core/curves.py:66
+msgid "This fan curve needs {count} points, got {got}."
+msgstr "此风扇曲线需要 {count} 个点，收到 {got} 个。"
+
+#: laptux/core/curves.py:132
+msgid "{temperature} °C {speed}%"
+msgstr "{temperature} °C {speed}%"
+
+#: laptux/core/curves.py:69
+msgid "Temperatures must be between {low} and {high} °C."
+msgstr "温度必须在 {low} 到 {high} °C 之间。"
+
+#: laptux/core/curves.py:74
+msgid "The temperatures of a fan curve must not go down ({first} °C, then {second} °C)."
+msgstr "风扇曲线的温度不能下降（{first} °C 之后是 {second} °C）。"
+
+#: laptux/core/curves.py:77
+msgid "The fan speeds of a fan curve must not go down ({first}%, then {second}%)."
+msgstr "风扇曲线的转速不能下降（{first}% 之后是 {second}%）。"
+
+#: laptux/core/curves.py:81
+msgid "Too slow for a hot laptop: from {temperature} °C the fans must run at least {speed}%."
+msgstr "对发热的笔记本来说太慢：从 {temperature} °C 起，风扇转速至少要达到 {speed}%。"
+
+#: laptux/core/doctor.py:78
+msgid "No vendor plugin for this laptop"
+msgstr "没有适用于这台笔记本的厂商插件"
+
+#: laptux/core/doctor.py:79
+msgid "Standard Linux interfaces are used where available."
+msgstr "在可用之处使用 Linux 标准接口。"
+
+#: laptux/core/doctor.py:76
+msgid "Vendor support: {name}"
+msgstr "厂商支持：{name}"
+
+#: laptux/core/doctor.py:43
+msgid "About the {model}"
+msgstr "关于 {model}"
+
+#: laptux/core/manifest.py:73
+msgid "The value is out of range."
+msgstr "值超出范围。"
+
+#: laptux/core/manifest.py:72
+msgid "The hardware does not offer this value."
+msgstr "硬件不提供此值。"
+
+#: laptux/core/manifest.py:53
+msgid "{id} cannot be changed by the helper."
+msgstr "助手无法更改 {id}。"
+
+#: laptux/core/manifest.py:91
+msgid "Refused to write {path}: not in the write manifest."
+msgstr "已拒绝写入 {path}：不在写入清单中。"
+
+#: laptux/core/manifest.py:93
+msgid "Refused to write {path}: it leads outside /sys."
+msgstr "已拒绝写入 {path}：路径指向 /sys 之外。"
+
+#: laptux/core/summary.py:10
+msgid "Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their respective owners."
+msgstr "Laptux 是一个独立项目，与 Lenovo、Micro-Star International (MSI) 或任何其他笔记本制造商均无关联，也未获得其认可或赞助。所有商标均归各自所有者所有。"
+
+#: laptux/core/summary.py:57
+msgid "{mode} is holding the battery at its limit. The laptop is running directly from the adapter and the battery is resting."
+msgstr "{mode} 正将电池保持在上限。笔记本直接由适配器供电，电池正在静置。"
+
+#: laptux/core/summary.py:67
+msgid "{mode} is on."
+msgstr "{mode} 已开启。"
+
+#: laptux/core/summary.py:69
+msgid "Charging will stop at the limit of {mode}."
+msgstr "充电将在 {mode} 的上限处停止。"
+
+#: laptux/ui/pages.py:602
+msgid "Used"
+msgstr "正在使用"
+
+#: laptux/ui/pages.py:602
+msgid "Available, not used"
+msgstr "可用，未使用"
+
+#: laptux/ui/pages.py:603
+msgid "Not available"
+msgstr "不可用"
+
+#: laptux/ui/pages.py:603
+msgid "Turned off for this model"
+msgstr "已为此型号关闭"
+
+#: laptux/ui/pages.py:604
+msgid "Experimental, turned off in Settings"
+msgstr "实验性，已在设置中关闭"
+
+#: laptux/ui/pages.py:376
+msgid "Charge to full while off?"
+msgstr "关机时充满电？"
+
+#: laptux/ui/pages.py:377
+msgid "When you shut the laptop down, Laptux turns the charging mode (such as Conservation mode) off, so the battery charges to 100% while the laptop is off and plugged in. When the laptop starts again, Laptux turns the charging mode back on.\n\nBefore you turn it on:\n• Only a shut down counts. A restart or sleep keeps the charging mode.\n• A battery that stays at 100% wears out faster. If you start the laptop with a full battery and keep it on the charger, the battery can stay near 100% until you unplug it. Leave this off if the laptop is on the charger most of the time.\n• Dual boot: if Windows or another system starts next, the charging mode stays off there until Linux starts again.\n• Holding the power button down or a power cut skips this step: the charging mode stays on."
+msgstr "关闭笔记本时，Laptux 会关闭充电模式（例如养护模式），这样笔记本关机并接通电源时电池会充到 100%。笔记本再次开机时，Laptux 会重新开启充电模式。\n\n开启前请注意：\n• 只有关机才算。重启或睡眠会保留充电模式。\n• 一直保持 100% 的电池老化更快。如果你在电池充满时开机并一直插着充电器，电池可能会一直接近 100%，直到你拔掉电源。如果笔记本大部分时间都插着充电器，请保持关闭。\n• 双系统：如果接下来启动的是 Windows 或其他系统，在 Linux 再次启动前，那边的充电模式会一直处于关闭状态。\n• 长按电源键或断电会跳过这一步：充电模式保持开启。"
+
+#: laptux/ui/pages.py:894
+msgid "Turn on experimental features?"
+msgstr "开启实验性功能？"
+
+#: laptux/ui/pages.py:895
+msgid "These features use a driver that isn't part of the official kernel. They may be unstable on some models. Turn them on only if you understand the risk."
+msgstr "这些功能使用的驱动不属于官方内核。在部分型号上可能不稳定。只有在了解风险时才开启。"
+
+#: laptux/ui/pages.py:935
+msgid "BIOS settings"
+msgstr "BIOS 设置"
+
+#: laptux/ui/pages.py:391
+msgid "_Cancel"
+msgstr "取消(_C)"
+
+#: laptux/ui/pages.py:392
+msgid "_Turn On"
+msgstr "开启(_T)"
+
+#: laptux/ui/pages.py:958
+msgid "Reading BIOS settings…"
+msgstr "正在读取 BIOS 设置…"
+
+#: laptux/ui/pages.py:310
+msgid "Charging stops at this level while plugged in."
+msgstr "接通电源时，充电在此电量停止。"
+
+#: laptux/ui/pages.py:510
+msgid "Temperatures and fans"
+msgstr "温度和风扇"
+
+#: laptux/ui/pages.py:511
+msgid "Read from the hardware monitors (hwmon) every 2 seconds while this window is open."
+msgstr "此窗口打开期间，每 2 秒从硬件监控（hwmon）读取一次。"
+
+#: laptux/ui/pages.py:613
+msgid "Backends"
+msgstr "后端"
+
+#: laptux/ui/pages.py:614
+msgid "Each setting uses the first backend that works: the laptop maker's plugin first, then standard Linux interfaces."
+msgstr "每项设置使用第一个可用的后端：先是笔记本厂商的插件，然后是 Linux 标准接口。"
+
+#: laptux/ui/pages.py:656
+msgid "Checked through fwupd and the LVFS. If your model is not listed there, get BIOS updates from your laptop maker's support website."
+msgstr "通过 fwupd 和 LVFS 检查。如果你的型号不在其中，请从笔记本厂商的支持网站获取 BIOS 更新。"
+
+#: laptux/ui/pages.py:810
+msgid "Advanced"
+msgstr "高级"
+
+#: laptux/ui/pages.py:813
+msgid "Experimental features"
+msgstr "实验性功能"
+
+#: laptux/ui/pages.py:945
+msgid "What the firmware shows to Linux. Laptux only reads these settings; change them in the BIOS setup."
+msgstr "固件向 Linux 显示的内容。Laptux 只读取这些设置；请在 BIOS 设置界面中更改。"
+
+#: laptux/ui/pages.py:947
+msgid "Search BIOS settings"
+msgstr "搜索 BIOS 设置"
+
+#: laptux/ui/pages.py:950
+msgid "Read again"
+msgstr "重新读取"
+
+#: laptux/ui/pages.py:971
+msgid "No BIOS settings could be read."
+msgstr "无法读取任何 BIOS 设置。"
+
+#: laptux/ui/pages.py:296
+msgid "Charge to full while off"
+msgstr "关机时充满电"
+
+#: laptux/ui/pages.py:297
+msgid "Off: the charging mode also holds while the laptop is off. On: shut down with the charger in and the battery charges to 100%; the charging mode comes back when you start the laptop."
+msgstr "关闭：笔记本关机时充电模式依然有效。开启：插着充电器关机，电池会充到 100%；开机后充电模式会恢复。"
+
+#: laptux/ui/pages.py:352
+msgid "Most firmware remembers them anyway; this is a safety net."
+msgstr "大多数固件本来就会记住它们；这是一层保险。"
+
+#: laptux/ui/pages.py:816
+msgid "Settings of drivers that aren't part of the official kernel. This laptop has none."
+msgstr "不属于官方内核的驱动的设置。这台笔记本没有。"
+
+#: laptux/ui/pages.py:975
+msgid "{count} values only root may read. Run “sudo laptux bios” in a terminal to see them."
+msgstr "{count} 个值只有 root 能读取。在终端中运行“sudo laptux bios”即可查看。"
+
+#: laptux/ui/pages.py:201
+msgid "Stop charging below 100% while plugged in. Recommended if the charger is connected all day."
+msgstr "接通电源时在 100% 以下停止充电。如果整天插着充电器，建议开启。"
+
+#: laptux/ui/pages.py:231
+msgid "Learn more"
+msgstr "了解更多"
+
+#: laptux/ui/pages.py:622
+msgid "Not available on this laptop"
+msgstr "这台笔记本上不可用"
+
+#: laptux/ui/pages.py:997
+msgid "Needs root"
+msgstr "需要 root"
+
+#: laptux/ui/pages.py:814
+msgid "Settings of drivers that aren't part of the official kernel. On this laptop: {names}."
+msgstr "不属于官方内核的驱动的设置。这台笔记本上有：{names}。"
+
+#: laptux/ui/pages.py:991
+msgid "Restart pending"
+msgstr "等待重启"
+
+#: laptux/ui/widgets.py:18
+msgid "Experimental"
+msgstr "实验性"
+
+#: laptux/ui/widgets.py:19
+msgid "Uses a driver that isn't part of the official kernel."
+msgstr "使用不属于官方内核的驱动。"
+
+#: laptux/ui/widgets.py:94
+msgid "Keep this change?"
+msgstr "保留此更改？"
+
+#: laptux/ui/widgets.py:98
+msgid "_Undo"
+msgstr "撤销(_U)"
+
+#: laptux/ui/widgets.py:99
+msgid "_Keep Change"
+msgstr "保留更改(_K)"
+
+#: laptux/ui/widgets.py:112
+msgid "{setting} is off now. If you can't point or click, press Esc or wait: it comes back on in {seconds} s."
+msgstr "{setting} 现已关闭。如果你无法移动指针或点击，请按 Esc 或等待：它会在 {seconds} 秒后重新开启。"
+
+#: laptux/ui/widgets.py:360
+msgid "Full speed"
+msgstr "全速"
+
+#: laptux/ui/widgets.py:367
+msgid "Apply fan boost"
+msgstr "应用风扇加速"
+
+#: laptux/ui/widgets.py:498
+msgid "Current mode: {mode}"
+msgstr "当前模式：{mode}"
+
+#: laptux/vendors/acer/__init__.py:49
+msgid "Limit to 80%"
+msgstr "限制为 80%"
+
+#: laptux/vendors/acer/__init__.py:50
+msgid "Acer's battery health mode: stops charging at 80% to make the battery last longer. Best if you keep the charger connected all day."
+msgstr "Acer 的电池健康模式：在 80% 停止充电，让电池更耐用。适合整天插着充电器使用。"
+
+#: laptux/vendors/acer/backends.py:35
+msgid "Maximum fan speed"
+msgstr "风扇最高转速"
+
+#: laptux/vendors/acer/backends.py:36
+msgid "Runs the fans at full speed. Loud. Turn it off to give control back to the firmware."
+msgstr "让风扇全速运转。噪音大。关闭后将控制权交还固件。"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Eco"
+msgstr "节能"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Lowest power draw and fan noise. Best on battery."
+msgstr "功耗和风扇噪音最低。最适合使用电池时。"
+
+#: laptux/vendors/acer/devices.toml
+msgid "More power than Balanced, with faster fans."
+msgstr "比均衡模式性能更高，风扇也更快。"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Turbo"
+msgstr "Turbo"
+
+#: laptux/vendors/acer/devices.toml
+msgid "Maximum CPU and GPU power with fast fans. Loud; best when plugged in."
+msgstr "CPU 和 GPU 性能最高，风扇转速快。噪音大；最好接通电源使用。"
+
+#: laptux/vendors/acer/support.py:61
+msgid "Power modes, fan readings and fan control of Predator and Nitro laptops come from it."
+msgstr "Predator 和 Nitro 笔记本的电源模式、风扇读数和风扇控制都来自它。"
+
+#: laptux/vendors/acer/support.py:50
+msgid "More Acer settings are available"
+msgstr "还有更多 Acer 设置可用"
+
+#: laptux/vendors/acer/support.py:64
+msgid "No power modes from acer-wmi"
+msgstr "acer-wmi 未提供电源模式"
+
+#: laptux/vendors/acer/support.py:65
+msgid "The driver offers them only on the models it lists, and a newer kernel may add yours. The Acer page of the documentation explains the module option predator_v4."
+msgstr "该驱动只在其列出的型号上提供这些功能，较新的内核可能会加入你的型号。文档的 Acer 页面介绍了模块选项 predator_v4。"
+
+#: laptux/vendors/acer/support.py:54
+msgid "Linuwu-Sense is in use"
+msgstr "正在使用 Linuwu-Sense"
+
+#: laptux/vendors/acer/support.py:60
+msgid "The {driver} driver is not loaded"
+msgstr "{driver} 驱动未加载"
+
+#: laptux/vendors/acer/support.py:51
+msgid "Linuwu-Sense is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "Linuwu-Sense 已加载。请在设置中开启“实验性功能”以使用：{names}。"
+
+#: laptux/vendors/acer/support.py:55
+msgid "It replaces acer-wmi. Its settings are experimental: {names}."
+msgstr "它取代了 acer-wmi。它的设置是实验性的：{names}。"
+
+#: laptux/vendors/asus/backends.py:48
+msgid "Log out and back in to finish switching the GPU mode."
+msgstr "请注销并重新登录，以完成显卡模式切换。"
+
+#: laptux/vendors/asus/backends.py:49
+msgid "Restart the computer to finish switching the GPU mode."
+msgstr "请重启电脑，以完成显卡模式切换。"
+
+#: laptux/vendors/asus/backends.py:50
+msgid "Switch to Integrated first, then to this mode."
+msgstr "请先切换到集成，再切换到此模式。"
+
+#: laptux/vendors/asus/backends.py:51
+msgid "Turn the external GPU off first."
+msgstr "请先关闭外置显卡。"
+
+#: laptux/vendors/asus/backends.py:121
+msgid "Switched by supergfxd. Some changes need you to log out or restart."
+msgstr "由 supergfxd 切换。部分更改需要注销或重启。"
+
+#: laptux/vendors/asus/backends.py:39
+msgid "Hybrid without modeset"
+msgstr "混合（无 modeset）"
+
+#: laptux/vendors/asus/backends.py:40
+msgid "Like Hybrid, for systems that boot with nvidia-drm.modeset=0."
+msgstr "与混合相同，适用于以 nvidia-drm.modeset=0 启动的系统。"
+
+#: laptux/vendors/asus/backends.py:41
+msgid "VFIO"
+msgstr "VFIO"
+
+#: laptux/vendors/asus/backends.py:41
+msgid "The NVIDIA GPU is handed to a virtual machine."
+msgstr "NVIDIA 显卡交给虚拟机使用。"
+
+#: laptux/vendors/asus/backends.py:42
+msgid "External GPU"
+msgstr "外置显卡"
+
+#: laptux/vendors/asus/backends.py:42
+msgid "Uses the ASUS XG Mobile external GPU."
+msgstr "使用 ASUS XG Mobile 外置显卡。"
+
+#: laptux/vendors/asus/backends.py:43
+msgid "Discrete GPU (MUX)"
+msgstr "独立显卡（MUX）"
+
+#: laptux/vendors/asus/backends.py:44
+msgid "The NVIDIA GPU drives the display through the MUX switch. Change it in asusctl or the firmware."
+msgstr "NVIDIA 显卡通过 MUX 开关驱动屏幕。请在 asusctl 或固件中更改。"
+
+#: laptux/vendors/asus/backends.py:56
+msgid "Laptux cannot reach {daemon}, which manages this setting. Change it with {tool}, or see the ASUS page of the documentation."
+msgstr "Laptux 无法连接管理此设置的 {daemon}。请用 {tool} 更改，或参阅文档的 ASUS 页面。"
+
+#: laptux/vendors/asus/fancurves.py:194
+msgid "The CPU fan's speed at each temperature, run by the firmware."
+msgstr "CPU 风扇在各温度下的转速，由固件执行。"
+
+#: laptux/vendors/asus/fancurves.py:195
+msgid "The GPU fan's speed at each temperature, run by the firmware."
+msgstr "GPU 风扇在各温度下的转速，由固件执行。"
+
+#: laptux/vendors/asus/fancurves.py:196
+msgid "The middle fan's speed at each temperature, run by the firmware."
+msgstr "中间风扇在各温度下的转速，由固件执行。"
+
+#: laptux/vendors/asus/fancurves.py:113
+msgid "The firmware did not take the fan curve."
+msgstr "固件未接受该风扇曲线。"
+
+#: laptux/vendors/asus/support.py:55
+msgid "The charge limit and power modes of ASUS laptops come from it."
+msgstr "ASUS 笔记本的充电上限和电源模式都来自它。"
+
+#: laptux/vendors/asus/support.py:58
+msgid "Some ASUS settings stay with asusctl"
+msgstr "部分 ASUS 设置仍由 asusctl 管理"
+
+#: laptux/vendors/asus/support.py:59
+msgid "Laptux changes the charge limit, the power mode and the fan curves through asusd. Keyboard lighting, panel overdrive, power limits and the AniMe display stay with asusctl and ROG Control Center."
+msgstr "Laptux 通过 asusd 更改充电上限、电源模式和风扇曲线。键盘灯光、屏幕超频、功率限制和 AniMe 屏幕仍由 asusctl 和 ROG Control Center 管理。"
+
+#: laptux/vendors/asus/support.py:68
+msgid "asusd manages the charge limit, the power mode and the fan curves, so Laptux leaves them alone. Laptux needs asusctl 6.1 or newer, and your user in one of the groups adm, sudo, users or wheel."
+msgstr "asusd 管理充电上限、电源模式和风扇曲线，因此 Laptux 不会改动它们。Laptux 需要 asusctl 6.1 或更新版本，且你的用户需属于 adm、sudo、users 或 wheel 组之一。"
+
+#: laptux/vendors/asus/support.py:73
+msgid "supergfxd switches the GPU mode, so Laptux leaves it alone. Your user must be in one of the groups adm, sudo, users or wheel."
+msgstr "supergfxd 负责切换显卡模式，因此 Laptux 不会改动它。你的用户需属于 adm、sudo、users 或 wheel 组之一。"
+
+#: laptux/vendors/asus/support.py:63
+msgid "asusctl offers more ASUS settings"
+msgstr "asusctl 提供更多 ASUS 设置"
+
+#: laptux/vendors/asus/support.py:64
+msgid "Keyboard lighting, panel overdrive and power limits of ROG and TUF laptops are in asusctl (asus-linux.org). When it runs, Laptux changes its settings through it."
+msgstr "ROG 和 TUF 笔记本的键盘灯光、屏幕超频和功率限制在 asusctl（asus-linux.org）中。它运行时，Laptux 会通过它更改这些设置。"
+
+#: laptux/vendors/asus/support.py:67
+msgid "Laptux cannot reach {daemon}"
+msgstr "Laptux 无法连接 {daemon}"
+
+#: laptux/vendors/dell/__init__.py:48
+msgid "Primarily AC use"
+msgstr "主要接通电源使用"
+
+#: laptux/vendors/dell/__init__.py:49
+msgid "LAN only"
+msgstr "仅 LAN"
+
+#: laptux/vendors/dell/__init__.py:49
+msgid "LAN with PXE boot"
+msgstr "LAN（含 PXE 启动）"
+
+#: laptux/vendors/dell/__init__.py:50
+msgid "WLAN only"
+msgstr "仅 WLAN"
+
+#: laptux/vendors/dell/__init__.py:50
+msgid "LAN or WLAN"
+msgstr "LAN 或 WLAN"
+
+#: laptux/vendors/dell/__init__.py:51
+msgid "Last state"
+msgstr "上次状态"
+
+#: laptux/vendors/dell/backends.py:99
+msgid "Raises the CPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "将 CPU 风扇提升到固件转速之上。0% 保持固件曲线，100% 为全速。"
+
+#: laptux/vendors/dell/backends.py:106
+msgid "Raises the GPU fans above the firmware's speed. 0% keeps the firmware's curve, 100% is full speed."
+msgstr "将 GPU 风扇提升到固件转速之上。0% 保持固件曲线，100% 为全速。"
+
+#: laptux/vendors/dell/backends.py:92
+msgid "{percent}%"
+msgstr "{percent}%"
+
+#: laptux/vendors/dell/devices.toml
+msgid "G-Mode"
+msgstr "G 模式"
+
+#: laptux/vendors/dell/devices.toml
+msgid "Dell's G-Mode: the highest power limits and fast fans. Loud; best when plugged in."
+msgstr "Dell 的 G 模式：最高的功率限制和高转速风扇。噪音大；最好接通电源使用。"
+
+#: laptux/vendors/dell/support.py:54
+msgid "Power modes, fan readings and fan boost of Alienware and Dell G laptops come from it."
+msgstr "Alienware 和 Dell G 笔记本的电源模式、风扇读数和风扇加速都来自它。"
+
+#: laptux/vendors/dell/support.py:57
+msgid "No power modes or fan boost from alienware-wmi"
+msgstr "alienware-wmi 未提供电源模式或风扇加速"
+
+#: laptux/vendors/dell/support.py:58
+msgid "The driver offers them only on the models it lists. Kernels before 6.18 list single models; newer ones match whole product lines: Alienware m, x, Aurora and Area-51, and Dell G15, G16, G3 and G5."
+msgstr "该驱动只在其列出的型号上提供这些功能。6.18 之前的内核列出单个型号；更新的内核覆盖整个产品线：Alienware m、x、Aurora 和 Area-51，以及 Dell G15、G16、G3 和 G5。"
+
+#: laptux/vendors/framework/support.py:56
+msgid "Framework laptops reach their embedded controller through it: charge control, fan readings and the keyboard backlight need it."
+msgstr "Framework 笔记本通过它访问嵌入式控制器：充电控制、风扇读数和键盘背光都需要它。"
+
+#: laptux/vendors/framework/support.py:62
+msgid "Reported by the ChromeOS EC driver."
+msgstr "由 ChromeOS EC 驱动报告。"
+
+#: laptux/vendors/framework/support.py:64
+msgid "The charge limit is kept by the Framework firmware"
+msgstr "充电上限由 Framework 固件管理"
+
+#: laptux/vendors/framework/support.py:65
+msgid "This embedded controller has Framework's own charge limit, so the kernel's standard interface stays off. Set the limit in the BIOS setup or with framework_tool."
+msgstr "此嵌入式控制器有 Framework 自己的充电上限，因此内核的标准接口保持关闭。请在 BIOS 设置界面或用 framework_tool 设置上限。"
+
+#: laptux/vendors/framework/support.py:61
+msgid "EC firmware {version}"
+msgstr "EC 固件 {version}"
+
+#: laptux/vendors/gigabyte/backends.py:85
+msgid "Fan behaviour of the embedded controller, through gigabyte-laptop-wmi."
+msgstr "嵌入式控制器的风扇行为，通过 gigabyte-laptop-wmi 设置。"
+
+#: laptux/vendors/gigabyte/backends.py:34
+msgid "Normal"
+msgstr "普通"
+
+#: laptux/vendors/gigabyte/backends.py:34
+msgid "The firmware's own fan speeds."
+msgstr "固件自身的风扇转速。"
+
+#: laptux/vendors/gigabyte/backends.py:35
+msgid "Silent"
+msgstr "静音"
+
+#: laptux/vendors/gigabyte/backends.py:35
+msgid "Quieter fans; the laptop may run slower when it gets warm."
+msgstr "风扇更安静；笔记本发热时可能会变慢。"
+
+#: laptux/vendors/gigabyte/backends.py:36
+msgid "Gaming"
+msgstr "游戏"
+
+#: laptux/vendors/gigabyte/backends.py:36
+msgid "Faster fans for long, heavy loads."
+msgstr "风扇更快，适合长时间高负载。"
+
+#: laptux/vendors/gigabyte/backends.py:38
+msgid "Auto maximum"
+msgstr "自动最高"
+
+#: laptux/vendors/gigabyte/backends.py:39
+msgid "Fixed speed"
+msgstr "固定转速"
+
+#: laptux/vendors/gigabyte/support.py:48
+msgid "More Gigabyte settings are available"
+msgstr "还有更多 Gigabyte 设置可用"
+
+#: laptux/vendors/gigabyte/support.py:56
+msgid "gigabyte-laptop-wmi adds more settings"
+msgstr "gigabyte-laptop-wmi 可增加更多设置"
+
+#: laptux/vendors/gigabyte/support.py:57
+msgid "AERO and AORUS laptops have no driver in the official kernel. The out-of-tree module gigabyte-laptop-wmi adds a charge limit and fan modes, which Laptux offers as experimental settings."
+msgstr "AERO 和 AORUS 笔记本在官方内核中没有驱动。树外模块 gigabyte-laptop-wmi 增加了充电上限和风扇模式，Laptux 将其作为实验性设置提供。"
+
+#: laptux/vendors/gigabyte/support.py:52
+msgid "gigabyte-laptop-wmi is in use"
+msgstr "正在使用 gigabyte-laptop-wmi"
+
+#: laptux/vendors/gigabyte/support.py:49
+msgid "gigabyte-laptop-wmi is loaded. Turn on Experimental features in Settings to use: {names}."
+msgstr "gigabyte-laptop-wmi 已加载。请在设置中开启“实验性功能”以使用：{names}。"
+
+#: laptux/vendors/gigabyte/support.py:53
+msgid "It is not part of the official kernel. Its settings are experimental: {names}."
+msgstr "它不属于官方内核。它的设置是实验性的：{names}。"
+
+#: laptux/vendors/hp/support.py:40
+msgid "Power modes and fan readings of OMEN and Victus laptops come from it."
+msgstr "OMEN 和 Victus 笔记本的电源模式和风扇读数都来自它。"
+
+#: laptux/vendors/huawei/backends.py:23
+msgid "Swaps the F1–F12 row between hotkeys and standard function keys."
+msgstr "在快捷键和标准功能键之间切换 F1–F12 这一排按键。"
+
+#: laptux/vendors/huawei/support.py:46
+msgid "Charge thresholds and Fn Lock come from it (Linux 5.5 and newer)."
+msgstr "充电阈值和 Fn 锁定都来自它（Linux 5.5 及更新版本）。"
+
+#: laptux/vendors/huawei/support.py:49
+msgid "This model does not offer charge thresholds to Linux"
+msgstr "此型号未向 Linux 提供充电阈值"
+
+#: laptux/vendors/huawei/support.py:50
+msgid "The huawei-wmi driver is loaded, but the firmware did not answer its threshold query."
+msgstr "huawei-wmi 驱动已加载，但固件没有响应它的阈值查询。"
+
+#: laptux/vendors/huawei/support.py:52
+msgid "Fn Lock on newer models needs Linux 7.3 or newer"
+msgstr "新型号的 Fn 锁定需要 Linux 7.3 或更新版本"
+
+#: laptux/vendors/huawei/support.py:53
+msgid "Models such as the MateBook 14 2024 switch Fn Lock through new ACPI methods."
+msgstr "MateBook 14 2024 等型号通过新的 ACPI 方法切换 Fn 锁定。"
+
+#: laptux/vendors/lenovo/devices.toml
+msgid "No MUX switch: the built-in screen always runs on the integrated GPU. The GPU mode only decides when the NVIDIA GPU may start."
+msgstr "没有 MUX 开关：内置屏幕始终由集成显卡驱动。显卡模式只决定 NVIDIA 显卡何时可以启动。"
+
+#: laptux/vendors/msi/__init__.py:49
+msgid "Percent. MSI firmware starts charging again 10% below this limit."
+msgstr "百分比。MSI 固件在电量低于此上限 10% 时重新开始充电。"
+
+#: laptux/vendors/msi/devices.toml
+msgid "With recent BIOS versions (E1583IMS.112) this board reports EC firmware 1583EMS1.111. The msi-ec driver of the official kernel only knows 1583EMS1.109 for this board, so even the charge limit then needs the msi-ec DKMS driver."
+msgstr "在较新的 BIOS 版本（E1583IMS.112）下，这块主板报告的 EC 固件为 1583EMS1.111。官方内核的 msi-ec 驱动对这块主板只认识 1583EMS1.109，因此这时连充电上限也需要 msi-ec DKMS 驱动。"
+
+#: laptux/vendors/msi/ec.py:126
+msgid "MSI shift mode, set in the embedded controller. The power mode in your desktop's quick settings is a separate setting."
+msgstr "MSI 的 Shift 模式，在嵌入式控制器中设置。桌面快速设置中的电源模式是另一项设置。"
+
+#: laptux/vendors/msi/ec.py:159
+msgid "Fan behaviour set in the embedded controller. Silent turns the fans off."
+msgstr "在嵌入式控制器中设置的风扇行为。静音会关闭风扇。"
+
+#: laptux/vendors/msi/ec.py:178
+msgid "Cooler Boost"
+msgstr "Cooler Boost"
+
+#: laptux/vendors/msi/ec.py:179
+msgid "Runs the fans at full speed for maximum cooling. Loud."
+msgstr "让风扇全速运转，获得最强散热。噪音大。"
+
+#: laptux/vendors/msi/ec.py:188
+msgid "Switch the built-in webcam on or off, like the webcam key."
+msgstr "开启或关闭内置摄像头，与摄像头键作用相同。"
+
+#: laptux/vendors/msi/ec.py:205
+msgid "Fn and Windows keys"
+msgstr "Fn 键和 Windows 键"
+
+#: laptux/vendors/msi/ec.py:206
+msgid "Swaps the Fn key and the Windows key."
+msgstr "交换 Fn 键和 Windows 键。"
+
+#: laptux/vendors/msi/ec.py:115
+msgid "Lowest clock speeds and power draw. Best on battery."
+msgstr "最低的频率和功耗。最适合使用电池时。"
+
+#: laptux/vendors/msi/ec.py:116
+msgid "Comfort"
+msgstr "Comfort"
+
+#: laptux/vendors/msi/ec.py:116
+msgid "Balanced clock speeds and fan noise for everyday use."
+msgstr "频率和风扇噪音均衡，适合日常使用。"
+
+#: laptux/vendors/msi/ec.py:117
+msgid "Sport"
+msgstr "Sport"
+
+#: laptux/vendors/msi/ec.py:117
+msgid "Full clock speeds for demanding work."
+msgstr "满频运行，适合高强度工作。"
+
+#: laptux/vendors/msi/ec.py:118
+msgid "Highest power limits, with overclocking. Loud and hot; best when plugged in."
+msgstr "最高的功率限制，并超频。噪音大、发热高；最好接通电源使用。"
+
+#: laptux/vendors/msi/ec.py:131
+msgid "Not set"
+msgstr "未设置"
+
+#: laptux/vendors/msi/ec.py:147
+msgid "Auto"
+msgstr "自动"
+
+#: laptux/vendors/msi/ec.py:147
+msgid "The firmware sets the fan speed from the temperature."
+msgstr "固件根据温度设置风扇转速。"
+
+#: laptux/vendors/msi/ec.py:148
+msgid "Silent (fans off)"
+msgstr "静音（风扇关闭）"
+
+#: laptux/vendors/msi/ec.py:148
+msgid "Stops the fans. The laptop can overheat: use it only for light work and keep an eye on the temperatures."
+msgstr "停止风扇。笔记本可能过热：只在轻度使用时开启，并留意温度。"
+
+#: laptux/vendors/msi/ec.py:150
+msgid "Basic"
+msgstr "基础"
+
+#: laptux/vendors/msi/ec.py:150
+msgid "One fixed fan speed stored in the firmware."
+msgstr "保存在固件中的一个固定风扇转速。"
+
+#: laptux/vendors/msi/ec.py:151
+msgid "The fan curve stored in the firmware."
+msgstr "保存在固件中的风扇曲线。"
+
+#: laptux/vendors/msi/ec.py:194
+msgid "Fn left, Windows right"
+msgstr "Fn 在左，Windows 在右"
+
+#: laptux/vendors/msi/ec.py:194
+msgid "The Fn key sits to the left of the Windows key."
+msgstr "Fn 键位于 Windows 键左侧。"
+
+#: laptux/vendors/msi/ec.py:195
+msgid "Fn right, Windows left"
+msgstr "Fn 在右，Windows 在左"
+
+#: laptux/vendors/msi/ec.py:195
+msgid "The Fn key sits to the right of the Windows key."
+msgstr "Fn 键位于 Windows 键右侧。"
+
+#: laptux/vendors/msi/ec.py:171
+msgid "The fans are off. Watch the temperatures and switch back to Auto under load."
+msgstr "风扇已关闭。请留意温度，负载高时切回自动。"
+
+#: laptux/vendors/msi/support.py:53
+msgid "Reported by the msi-ec driver."
+msgstr "由 msi-ec 驱动报告。"
+
+#: laptux/vendors/msi/support.py:76
+msgid "MControlCenter is installed"
+msgstr "已安装 MControlCenter"
+
+#: laptux/vendors/msi/support.py:77
+msgid "It changes the same msi-ec settings as Laptux. Use one app at a time, or they will undo each other's changes."
+msgstr "它和 Laptux 更改相同的 msi-ec 设置。请一次只用一个应用，否则它们会互相撤销对方的更改。"
+
+#: laptux/vendors/msi/support.py:56
+msgid "The msi-ec driver is not loaded"
+msgstr "msi-ec 驱动未加载"
+
+#: laptux/vendors/msi/support.py:57
+msgid "Either it is not installed, or it does not support the EC firmware of this laptop. MSI charge limits need it."
+msgstr "它可能未安装，或不支持这台笔记本的 EC 固件。MSI 的充电上限需要它。"
+
+#: laptux/vendors/msi/support.py:64
+msgid "msi-ec does not support this EC firmware"
+msgstr "msi-ec 不支持此 EC 固件"
+
+#: laptux/vendors/msi/support.py:65
+msgid "The driver is loaded but offers no settings for this laptop."
+msgstr "驱动已加载，但没有为这台笔记本提供任何设置。"
+
+#: laptux/vendors/msi/support.py:60
+msgid "msi-ec from the official kernel: charge limits only"
+msgstr "官方内核中的 msi-ec：仅支持充电上限"
+
+#: laptux/vendors/msi/support.py:61
+msgid "Power, fan and keyboard settings need the msi-ec DKMS driver and Experimental features in Settings."
+msgstr "电源、风扇和键盘设置需要 msi-ec DKMS 驱动，并在设置中开启“实验性功能”。"
+
+#: laptux/vendors/msi/support.py:69
+msgid "More MSI settings are available"
+msgstr "还有更多 MSI 设置可用"
+
+#: laptux/vendors/msi/support.py:73
+msgid "The msi-ec DKMS driver is in use"
+msgstr "正在使用 msi-ec DKMS 驱动"
+
+#: laptux/vendors/msi/support.py:70
+msgid "Turn on Experimental features in Settings to use: {names}."
+msgstr "请在设置中开启“实验性功能”以使用：{names}。"
+
+#: laptux/vendors/msi/support.py:74
+msgid "Its settings are experimental: {names}."
+msgstr "它的设置是实验性的：{names}。"
+
+#: laptux/vendors/samsung/__init__.py:43
+msgid "Also switchable with Fn+F11."
+msgstr "也可用 Fn+F11 切换。"
+
+#: laptux/vendors/samsung/__init__.py:53
+msgid "Fn+F9 changes it from the keyboard."
+msgstr "可用键盘上的 Fn+F9 更改。"
+
+#: laptux/vendors/samsung/__init__.py:54
+msgid "Percent. Samsung's Windows apps call this Battery Saver and use 50 to 90; 100 turns it off."
+msgstr "百分比。Samsung 的 Windows 应用称之为“电池节能”，使用 50 到 90；100 表示关闭。"
+
+#: laptux/vendors/samsung/__init__.py:46
+msgid "Quiet fans with a little more performance than Silent."
+msgstr "风扇安静，性能比静音模式稍高。"
+
+#: laptux/vendors/samsung/__init__.py:47
+msgid "Optimized"
+msgstr "优化"
+
+#: laptux/vendors/samsung/__init__.py:49
+msgid "High performance"
+msgstr "高性能"
+
+#: laptux/vendors/samsung/firmware.py:25
+msgid "Starts the laptop when you open the lid."
+msgstr "打开屏幕盖时启动笔记本。"
+
+#: laptux/vendors/samsung/firmware.py:35
+msgid "Turns off the built-in camera and microphone for every app, like Fn+F10."
+msgstr "为所有应用关闭内置摄像头和麦克风，与 Fn+F10 作用相同。"
+
+#: laptux/vendors/samsung/support.py:38
+msgid "It needs Linux 6.15 or newer. Power modes, the charge limit and the keyboard backlight of Galaxy Books come from it."
+msgstr "需要 Linux 6.15 或更新版本。Galaxy Book 的电源模式、充电上限和键盘背光都来自它。"
