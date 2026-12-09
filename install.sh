@@ -82,7 +82,10 @@ refresh_caches() {
 
 if [ "$UNINSTALL" -eq 1 ]; then
     say "Removing Laptux"
-    if has systemctl; then systemctl disable laptux-restore.service >/dev/null 2>&1 || true; fi
+    if has systemctl; then
+        systemctl disable laptux-restore.service >/dev/null 2>&1 || true
+        systemctl disable --now laptux-shutdown.service >/dev/null 2>&1 || true
+    fi
     make --no-print-directory uninstall PREFIX="$PREFIX"
     if [ "$PURGE" -eq 1 ]; then rm -rf /var/lib/laptux; fi
     if has systemctl; then systemctl daemon-reload 2>/dev/null || true; fi
@@ -100,6 +103,7 @@ make --no-print-directory install PREFIX="$PREFIX"
 if has systemctl; then
     systemctl daemon-reload 2>/dev/null || true
     systemctl enable laptux-restore.service >/dev/null 2>&1 || true
+    systemctl enable --now laptux-shutdown.service >/dev/null 2>&1 || true
 fi
 refresh_caches
 

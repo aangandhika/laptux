@@ -84,9 +84,12 @@ install: build
 		> $(DESTDIR)$(POLKITDIR)/io.github.aangandhika.Laptux.policy
 	sed 's|@LIBEXECDIR@|$(LIBEXECDIR)|' data/systemd/laptux-restore.service.in \
 		> $(DESTDIR)$(UNITDIR)/laptux-restore.service
+	sed 's|@LIBEXECDIR@|$(LIBEXECDIR)|' data/systemd/laptux-shutdown.service.in \
+		> $(DESTDIR)$(UNITDIR)/laptux-shutdown.service
 	sed 's|@LIBEXECDIR@|$(LIBEXECDIR)|' data/systemd/laptux.sleep.in \
 		> $(DESTDIR)$(SLEEPDIR)/laptux
-	chmod 644 $(DESTDIR)$(POLKITDIR)/io.github.aangandhika.Laptux.policy $(DESTDIR)$(UNITDIR)/laptux-restore.service
+	chmod 644 $(DESTDIR)$(POLKITDIR)/io.github.aangandhika.Laptux.policy $(DESTDIR)$(UNITDIR)/laptux-restore.service \
+		$(DESTDIR)$(UNITDIR)/laptux-shutdown.service
 	chmod 755 $(DESTDIR)$(SLEEPDIR)/laptux
 
 install-passwordless:
@@ -99,7 +102,8 @@ uninstall:
 	rm -f $(DESTDIR)$(DATADIR)/metainfo/$(APP_ID).metainfo.xml
 	rm -f $(DESTDIR)$(DATADIR)/icons/hicolor/scalable/apps/$(APP_ID).svg
 	rm -f $(DESTDIR)$(POLKITDIR)/io.github.aangandhika.Laptux.policy $(DESTDIR)$(RULESDIR)/50-laptux.rules
-	rm -f $(DESTDIR)$(UNITDIR)/laptux-restore.service $(DESTDIR)$(SLEEPDIR)/laptux
+	rm -f $(DESTDIR)$(UNITDIR)/laptux-restore.service $(DESTDIR)$(UNITDIR)/laptux-shutdown.service \
+		$(DESTDIR)$(SLEEPDIR)/laptux
 	@for lang in $(LANGS); do rm -f $(DESTDIR)$(LOCALEDIR)/$$lang/LC_MESSAGES/laptux.mo; done
 
 # --system-site-packages keeps PyGObject from the distribution visible.

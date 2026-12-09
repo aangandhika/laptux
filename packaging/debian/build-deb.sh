@@ -43,6 +43,8 @@ set -e
 if [ "$1" = configure ] && [ -d /run/systemd/system ]; then
     systemctl daemon-reload >/dev/null 2>&1 || true
     systemctl enable laptux-restore.service >/dev/null 2>&1 || true
+    # Started now (it does nothing until it stops), so the next power off already finds it running.
+    systemctl enable --now laptux-shutdown.service >/dev/null 2>&1 || true
 fi
 command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
 exit 0
@@ -52,6 +54,7 @@ cat > "$STAGE/DEBIAN/prerm" <<'SCRIPT'
 set -e
 if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
     systemctl disable laptux-restore.service >/dev/null 2>&1 || true
+    systemctl disable --now laptux-shutdown.service >/dev/null 2>&1 || true
 fi
 exit 0
 SCRIPT
