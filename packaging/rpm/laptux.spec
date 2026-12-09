@@ -1,5 +1,4 @@
-# Build: rpmbuild -bb --define "_sourcedir $(pwd)" packaging/rpm/laptux.spec
-# (run from the repository root, after `git archive --prefix=laptux-0.2.0/ -o laptux-0.2.0.tar.gz HEAD`)
+# Build from the repository root: packaging/rpm/build-rpm.sh (the package lands in dist/).
 Name:           laptux
 Version:        0.2.0
 Release:        1%{?dist}
@@ -15,9 +14,11 @@ Recommends:     tuned-ppd fwupd
 %description
 A community-made control center for laptops on Linux. It reads and changes
 battery charge limits (Conservation mode, Rapid Charge, start/stop thresholds),
-power modes, keyboard backlight, Fn Lock, Always-on USB and hybrid GPU mode,
-and shows battery health and diagnostics. Lenovo and MSI laptops are supported
-today; more brands follow. Not affiliated with any laptop manufacturer.
+can charge to full while the laptop is off, and changes power modes, keyboard
+backlight, Fn Lock, Always-on USB, fans and hybrid GPU mode. It shows battery
+health and diagnostics. Lenovo, MSI, ASUS, Dell, HP, Acer, Samsung, Huawei,
+HONOR, Framework and Gigabyte laptops are supported today. Not affiliated with
+any laptop manufacturer.
 
 %prep
 %autosetup

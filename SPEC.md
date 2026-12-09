@@ -294,7 +294,7 @@ Setiap folder `laptux/vendors/<id>/` HARUS berisi:
 - Pohon sysfs fixture disimpan sebagai teks di `tree.toml` (file, direktori kosong, symlink, nilai layanan D-Bus untuk mode demo), bukan sebagai file sungguhan, karena nama sysfs seperti `VPC2004:00` atau `platform::kbd_backlight` tidak bisa di-checkout Git di Windows. `laptux.core.fixtures.build()` membentuk pohonnya saat dipakai. Fixture juga dipasang ke direktori data aplikasi untuk mode demo.
 - Fixture sintetis HARUS ditandai `synthetic = true` di `manifest.toml`. Setelah AnduinOS terpasang, fixture asli dari kedua laptop pemelihara ditambahkan lewat `laptux report --capture`.
 - Checklist uji manual di `docs/testing/manual-checklist.md` untuk kedua laptop di AnduinOS 2.0.
-- CI pada setiap push dan PR: lint, mypy, test di Python 3.11 sampai 3.15, cek terjemahan sesuai §14, build `.deb` di container Ubuntu 26.04, tes install dan uninstall `.deb` di container yang sama, cek bahwa tidak ada file teks ber-line-ending CRLF, dan cek bahwa file di `bin/` serta helper ber-mode `100755` di git.
+- CI pada setiap push dan PR: lint, mypy, test di Python 3.11 sampai 3.15, cek terjemahan sesuai §14, build `.deb` di container Ubuntu 26.04, tes install dan uninstall `.deb` di container yang sama, hal yang sama untuk `.rpm` di container Fedora 45 dan paket Arch di container Arch Linux, cek bahwa tidak ada file teks ber-line-ending CRLF, dan cek bahwa file di `bin/` serta helper ber-mode `100755` di git.
 
 ## 16. Keputusan arsitektur
 

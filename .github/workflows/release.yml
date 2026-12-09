@@ -8,7 +8,14 @@ permissions:
   contents: write
 
 jobs:
+  ci:
+    # Every check of ci.yml, including the .deb, .rpm and Arch packages, each built, installed and removed
+    # in its own distribution container. Their files are this run's artifacts.
+    uses: ./.github/workflows/ci.yml
+
   release:
+    name: Publish the release
+    needs: [ci]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -16,15 +23,17 @@ jobs:
         run: |
           version=$(python3 -c 'import laptux; print(laptux.__version__)')
           test "v$version" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} != v$version"; exit 1; }
-      - name: Unit tests
-        run: python3 -m unittest discover -s tests -t .
       - name: Every translation is complete (release gate)
         run: python3 tools/extract_strings.py --check --all
-      - name: Build .deb and source tarball
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: laptux-*
+          path: dist
+          merge-multiple: true
+      - name: Source tarball and checksums
         run: |
-          sudo apt-get update && sudo apt-get install -y gettext
-          make deb
           version=${GITHUB_REF_NAME#v}
+          ls dist/*.deb dist/*.rpm dist/*.pkg.tar.zst
           git archive --format=tar.gz --prefix="laptux-${version}/" -o "dist/laptux-${version}.tar.gz" HEAD
           (cd dist && sha256sum * > SHA256SUMS)
       - name: Extract release notes from CHANGELOG.md

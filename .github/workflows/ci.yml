@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # The release workflow runs every check and package build here first, then publishes the packages.
+  workflow_call:
 
 permissions:
   contents: read
@@ -111,3 +113,78 @@ jobs:
         with:
           name: laptux-deb
           path: dist/*.deb
+
+  rpm:
+    # Build, install and remove the RPM in a Fedora container.
+    name: Build .rpm (Fedora 45)
+    runs-on: ubuntu-24.04
+    container: fedora:45
+    needs: [test]
+    steps:
+      - name: Install build tools
+        run: dnf install -y --setopt=install_weak_deps=False git make gettext python3 rpm-build systemd-rpm-macros
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          packaging/rpm/build-rpm.sh
+      - name: Install and smoke-test the package
+        run: |
+          # Requires only; the weak dependencies (tuned-ppd, fwupd) are left out.
+          dnf install -y --setopt=install_weak_deps=False ./dist/laptux-*.noarch.rpm
+          laptux --version
+          laptux --demo status
+          laptux --demo-profile msi-dkms --experimental list
+          test "$(stat -c %a /usr/libexec/laptux/laptux-helper)" = 755
+          test -f /usr/share/polkit-1/actions/io.github.aangandhika.Laptux.policy
+          test -f /usr/lib/systemd/system/laptux-restore.service
+          test -f /usr/lib/systemd/system/laptux-shutdown.service
+          test -f /usr/lib/laptux/laptux/vendors/msi/devices.toml
+      - name: Remove the package
+        run: |
+          dnf remove -y laptux
+          if command -v laptux; then echo "laptux is still installed"; exit 1; fi
+          test ! -e /usr/libexec/laptux
+          test ! -e /usr/lib/laptux
+          test ! -e /usr/share/polkit-1/actions/io.github.aangandhika.Laptux.policy
+      - uses: actions/upload-artifact@v7
+        with:
+          name: laptux-rpm
+          path: dist/*.rpm
+
+  arch:
+    # Build, install and remove the Arch Linux package in an Arch container.
+    name: Build Arch package
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    needs: [test]
+    steps:
+      - name: Install build tools and the dependencies
+        run: pacman -Syu --noconfirm --needed base-devel git make gettext python python-gobject gtk4 libadwaita polkit
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          # makepkg refuses to run as root.
+          useradd --create-home builder
+          chown -R builder "$GITHUB_WORKSPACE"
+          su builder -c "cd '$GITHUB_WORKSPACE' && packaging/arch/build-arch.sh"
+      - name: Install and smoke-test the package
+        run: |
+          pacman -U --noconfirm dist/laptux-*.pkg.tar.zst
+          laptux --version
+          laptux --demo status
+          laptux --demo-profile msi-dkms --experimental list
+          test "$(stat -c %a /usr/libexec/laptux/laptux-helper)" = 755
+          test -f /usr/share/polkit-1/actions/io.github.aangandhika.Laptux.policy
+          test -f /usr/lib/systemd/system/laptux-restore.service
+          test -f /usr/lib/systemd/system/laptux-shutdown.service
+      - name: Remove the package
+        run: |
+          pacman -R --noconfirm laptux
+          if command -v laptux; then echo "laptux is still installed"; exit 1; fi
+          test ! -e /usr/libexec/laptux
+          test ! -e /usr/lib/laptux
+      - uses: actions/upload-artifact@v7
+        with:
+          name: laptux-arch
+          path: dist/*.pkg.tar.zst

@@ -41,6 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **RPM and Arch Linux packages** (`packaging/rpm/build-rpm.sh`, `packaging/arch/build-arch.sh`): CI builds, installs and removes them in Fedora 45 and Arch Linux containers, as it does the `.deb` on Ubuntu 26.04. A release runs every CI check first and attaches all three packages with the source tarball and checksums.
 - **Charge to full while off** (Battery page, off by default; a warning explains it before it turns on): Conservation mode or another charging limit stays on while the laptop runs, and the battery charges to 100 % while it is shut down. At a power off (not a reboot) the helper lifts the charging mode and saves it; the next start puts it back, even with restoring turned off. New unit `laptux-shutdown.service`, active from boot without a process. Roadmap package PK-X13.
 - **First verified model:** the IdeaPad Gaming 3 15ACH6, after three runs of the hardware test kit, the suspend, reboot and uninstall checks, and Conservation mode stopping at 60 % (`docs/hardware/lenovo.md`).
 - **First real fixture:** `ideapad-gaming-3-real`, recorded with `laptux report --capture` on an IdeaPad Gaming 3 15ACH6 (AnduinOS 2.0.6, Linux 7.0), also a demo profile. The tests check that it offers exactly the settings Laptux offers on that laptop. The report is in `docs/hardware/lenovo.md`.
