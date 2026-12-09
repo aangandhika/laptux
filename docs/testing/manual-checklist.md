@@ -117,6 +117,7 @@ How to use it:
 ## 6. Uninstall
 
 - [ ] `sudo apt purge laptux` removes `/usr/lib/laptux`, `/usr/libexec/laptux`, `/var/lib/laptux`, the polkit action and the systemd unit; `laptux` is no longer found.
+- [ ] The per-user files stay (`~/.config/laptux/`, and with Start at login on, its entry in `~/.config/autostart/`, whose `TryExec` makes the session skip it), and nothing tries to start Laptux at the next login.
 - [ ] Reinstalling works.
 
 ## 7. After the run

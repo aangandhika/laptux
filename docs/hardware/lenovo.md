@@ -4,7 +4,7 @@ Real-hardware notes for Lenovo laptops, as SPEC.md §9 requires before a model m
 
 ## IdeaPad Gaming 3 15ACH6 (the maintainer's laptop)
 
-**Status: unverified.** Three runs of the test kit on 9 December 2026, then the suspend and reboot checks: the six settings Laptux offers match the laptop, every check of the third run passed, and Conservation mode came back after a suspend and a reboot. What the runs found is fixed (PRs #30 to #33). Still to do before `verified`: the uninstall, and where Conservation mode stops charging (see [Still to do](#still-to-do)).
+**Status: unverified.** Three runs of the test kit on 9 December 2026, then the suspend and reboot checks: the six settings Laptux offers match the laptop, every check of the third run passed, and Conservation mode came back after a suspend and a reboot. The uninstall and the reinstall passed. What the runs found is fixed (PRs #30 to #33 and #35). Still to do before `verified`: where Conservation mode stops charging (see [Still to do](#still-to-do)).
 
 | Field | Value | Source |
 |---|---|---|
@@ -79,11 +79,13 @@ Same laptop, `.deb` built from `f089bbb` (PRs #30 and #31): 19 passed, 3 failed,
 - **Suspend** (`--suspend`, `.deb` from `0e6e2df`): the laptop went into `deep` sleep and woke, and Conservation mode was still on.
 - **Reboot:** with Start at login on, Laptux started in the tray without a window. `--after-reboot` found Conservation mode restored.
 - **Skipped:** the NVIDIA question (see above), and Start at login (checked at the reboot).
+- **Uninstall** (`sudo apt purge laptux`): `/usr/lib/laptux`, `/usr/libexec/laptux`, `/var/lib/laptux`, the polkit action, `laptux-restore.service`, the system-sleep hook and the menu entry were gone, and `laptux` was no longer found.
+  - **Left behind:** the tray icon, until the running copy was quit. The per-user files stayed too: `~/.config/laptux/` and the Start at login entry in `~/.config/autostart/`. systemd's autostart generator skips that entry once its program is gone, and new entries also carry `TryExec` for other session managers (PR #35).
+  - **Reinstall:** `sudo apt install` with the path to the `.deb` worked: the service was enabled again and Conservation mode was still set. Plain `apt install laptux` finds nothing, since Laptux is in no apt repository.
 
 ### Still to do
 
-1. The uninstall, section 6 of [docs/testing/manual-checklist.md](../testing/manual-checklist.md): `sudo apt purge laptux` removes everything, and reinstalling works.
-2. Conservation mode from a battery below 60 %: where does charging stop? Section 4 of the checklist expects about 60–80 %.
-3. If both pass, mark the model `verified` here, in [README.md](README.md) and in the README support table.
+1. Conservation mode from a battery below 60 %: where does charging stop? Section 4 of the checklist expects about 60–80 %.
+2. If it does, mark the model `verified` here, in [README.md](README.md) and in the README support table.
 
 Without the kit, follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–4 and 6, and record the results here.

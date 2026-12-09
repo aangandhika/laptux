@@ -2,6 +2,13 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: uninstall check; TryExec in the Start at login entry
+
+Branch `fix/autostart-tryexec`, after PR #34. The uninstall on the IdeaPad removed every system file (checklist section 6), and the reinstall from the `.deb` worked. The tray copy kept running until it was quit, and the per-user files stayed (`~/.config/laptux/`, the autostart entry).
+
+- **Autostart:** systemd's `systemd-xdg-autostart-generator` already skips an entry whose `Exec` program is missing (tried on the laptop). `set_autostart()` now writes `TryExec` too, for session managers that only check that key. No migration of older entries: no release wrote them. The GUI smoke test checks the entry (35 checks).
+- **Next:** the Conservation mode stop level from below 60 %, then `verified`.
+
 ## 2026-12-09: IdeaPad Gaming 3 restore checks and report
 
 Branch `docs/ideapad-restore-checks`, after PR #33. `docs/hardware/lenovo.md` has the third run (40 passed, 0 failed, 2 skipped), the NVIDIA line checked by hand, `--suspend` and `--after-reboot` (Conservation mode kept and restored), and Start at login.
