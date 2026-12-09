@@ -106,8 +106,20 @@ def step1():
           battery.full_charge_dialog is not None and not battery.full_charge_switch.get_active())
     dialog = battery.full_charge_dialog
     dialog.emit("response", "cancel")  # what Cancel and Escape send
-    dialog.close()
+    close_dialog(dialog)
     later(1.0, lambda: step1a(window, battery))  # let the dialog finish closing before the next one
+
+
+def close_dialog(dialog):
+    """What a click on a button of the dialog does after the response, without an animation."""
+    if hasattr(dialog, "force_close"):
+        dialog.force_close()
+    else:
+        dialog.close()
+
+
+def open_dialog(window):
+    return window.get_visible_dialog() if hasattr(window, "get_visible_dialog") else None
 
 
 def step1a(window, battery):
@@ -116,7 +128,7 @@ def step1a(window, battery):
     battery.full_charge_switch.set_active(True)
     dialog = battery.full_charge_dialog
     dialog.emit("response", "enable")  # what Turn On sends
-    dialog.close()
+    close_dialog(dialog)
     later(1.0, lambda: step1b(window, battery))
 
 
@@ -225,6 +237,9 @@ def step4d(window, touchpad):
     check("without an answer the touchpad comes back on after the countdown",
           window.keep_change_dialog is None and DemoStore.get("input.touchpad") == "enabled"
           and touchpad.values[touchpad.row.get_selected()] == "enabled")
+    check("no dialog left open before closing the window", open_dialog(window) is None)
+    if open_dialog(window) is not None:
+        print("  open dialog:", open_dialog(window).get_heading())
     window.close()
     later(0.5, lambda: step5(window))
 
