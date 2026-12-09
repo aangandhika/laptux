@@ -3,7 +3,8 @@
 
 Run it on the laptop from a terminal in the graphical session, as your user, with Laptux installed:
 
-    python3 hardware_test.py                 collect, try the settings through the CLI, then ask what you see
+    python3 hardware_test.py                 collect, try the settings through the CLI, then open Laptux and ask
+                                             what you see
     python3 hardware_test.py --collect-only  only collect: no changes, no questions
     python3 hardware_test.py --after-reboot  after a reboot: did Laptux restore the saved settings?
     python3 hardware_test.py --suspend       suspend now, and check the saved settings after you wake it
@@ -581,10 +582,28 @@ class Test:
         self.put_back()
 
     # -- 3. what a person has to look at ---------------------------------------------------------
+    def open_app(self) -> None:
+        """Open the Laptux window for the questions (a Laptux already in the tray shows its window instead).
+
+        The first run on a real laptop skipped every question about the app: the person waited for it to open."""
+        gui = None if self.root else shutil.which("laptux-gui")
+        if gui:
+            try:
+                subprocess.Popen([gui], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL, start_new_session=True)
+            except OSError:
+                gui = None
+        if gui:
+            self.say("Laptux opens now (give it a few seconds). If no window shows, open Laptux from the app grid.",
+                     "Laptux dibuka sekarang (tunggu beberapa detik). Kalau jendelanya tidak muncul, buka Laptux dari "
+                     "daftar aplikasi.")
+        else:
+            self.say("Open Laptux from the app grid (or run laptux-gui in another terminal).",
+                     "Buka Laptux dari daftar aplikasi (atau jalankan laptux-gui di terminal lain).")
+
     def questions(self) -> None:
         self.heading("Now in the app (answer y, n or s)", "Sekarang di aplikasi (jawab y, n, atau s)")
-        self.say("Open Laptux from the app grid (or run laptux-gui in another terminal).",
-                 "Buka Laptux dari daftar aplikasi (atau jalankan laptux-gui di terminal lain).")
+        self.open_app()
         q = self.ask
         q("App", "The window opens on 'My device' with the right model, BIOS version and OS, and no 'Demo mode'.",
           "Jendela terbuka di 'My device' dengan model, versi BIOS, dan OS yang benar, tanpa tulisan 'Demo mode'.")
