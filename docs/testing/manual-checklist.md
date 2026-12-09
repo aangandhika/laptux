@@ -46,7 +46,7 @@ How to use it:
 - [ ] Each power mode can be chosen in the app and in `laptux profile <mode>`.
 - [ ] Changing the mode with the hotkey or GNOME's quick settings shows up in Laptux within a few seconds.
 - [ ] Temperatures and fan speeds refresh every 2 seconds on the Performance page, and stop while the window is hidden in the tray (`top`: no Laptux CPU use).
-- [ ] The NVIDIA GPU shows "Sleeping" when idle and "Active" while an app uses it.
+- [ ] The NVIDIA GPU shows "Sleeping" in grey when idle, and "Active" while an app uses it (`nvidia-smi -l 1` keeps it awake): yellow on battery, green with the charger in.
 - [ ] GPU mode (if `prime-select` or `envycontrol` is installed): switching asks to restart, and the mode is active after the restart.
 
 **Keyboard and devices**

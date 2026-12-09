@@ -643,10 +643,10 @@ class Test:
           "Halaman Performance: suhu dan kecepatan kipas berubah tiap 2 detik.")
         q("Power", "Close the window (it stays in the tray) and watch `top` for a few seconds: Laptux uses no CPU.",
           "Tutup jendela (tetap di tray), lihat `top` beberapa detik: Laptux tidak memakai CPU.")
-        q("Power", "Performance page: the NVIDIA GPU shows 'Sleeping' when idle and 'Active' while a game or "
-          "`nvidia-smi` runs.",
-          "Halaman Performance: GPU NVIDIA bertuliskan 'Sleeping' saat diam dan 'Active' saat game atau "
-          "`nvidia-smi` jalan.")
+        q("Power", "Performance page: the NVIDIA GPU shows 'Sleeping' in grey when idle, and 'Active' while a game or "
+          "`nvidia-smi -l 1` runs (Ctrl+C stops it): yellow on battery, green with the charger in.",
+          "Halaman Performance: GPU NVIDIA bertuliskan 'Sleeping' abu-abu saat diam, dan 'Active' saat game atau "
+          "`nvidia-smi -l 1` jalan (Ctrl+C untuk berhenti): kuning pakai baterai, hijau dengan charger.")
         if "keyboard.backlight" in self.features:
             q("Devices", "Keyboard backlight hotkey: the app follows the new level.",
               "Hotkey lampu keyboard: aplikasi ikut menunjukkan level baru.")

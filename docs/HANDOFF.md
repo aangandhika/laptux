@@ -2,6 +2,13 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: GPU state colours (maintainer's choice)
+
+Branch `feat/gpu-pill-colors`, after PR #32. Third kit run on the IdeaPad (after PR #32): 40 passed, 0 failed, 2 skipped (the NVIDIA line, then checked by hand: "Active" while `nvidia-smi -l 1` ran, "Sleeping" again about 9 s after it stopped; and "Start at login", left for the reboot check). Not yet in `docs/hardware/lenovo.md`: it goes in with the suspend and reboot results.
+
+- **Colours:** the maintainer found "Active" in yellow and "Sleeping" in green confusing during a game on the charger, and chose: sleeping grey, active yellow on battery, active green on the adapter. `summary.gpu_state(gpu, ac)` gives the label and colour for the dashboard and the Performance page (`tests/test_summary.py`); an active integrated GPU stays grey. The kit's question and the manual checklist name the colours.
+- **Next:** `--suspend`, then a reboot (Start at login, `--after-reboot`), then the hardware report PR with runs three to five, then the uninstall.
+
 ## 2026-12-09: second IdeaPad Gaming 3 run; Fan mode hidden there, the kit opens the app
 
 Branch `fix/ideapad-gaming-3-fan-mode`, after PR #31. The kit ran again on the laptop with the `.deb` built from `f089bbb`: 19 passed, 3 failed, 24 skipped (`docs/hardware/lenovo.md`, "Second run").
