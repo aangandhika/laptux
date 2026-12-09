@@ -107,14 +107,22 @@ def step1():
     dialog = battery.full_charge_dialog
     dialog.emit("response", "cancel")  # what Cancel and Escape send
     dialog.close()
+    later(1.0, lambda: step1a(window, battery))  # let the dialog finish closing before the next one
+
+
+def step1a(window, battery):
     check("cancelling that warning keeps it off", not state.load()["full_charge_off"]
           and not battery.full_charge_switch.get_active())
     battery.full_charge_switch.set_active(True)
     dialog = battery.full_charge_dialog
     dialog.emit("response", "enable")  # what Turn On sends
     dialog.close()
+    later(1.0, lambda: step1b(window, battery))
+
+
+def step1b(window, battery):
     check("Charge to full while off turned on and saved", state.load()["full_charge_off"] is True
-          and battery.full_charge_switch.get_active())
+          and battery.full_charge_switch.get_active() and battery.full_charge_dialog is None)
     battery.full_charge_switch.set_active(False)
     check("turning it off asks nothing", not state.load()["full_charge_off"] and battery.full_charge_dialog is None)
     radio = next(b for b in battery.bindings if isinstance(b, ChoiceGroupBinding) and b.feature_id == "battery.charge_mode")
