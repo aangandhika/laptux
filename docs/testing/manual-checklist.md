@@ -86,7 +86,7 @@ How to use it:
 - [ ] Rapid Charge (Linux 6.19+, if the firmware reports it): turning it on turns Conservation mode off; `laptux rapid off` while Conservation mode is on changes nothing.
 - [ ] Fn Lock follows Fn+Esc within 3 seconds, and the app's switch changes the key row. A switch waits while its password window is open, so answer that first.
 - [ ] Always-on USB (if the app shows it) charges a phone while the laptop sleeps or is off. The 15ACH6 has none under Linux 7.0, nor a keyboard backlight setting.
-- [ ] Fan mode: Super silent is quieter than Efficient thermal dissipation.
+- [ ] Fan mode (if the app shows it): Super silent is quieter than Efficient thermal dissipation. The 15ACH6 shows none: its firmware ignores `fan_mode`.
 - [ ] Power modes follow Fn+Q.
 - [ ] Camera switch (if the model has the EC camera switch) turns the webcam off for every app.
 - [ ] Diagnostics shows the note "No MUX switch …" for this model.

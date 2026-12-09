@@ -4,7 +4,7 @@ Real-hardware notes for Lenovo laptops, as SPEC.md §9 requires before a model m
 
 ## IdeaPad Gaming 3 15ACH6 (the maintainer's laptop)
 
-**Status: unverified.** First run on 9 December 2026 with the test kit: the seven settings Laptux finds match the laptop, and what the run found is fixed (PRs #30 and #31). Still to do before `verified`: the rerun with those fixes, Rapid Charge from the app, the reboot and suspend checks, and the uninstall (see [Still to do](#still-to-do)).
+**Status: unverified.** Two runs of the test kit on 9 December 2026: the six settings Laptux offers match the laptop, every CLI check passes, and what the runs found is fixed (PRs #30, #31 and #32). Still to do before `verified`: the questions in the app (the second run skipped them), Rapid Charge from the app, the reboot and suspend checks, and the uninstall (see [Still to do](#still-to-do)).
 
 | Field | Value | Source |
 |---|---|---|
@@ -24,6 +24,7 @@ Real-hardware notes for Lenovo laptops, as SPEC.md §9 requires before a model m
 ### What Linux 7.0 offers on this laptop
 
 - **`ideapad_laptop`** (`VPC2004:00`) has `fn_lock`, `fan_mode` and `conservation_mode`, nothing else: no `usb_charging` (Always-on USB), no `camera_power` and no `touchpad`. `conservation_mode` is deprecated ("see charge_types"); Laptux uses `charge_types`.
+- **Fan mode does nothing:** `fan_mode` takes every value, but reads `0` (Super silent) again right after `1` or `4` was written, still after 8 seconds. The firmware ignores it, and the fans follow the power mode (Fn+Q). Laptux hides Fan mode on this model (`disable` in `laptux/vendors/lenovo/devices.toml`).
 - **Charging:** `BAT1/charge_types` reads `Fast Standard [Long_Life]`, so Rapid Charge, Standard and Conservation mode.
 - **No keyboard backlight control.** The kernel logs "Unknown keyboard type: 1" and "Keyboard backlight control not available": there is no `kbd_backlight` LED, so Laptux shows no keyboard backlight setting. The Esc LED is `platform::fnlock`.
 - **Power modes:** "DYTC interface is not available". The firmware profile comes from `lenovo-wmi-gamezone` instead (`low-power balanced performance custom`), and power-profiles-daemon runs on top of it (`amd_pstate` and `platform_profile`), so Laptux uses power-profiles-daemon. `lenovo-wmi-other` loads but has no fan targets, so there are no fan curves.
@@ -43,7 +44,7 @@ Real-hardware notes for Lenovo laptops, as SPEC.md §9 requires before a model m
 | `keyboard.fn_lock` | `ideapad_laptop: fn_lock` | off | Fn+Esc changes `fn_lock` and the Esc LED, and the app's switch followed within 3 s on the second try. `laptux set` timed out. |
 | `input.touchpad` | GNOME (gsettings) | enabled | Turning it off left the laptop without a pointer: fixed, see below. |
 | `audio.mic_mute` | PipeWire / PulseAudio | off | Not tested: the touchpad was off at that step. |
-| `fan.mode` | `ideapad_laptop: fan_mode` | `0`, Super silent (`0`, `1`, `2`, `4`) | Not tried in this run. |
+| `fan.mode` | `ideapad_laptop: fan_mode` | `0`, Super silent (`0`, `1`, `2`, `4`) | Not tried in this run; hidden since the second run (the firmware ignores it). |
 
 Also passed: the install (helper mode 755, `laptux-restore.service` enabled), CLI exit codes 3 and 4, the Performance page refresh, no CPU use from the tray, every page, a narrow window, keyboard-only use, screen reader names, the Battery page against `upower -d`, the status texts, the "No MUX switch" note in Diagnostics, Copy report, the firmware update check, the tray menu, start at login, Indonesian and Arabic (right to left), and the themes.
 
@@ -57,10 +58,19 @@ What failed, and what came of it:
 
 Skipped: the NVIDIA "Sleeping"/"Active" line (no game run), "My device" without "Demo mode" (not watched), the keyboard backlight hotkey and Always-on USB (not on this laptop; the kit no longer asks about settings a laptop does not have).
 
+### Second run (9 December 2026)
+
+Same laptop, `.deb` built from `f089bbb` (PRs #30 and #31): 19 passed, 3 failed, 24 skipped.
+
+- **Every CLI check passes now:** Conservation mode, Rapid Charge and Standard, `laptux rapid off` leaving Conservation mode on, Fn Lock on and off, the three power modes, exit codes 3 and 4. Each password window was answered.
+- **Fan mode failed:** `laptux set fan.mode 1` and `4` exited 0 but read back `0`. Written straight to sysfs afterwards, `4` and then `1` read `0` every second for 8 seconds: the firmware ignores `fan_mode`. Laptux hides the setting on this model now (PR #32).
+- **The app questions were skipped:** the kit only said to open Laptux, and the window was waited for; "My device" was marked failed for that reason. The kit now opens Laptux itself (PR #32).
+- **Kernel log:** the warning at boot is now kept whole: `WARNING: arch/x86/kernel/cpu/bugs.c:3790 at __warn_thunk` from `modprobe` 6.2 s in, while `nvidia_modeset` (out of tree, tainted `O`), `amdgpu`, `kvm_amd` and `snd_rpl_pci_acp6x` were loading. It is the CPU mitigations' check for an unpatched return thunk, most likely tripped by the NVIDIA module, the one out-of-tree module loading then. It does not involve `ideapad_laptop` or Laptux.
+
 ### Still to do
 
-1. Run the kit again with the current `main`: `python3 tools/hardware_test.py --lang id`. It now also tries the fan modes (except Dust cleaning) and asks whether Super silent is quieter than Efficient thermal dissipation.
-2. In the app: Rapid Charge turns Conservation mode off; mic mute; "My device" without "Demo mode"; the NVIDIA line while `nvidia-smi` runs.
+1. Run the kit again with the current `main`: `python3 tools/hardware_test.py --lang id`. It opens Laptux for the questions about the app, which the second run skipped.
+2. In the app: Rapid Charge turns Conservation mode off; mic mute; "My device" without "Demo mode"; the NVIDIA line while `nvidia-smi` runs; no Fan mode on the Devices page.
 3. Conservation mode from a battery below 60 %: where does charging stop?
 4. `--after-reboot` and `--suspend`; then the uninstall, section 6 of [docs/testing/manual-checklist.md](../testing/manual-checklist.md).
 5. Mark the model verified only if section 4 of the checklist passes.
