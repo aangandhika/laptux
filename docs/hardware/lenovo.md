@@ -4,7 +4,14 @@ Real-hardware notes for Lenovo laptops, as SPEC.md §9 requires before a model m
 
 ## IdeaPad Gaming 3 15ACH6 (the maintainer's laptop)
 
-**Status: unverified.** Three runs of the test kit on 9 December 2026, then the suspend and reboot checks: the six settings Laptux offers match the laptop, every check of the third run passed, and Conservation mode came back after a suspend and a reboot. The uninstall and the reinstall passed. What the runs found is fixed (PRs #30 to #33 and #35). Still to do before `verified`: where Conservation mode stops charging (see [Still to do](#still-to-do)).
+**Status: verified** (9 December 2026). Three runs of the test kit, then the suspend, reboot, uninstall and Conservation mode checks, all on 9 December 2026:
+
+- The six settings Laptux offers match the laptop.
+- Every check of the third run passed.
+- Conservation mode came back after a suspend and a reboot, and stopped charging at 60 %.
+- The uninstall and the reinstall passed.
+
+What the runs found is fixed (PRs #30 to #33 and #35). Section 4 of [docs/testing/manual-checklist.md](../testing/manual-checklist.md) passed: the items it lists that this laptop does not have (Always-on USB, fan mode, the camera switch) do not show in Laptux.
 
 | Field | Value | Source |
 |---|---|---|
@@ -83,9 +90,14 @@ Same laptop, `.deb` built from `f089bbb` (PRs #30 and #31): 19 passed, 3 failed,
   - **Left behind:** the tray icon, until the running copy was quit. The per-user files stayed too: `~/.config/laptux/` and the Start at login entry in `~/.config/autostart/`. systemd's autostart generator skips that entry once its program is gone, and new entries also carry `TryExec` for other session managers (PR #35).
   - **Reinstall:** `sudo apt install` with the path to the `.deb` worked: the service was enabled again and Conservation mode was still set. Plain `apt install laptux` finds nothing, since Laptux is in no apt repository.
 
-### Still to do
+### Conservation mode stop level (9 December 2026)
 
-1. Conservation mode from a battery below 60 %: where does charging stop? Section 4 of the checklist expects about 60–80 %.
-2. If it does, mark the model `verified` here, in [README.md](README.md) and in the README support table.
+The battery was at 50 % (Conservation mode on). It was logged every 30 seconds after the charger went in:
 
-Without the kit, follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–4 and 6, and record the results here.
+- **Charging:** about 26–27 W from 13:15, one percent every 30–40 seconds.
+- **Stop:** at 13:22, at 60 % (23.8 of 39.9 Wh), the status turned to "Not charging" with the charger still in. The charge power fell to 0 W and stayed there.
+- **Result:** this is the low end of the 60–80 % the checklist expects. The model is marked `verified` with this check.
+
+### Next runs
+
+To check this model again, for example after a kernel or BIOS update, run the kit with `python3 tools/hardware_test.py --lang id`. Without the kit, follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–4 and 6, and record the results here.

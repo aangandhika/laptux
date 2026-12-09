@@ -30,7 +30,7 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 
 | Merek | Seri | Driver kernel | Yang didapat | Dukungan |
 |---|---|---|---|---|
-| Lenovo | IdeaPad, IdeaPad Gaming, Yoga, ThinkBook, LOQ, Legion | `ideapad_laptop`, `lenovo-wmi-gamezone` | Mode Konservasi, Pengisian Cepat, mode daya, Fn Lock, USB Selalu Aktif, lampu keyboard | unverified |
+| Lenovo | IdeaPad, IdeaPad Gaming, Yoga, ThinkBook, LOQ, Legion | `ideapad_laptop`, `lenovo-wmi-gamezone` | Mode Konservasi, Pengisian Cepat, mode daya, Fn Lock, USB Selalu Aktif, lampu keyboard | **verified**: IdeaPad Gaming 3 15ACH6; model lain unverified |
 | Lenovo | ThinkPad | `thinkpad_acpi` | Batas mulai/berhenti mengisi, charge behaviour, mode daya, lampu keyboard | unverified |
 | MSI | laptop yang firmware EC-nya dikenal driver | `msi-ec` (kernel resmi) | Batas pengisian | unverified |
 | MSI | laptop yang firmware EC-nya dikenal driver | `msi-ec` DKMS (di luar kernel resmi) | Batas pengisian dan lampu keyboard; setelah dinyalakan di Settings: shift mode, mode kipas, Cooler Boost, webcam, tukar tombol Fn/Windows | unverified; pengaturan tambahan **eksperimental** |
@@ -44,7 +44,7 @@ Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop
 | Gigabyte | AERO, AORUS | tidak ada di kernel resmi; gigabyte-laptop-wmi (di luar kernel) | Suhu dan kipas; **eksperimental**: batas pengisian dan mode kipas | unverified |
 | Merek lain | | interface kernel standar | Kesehatan baterai, batas pengisian bila driver menyediakan, mode daya, lampu keyboard, suhu dan kipas | tergantung driver |
 
-- **verified:** sudah diuji di laptop asli dan ada laporannya di [docs/hardware/](docs/hardware/README.md). Belum ada; IdeaPad Gaming 3 dan Katana GF66 milik pemelihara jadi yang pertama sebelum rilis.
+- **verified:** sudah diuji di laptop asli dan ada laporannya di [docs/hardware/](docs/hardware/README.md). Sejauh ini IdeaPad Gaming 3 15ACH6; Katana GF66 milik pemelihara menyusul sebelum rilis pertama.
 - **unverified:** dibangun dari dokumentasi kernel dan kode driver, baru diuji di laptop simulasi.
 - **eksperimental:** memakai driver yang bukan bagian dari kernel resmi.
 
