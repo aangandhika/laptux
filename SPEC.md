@@ -414,7 +414,7 @@ Aturan paket vendor tanpa hardware:
 - [x] CI lulus: lint, mypy, test, build `.deb`, install dan uninstall `.deb` di container Ubuntu 26.04, cek CRLF, dan cek mode `100755` (job container sejak Fase 5).
 - [x] Dari PowerShell di Windows, `tools/wsl.ps1 make test` dan `tools/wsl.ps1 make deb` berhasil.
 - [ ] `/lanjut-paket` tanpa argumen menampilkan daftar paket beserta ukuran, status, dan dependensinya. Tabelnya dibuat `tools/packages.py` (diuji di `tests/test_roadmap.py`); skill ini hanya bisa dijalankan pemelihara, jadi centang setelah pemelihara mencobanya.
-- [ ] Gerbang rilis (bukan gerbang merge fase): pemelihara menyelesaikan checklist uji manual di kedua laptop dengan AnduinOS 2.0.
+- [ ] Gerbang rilis v1.0 (bukan gerbang merge fase): pemelihara menyelesaikan checklist uji manual di kedua laptop dengan AnduinOS 2.0. Pada 9 Desember 2026 pemelihara memutuskan merilis v0.2.0 sebelum Katana GF66 dites: baru IdeaPad Gaming 3 15ACH6 yang lulus, dan catatan rilis menyebut MSI belum diverifikasi di hardware asli. Gerbang ini tetap berlaku untuk v1.0.
 
 ## 22. Asumsi dan pertanyaan terbuka
 
@@ -424,7 +424,7 @@ Aturan paket vendor tanpa hardware:
 - **Asumsi:** test di `/mnt/c` lebih lambat daripada di filesystem WSL, tetapi masih wajar untuk ukuran proyek ini. Bila suite test melebihi 60 detik, agent melaporkannya ke pemelihara.
 - **Sebagian terjawab di Fase 0:** laptop MSI adalah Katana GF66 12UE (lihat §11.3). Versi firmware EC baru bisa dipastikan setelah AnduinOS terpasang.
 - **Terjawab di Fase 0:** tidak ada paket `laptux` di AUR, Arch, Debian, Ubuntu, Fedora, PyPI, Flathub, maupun Snap (`docs/AUDIT.md` §12).
-- **Terbuka:** nomor versi rilis berikutnya. Fase 0 membaca versi sekarang; usulan default: naik satu versi minor.
+- **Terjawab 9 Desember 2026:** rilis berikutnya adalah v0.2.0 (naik satu versi minor dari 0.1.0, yang tidak pernah di-tag), dengan ke-17 bahasa lengkap sesuai gerbang rilis §14.
 
 ## 23. Cara kerja
 
