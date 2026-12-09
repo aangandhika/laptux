@@ -4,8 +4,9 @@
 
 # Laptux
 
-**Laptux — laptop control center for Linux.**<br>
-Battery charge limits, power modes and device settings for your laptop: an open-source alternative to Windows-only vendor apps such as Lenovo Vantage. Lenovo, MSI, Samsung Galaxy Book, Huawei MateBook, HONOR MagicBook, Framework, HP OMEN and Victus, Dell Alienware and G, Acer Predator and Nitro, ASUS, and Gigabyte AERO and AORUS laptops are supported today, and more brands are on the way.
+### Take control of your laptop on Linux.
+
+**Battery care, power modes and every device switch in one app.** Laptux is the open-source, Linux-native answer to Windows-only vendor apps such as Lenovo Vantage. It is built on the kernel's own interfaces, works on Lenovo, MSI, ASUS, Dell, HP, Acer, Samsung, Huawei, HONOR, Framework and Gigabyte laptops today, and more brands are on the way.
 
 [![CI](https://github.com/aangandhika/laptux/actions/workflows/ci.yml/badge.svg)](https://github.com/aangandhika/laptux/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
@@ -14,6 +15,7 @@ Battery charge limits, power modes and device settings for your laptop: an open-
 [![Languages: 17](https://img.shields.io/badge/languages-17-success.svg)](#translations)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
+[Highlights](#highlights) ·
 [Features](#features) ·
 [Install](#installation) ·
 [Usage](#usage) ·
@@ -30,8 +32,64 @@ Battery charge limits, power modes and device settings for your laptop: an open-
 > [!NOTE]
 > Laptux is an independent project and is not affiliated with, endorsed by, or sponsored by Lenovo, Micro-Star International (MSI), or any other laptop manufacturer. All trademarks belong to their respective owners. Names such as "Lenovo", "IdeaPad", "Legion", "ThinkPad", "Yoga", "LOQ" and "ThinkBook" are used here only to describe compatible hardware.
 
+## Highlights
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔋 A battery that lasts for years</h3>
+      Keeping a laptop on the charger at 100% wears the battery out. Conservation mode, charge thresholds and charging modes stop charging at a healthy level while you work plugged in.
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚡ A full battery when you leave</h3>
+      <b>Charge to full while off</b> keeps the limit while you work and lets the battery charge to 100% while the laptop is shut down. Laptux turns the limit off at shut down and back on at the next start, so you never toggle it by hand, as you have to on Windows.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🚀 Power modes at a click</h3>
+      Quiet, Balanced and Performance, the same as <kbd>Fn</kbd>+<kbd>Q</kbd>, from the app, the tray or the terminal. Brand modes are included where the laptop has them: Extreme Mode, G-Mode, Acer Turbo and MSI shift modes.
+    </td>
+    <td valign="top">
+      <h3>🎮 Know what your GPU is doing</h3>
+      See at a glance whether the NVIDIA GPU sleeps or is awake and drawing power. Checking never wakes it, and live telemetry shows while it runs. Switch between hybrid, NVIDIA and integrated mode.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>⌨️ Every device switch in one place</h3>
+      Fn Lock, keyboard backlight, touchpad, Always-on USB, the camera switch and microphone mute, without hunting through settings or hotkeys.
+    </td>
+    <td valign="top">
+      <h3>🌡️ Temperatures and fans</h3>
+      Temperatures and fan speeds, fan boost and maximum fan speed, and fan curves that the firmware runs on ASUS ROG and TUF.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🛡️ Safe by design</h3>
+      It uses only mainline kernel interfaces and standard desktop services: no extra kernel module, no raw embedded-controller writes and no <code>acpi_call</code>. A small helper does the root work and accepts only known settings with values the hardware advertises.
+    </td>
+    <td valign="top">
+      <h3>🩺 Finds what's wrong</h3>
+      <code>laptux doctor</code> checks drivers and kernel support. It also names the tools that fight over the same settings, such as TLP, auto-cpufreq, TuneD or a GNOME battery extension, and says how to fix it.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🧰 App, tray and command line</h3>
+      A native GTK 4 and libadwaita app, a tray menu for quick changes, and <code>laptux</code> with JSON output for scripts and status bars. 17 languages and 9 color themes.
+    </td>
+    <td valign="top">
+      <h3>✅ Tested, not guessed</h3>
+      Every change is tested against 26 simulated laptops, one of them recorded from real hardware. The IdeaPad Gaming 3 15ACH6 is <a href="docs/hardware/lenovo.md">verified on the laptop itself</a>. A setting appears only when your laptop and kernel really support it.
+    </td>
+  </tr>
+</table>
+
 ## Table of contents
 
+- [Highlights](#highlights)
 - [Why Laptux?](#why-laptux)
 - [Features](#features)
 - [Hardware support](#hardware-support)
@@ -52,7 +110,7 @@ Battery charge limits, power modes and device settings for your laptop: an open-
 
 Keeping a laptop plugged in all day while charging the battery to 100% wears the battery out faster and can make it swell. On Windows, Lenovo Vantage avoids this with **Conservation mode**. The battery stops charging at about 60–80% (depending on the model). From then on the laptop runs straight from the adapter while the battery rests, ready for a power cut.
 
-You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop` driver has controlled the same embedded controller since Linux 4.14, and newer kernels expose it through a standard interface. Laptux puts a friendly GUI, a tray icon and a CLI on top of these interfaces. It also covers the rest of what people use Vantage for.
+You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop` driver has controlled the same embedded controller since Linux 4.14, and newer kernels expose it through a standard interface. Laptux puts a friendly GUI, a tray icon and a CLI on top of these interfaces. It also covers the rest of what people use Vantage for, and the same for the other brands in [Hardware support](#hardware-support).
 
 - **Safe by design.** It uses only mainline kernel interfaces and standard desktop services. There is no extra kernel module, no `acpi_call` and no hard-coded ACPI paths.
 - **Auto-detecting.** A setting appears only when your laptop and kernel actually support it. Nothing is hard-coded per model.
@@ -64,6 +122,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 |---|---|---|:---:|
 | **Conservation mode** | IdeaPad, IdeaPad Gaming, Legion, LOQ, Yoga, ThinkBook | `charge_types` = `Long_Life` (6.17+), or `VPC2004:*/conservation_mode` | ✔︎¹ |
 | **Rapid Charge** | Models that report it | `charge_types` = `Fast` (6.19+) | ✔︎¹ |
+| **Charge to full while off** | Laptops with a charging mode such as Conservation mode | the charging mode is lifted at power off and set again at the next start (systemd) | ✔︎¹ |
 | Start/stop charge thresholds | ThinkPad, ASUS, Framework and others | `charge_control_{start,end}_threshold` | ✔︎¹ |
 | Pause charging / discharge on adapter | ThinkPad | `charge_behaviour` | ✔︎¹ |
 | Battery health, capacity, cycle count, power draw | Any laptop | `/sys/class/power_supply` | — |
@@ -87,7 +146,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 - **Tray icon.** Closing the window keeps the app running in the tray. Left-click the icon to bring the window back. The right-click menu shows the battery status and has Conservation mode, Rapid Charge, the power modes and **Quit**. Optionally the app starts hidden at login.
 - **`laptux` command-line tool**, with JSON output for scripts and status bars.
 - **Re-apply after restart.** Battery settings are re-applied at boot and after suspend, as a safety net.
-- **Charge to full while off.** Keep Conservation mode (or another charging limit) on while you work, and the battery still charges to 100% while the laptop is shut down: Laptux lifts the limit when you shut down and puts it back at the next start. No more turning it off before every shut down, as on Windows. Off by default; [how it works](docs/vendors/generic.md#charge-to-full-while-off).
+- **Charge to full while off.** Off by default. Turning it on first shows a warning that explains what it does and what it costs. Only a shut down counts: a restart or sleep keeps the limit. [How it works](docs/vendors/generic.md#charge-to-full-while-off).
 - **17 languages**, English by default. The language switches instantly, and right-to-left scripts are supported.
 - **9 color themes** plus light/dark mode, and a responsive layout down to phone width.
 
@@ -190,7 +249,7 @@ Follows the GNOME light/dark setting, or pick one yourself.
   </tr>
 </table>
 
-### One app for Lenovo and MSI
+### One app, many laptops
 
 Laptux looks at what your kernel exposes and shows only the controls your laptop really has.
 
@@ -259,7 +318,7 @@ The script:
 
 1. installs the dependencies with `apt`, `dnf`, `pacman` or `zypper`;
 2. installs the app;
-3. enables the restore service;
+3. enables the restore and shut-down services;
 4. asks whether admin users may change settings without typing a password.
 
 | Option | Effect |
@@ -407,7 +466,7 @@ Exit codes: `0` success, `1`/`2` warnings or errors from `doctor`, `3` invalid v
 
 ```bash
 ./bin/laptux-gui --demo                         # simulated IdeaPad Gaming 3
-./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms, galaxy-book4-ultra, matebook-14, magicbook-x16, laptop-13-amd, laptop-12th-gen, victus-16-d1, omen-16-wf1, alienware-m16, g15, nitro-5, predator-helios-16, rog-zephyrus-g14, vivobook, aorus-16x, aero-15, latitude-7440, elitebook-840
+./bin/laptux-gui --demo-profile thinkpad-t14    # also: ideapad-gaming-3-real, ideapad-legacy, legion-5, generic-only, msi-mainline, msi-dkms, galaxy-book4-ultra, matebook-14, magicbook-x16, laptop-13-amd, laptop-12th-gen, victus-16-d1, omen-16-wf1, alienware-m16, g15, nitro-5, predator-helios-16, rog-zephyrus-g14, tuf-gaming-a15, vivobook, aorus-16x, aero-15, latitude-7440, elitebook-840
 ./bin/laptux --demo-profile msi-dkms --experimental status
 ```
 
@@ -433,13 +492,13 @@ Tray (D-Bus) ┘   picks a backend  └─ tools (gsettings, wpctl, prime-select
                           └── privileged writes → pkexec → laptux-helper (root, validated)
 ```
 
-Each setting is a *feature* with one or more *backends*. The registry picks the first backend that works on your machine. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full picture and [docs/vendors/](docs/vendors/) for every kernel interface used, per vendor plugin and for the generic backends.
+Each setting is a *feature* with one or more *backends*. The registry picks the first backend that works on your machine. Two systemd units run without a background process: `laptux-restore.service` re-applies saved battery settings at boot (and a sleep hook after resume), and the stop command of `laptux-shutdown.service` lifts the charging mode at power off when Charge to full while off is on. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full picture and [docs/vendors/](docs/vendors/) for every kernel interface used, per vendor plugin and for the generic backends.
 
 ## Security model
 
 - Settings that only need your user account are changed directly as you. These are the power mode (via power-profiles-daemon), the keyboard backlight (UPower), the touchpad and the microphone.
 - Everything else goes through `laptux-helper`, started with `pkexec`. The helper:
-  - accepts only `set <known-setting> <value>`, `restore` and `set-restore on|off`;
+  - accepts only `set <known-setting> <value>`, `restore`, `shutdown`, `set-restore on|off` and `set-full-charge-off on|off`;
   - never takes file paths from the caller;
   - checks every value against what the hardware advertises;
   - refuses user-level settings, so nothing runs as root that shouldn't.
@@ -480,6 +539,12 @@ Keep only one of them. The dashboard, `laptux status` and `laptux doctor` name t
 <summary><b>The battery stays at 100% after turning Conservation mode on</b></summary>
 
 That's expected. Conservation mode stops charging; it does not drain the battery. Use the laptop on battery until it drops below the limit.
+</details>
+
+<details>
+<summary><b>Can the battery still charge to 100% when I need it?</b></summary>
+
+Yes. For one full charge, switch the charging mode to Standard and back later. To get a full battery after every shut down, turn on **Battery → Charge to full while off**: the limit holds while the laptop runs and is lifted only while it is off. If you dual boot, the limit stays lifted in the other system until Linux starts again. Details: [docs/vendors/generic.md](docs/vendors/generic.md#charge-to-full-while-off).
 </details>
 
 <details>
@@ -544,7 +609,7 @@ Native speakers are very welcome to review and improve these. See [docs/TRANSLAT
 
 ## Contributing
 
-Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a laptop of any of these brands, because demo mode simulates twenty-five different machines.
+Contributions of every size are welcome: bug reports, hardware reports, translations, docs and code. You don't need a laptop of any of these brands, because demo mode simulates 26 different machines.
 
 ```bash
 git clone https://github.com/aangandhika/laptux.git && cd laptux
