@@ -32,9 +32,11 @@ Suggests: nvidia-prime
 Description: Laptop control center for Linux
  A community-made control center for laptops on Linux. It reads and changes
  battery charge limits (Conservation mode, Rapid Charge, start/stop thresholds),
- power modes, keyboard backlight, Fn Lock, Always-on USB and hybrid GPU mode,
- and shows battery health and diagnostics. Lenovo and MSI laptops are supported
- today; more brands follow. Not affiliated with any laptop manufacturer.
+ can charge to full while the laptop is off, and changes power modes, keyboard
+ backlight, Fn Lock, Always-on USB, fans and hybrid GPU mode. It shows battery
+ health and diagnostics. Lenovo, MSI, ASUS, Dell, HP, Acer, Samsung, Huawei,
+ HONOR, Framework and Gigabyte laptops are supported today. Not affiliated with
+ any laptop manufacturer.
 CONTROL
 
 cat > "$STAGE/DEBIAN/postinst" <<'SCRIPT'
