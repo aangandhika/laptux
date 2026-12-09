@@ -2,6 +2,10 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: every brand's Windows app named, not Lenovo Vantage alone
+
+Branch `docs/name-every-vendor-app`. The maintainer found "Windows-only vendor apps such as Lenovo Vantage" one-sided and asked to name the apps of every brand. The README tagline, both "Why" sections (now with a brand → Windows app table), the AppStream description and keywords, CONTRIBUTING, the bug report form and the `install.sh` prompt name them in alphabetical order of brand. The GitHub repo description was brought up to date as well (it still said "Lenovo today").
+
 ## 2026-12-09: v0.2.0 released
 
 The maintainer pushed the tag `v0.2.0` on `main` (000f5d7) themselves. The Release workflow (run 48293414673) passed every CI job and published https://github.com/aangandhika/laptux/releases/tag/v0.2.0 as `github-actions[bot]`.

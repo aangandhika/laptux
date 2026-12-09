@@ -9,7 +9,9 @@
   <description>
     <p>
       A community-made control center for laptops on Linux. It brings the settings of
-      Windows-only vendor apps such as Lenovo Vantage and MSI Center to Linux through the
+      the Windows apps that laptop makers ship, such as Acer PredatorSense, ASUS Armoury Crate,
+      Alienware Command Center, GIGABYTE Control Center, HP OMEN Gaming Hub, Huawei and HONOR
+      PC Manager, Lenovo Vantage, MSI Center and Samsung Settings, to Linux through the
       interfaces of the Linux kernel, with support for more laptop brands on the way.
     </p>
     <ul>
@@ -70,6 +72,12 @@
     <keyword>armoury crate</keyword>
     <keyword>omen gaming hub</keyword>
     <keyword>predatorsense</keyword>
+    <keyword>nitrosense</keyword>
+    <keyword>myasus</keyword>
+    <keyword>alienware command center</keyword>
+    <keyword>gigabyte control center</keyword>
+    <keyword>samsung settings</keyword>
+    <keyword>pc manager</keyword>
     <keyword>ideapad</keyword>
     <keyword>legion</keyword>
     <keyword>thinkpad</keyword>

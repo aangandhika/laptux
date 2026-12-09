@@ -53,4 +53,4 @@ body:
     id: extra
     attributes:
       label: Anything else?
-      description: Screenshots, logs (`journalctl -u laptux-restore`), what Lenovo Vantage does on Windows, etc.
+      description: Screenshots, logs (`journalctl -u laptux-restore`), what your laptop's Windows app (Lenovo Vantage, MSI Center, Armoury Crate, …) does, etc.
