@@ -22,6 +22,17 @@ Fixture: `tests/fixtures/sysfs/generic/generic-only` (a laptop with no vendor pl
 
 Unknown tokens are shown as they are. A vendor plugin can rename the choices, for example "Conservation mode" on Lenovo.
 
+### Charge to full while off
+
+A charging mode such as Conservation mode is kept by the firmware, so it also holds while the laptop is off. With **Battery → Charge to full while off** on (off by default), Laptux lifts it when you shut down, so the battery charges to 100 % while the laptop is off, and puts it back when the laptop starts:
+
+- `laptux-shutdown.service` runs from boot without a process. Its stop command, `laptux-helper shutdown`, acts only when the system powers off: a reboot, halt or suspend changes nothing.
+- If `battery.charge_mode` is `conservation`, `adaptive`, `custom` or `bypass`, the helper saves that value in `/var/lib/laptux/state.json` (`lifted`) and writes `standard`. `laptux-restore.service` writes the saved value back at the next start, even with Battery → Startup turned off.
+- Start/stop thresholds are not lifted.
+- **Dual boot:** if the next start is another system, such as Windows, the mode is still lifted there until Linux starts again.
+- **Forced power off** (holding the power button) or a power cut: the stop command does not run, and the mode stays as it was.
+- Starting with a full battery and the charger in, the limit holds the battery near 100 % (it does not discharge to the limit). Turn the switch off if the laptop stays plugged in for days.
+
 ### Thresholds
 
 `/sys/class/power_supply/BAT*/charge_control_start_threshold` and `charge_control_end_threshold`; the older names `charge_start_threshold` and `charge_stop_threshold` work too. They are two features, `battery.charge_start_threshold` and `battery.charge_end_threshold`. The kernel rejects a start at or above the stop, so the CLI, the GUI, the helper and the restore service all write them in a safe order (`registry.write_order()`). Some laptops, such as many ASUS models, only have the stop threshold.

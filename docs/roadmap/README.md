@@ -28,6 +28,7 @@ After v1 (Lenovo and MSI), more brands and cross-cutting features come as **work
 | [PK-X10](packages/PK-X10.md) | Fan curves on Acer Predator and Nitro | S | PK-X07 |
 | [PK-X11](packages/PK-X11.md) | Fan curves on ThinkPad | S | PK-X07 |
 | [PK-X12](packages/PK-X12.md) | Fan curves on HP OMEN and Victus | S | PK-X07 |
+| [PK-X13](packages/PK-X13.md) | Charge to full while off | S | — |
 
 Sizes: **S** is about one session, **M** two or three, **L** more than three. `python3 tools/packages.py` prints this list with the current status of each package and suggests the next one.
 

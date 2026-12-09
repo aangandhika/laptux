@@ -87,6 +87,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 - **Tray icon.** Closing the window keeps the app running in the tray. Left-click the icon to bring the window back. The right-click menu shows the battery status and has Conservation mode, Rapid Charge, the power modes and **Quit**. Optionally the app starts hidden at login.
 - **`laptux` command-line tool**, with JSON output for scripts and status bars.
 - **Re-apply after restart.** Battery settings are re-applied at boot and after suspend, as a safety net.
+- **Charge to full while off.** Keep Conservation mode (or another charging limit) on while you work, and the battery still charges to 100% while the laptop is shut down: Laptux lifts the limit when you shut down and puts it back at the next start. No more turning it off before every shut down, as on Windows. Off by default; [how it works](docs/vendors/generic.md#charge-to-full-while-off).
 - **17 languages**, English by default. The language switches instantly, and right-to-left scripts are supported.
 - **9 color themes** plus light/dark mode, and a responsive layout down to phone width.
 
@@ -308,6 +309,7 @@ rpmbuild -bb packaging/rpm/laptux.spec
 make
 sudo make install                 # PREFIX=/usr/local and DESTDIR=... are supported
 sudo systemctl enable laptux-restore.service
+sudo systemctl enable --now laptux-shutdown.service
 sudo make install-passwordless    # optional
 ```
 </details>
@@ -321,7 +323,7 @@ Open **Laptux** from your app menu. The pages mirror Vantage:
 | Page | What you can do |
 |---|---|
 | **My device** | Battery level and state at a glance, power mode buttons, GPU state, quick toggles |
-| **Battery** | Charging mode (Standard / Conservation / Rapid) or thresholds, battery health, re-apply after restart |
+| **Battery** | Charging mode (Standard / Conservation / Rapid) or thresholds, charge to full while off, battery health, re-apply after restart |
 | **Performance** | Power mode, GPU list with sleep state and telemetry, GPU mode |
 | **Devices** | Fn Lock, keyboard backlight, touchpad, Always-on USB, camera, microphone, fan mode |
 | **System** | Model, BIOS and EC versions, drivers, firmware updates, diagnostics with a copyable report |
@@ -417,7 +419,7 @@ Demo mode never touches your real hardware.
 |---|---|---|
 | `~/.config/laptux/ui.json` | Theme, language, close-to-tray, last page, experimental features | the app (your user) |
 | `~/.config/autostart/io.github.aangandhika.Laptux.desktop` | Start at login | the app (your user) |
-| `/var/lib/laptux/state.json` | Battery settings to re-apply at boot/resume | the helper (root) |
+| `/var/lib/laptux/state.json` | Battery settings to re-apply at boot/resume, and a charging mode lifted at power off | the helper (root) |
 | `/etc/polkit-1/rules.d/50-laptux.rules` | Optional password-less rule | the installer |
 | `/usr/libexec/laptux/laptux-helper` | Privileged helper | the package |
 

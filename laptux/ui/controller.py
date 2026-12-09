@@ -52,6 +52,8 @@ class Controller(GObject.Object):
         self.device = None
         self.system = None
         self.restore_enabled = True
+        #: Charge to full while off (laptux.core.offcharge).
+        self.full_charge_off = False
         self.busy: set[str] = set()
         self.want_telemetry = False  # nvidia-smi keeps the GPU awake: only while its page is shown
         self._refreshing = False
@@ -102,7 +104,7 @@ class Controller(GObject.Object):
             telemetry = {g.address: nvidia_telemetry(g) for g in gpus if not g.sleeping and g.vendor == "NVIDIA"}
         return {
             "values": values, "choices": choices, "batteries": batteries(), "ac": ac_online(),
-            "gpus": gpus, "telemetry": telemetry, "restore": state.load().get("restore", True),
+            "gpus": gpus, "telemetry": telemetry, "state": state.load(),
         }
 
     def _read_into_self(self, data: dict, values: bool = True) -> None:
@@ -114,7 +116,8 @@ class Controller(GObject.Object):
         self.ac = data["ac"]
         self.gpus = data["gpus"]
         self.telemetry = data["telemetry"]
-        self.restore_enabled = data["restore"]
+        self.restore_enabled = data["state"].get("restore", True)
+        self.full_charge_off = data["state"].get("full_charge_off", False)
 
     def refresh_sensors(self) -> None:
         """Read hwmon in a thread; the window calls this every 2 seconds while it is visible."""
@@ -212,20 +215,33 @@ class Controller(GObject.Object):
         run_in_thread(lambda: privileged.apply_many(items), done)
 
     def set_restore(self, enabled: bool, callback=None) -> None:
+        def remember():
+            self.restore_enabled = enabled
+
+        self._set_state_flag("set-restore", state.set_restore, enabled, remember, callback)
+
+    def set_full_charge_off(self, enabled: bool, callback=None) -> None:
+        def remember():
+            self.full_charge_off = enabled
+
+        self._set_state_flag("set-full-charge-off", state.set_full_charge_off, enabled, remember, callback)
+
+    def _set_state_flag(self, command: str, setter, enabled: bool, remember, callback=None) -> None:
+        """An on/off flag of state.json: through the helper, or directly as root and in demo mode."""
         def finish(ok, message=""):
             if ok:
-                self.restore_enabled = enabled
+                remember()
             if callback:
                 callback(ok, message)
 
         if privileged.is_root() or sysfs.is_fake():
             try:
-                state.set_restore(enabled)
+                setter(enabled)
                 finish(True)
             except OSError as exc:
                 finish(False, str(exc))
             return
-        self._run_helper(privileged.helper_command("set-restore", "on" if enabled else "off"), finish)
+        self._run_helper(privileged.helper_command(command, "on" if enabled else "off"), finish)
 
     def _run_helper(self, argv: list[str], finish) -> None:
         try:

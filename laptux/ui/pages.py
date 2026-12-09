@@ -8,7 +8,7 @@ import os
 from gi.repository import Adw, Gdk, GLib, Gtk
 
 from ..backends.generic import firmware_attributes
-from ..core import doctor, registry, report, sysfs
+from ..core import doctor, offcharge, registry, report, sysfs
 from ..core import prefs as ui_prefs
 from ..core.commands import CommandError, run, which
 from ..core.i18n import LANGUAGES, N_, _, active_language
@@ -288,6 +288,21 @@ class BatteryPage(Page):
             binding = self.keep(ChoiceGroupBinding(self, "battery.charge_mode"))
             self.add(binding.group)
             any_control = True
+        self.full_charge_switch = None
+        mode_choices = [choice.value for choice in c.choices.get(offcharge.CHARGE_MODE, [])]
+        if offcharge.offered(c.features.get(offcharge.CHARGE_MODE), mode_choices):
+            group = Adw.PreferencesGroup()
+            self.full_charge_row = Adw.ActionRow(
+                title=_("Charge to full while off"),
+                subtitle=_("Shut down with the charger in and the battery charges to 100%. "
+                           "The charging mode comes back when you start the laptop."))
+            self.full_charge_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
+            self.full_charge_row.add_suffix(self.full_charge_switch)
+            self.full_charge_row.set_activatable_widget(self.full_charge_switch)
+            self._full_charge_syncing = False
+            self.full_charge_switch.connect("notify::active", self._on_full_charge)
+            group.add(self.full_charge_row)
+            self.add(group)
         if self.has(END_THRESHOLD):
             description = (_("Start charging below the first value and stop at the second.")
                            if self.has(START_THRESHOLD) else _("Charging stops at this level while plugged in."))
@@ -343,6 +358,19 @@ class BatteryPage(Page):
         else:
             self.restore_switch = None
 
+    def _on_full_charge(self, switch, _pspec) -> None:
+        if self._full_charge_syncing:
+            return
+        self.full_charge_row.set_sensitive(False)
+
+        def done(ok, message):
+            self.full_charge_row.set_sensitive(True)
+            if not ok:
+                self.window.toast(message)
+            self.update_extra()
+
+        self.controller.set_full_charge_off(switch.get_active(), done)
+
     def _on_restore(self, switch, _pspec) -> None:
         if self._restore_syncing:
             return
@@ -391,6 +419,10 @@ class BatteryPage(Page):
             self._restore_syncing = True
             self.restore_switch.set_active(bool(c.restore_enabled))
             self._restore_syncing = False
+        if self.full_charge_switch is not None:
+            self._full_charge_syncing = True
+            self.full_charge_switch.set_active(bool(c.full_charge_off))
+            self._full_charge_syncing = False
 
 
 # ---------------------------------------------------------------------------
