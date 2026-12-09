@@ -2,7 +2,7 @@
 id: PK-X13
 title: Charge to full while off
 size: S
-status: in-progress
+status: done
 depends_on: []
 ---
 
@@ -29,7 +29,7 @@ A charging mode such as Lenovo's Conservation mode lives in the firmware and hol
 - [x] The switch on the Battery page, the GUI smoke test, Indonesian strings. Commit.
 - [x] The warning before it turns on (shut down only, battery wear at 100 %, dual boot, forced power off), asked for by the maintainer. GUI smoke test 40/40. Commit.
 - [x] SPEC.md §11.6, §13, §16 and §17, docs, CHANGELOG. Commit.
-- [ ] Real hardware: shut down the IdeaPad Gaming 3 with Conservation mode on and the charger in, then start it: the battery is above 60 % and Conservation mode is on again (`docs/hardware/lenovo.md`).
+- [x] Real hardware: shut down the IdeaPad Gaming 3 with Conservation mode on and the charger in, then start it: the battery is above 60 % and Conservation mode is on again (`docs/hardware/lenovo.md`).
 
 ## Done when
 
@@ -40,3 +40,4 @@ A charging mode such as Lenovo's Conservation mode lives in the firmware and hol
 
 - 2026-12-09: package created and built in one session (branch `feat/full-charge-when-off`). 429 unit tests, GUI smoke test 41/41 (with the warning), `id.po` 590/590. The code is done; the package stays `in-progress` until the real-hardware check, which waits for the maintainer to shut the laptop down with the charger in.
 - 2026-12-09: first real shut down on the IdeaPad Gaming 3: nothing was lifted (still 60 % after an hour). Both Laptux units had an ordering cycle with power-profiles-daemon, which this system orders after `multi-user.target`, and systemd dropped them; `laptux-restore.service` had never run at boot either. Fixed on branch `fix/systemd-ordering-cycle` (`tests/test_units.py`, `docs/hardware/lenovo.md`). The real-hardware step is still open.
+- 2026-12-09: done. With PR #38 installed, two shut downs lifted Conservation mode, the battery charged from 60 % to 94 % while off, and both starts put Conservation mode back (journal lines in `docs/hardware/lenovo.md`).

@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: Charge to full while off checked on the IdeaPad Gaming 3; PK-X13 done
+
+Branch `docs/pk-x13-hardware-check`, after PR #38. The battery went from 60 % to 94 % during two shut downs. The journal shows both halves:
+- `lifted battery.charge_mode (conservation)` at each power off.
+- `restored battery.charge_mode = conservation` at each start, with no ordering cycle.
+
+The results are in `docs/hardware/lenovo.md`, and PK-X13 is done.
+
+- **Next:** the Katana GF66 12UE run (`docs/hardware/msi.md`).
+
 ## 2026-12-09: ordering cycle dropped both systemd units
 
 Branch `fix/systemd-ordering-cycle`. The first real shut down with Charge to full while off lifted nothing. The journal: `laptux-restore.service` and `laptux-shutdown.service` were `After=` power-profiles-daemon, which AnduinOS orders `After=multi-user.target`; systemd broke the cycle by deleting the Laptux job, at every boot (restore never ran on this laptop) and at the power off.
