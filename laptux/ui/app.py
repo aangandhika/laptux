@@ -30,7 +30,11 @@ def autostart_path() -> str:
 
 
 def set_autostart(enabled: bool) -> None:
-    """Start hidden in the tray at login (XDG autostart entry in the user's config)."""
+    """Start hidden in the tray at login (XDG autostart entry in the user's config).
+
+    The entry stays in the user's config after an uninstall (a package cannot remove it). TryExec makes session
+    managers skip it then, as the XDG spec says; systemd's autostart generator already skips a missing Exec.
+    """
     path = autostart_path()
     if not enabled:
         if os.path.exists(path):
@@ -40,7 +44,7 @@ def set_autostart(enabled: bool) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write("[Desktop Entry]\nType=Application\n"
-                     f"Name={APP_NAME}\nIcon={APP_ID}\nExec={command} --hidden\n"
+                     f"Name={APP_NAME}\nIcon={APP_ID}\nTryExec={command}\nExec={command} --hidden\n"
                      "Terminal=false\nX-GNOME-Autostart-enabled=true\nNoDisplay=true\n")
 
 

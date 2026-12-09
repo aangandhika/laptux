@@ -45,6 +45,19 @@ def check(name, condition):
     print(("PASS " if condition else "FAIL ") + name, flush=True)
 
 
+def autostart_entry():
+    """Start at login writes an entry whose TryExec names the program it starts, then removes it again."""
+    app_module.set_autostart(True)
+    with open(app_module.autostart_path(), encoding="utf-8") as handle:
+        keys = dict(line.split("=", 1) for line in handle.read().splitlines() if "=" in line)
+    app_module.set_autostart(False)
+    return keys.get("TryExec") and keys.get("Exec") == keys["TryExec"] + " --hidden" and \
+        not os.path.exists(app_module.autostart_path())
+
+
+check("Start at login entry names its program in TryExec", autostart_entry())
+
+
 def later(seconds, func):
     GLib.timeout_add(int(seconds * 1000), lambda: (func(), False)[1])
 
