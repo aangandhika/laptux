@@ -8,7 +8,8 @@ Real-hardware notes for Lenovo laptops, as SPEC.md §9 requires before a model m
 
 - The six settings Laptux offers match the laptop.
 - Every check of the third run passed.
-- Conservation mode came back after a suspend and a reboot, and stopped charging at 60 %. After the reboot it was the firmware that kept it: `laptux-restore.service` did not run at boot then ([Restore at boot never ran](#restore-at-boot-never-ran-9-december-2026), fixed).
+- Conservation mode came back after a suspend and a reboot, and stopped charging at 60 %.
+- Charge to full while off: Conservation mode was lifted at the shut down, the battery charged from 60 % to 94 % while off, and Conservation mode was back on at the start. After the reboot it was the firmware that kept it: `laptux-restore.service` did not run at boot then ([Restore at boot never ran](#restore-at-boot-never-ran-9-december-2026), fixed).
 - The uninstall and the reinstall passed.
 
 What the runs found is fixed (PRs #30 to #33 and #35). Section 4 of [docs/testing/manual-checklist.md](../testing/manual-checklist.md) passed: the items it lists that this laptop does not have (Always-on USB, fan mode, the camera switch) do not show in Laptux.
@@ -112,7 +113,18 @@ multi-user.target: Job laptux-restore.service/start deleted to break ordering cy
 - **Cause:** both units were ordered after power-profiles-daemon, which this system orders after `multi-user.target`, the target that starts both units. To break the cycle systemd dropped the Laptux unit, at every boot and at the power off.
 - **Effect:** `laptux-restore.service` never ran at boot on this laptop. Conservation mode came back after the reboot checks above only because the firmware keeps it; a setting the firmware forgets would have stayed lost. The shut down never lifted Conservation mode.
 - **Fix:** the units are ordered only after units that start before `multi-user.target` (`tests/test_units.py`). The kit's after-reboot run now checks that `laptux-restore.service` really ran at that boot.
-- **To check again:** a shut down with Charge to full while off on, then a start: the battery charged past 60 %, Conservation mode is on again, and `journalctl -b` has no ordering cycle with Laptux.
+- **Checked again** after the fix (PR #38): see the next section.
+
+### Charge to full while off (9 December 2026)
+
+PK-X13 with the fix of PR #38 installed. Conservation mode was on, Charge to full while off was on, and the battery was at 60 % with the charger in.
+
+- **Shut downs:** at 16:25 and at 16:33 (after a one-minute start in between), the journal shows `laptux-helper: lifted battery.charge_mode (conservation) to charge to full while off`, written by the stop command of `laptux-shutdown.service`.
+- **While off:** the battery charged from 60 % to 94 %.
+- **Starts:** at 16:32 and at 17:06, `laptux-restore.service` ran and logged `restored battery.charge_mode = conservation`.
+  - `charge_types` read `Fast Standard [Long_Life]` again, and the status was "Not charging" at 94 %.
+  - `lifted` in `state.json` was empty again.
+- **Journal:** the boots after the fix have no ordering cycle with Laptux.
 
 ### Next runs
 
