@@ -2,13 +2,21 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: ordering cycle dropped both systemd units
+
+Branch `fix/systemd-ordering-cycle`. The first real shut down with Charge to full while off lifted nothing. The journal: `laptux-restore.service` and `laptux-shutdown.service` were `After=` power-profiles-daemon, which AnduinOS orders `After=multi-user.target`; systemd broke the cycle by deleting the Laptux job, at every boot (restore never ran on this laptop) and at the power off.
+
+- Both units are now ordered only after `systemd-modules-load.service` (and `local-fs.target` for the shutdown unit). `tests/test_units.py` fails on the old units.
+- The kit's `--after-reboot` checks that `laptux-restore.service` really started (`ExecMainStartTimestampMonotonic`).
+- **Next:** install, shut down with Conservation mode on and the charger in, start: above 60 %, Conservation mode on again, no ordering cycle in `journalctl -b`. Then tick PK-X13's last step and mark it done.
+
 ## 2026-12-09: Charge to full while off (PK-X13)
 
 Branch `feat/full-charge-when-off`. The maintainer asked for Conservation mode to stay on while the laptop runs and still charge to 100 % while it is off, without turning it off before every shut down as on Windows.
 
 - `laptux/core/offcharge.py`; `state.json` keys `full_charge_off` and `lifted`; helper commands `set-full-charge-off on|off` and `shutdown`; restore puts lifted values back even with restoring off.
 - `laptux-shutdown.service` (oneshot, `RemainAfterExit=yes`, only `ExecStop=`), installed and started by every package and `install.sh`; the kit checks that it is active.
-- Battery page switch "Charge to full while off", off by default, with a warning dialog before it turns on (the maintainer asked for both). GUI smoke test 40/40, `id.po` complete. SPEC.md §11.6, §13, §16, §17; docs in `docs/vendors/generic.md`.
+- Battery page switch "Charge to full while off", off by default, with a warning dialog before it turns on (the maintainer asked for both). GUI smoke test 41/41, `id.po` complete. SPEC.md §11.6, §13, §16, §17; docs in `docs/vendors/generic.md`.
 - **Next:** the real-hardware check on the IdeaPad Gaming 3 (PK-X13 last step): shut down with Conservation mode on and the charger in, then start; record it in `docs/hardware/lenovo.md` and mark PK-X13 done.
 
 ## 2026-12-09: IdeaPad Gaming 3 15ACH6 verified

@@ -8,7 +8,7 @@ Real-hardware notes for Lenovo laptops, as SPEC.md §9 requires before a model m
 
 - The six settings Laptux offers match the laptop.
 - Every check of the third run passed.
-- Conservation mode came back after a suspend and a reboot, and stopped charging at 60 %.
+- Conservation mode came back after a suspend and a reboot, and stopped charging at 60 %. After the reboot it was the firmware that kept it: `laptux-restore.service` did not run at boot then ([Restore at boot never ran](#restore-at-boot-never-ran-9-december-2026), fixed).
 - The uninstall and the reinstall passed.
 
 What the runs found is fixed (PRs #30 to #33 and #35). Section 4 of [docs/testing/manual-checklist.md](../testing/manual-checklist.md) passed: the items it lists that this laptop does not have (Always-on USB, fan mode, the camera switch) do not show in Laptux.
@@ -97,6 +97,22 @@ The battery was at 50 % (Conservation mode on). It was logged every 30 seconds a
 - **Charging:** about 26–27 W from 13:15, one percent every 30–40 seconds.
 - **Stop:** at 13:22, at 60 % (23.8 of 39.9 Wh), the status turned to "Not charging" with the charger still in. The charge power fell to 0 W and stayed there.
 - **Result:** this is the low end of the 60–80 % the checklist expects. The model is marked `verified` with this check.
+
+### Restore at boot never ran (9 December 2026)
+
+The first real shut down with Charge to full while off on (PK-X13, Conservation mode on, battery at 60 %, charger in) left the battery at 60 % after an hour. The journal of that boot and the next one showed why:
+
+```
+power-profiles-daemon.service: Found ordering cycle: laptux-shutdown.service/stop after multi-user.target/stop after power-profiles-daemon.service/stop - after laptux-shutdown.service
+power-profiles-daemon.service: Job laptux-shutdown.service/stop deleted to break ordering cycle starting with power-profiles-daemon.service/stop
+multi-user.target: Found ordering cycle: laptux-restore.service/start after power-profiles-daemon.service/start after multi-user.target/start - after laptux-restore.service
+multi-user.target: Job laptux-restore.service/start deleted to break ordering cycle starting with multi-user.target/start
+```
+
+- **Cause:** both units were ordered after power-profiles-daemon, which this system orders after `multi-user.target`, the target that starts both units. To break the cycle systemd dropped the Laptux unit, at every boot and at the power off.
+- **Effect:** `laptux-restore.service` never ran at boot on this laptop. Conservation mode came back after the reboot checks above only because the firmware keeps it; a setting the firmware forgets would have stayed lost. The shut down never lifted Conservation mode.
+- **Fix:** the units are ordered only after units that start before `multi-user.target` (`tests/test_units.py`). The kit's after-reboot run now checks that `laptux-restore.service` really ran at that boot.
+- **To check again:** a shut down with Charge to full while off on, then a start: the battery charged past 60 %, Conservation mode is on again, and `journalctl -b` has no ordering cycle with Laptux.
 
 ### Next runs
 

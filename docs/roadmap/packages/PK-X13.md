@@ -38,4 +38,5 @@ A charging mode such as Lenovo's Conservation mode lives in the firmware and hol
 
 ## Session log
 
-- 2026-12-09: package created and built in one session (branch `feat/full-charge-when-off`). 429 unit tests, GUI smoke test 40/40 (with the warning), `id.po` 590/590. The code is done; the package stays `in-progress` until the real-hardware check, which waits for the maintainer to shut the laptop down with the charger in.
+- 2026-12-09: package created and built in one session (branch `feat/full-charge-when-off`). 429 unit tests, GUI smoke test 41/41 (with the warning), `id.po` 590/590. The code is done; the package stays `in-progress` until the real-hardware check, which waits for the maintainer to shut the laptop down with the charger in.
+- 2026-12-09: first real shut down on the IdeaPad Gaming 3: nothing was lifted (still 60 % after an hour). Both Laptux units had an ordering cycle with power-profiles-daemon, which this system orders after `multi-user.target`, and systemd dropped them; `laptux-restore.service` had never run at boot either. Fixed on branch `fix/systemd-ordering-cycle` (`tests/test_units.py`, `docs/hardware/lenovo.md`). The real-hardware step is still open.
