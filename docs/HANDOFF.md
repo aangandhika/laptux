@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: second IdeaPad Gaming 3 run; Fan mode hidden there, the kit opens the app
+
+Branch `fix/ideapad-gaming-3-fan-mode`, after PR #31. The kit ran again on the laptop with the `.deb` built from `f089bbb`: 19 passed, 3 failed, 24 skipped (`docs/hardware/lenovo.md`, "Second run").
+
+- **CLI:** every check passes, the charge modes and Fn Lock included (they timed out in the first run).
+- **Fan mode:** `fan_mode` accepts 1 and 4 but always reads `0`, also written straight to sysfs and read every second for 8 s. The firmware ignores it, so `devices.toml` disables `fan.mode` for this model. The real fixture keeps its recorded `fan_mode`; `IdeapadGaming3Recorded.test_fan_mode_hidden_where_the_firmware_ignores_it` checks the setting is hidden, and the kit's fan mode checks are now tested on `ideapad-legacy` (`IdeaPadWithFanMode`).
+- **Kit:** `open_app()` starts `laptux-gui` in its own session before the questions (a Laptux in the tray shows its window instead); on a recorded laptop, or when it cannot start, it says how to open the app. The second run skipped every app question waiting for the window.
+- **Kernel log:** the boot warning is `__warn_thunk` (unpatched return thunk) while `nvidia_modeset` loads: not Laptux.
+- **Next:** rerun the kit with `main` for the questions in the app, then `--after-reboot`, `--suspend` and the uninstall.
+
 ## 2026-12-09: real IdeaPad Gaming 3 fixture and hardware report
 
 Branch `fixture/ideapad-gaming-3-real`, after PR #30.
