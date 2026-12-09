@@ -53,7 +53,7 @@ Mutes the default input device with `wpctl` (PipeWire), else `pactl` (PulseAudio
 
 ## Graphics
 
-GPUs are found by PCI class (`0x0300`, `0x0302`, `0x0380`). The sleeping or active state comes from `power/runtime_status` and `power_state`, and reading them never wakes a sleeping GPU. `nvidia-smi` would, so NVIDIA telemetry is only queried when the GPU is already active.
+GPUs are found by PCI class (`0x0300`, `0x0302`, `0x0380`). The sleeping or active state comes from `power/runtime_status` and `power_state`, and reading them never wakes a sleeping GPU. `nvidia-smi` would, so NVIDIA telemetry is only queried when the GPU is already active. The state shows as a pill (`summary.gpu_state`): grey while sleeping; an active discrete GPU is yellow on battery and green on the adapter; an active integrated GPU stays grey, since it drives the screen.
 
 GPU mode uses `prime-select` (Ubuntu's `nvidia-prime`: `on-demand`, `nvidia`, `intel`) or `envycontrol` (`hybrid`, `nvidia`, `integrated`). The change needs a restart. On laptops without a MUX switch the built-in screen always runs on the integrated GPU; a vendor's `devices.toml` can say so for a model.
 

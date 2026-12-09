@@ -13,7 +13,7 @@ from ..core import prefs as ui_prefs
 from ..core.commands import CommandError, run, which
 from ..core.i18n import LANGUAGES, N_, _, active_language
 from ..core.model import END_THRESHOLD, FAN_CURVE_IDS, START_THRESHOLD
-from ..core.summary import DISCLAIMER, battery_state, format_duration, health_label
+from ..core.summary import DISCLAIMER, battery_state, format_duration, gpu_state, health_label
 from .controller import run_in_thread
 from .themes import THEME_BY_ID, THEMES
 from .widgets import (
@@ -267,10 +267,7 @@ class DashboardPage(Page):
         self.gpu_line.set_visible(discrete is not None)
         if discrete is not None:
             self.gpu_label.set_label(discrete.name)
-            if discrete.sleeping:
-                set_pill(self.gpu_pill, _("Sleeping"), "good")
-            else:
-                set_pill(self.gpu_pill, _("Active"), "warn")
+            set_pill(self.gpu_pill, *gpu_state(discrete, c.ac))
 
 
 # ---------------------------------------------------------------------------
@@ -468,12 +465,7 @@ class PerformancePage(Page):
                 if telemetry.utilization is not None:
                     parts.append(_("{pct:.0f}% busy").format(pct=telemetry.utilization))
             row.set_subtitle(" · ".join(parts))
-            if gpu.runtime_status in ("", "unsupported") and not gpu.power_state:
-                set_pill(state, _("On"), "muted")
-            elif gpu.sleeping:
-                set_pill(state, _("Sleeping"), "good")
-            else:
-                set_pill(state, _("Active"), "muted" if gpu.integrated else "warn")
+            set_pill(state, *gpu_state(gpu, self.controller.ac))
 
 
 # ---------------------------------------------------------------------------

@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The About dialog, the Settings page and the README carry a disclaimer: Laptux is not affiliated with any laptop manufacturer.
 - Python 3.11 or newer is required (was 3.9). CI tests Python 3.11 to 3.15 and runs mypy, and builds, installs and removes the `.deb` in an Ubuntu 26.04 container.
 - Translations: Indonesian must be complete for a change to be merged. Other languages may lag behind and fall back to English until a release (`make check-release`).
+- **GPU state colours** on the dashboard and the Performance page: "Sleeping" is grey; an active NVIDIA (discrete) GPU is yellow on battery, where it costs battery life, and green with the charger in. It was green while sleeping and yellow whenever active, which looked like a warning during a game on the charger.
 
 ### Fixed
 
