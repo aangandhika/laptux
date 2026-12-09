@@ -430,6 +430,9 @@ class Test:
         self.record("Install", f"{HELPER} mode 755", PASS if mode == "755" else FAIL, f"mode {mode}")
         enabled = self.system(["systemctl", "is-enabled", "laptux-restore.service"]).out.strip()
         self.record("Install", "laptux-restore.service enabled", PASS if enabled == "enabled" else FAIL, enabled)
+        # Charge to full while off: the unit has to be running for its stop command to run at a power off.
+        active = self.system(["systemctl", "is-active", "laptux-shutdown.service"]).out.strip()
+        self.record("Install", "laptux-shutdown.service active", PASS if active == "active" else FAIL, active)
 
     def cli_checks(self) -> None:
         self.heading("Command line: Laptux changes settings, then puts them back",

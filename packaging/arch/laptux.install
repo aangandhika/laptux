@@ -1,9 +1,15 @@
 post_install() {
     systemctl daemon-reload >/dev/null 2>&1 || true
     systemctl enable laptux-restore.service >/dev/null 2>&1 || true
+    systemctl enable --now laptux-shutdown.service >/dev/null 2>&1 || true
     echo "Optional: allow admins to change settings without a password:"
     echo "  sudo install -Dm644 /usr/share/doc/laptux/examples/50-laptux.rules /etc/polkit-1/rules.d/"
 }
 pre_remove() {
     systemctl disable laptux-restore.service >/dev/null 2>&1 || true
+    systemctl disable --now laptux-shutdown.service >/dev/null 2>&1 || true
+}
+post_upgrade() {
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    systemctl enable --now laptux-shutdown.service >/dev/null 2>&1 || true
 }

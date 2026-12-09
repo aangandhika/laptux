@@ -1,0 +1,16 @@
+[Unit]
+Description=Laptux: charge to full while the laptop is off
+# Active from boot and does nothing until it stops: at a power off its stop command lifts a limiting
+# charging mode when "Charge to full while off" is on, and laptux-restore.service puts the mode back
+# at the next start (SPEC.md §11.6). Ordered after the mounts, so /var/lib/laptux is still there when
+# it stops.
+After=local-fs.target systemd-modules-load.service upower.service power-profiles-daemon.service tlp.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStop=@LIBEXECDIR@/laptux-helper shutdown
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

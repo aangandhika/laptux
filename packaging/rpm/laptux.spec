@@ -29,13 +29,13 @@ make build
 make install DESTDIR=%{buildroot} PREFIX=%{_prefix} UNITDIR=%{_unitdir}
 
 %post
-%systemd_post laptux-restore.service
+%systemd_post laptux-restore.service laptux-shutdown.service
 
 %preun
-%systemd_preun laptux-restore.service
+%systemd_preun laptux-restore.service laptux-shutdown.service
 
 %postun
-%systemd_postun laptux-restore.service
+%systemd_postun laptux-restore.service laptux-shutdown.service
 
 %files
 %license LICENSE
@@ -51,4 +51,5 @@ make install DESTDIR=%{buildroot} PREFIX=%{_prefix} UNITDIR=%{_unitdir}
 %{_datadir}/locale/*/LC_MESSAGES/laptux.mo
 %{_datadir}/polkit-1/actions/io.github.aangandhika.Laptux.policy
 %{_unitdir}/laptux-restore.service
+%{_unitdir}/laptux-shutdown.service
 %{_prefix}/lib/systemd/system-sleep/laptux
