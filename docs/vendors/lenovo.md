@@ -2,7 +2,7 @@
 
 The Lenovo plugin lives in `laptux/vendors/lenovo/`. It is used when the DMI `sys_vendor` is `LENOVO`, and it only adds what the standard interfaces of the [generic backends](generic.md) do not cover. Everything here uses mainline kernel drivers: `ideapad_laptop`, `thinkpad_acpi` and `lenovo-wmi-gamezone`. Laptux loads no extra modules, never calls `acpi_call` and has no hard-coded ACPI paths.
 
-**Support status: unverified.** The four Lenovo fixtures are synthetic, and `docs/hardware/` has no report from a real Lenovo laptop yet. A [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) from your model helps.
+**Support status:** the IdeaPad Gaming 3 15ACH6 is **verified** ([docs/hardware/lenovo.md](../hardware/lenovo.md), with the recorded fixture `ideapad-gaming-3-real`). Other Lenovo models are unverified: their fixtures are synthetic. A [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) from your model helps.
 
 ## Series and drivers
 

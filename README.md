@@ -94,7 +94,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 
 | Brand | Series | Kernel driver | What to expect | Support |
 |---|---|---|---|---|
-| [Lenovo](docs/vendors/lenovo.md) | IdeaPad, IdeaPad Gaming, Yoga, ThinkBook, LOQ | `ideapad_laptop` | Conservation mode, Rapid Charge (if reported), power modes, Fn Lock, Always-on USB, keyboard backlight | unverified |
+| [Lenovo](docs/vendors/lenovo.md) | IdeaPad, IdeaPad Gaming, Yoga, ThinkBook, LOQ | `ideapad_laptop` | Conservation mode, Rapid Charge (if reported), power modes, Fn Lock, Always-on USB, keyboard backlight | **verified**: IdeaPad Gaming 3 15ACH6; other models unverified |
 | [Lenovo](docs/vendors/lenovo.md) | Legion | `ideapad_laptop`, `lenovo-wmi-gamezone` | Same as above, plus `max-power` (Extreme Mode) on models that have it | unverified |
 | [Lenovo](docs/vendors/lenovo.md) | ThinkPad | `thinkpad_acpi` | Start/stop thresholds, charge behaviour, power modes, keyboard backlight | unverified |
 | [MSI](docs/vendors/msi.md) | laptops whose EC firmware the driver knows | `msi-ec` (official kernel) | Charge limit | unverified |
@@ -111,7 +111,7 @@ You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop
 
 What the support levels mean:
 
-- **verified:** tested on a real laptop, with a report in [docs/hardware/](docs/hardware/README.md). None yet: the maintainer's IdeaPad Gaming 3 and Katana GF66 are the first, before the first release.
+- **verified:** tested on a real laptop, with a report in [docs/hardware/](docs/hardware/README.md). So far the IdeaPad Gaming 3 15ACH6; the maintainer's Katana GF66 is next, before the first release.
 - **unverified:** built from the kernel documentation and the driver code, and tested on simulated laptops only. Your [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) can change that.
 - **experimental:** uses a driver that is not part of the official kernel; see below.
 

@@ -2,6 +2,12 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: IdeaPad Gaming 3 15ACH6 verified
+
+Branch `docs/ideapad-gaming-3-verified`, after PR #35. From 50 % with the charger in and Conservation mode on, charging stopped at 60 % and stayed at 0 W (logged every 30 s; `docs/hardware/lenovo.md`). With that, section 4 of the checklist passed, and the model is `verified` in `docs/hardware/`, `docs/vendors/lenovo.md` and both READMEs. Other Lenovo models stay unverified.
+
+- **Next:** the Katana GF66 12UE run (`docs/hardware/msi.md`), which needs the msi-ec DKMS driver and Secure Boot off.
+
 ## 2026-12-09: uninstall check; TryExec in the Start at login entry
 
 Branch `fix/autostart-tryexec`, after PR #34. The uninstall on the IdeaPad removed every system file (checklist section 6), and the reinstall from the `.deb` worked. The tray copy kept running until it was quit, and the per-user files stayed (`~/.config/laptux/`, the autostart entry).
