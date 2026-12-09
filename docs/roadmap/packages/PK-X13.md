@@ -12,7 +12,7 @@ depends_on: []
 
 A charging mode such as Lenovo's Conservation mode lives in the firmware and holds while the laptop is off. On Windows the user has to turn it off before every shutdown to get a full battery, and turn it on again afterwards. The maintainer asked for Laptux to do that by itself on Linux (9 December 2026, right after the IdeaPad Gaming 3 15ACH6 was verified).
 
-- A switch on the Battery page, "Charge to full while off", off by default, shown where `battery.charge_mode` offers `standard` and a limiting mode.
+- A switch on the Battery page, "Charge to full while off", off by default (the maintainer: users who want the limit to hold while off simply leave it off), shown where `battery.charge_mode` offers `standard` and a limiting mode. Turning it on shows a warning that explains what it does and what it costs; it turns on only after "Turn On".
 - At a power off (not a reboot, halt or suspend) the helper writes `standard` and remembers the limiting mode in `state.json` → `lifted`. The next restore puts it back, even with restoring turned off.
 - `battery.charge_mode` only. Start/stop thresholds stay as they are (SPEC.md §11.6).
 
@@ -27,6 +27,7 @@ A charging mode such as Lenovo's Conservation mode lives in the firmware and hol
 - [x] `laptux/core/offcharge.py`, `state.json` keys `full_charge_off` and `lifted`, helper commands `set-full-charge-off on|off` and `shutdown`, restore puts lifted values back. Tests (`tests/test_offcharge.py`). Commit.
 - [x] `laptux-shutdown.service` in the Makefile, the `.deb`, the RPM, the Arch package and `install.sh`; the kit checks that it is active. Commit.
 - [x] The switch on the Battery page, the GUI smoke test, Indonesian strings. Commit.
+- [x] The warning before it turns on (shut down only, battery wear at 100 %, dual boot, forced power off), asked for by the maintainer. GUI smoke test 40/40. Commit.
 - [x] SPEC.md §11.6, §13, §16 and §17, docs, CHANGELOG. Commit.
 - [ ] Real hardware: shut down the IdeaPad Gaming 3 with Conservation mode on and the charger in, then start it: the battery is above 60 % and Conservation mode is on again (`docs/hardware/lenovo.md`).
 
@@ -37,4 +38,4 @@ A charging mode such as Lenovo's Conservation mode lives in the firmware and hol
 
 ## Session log
 
-- 2026-12-09: package created and built in one session (branch `feat/full-charge-when-off`). 429 unit tests, GUI smoke test 37/37, `id.po` 588/588. The code is done; the package stays `in-progress` until the real-hardware check, which waits for the maintainer to shut the laptop down with the charger in.
+- 2026-12-09: package created and built in one session (branch `feat/full-charge-when-off`). 429 unit tests, GUI smoke test 40/40 (with the warning), `id.po` 590/590. The code is done; the package stays `in-progress` until the real-hardware check, which waits for the maintainer to shut the laptop down with the charger in.

@@ -8,7 +8,7 @@ Branch `feat/full-charge-when-off`. The maintainer asked for Conservation mode t
 
 - `laptux/core/offcharge.py`; `state.json` keys `full_charge_off` and `lifted`; helper commands `set-full-charge-off on|off` and `shutdown`; restore puts lifted values back even with restoring off.
 - `laptux-shutdown.service` (oneshot, `RemainAfterExit=yes`, only `ExecStop=`), installed and started by every package and `install.sh`; the kit checks that it is active.
-- Battery page switch "Charge to full while off", GUI smoke test, `id.po` complete. SPEC.md §11.6, §13, §16, §17; docs in `docs/vendors/generic.md`.
+- Battery page switch "Charge to full while off", off by default, with a warning dialog before it turns on (the maintainer asked for both). GUI smoke test 40/40, `id.po` complete. SPEC.md §11.6, §13, §16, §17; docs in `docs/vendors/generic.md`.
 - **Next:** the real-hardware check on the IdeaPad Gaming 3 (PK-X13 last step): shut down with Conservation mode on and the charger in, then start; record it in `docs/hardware/lenovo.md` and mark PK-X13 done.
 
 ## 2026-12-09: IdeaPad Gaming 3 15ACH6 verified

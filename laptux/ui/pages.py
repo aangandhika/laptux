@@ -294,12 +294,14 @@ class BatteryPage(Page):
             group = Adw.PreferencesGroup()
             self.full_charge_row = Adw.ActionRow(
                 title=_("Charge to full while off"),
-                subtitle=_("Shut down with the charger in and the battery charges to 100%. "
-                           "The charging mode comes back when you start the laptop."))
+                subtitle=_("Off: the charging mode also holds while the laptop is off. On: shut down with the "
+                           "charger in and the battery charges to 100%; the charging mode comes back when you "
+                           "start the laptop."))
             self.full_charge_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
             self.full_charge_row.add_suffix(self.full_charge_switch)
             self.full_charge_row.set_activatable_widget(self.full_charge_switch)
             self._full_charge_syncing = False
+            self.full_charge_dialog = None
             self.full_charge_switch.connect("notify::active", self._on_full_charge)
             group.add(self.full_charge_row)
             self.add(group)
@@ -361,6 +363,51 @@ class BatteryPage(Page):
     def _on_full_charge(self, switch, _pspec) -> None:
         if self._full_charge_syncing:
             return
+        if not switch.get_active():
+            self.apply_full_charge(False)
+            return
+        self._full_charge_syncing = True
+        switch.set_active(False)  # stays off until the warning is confirmed
+        self._full_charge_syncing = False
+        self.full_charge_dialog = self._full_charge_warning()
+
+    def _full_charge_warning(self):
+        """What Charge to full while off does and costs, before it turns on (laptux.core.offcharge)."""
+        heading = _("Charge to full while off?")
+        body = _(
+            "When you shut the laptop down, Laptux turns the charging mode (such as Conservation mode) off, so "
+            "the battery charges to 100% while the laptop is off and plugged in. When the laptop starts again, "
+            "Laptux turns the charging mode back on.\n\n"
+            "Before you turn it on:\n"
+            "• Only a shut down counts. A restart or sleep keeps the charging mode.\n"
+            "• A battery that stays at 100% wears out faster. If you start the laptop with a full battery and "
+            "keep it on the charger, the battery can stay near 100% until you unplug it. Leave this off if the "
+            "laptop is on the charger most of the time.\n"
+            "• Dual boot: if Windows or another system starts next, the charging mode stays off there until "
+            "Linux starts again.\n"
+            "• Holding the power button down or a power cut skips this step: the charging mode stays on.")
+        legacy = not hasattr(Adw, "AlertDialog")  # libadwaita 1.4 only has the older MessageDialog
+        dialog = Adw.MessageDialog.new(self.window, heading, body) if legacy else Adw.AlertDialog.new(heading, body)
+        dialog.add_response("cancel", _("_Cancel"))
+        dialog.add_response("enable", _("_Turn On"))
+        dialog.set_response_appearance("enable", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
+        dialog.connect("response", self._on_full_charge_response)
+        if not legacy:  # AdwDialog::closed, also when closed without an answer
+            dialog.connect("closed", lambda *_a: setattr(self, "full_charge_dialog", None))
+        if legacy:
+            dialog.present()
+        else:
+            dialog.present(self.window)
+        return dialog
+
+    def _on_full_charge_response(self, _dialog, response) -> None:
+        self.full_charge_dialog = None
+        if response == "enable":
+            self.apply_full_charge(True)
+
+    def apply_full_charge(self, enabled: bool) -> None:
         self.full_charge_row.set_sensitive(False)
 
         def done(ok, message):
@@ -369,7 +416,7 @@ class BatteryPage(Page):
                 self.window.toast(message)
             self.update_extra()
 
-        self.controller.set_full_charge_off(switch.get_active(), done)
+        self.controller.set_full_charge_off(enabled, done)
 
     def _on_restore(self, switch, _pspec) -> None:
         if self._restore_syncing:
