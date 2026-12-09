@@ -4,7 +4,7 @@
 
 ### Kendalikan laptopmu di Linux.
 
-**Perawatan baterai, mode daya, dan semua saklar perangkat dalam satu aplikasi.** Laptux adalah jawaban open source dan asli Linux untuk aplikasi vendor yang hanya ada di Windows, seperti Lenovo Vantage. Laptux memakai interface resmi kernel. Saat ini laptop Lenovo, MSI, ASUS, Dell, HP, Acer, Samsung, Huawei, HONOR, Framework, dan Gigabyte sudah didukung, merek lain menyusul.
+**Perawatan baterai, mode daya, dan semua saklar perangkat dalam satu aplikasi.** Laptux adalah jawaban open source dan asli Linux untuk aplikasi Windows bawaan pabrikan laptop: Acer PredatorSense dan NitroSense, ASUS Armoury Crate dan MyASUS, Alienware Command Center, GIGABYTE Control Center, HONOR PC Manager, HP OMEN Gaming Hub, Huawei PC Manager, Lenovo Vantage, MSI Center, dan Samsung Settings. Laptux memakai interface resmi kernel, juga mendukung laptop Framework, dan merek lain menyusul.
 
 **Dicolok seharian, penuh saat dibawa pergi:** Mode Konservasi menjaga baterai di level sehat, sekitar 60%, selama kamu bekerja dengan charger terpasang, dan Laptux membiarkannya terisi sampai 100% selama laptop dimatikan.
 
@@ -29,9 +29,25 @@
 
 ## Kenapa ada aplikasi ini?
 
-Kalau laptop dicolok charger seharian, mengisi baterai sampai 100% terus-menerus membuat baterai cepat aus dan bisa menggembung. Di Windows, Lenovo Vantage mengatasinya dengan **Mode Konservasi**: baterai berhenti diisi di sekitar 60–80% (tergantung model). Setelah itu laptop mengambil daya langsung dari adaptor, sementara baterai beristirahat dan tetap siaga kalau listrik padam.
+Hampir setiap pabrikan laptop punya aplikasi Windows untuk pengaturan yang disimpan firmware-nya: batas pengisian baterai, mode daya, kipas, Fn Lock, lampu keyboard, dan lainnya. Tidak satu pun jalan di Linux.
 
-Di Linux, kamu **tidak butuh software Lenovo** untuk itu. Driver `ideapad_laptop` di kernel sudah bisa mengatur fitur ini sejak Linux 4.14. Laptux menyediakan tampilan, ikon tray, dan perintah terminal di atasnya, ditambah fitur lain yang biasa kamu pakai di Vantage.
+| Merek | Aplikasi Windows yang digantikan Laptux |
+|---|---|
+| Acer | PredatorSense, NitroSense |
+| ASUS | Armoury Crate, MyASUS |
+| Dell | Alienware Command Center, Dell Power Manager |
+| Framework | tidak ada: setup BIOS dan `framework_tool` |
+| GIGABYTE | GIGABYTE Control Center |
+| HONOR | PC Manager |
+| HP | OMEN Gaming Hub |
+| Huawei | PC Manager |
+| Lenovo | Lenovo Vantage |
+| MSI | MSI Center |
+| Samsung | Samsung Settings |
+
+Contohnya perawatan baterai. Kalau laptop dicolok charger seharian, mengisi baterai sampai 100% terus-menerus membuat baterai cepat aus dan bisa menggembung. Aplikasi vendor menghentikan pengisian di level yang sehat: Lenovo menyebutnya **Mode Konservasi**, MSI **Battery Master**, dan ASUS **Battery Health Charging**. Setelah itu laptop mengambil daya langsung dari adaptor, sementara baterai beristirahat dan tetap siaga kalau listrik padam.
+
+Di Linux, kamu **tidak butuh software vendor** untuk itu. Driver bawaan kernel sudah menjangkau embedded controller dan pengaturan firmware yang sama, dan kernel yang lebih baru menyediakannya lewat interface standar. Laptux menyediakan tampilan, ikon tray, dan perintah terminal di atasnya, untuk setiap merek yang didukung.
 
 ## Fitur utama
 

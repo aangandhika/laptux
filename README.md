@@ -6,7 +6,7 @@
 
 ### Take control of your laptop on Linux.
 
-**Battery care, power modes and every device switch in one app.** Laptux is the open-source, Linux-native answer to Windows-only vendor apps such as Lenovo Vantage. It is built on the kernel's own interfaces, works on Lenovo, MSI, ASUS, Dell, HP, Acer, Samsung, Huawei, HONOR, Framework and Gigabyte laptops today, and more brands are on the way.
+**Battery care, power modes and every device switch in one app.** Laptux is the open-source, Linux-native answer to the Windows apps that laptop makers ship: Acer PredatorSense and NitroSense, ASUS Armoury Crate and MyASUS, Alienware Command Center, GIGABYTE Control Center, HONOR PC Manager, HP OMEN Gaming Hub, Huawei PC Manager, Lenovo Vantage, MSI Center and Samsung Settings. It is built on the kernel's own interfaces, covers Framework laptops too, and more brands are on the way.
 
 **Plugged in all day, full when you leave:** Conservation mode keeps the battery at a healthy level, about 60%, while you work on the charger, and Laptux lets it charge to 100% while the laptop is shut down.
 
@@ -108,9 +108,25 @@
 
 ## Why Laptux?
 
-Keeping a laptop plugged in all day while charging the battery to 100% wears the battery out faster and can make it swell. On Windows, Lenovo Vantage avoids this with **Conservation mode**. The battery stops charging at about 60–80% (depending on the model). From then on the laptop runs straight from the adapter while the battery rests, ready for a power cut.
+Most laptop makers ship a Windows app for the settings their firmware keeps: battery charge limits, power modes, fans, Fn Lock, the keyboard backlight and more. None of them runs on Linux.
 
-You don't need Lenovo's software for this on Linux. The kernel's `ideapad_laptop` driver has controlled the same embedded controller since Linux 4.14, and newer kernels expose it through a standard interface. Laptux puts a friendly GUI, a tray icon and a CLI on top of these interfaces. It also covers the rest of what people use Vantage for, and the same for the other brands in [Hardware support](#hardware-support).
+| Brand | The Windows app Laptux stands in for |
+|---|---|
+| Acer | PredatorSense, NitroSense |
+| ASUS | Armoury Crate, MyASUS |
+| Dell | Alienware Command Center, Dell Power Manager |
+| Framework | none: the BIOS setup and `framework_tool` |
+| GIGABYTE | GIGABYTE Control Center |
+| HONOR | PC Manager |
+| HP | OMEN Gaming Hub |
+| Huawei | PC Manager |
+| Lenovo | Lenovo Vantage |
+| MSI | MSI Center |
+| Samsung | Samsung Settings |
+
+Take battery care. Keeping a laptop plugged in all day while charging the battery to 100% wears the battery out faster and can make it swell. The vendor apps stop charging at a healthy level instead: Lenovo calls it **Conservation mode**, MSI **Battery Master** and ASUS **Battery Health Charging**. From then on the laptop runs straight from the adapter while the battery rests, ready for a power cut.
+
+You don't need the vendor's software for this on Linux. The kernel's own drivers reach the same embedded controller and firmware settings, and newer kernels expose them through standard interfaces. Laptux puts a friendly GUI, a tray icon and a CLI on top of these interfaces, for each brand in [Hardware support](#hardware-support).
 
 - **Safe by design.** It uses only mainline kernel interfaces and standard desktop services. There is no extra kernel module, no `acpi_call` and no hard-coded ACPI paths.
 - **Auto-detecting.** A setting appears only when your laptop and kernel actually support it. Nothing is hard-coded per model.
@@ -383,7 +399,7 @@ sudo make install-passwordless    # optional
 
 ### Desktop app
 
-Open **Laptux** from your app menu. The pages mirror Vantage:
+Open **Laptux** from your app menu. The pages follow the vendor apps:
 
 | Page | What you can do |
 |---|---|

@@ -108,7 +108,7 @@ fi
 refresh_caches
 
 if [ "$PASSWORDLESS" = ask ] && [ -t 0 ]; then
-    printf 'Allow administrator users to change settings without typing a password (like Vantage)? [Y/n] '
+    printf 'Allow administrator users to change settings without typing a password (like the vendor apps on Windows)? [Y/n] '
     read -r answer || answer=y
     case "${answer:-y}" in [nN]*) PASSWORDLESS=no ;; *) PASSWORDLESS=yes ;; esac
 fi

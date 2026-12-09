@@ -35,7 +35,7 @@ Before you start on a large change, please open an issue first so we can agree o
 
 1. Search the [existing issues](https://github.com/aangandhika/laptux/issues) first.
 2. Run `laptux report` and paste its output into the issue. It contains the model, BIOS, kernel, drivers and the values of every setting, and nothing personal such as serial numbers.
-3. Describe what you expected and what happened. If relevant, also say what Lenovo Vantage does on Windows.
+3. Describe what you expected and what happened. If relevant, also say what your laptop's Windows app (Lenovo Vantage, MSI Center, Armoury Crate, OMEN Gaming Hub, …) does.
 
 ## Development setup
 
