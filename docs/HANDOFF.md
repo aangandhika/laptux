@@ -2,6 +2,17 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: RPM and Arch packages in CI and releases; battery headline in the README
+
+Branch `docs/readme-battery-headline`, after PR #40. The maintainer asked for a stronger README pitch for all-day Conservation mode plus a full battery when off, and for packages for other distributions, "or Flatpak or AppImage".
+
+- README: one full-width Highlights card and a tagline line tell that story. README.id.md is in step.
+- `packaging/rpm/build-rpm.sh` and `packaging/arch/build-arch.sh` build from the current commit and refuse a version that differs from `laptux/__init__.py`.
+- CI jobs `rpm` (Fedora 45) and `arch` (Arch Linux) build, install, smoke-test and remove the packages, as `package` does the `.deb`.
+- `release.yml` calls `ci.yml` (`workflow_call`) and attaches the three packages, the source tarball and `SHA256SUMS`.
+- No Flatpak, Snap or AppImage, per SPEC.md §16: the root helper, polkit policy and systemd units must be on the host. A README FAQ entry explains it.
+- **Next:** the first tagged release with all three packages (`v0.2.0` has not been tagged yet; needs the maintainer's go). Then the Katana GF66 12UE run.
+
 ## 2026-12-09: Charge to full while off checked on the IdeaPad Gaming 3; PK-X13 done
 
 Branch `docs/pk-x13-hardware-check`, after PR #38. The battery went from 60 % to 94 % during two shut downs. The journal shows both halves:
