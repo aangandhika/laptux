@@ -2,6 +2,16 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-09: v0.2.0 prepared; every language complete
+
+Branch `release/v0.2.0`. The maintainer asked to release v0.2.0 ("gas rilis v0.2.0"). Three gates stood in the way:
+- **Translations:** the release gate needs every catalog complete. The 15 catalogs other than `en` and `id` missed 277 strings each; all are translated now (`make check-release` passes). They were translated in this session, not by native speakers, and the CHANGELOG asks for corrections. Each language keeps its existing terms and tone (German uses "Sie"), and "Silent" differs from "Quiet" wherever a vendor shows both.
+- **Manual checklist on both laptops (SPEC.md §21):** the maintainer chose to release before the Katana GF66 run. SPEC.md records it; the gate stays for v1.0, and the release notes say only the IdeaPad Gaming 3 is verified.
+- **Who tags (SPEC.md §19):** the tag is the maintainer's.
+
+- CHANGELOG `[0.2.0] - 2026-12-09`. Screenshots retaken (the language grid shows the new translations).
+- **Next:** merge, then push the tag `v0.2.0` from `main`. The release workflow runs every CI check, then publishes the `.deb`, `.rpm`, Arch package, source tarball and `SHA256SUMS`. Check the release page and its files afterwards.
+
 ## 2026-12-09: RPM and Arch packages in CI and releases; battery headline in the README
 
 Branch `docs/readme-battery-headline`, after PR #40. The maintainer asked for a stronger README pitch for all-day Conservation mode plus a full battery when off, and for packages for other distributions, "or Flatpak or AppImage".

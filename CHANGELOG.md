@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
+Hardware status: only the Lenovo IdeaPad Gaming 3 15ACH6 is verified on real hardware. Every other model, the MSI laptops included, is supported through tests on recorded or simulated sysfs trees and waits for a hardware report ([send one](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml)).
+
 ### Changed
 
 - **Laptux is a laptop control center for Linux.** Lenovo and MSI are supported today, and the code is being prepared for more brands.
@@ -41,6 +45,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Every language is complete:** all 590 strings are translated into the 17 languages (Arabic, Bengali, Chinese, English, French, German, Hindi, Indonesian, Japanese, Korean, Portuguese, Russian, Spanish, Thai, Turkish, Urdu and Vietnamese). The translations other than Indonesian have not yet been checked by native speakers; corrections are welcome.
 - **RPM and Arch Linux packages** (`packaging/rpm/build-rpm.sh`, `packaging/arch/build-arch.sh`): CI builds, installs and removes them in Fedora 45 and Arch Linux containers, as it does the `.deb` on Ubuntu 26.04. A release runs every CI check first and attaches all three packages with the source tarball and checksums.
 - **Charge to full while off** (Battery page, off by default; a warning explains it before it turns on): Conservation mode or another charging limit stays on while the laptop runs, and the battery charges to 100 % while it is shut down. At a power off (not a reboot) the helper lifts the charging mode and saves it; the next start puts it back, even with restoring turned off. New unit `laptux-shutdown.service`, active from boot without a process. Roadmap package PK-X13.
 - **First verified model:** the IdeaPad Gaming 3 15ACH6, after three runs of the hardware test kit, the suspend, reboot and uninstall checks, and Conservation mode stopping at 60 % (`docs/hardware/lenovo.md`).
@@ -117,5 +122,6 @@ First public version.
 - **Demo mode** with five simulated laptops, unit tests and a headless GUI and tray smoke test.
 - **Packaging**: cross-distribution `install.sh`, Makefile, `.deb` build script, Arch PKGBUILD and RPM spec.
 
-[Unreleased]: https://github.com/aangandhika/laptux/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/aangandhika/laptux/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/aangandhika/laptux/releases/tag/v0.2.0
 [0.1.0]: https://github.com/aangandhika/laptux/releases/tag/v0.1.0
