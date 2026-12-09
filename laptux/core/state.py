@@ -1,7 +1,8 @@
 """Settings remembered by the system so they can be re-applied at boot/resume.
 
 Stored as JSON at /var/lib/laptux/state.json, writable only by root
-(through the helper).
+(through the helper). Keys: `settings` (feature ID to value), `restore`
+(re-apply them), `full_charge_off` and `lifted` (laptux.core.offcharge).
 """
 
 from __future__ import annotations
@@ -29,8 +30,10 @@ def load() -> dict:
         data = {}
     data.setdefault("version", 1)
     data.setdefault("restore", True)
-    if not isinstance(data.get("settings"), dict):
-        data["settings"] = {}
+    data.setdefault("full_charge_off", False)
+    for key in ("settings", "lifted"):
+        if not isinstance(data.get(key), dict):
+            data[key] = {}
     return data
 
 
@@ -67,3 +70,25 @@ def set_restore(enabled: bool) -> None:
     data = load()
     data["restore"] = bool(enabled)
     save(data)
+
+
+def set_full_charge_off(enabled: bool) -> None:
+    """Charge to full while off (laptux.core.offcharge): lift the charging mode at power off."""
+    data = load()
+    data["full_charge_off"] = bool(enabled)
+    save(data)
+
+
+def lift(feature_id: str, value: str) -> None:
+    """Remember the value the power off lifted, for the next start to put back."""
+    data = load()
+    data["lifted"][feature_id] = value
+    save(data)
+
+
+def put_back(feature_ids) -> None:
+    """These lifted values are back (or will never be): forget them."""
+    data = load()
+    removed = [data["lifted"].pop(feature_id, None) for feature_id in list(feature_ids)]
+    if any(value is not None for value in removed):
+        save(data)
