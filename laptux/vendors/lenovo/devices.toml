@@ -42,3 +42,6 @@ match = { product_version = "IdeaPad Gaming 3 15ACH6" }
 notes = [
   "No MUX switch: the built-in screen always runs on the integrated GPU. The GPU mode only decides when the NVIDIA GPU may start.",
 ]
+# ideapad_laptop offers fan_mode here, but the firmware ignores it: after writing 1 or 4 it still reads 0
+# (BIOS H3CN32WW, 9 December 2026, docs/hardware/lenovo.md). The fans follow the power mode (Fn+Q).
+disable = ["fan.mode"]

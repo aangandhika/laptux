@@ -111,7 +111,8 @@ class IdeaPad(KitTest):
 
 
 class IdeaPadRecorded(KitTest):
-    """The capture from the maintainer's laptop: fan_mode, but no keyboard backlight and no Always-on USB."""
+    """The capture from the maintainer's laptop: no keyboard backlight, no Always-on USB, and a fan_mode its firmware
+    ignores, which Laptux hides."""
 
     profile = "ideapad-gaming-3-real"
 
@@ -119,17 +120,32 @@ class IdeaPadRecorded(KitTest):
         folder, checks = self.run_kit("--no-questions")
         self.assertNotIn(f"{FAIL.upper()} ", checks)
         for line in ("laptux set battery.charge_mode rapid", "laptux set keyboard.fn_lock on",
-                     "laptux set fan.mode 1", "laptux set fan.mode 4", "the note about the missing MUX switch"):
+                     "the note about the missing MUX switch"):
             self.assertIn(line, checks)
-        self.assertNotIn("laptux set fan.mode 2", checks)  # Dust cleaning runs a cleaning cycle
+        self.assertNotIn("fan.mode", checks)
         self.assertNotIn("usb.always_on", checks)
-        self.assertEqual(self.read("/sys/bus/platform/devices/VPC2004:00/fan_mode"), "0")
         self.assert_nothing_secret(folder)
 
     def test_no_questions_about_settings_it_does_not_have(self):
         _folder, checks = self.run_kit("--lang", "id")
         self.assertNotIn("Hotkey lampu keyboard", checks)
         self.assertNotIn("Always-on USB", checks)
+        self.assertNotIn("Fan mode di aplikasi", checks)
+
+
+class IdeaPadWithFanMode(KitTest):
+    profile = "ideapad-legacy"
+
+    def test_fan_modes_tried_and_put_back(self):
+        _folder, checks = self.run_kit("--no-questions")
+        self.assertIn("laptux set fan.mode 0", checks)
+        self.assertIn("laptux set fan.mode 4", checks)
+        self.assertNotIn("laptux set fan.mode 2", checks)  # Dust cleaning runs a cleaning cycle
+        self.assertNotIn(f"{FAIL.upper()} laptux set fan.mode", checks)
+        self.assertEqual(self.read("/sys/bus/platform/devices/VPC2004:00/fan_mode"), "1")
+
+    def test_asks_about_the_fan_modes(self):
+        _folder, checks = self.run_kit("--lang", "id")
         self.assertIn("Fan mode di aplikasi", checks)
 
 

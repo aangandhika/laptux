@@ -58,8 +58,9 @@ EXPECTED: dict[str, dict[str, Row]] = {
         "usb.always_on": Row("AlwaysOnUsb", True, True, "off", "on", VPC + "usb_charging", "1"),
         "audio.mic_mute": Row("MicMute", False, False, "off", "on"),
     },
-    # Recorded on the maintainer's laptop (docs/hardware/lenovo.md): unlike the synthetic fixture above it has
-    # fan_mode, but no keyboard backlight ("Unknown keyboard type") and no usb_charging, and the battery is BAT1.
+    # Recorded on the maintainer's laptop (docs/hardware/lenovo.md): unlike the synthetic fixture above it has no
+    # keyboard backlight ("Unknown keyboard type") and no usb_charging, and the battery is BAT1. Its fan_mode is
+    # hidden: the firmware ignores it (devices.toml).
     "ideapad-gaming-3-real": {
         "battery.charge_mode": Row("ChargeTypes", True, True, "conservation", "rapid",
                                    BAT1 + "charge_types", "[Fast] Standard Long_Life"),
@@ -68,7 +69,6 @@ EXPECTED: dict[str, dict[str, Row]] = {
         "keyboard.fn_lock": Row("FnLock", True, False, "off", "on", VPC + "fn_lock", "1"),
         "input.touchpad": Row("GnomeTouchpad", False, False, "enabled", "disabled-on-external-mouse"),
         "audio.mic_mute": Row("MicMute", False, False, "off", "on"),
-        "fan.mode": Row("FanMode", True, False, "0", "1", VPC + "fan_mode"),
     },
     "ideapad-legacy": {
         "battery.charge_mode": Row("IdeapadConservationLegacy", True, True, "standard", "conservation",
@@ -186,6 +186,12 @@ class IdeapadGaming3Recorded(Parity):
         self.assertEqual(self.read("/sys/class/platform-profile/platform-profile-0/name"), "lenovo-wmi-gamezone")
         self.assertIn("custom", self.read(PROFILE + "_choices").split())
         self.assertEqual(type(registry.resolve("power.profile")).__name__, "PowerProfilesDaemon")
+
+    def test_fan_mode_hidden_where_the_firmware_ignores_it(self):
+        # The kernel offers fan_mode, but on this laptop a written value never reads back (docs/hardware/lenovo.md).
+        self.assertEqual(self.read(VPC + "fan_mode"), "0")
+        self.assertIsNone(registry.resolve("fan.mode"))
+        self.assertTrue(registry.disabled("fan.mode"))
 
 
 class IdeapadLegacy(Parity):
