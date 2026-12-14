@@ -25,7 +25,7 @@ jobs:
           test "v$version" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} != v$version"; exit 1; }
       - name: Every translation is complete (release gate)
         run: python3 tools/extract_strings.py --check --all
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: laptux-*
           path: dist
