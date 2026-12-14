@@ -4,7 +4,7 @@
 
 # Laptux
 
-### Take control of your laptop on Linux.
+### All-in-One Laptop Control Center for Linux.
 
 **Battery care, power modes and every device switch in one app.** Laptux is the open-source, Linux-native answer to the Windows apps that laptop makers ship: Acer PredatorSense and NitroSense, ASUS Armoury Crate and MyASUS, Alienware Command Center, GIGABYTE Control Center, HONOR PC Manager, HP OMEN Gaming Hub, Huawei PC Manager, Lenovo Vantage, MSI Center and Samsung Settings. It is built on the kernel's own interfaces, covers Framework laptops too, and more brands are on the way.
 
