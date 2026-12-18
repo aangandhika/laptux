@@ -10,8 +10,10 @@ pkgbase = laptux
 	makedepends = gettext
 	depends = python>=3.11
 	depends = python-gobject
+	depends = glib2
 	depends = gtk4
 	depends = libadwaita
+	depends = hicolor-icon-theme
 	depends = polkit
 	optdepends = power-profiles-daemon: power modes without root
 	optdepends = fwupd: firmware update check
