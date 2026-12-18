@@ -95,6 +95,8 @@ cd laptux
 
 Paket `.deb` (Ubuntu dan turunannya), `.rpm` (Fedora), dan paket Arch dibangun lalu dites pasang-copot di CI, dan ikut di setiap rilis; caranya ada di bagian [Installation](README.md#installation). Tidak ada Flatpak, Snap, atau AppImage: Laptux butuh helper root, aturan polkit, dan unit systemd yang terpasang di sistem, sedangkan sandbox Flatpak dan Snap melarang menulis ke `/sys`, dan AppImage tidak bisa memasang file sistem itu.
 
+Laptux belum ada di AUR: PKGBUILD-nya sudah siap, tetapi AUR sedang tidak menerima akun baru (Desember 2026). Sementara itu, pengguna Arch memasang paket `.pkg.tar.zst` dari halaman rilis dengan `sudo pacman -U ./laptux-*-any.pkg.tar.zst`, atau membangunnya dengan `makepkg -si` di `packaging/arch`. Tanpa AUR belum ada pembaruan otomatis, jadi setiap rilis baru dipasang dengan cara yang sama.
+
 ## Cara pakai lewat terminal
 
 `laptux --help` menampilkan daftar perintah lengkap, dan `laptux PERINTAH --help` menjelaskan satu perintah. Bantuan ini ikut bahasa yang dipilih di aplikasi, atau pakai `--lang id`.

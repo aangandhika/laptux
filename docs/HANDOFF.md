@@ -2,6 +2,11 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-18: AUR registration closed; Arch users install from the release
+
+The maintainer tried to register an AUR account on 18 December 2026: "New account registration is temporarily closed" (HTTP 503, a wave of automated account creation; no date given, do not script retries). The maintainer chose to wait rather than let someone with an existing account publish the package. Until the AUR reopens, the README (both languages) tells Arch users to install the release's `.pkg.tar.zst` with `sudo pacman -U`, or to run `makepkg -si` in `packaging/arch`, and that there are no automatic updates without the AUR.
+- **Next:** once registration reopens, the maintainer registers, then the first push (docs/RELEASING.md, "AUR"). Then replace the "Not in the AUR yet" note with `yay -S laptux` (or any AUR helper) in both READMEs.
+
 ## 2026-12-18: the test kit tries the charge limit on every brand
 
 Branch `feat/kit-charge-limit-any-brand`, closing the kit gap noted for the ASUS report below. `tools/hardware_test.py` checked the charge limit from the command line only on MSI; the ASUS Vivobook would have had only the app question.
