@@ -17,8 +17,12 @@ fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cp packaging/arch/PKGBUILD packaging/arch/laptux.install "$work/"
-tree=$(git -c user.name=build -c user.email=build@localhost stash create)
-git archive --format=tar.gz --prefix="laptux-$PKGVER/" -o "$work/laptux-$PKGVER.tar.gz" "${tree:-HEAD}"
+tree=HEAD
+# git stash create exits 1 when there is nothing to stash (git 2.56), so only call it for changes.
+if ! git diff --quiet HEAD; then
+    tree=$(git -c user.name=build -c user.email=build@localhost stash create)
+fi
+git archive --format=tar.gz --prefix="laptux-$PKGVER/" -o "$work/laptux-$PKGVER.tar.gz" "$tree"
 sum=$(sha256sum "$work/laptux-$PKGVER.tar.gz" | cut -d' ' -f1)
 sed -i "s/^sha256sums=.*/sha256sums=('$sum')/" "$work/PKGBUILD"
 mkdir -p dist
