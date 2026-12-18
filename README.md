@@ -375,10 +375,19 @@ The spec is [`packaging/rpm/laptux.spec`](packaging/rpm/laptux.spec). Fedora is 
 <details>
 <summary><b>Arch Linux, CachyOS, EndeavourOS, Manjaro</b></summary>
 
-Download the `.pkg.tar.zst` from the [latest release](https://github.com/aangandhika/laptux/releases/latest) and install it with `sudo pacman -U laptux-*.pkg.tar.zst`, or let makepkg build that release from its source tarball:
+**Not in the AUR yet.** The PKGBUILD is ready, but the AUR is not taking new accounts at the moment (December 2026), so it cannot be published there. Until then, install it with pacman in one of two ways. Either way `sudo pacman -R laptux` removes it cleanly. Without the AUR there are no automatic updates: install each new release the same way.
+
+Download the `.pkg.tar.zst` from the [latest release](https://github.com/aangandhika/laptux/releases/latest) and install it:
 
 ```bash
-cd packaging/arch
+sudo pacman -U ./laptux-*-any.pkg.tar.zst
+```
+
+Or let makepkg build that release from its source tarball, with the PKGBUILD the AUR will get:
+
+```bash
+git clone https://github.com/aangandhika/laptux.git
+cd laptux/packaging/arch
 makepkg -si
 ```
 
