@@ -11,7 +11,7 @@ pkgdesc="Laptop control center for Linux: battery charge limits, power modes and
 arch=('any')
 url="https://github.com/aangandhika/laptux"
 license=('GPL-3.0-or-later')
-depends=('python>=3.11' 'python-gobject' 'gtk4' 'libadwaita' 'polkit')
+depends=('python>=3.11' 'python-gobject' 'glib2' 'gtk4' 'libadwaita' 'hicolor-icon-theme' 'polkit')
 makedepends=('make' 'gettext')
 optdepends=('power-profiles-daemon: power modes without root'
             'fwupd: firmware update check'
