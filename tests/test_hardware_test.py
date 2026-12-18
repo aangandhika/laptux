@@ -33,7 +33,13 @@ class KitTest(FakeMachineTest):
         values = self.values()
         env = {"LAPTUX_SYSFS_ROOT": self.root, "LAPTUX_CLI": "laptux"}
         self.output = io.StringIO()
-        with mock.patch.dict(os.environ, env), mock.patch.object(hardware_test.Test, "laptux", in_process), \
+        self.calls = []
+
+        def laptux(test, *argv, experimental=False):
+            self.calls.append(argv)
+            return in_process(test, *argv, experimental=experimental)
+
+        with mock.patch.dict(os.environ, env), mock.patch.object(hardware_test.Test, "laptux", laptux), \
                 contextlib.redirect_stdout(self.output):
             code = hardware_test.main(["--assume-yes", "--out", out, *args])
         self.assertEqual(code, 0)
@@ -46,7 +52,8 @@ class KitTest(FakeMachineTest):
     def values(self):
         return {fid: in_process(None, "get", fid, experimental=True).out.strip()
                 for fid in ("battery.charge_mode", "power.profile", "keyboard.backlight", "keyboard.fn_lock",
-                            "usb.always_on", "battery.charge_end_threshold", "fan.mode", "fan.boost",
+                            "usb.always_on", "battery.charge_start_threshold", "battery.charge_end_threshold",
+                            "fan.mode", "fan.boost",
                             "camera.power", "keyboard.fn_win_swap")}
 
     def assert_nothing_secret(self, folder):
@@ -164,6 +171,35 @@ class KatanaWithDkms(KitTest):
         self.assertTrue(all("start threshold follows" in line for line in failed), failed)
         self.assertEqual(self.read("/sys/devices/platform/msi-ec/fan_mode"), "auto")
         self.assert_nothing_secret(folder)
+
+
+class AsusVivobook(KitTest):
+    """No vendor checks for ASUS, but the charge limit is tried on every brand."""
+
+    profile = "vivobook"
+
+    def test_charge_limit_tried_and_put_back(self):
+        folder, checks = self.run_kit("--no-questions")
+        self.assertNotIn(f"{FAIL.upper()} ", checks)
+        for value in ("60", "80", "100"):
+            self.assertIn(f"laptux set battery.charge_end_threshold {value}", checks)
+        self.assertNotIn("laptux threshold", checks)
+        self.assert_nothing_secret(folder)
+
+
+class ThinkPad(KitTest):
+    """A start and a stop threshold: the kernel refuses a stop at or below the start, so both move together."""
+
+    profile = "thinkpad-t14"
+
+    def test_both_thresholds_move_together_and_come_back(self):
+        _folder, checks = self.run_kit("--no-questions")
+        self.assertNotIn(f"{FAIL.upper()} ", checks)
+        for pair in ("50-60", "70-80", "90-100"):
+            self.assertIn(f"laptux threshold {pair}", checks)
+        alone = [call for call in self.calls if call[:1] == ("set",)
+                 and call[1] in ("battery.charge_start_threshold", "battery.charge_end_threshold")]
+        self.assertEqual(alone, [], "one threshold written alone can be refused by the kernel")
 
 
 class KatanaWithoutDriver(KitTest):

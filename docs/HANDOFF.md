@@ -2,6 +2,13 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-18: the test kit tries the charge limit on every brand
+
+Branch `feat/kit-charge-limit-any-brand`, closing the kit gap noted for the ASUS report below. `tools/hardware_test.py` checked the charge limit from the command line only on MSI; the ASUS Vivobook would have had only the app question.
+- `charge_limit_checks()` runs for every brand with `battery.charge_end_threshold`: 60, 80 and 100, read back through `laptux get` and the sysfs file. MSI calls it from `msi_checks()` with its own extra check (msi-ec moves the start threshold to stop − 10).
+- **With a start threshold** (ThinkPad, Huawei, Framework) the kit runs `laptux threshold 50-60`, `70-80`, `90-100` and puts both back with one `laptux threshold`: the kernel refuses a stop at or below the start, so one threshold written alone could fail or leave the pair half restored. The simulated trees do not enforce that, so the ThinkPad test checks that no threshold is ever written alone.
+- Tests: `AsusVivobook` and `ThinkPad` in `tests/test_hardware_test.py` (both failed before the change); every other kit test passes unchanged.
+
 ## 2026-12-18: the Arch PKGBUILD is ready for the AUR
 
 Branch `packaging/aur-pkgbuild`. The ASUS user (an Arch user) suggested the AUR, and the maintainer asked to prepare the PKGBUILD ("siapin PKGBUILD buat AUR"). Publishing is not done: it needs the maintainer's AUR account (docs/RELEASING.md, "AUR").

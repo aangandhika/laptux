@@ -35,6 +35,7 @@ import subprocess
 import sys
 import tarfile
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 
 MAC = re.compile(r"\b[0-9a-fA-F]{2}(?:[:-][0-9a-fA-F]{2}){5}\b")
@@ -57,6 +58,9 @@ HELPER = "/usr/libexec/laptux/laptux-helper"
 STATE = "/var/lib/laptux/state.json"
 #: Known settings that these laptops do not have: `laptux set` must exit with 4.
 UNSUPPORTED = ("fan.mid_curve", "fan.cpu_curve", "power.on_lid_open", "privacy.block_recording")
+START, END = "battery.charge_start_threshold", "battery.charge_end_threshold"
+#: Charge limits tried on every laptop that has one; with a start threshold, it is set 10 below.
+CHARGE_LIMITS = (60, 80, 100)
 
 PASS, FAIL, SKIP, INFO = "pass", "fail", "skip", "info"
 MARK = {PASS: "✔", FAIL: "✘", SKIP: "–", INFO: "ℹ"}
@@ -243,12 +247,15 @@ class Test:
         return features
 
     def set_value(self, feature_id: str, value: str, experimental: bool = False) -> Result:
-        """`laptux set`, saying first when a password window opens: it can hide behind the terminal, and
-        polkit asks again for every command (the app asks once)."""
+        return self.change(feature_id, f"{feature_id} = {value}", ("set", feature_id, value), experimental)
+
+    def change(self, feature_id: str, what: str, args: tuple[str, ...], experimental: bool = False) -> Result:
+        """A command that changes `feature_id`, saying first when a password window opens: it can hide behind the
+        terminal, and polkit asks again for every command (the app asks once)."""
         if feature_id in self.privileged:
-            self.say(f"  Password window for {feature_id} = {value} (it may be behind this terminal)",
-                     f"  Jendela password untuk {feature_id} = {value} (bisa tertutup terminal ini)")
-        result = self.laptux("set", feature_id, value, experimental=experimental)
+            self.say(f"  Password window for {what} (it may be behind this terminal)",
+                     f"  Jendela password untuk {what} (bisa tertutup terminal ini)")
+        result = self.laptux(*args, experimental=experimental)
         if result.code == 124:
             self.say("  No password in 5 minutes: look for the window, or type Ctrl+C to stop and put everything back.",
                      "  Password tidak diisi dalam 5 menit: cari jendelanya, atau tekan Ctrl+C untuk berhenti dan "
@@ -264,32 +271,78 @@ class Test:
             self.originals[key] = self.get(feature_id, experimental)
 
     def put_back(self) -> None:
-        """Every setting the checks changed, as it was before."""
+        """Every setting the checks changed, as it was before. The two charge thresholds go back together, in an
+        order the kernel accepts (`laptux threshold`)."""
+        start = self.originals.pop((START, False), "")
+        end = self.originals.pop((END, False), "") if start else ""
         for (feature_id, experimental), value in reversed(list(self.originals.items())):
             if value and self.get(feature_id, experimental) != value:
                 result = self.set_value(feature_id, value, experimental=experimental)
                 if result.code != 0:
-                    self.say(f"Could not put {feature_id} back to {value}: {result.text}",
-                             f"Tidak bisa mengembalikan {feature_id} ke {value}: {result.text}")
+                    self.could_not_put_back(feature_id, value, result)
+        if start and end and (self.get(START), self.get(END)) != (start, end):
+            result = self.change(END, f"{START} = {start}, {END} = {end}", ("threshold", f"{start}-{end}"))
+            if result.code != 0:
+                self.could_not_put_back("battery.charge_*_threshold", f"{start}-{end}", result)
         self.originals.clear()
+
+    def could_not_put_back(self, feature_id: str, value: str, result: Result) -> None:
+        self.say(f"Could not put {feature_id} back to {value}: {result.text}",
+                 f"Tidak bisa mengembalikan {feature_id} ke {value}: {result.text}")
 
     def try_value(self, section: str, feature_id: str, value: str, experimental: bool = False,
                   sysfs: str | None = None, expect: str | None = None) -> bool:
         """Set a value through the CLI and read it back (and the sysfs file, when given)."""
         self.remember(feature_id, experimental)
         result = self.set_value(feature_id, value, experimental=experimental)
-        got = self.get(feature_id, experimental)
-        ok, note = result.code == 0 and got == value, ""
-        if result.code != 0:
+        files = {sysfs: expect if expect is not None else value} if sysfs else {}
+        return self.verify(section, f"laptux set {feature_id} {value}", result, {feature_id: value}, files,
+                           experimental)
+
+    def try_thresholds(self, section: str, start: int, stop: int, files: dict[str, str | None]) -> None:
+        """Both charge thresholds through `laptux threshold`. The kernel refuses a stop at or below the start, so
+        one threshold set alone can fail where the pair, written in the right order, works."""
+        self.remember(START)
+        self.remember(END)
+        pair = f"{start}-{stop}"
+        result = self.change(END, f"{START} = {start}, {END} = {stop}", ("threshold", pair))
+        expected = {START: str(start), END: str(stop)}
+        self.verify(section, f"laptux threshold {pair}", result, expected,
+                    {path: expected[fid] for fid, path in files.items() if path})
+
+    def verify(self, section: str, title: str, result: Result, expected: dict[str, str], files: dict[str, str],
+               experimental: bool = False) -> bool:
+        """Record whether a change worked: the command exited 0, every setting reads back through Laptux, and every
+        sysfs file holds what it should."""
+        ok, note = result.code == 0, ""
+        if not ok:
             note = f"exit {result.code}: {result.text.splitlines()[-1] if result.text else ''}"
-        elif got != value:
-            note = self.t(f"reads back {got!r}", f"terbaca {got!r}")
-        if ok and sysfs:
-            actual = self.read(sysfs)
-            if actual != (expect if expect is not None else value):
-                ok, note = False, f"{sysfs} = {actual!r}"
-        self.record(section, f"laptux set {feature_id} {value}", PASS if ok else FAIL, note)
+        for feature_id, value in expected.items():
+            got = self.get(feature_id, experimental)
+            if ok and got != value:
+                ok, note = False, self.t(f"reads back {got!r}", f"terbaca {got!r}")
+        for path, value in files.items():
+            actual = self.read(path) if ok else None
+            if ok and actual != value:
+                ok, note = False, f"{path} = {actual!r}"
+        self.record(section, title, PASS if ok else FAIL, note)
         return ok
+
+    def charge_limit_checks(self, section: str, after: Callable[[int], None] | None = None) -> None:
+        """The charge limit, on any brand that has one: each stop value, read back through Laptux and sysfs.
+        `after(stop)` runs after each stop value that worked (msi-ec moves the start threshold itself)."""
+        battery = self.first("/sys/class/power_supply/BAT*")
+        if END not in self.features or not battery:
+            return
+        files = {fid: next((f"{battery}/{name}" for name in names if self.exists(f"{battery}/{name}")), None)
+                 for fid, names in ((START, ("charge_control_start_threshold", "charge_start_threshold")),
+                                    (END, ("charge_control_end_threshold", "charge_stop_threshold")))}
+        for stop in CHARGE_LIMITS:
+            if START in self.features:
+                self.try_thresholds(section, stop - 10, stop, files)
+            elif self.try_value(section, END, str(stop), sysfs=files[END]) and after:
+                after(stop)
+        self.put_back()
 
     def toggle(self, section: str, feature_id: str, sysfs: str | None = None) -> None:
         for value, raw in (("on", "1"), ("off", "0")):
@@ -466,11 +519,22 @@ class Test:
             for value in backlight.get("choices") or []:
                 self.try_value("Keyboard", "keyboard.backlight", value)
             self.put_back()
+        if self.vendor != "msi":  # msi_checks runs them, with the driver's own start threshold
+            self.charge_limit_checks("Battery")
         if self.vendor == "lenovo":
             self.lenovo_checks()
         elif self.vendor == "msi":
             self.msi_checks()
         self.put_back()
+
+    def msi_start_follows(self, stop: int) -> None:
+        """msi-ec sets the start threshold to stop - 10 by itself."""
+        battery = self.first("/sys/class/power_supply/BAT*")
+        start = self.read(f"{battery}/charge_control_start_threshold")
+        if start is not None:
+            self.record("MSI", self.t(f"start threshold follows at {stop - 10}",
+                                      f"start threshold ikut jadi {stop - 10}"),
+                        PASS if start == str(stop - 10) else FAIL, f"{start}")
 
     def lenovo_checks(self) -> None:
         section = "Lenovo"
@@ -527,17 +591,7 @@ class Test:
             self.record(section, self.t(f"EC firmware {firmware} in Diagnostics",
                                         f"Firmware EC {firmware} di Diagnostics"),
                         PASS if firmware and firmware in doctor else FAIL)
-        battery = self.first("/sys/class/power_supply/BAT*")
-        if "battery.charge_end_threshold" in self.features and battery:
-            for value in (60, 80, 100):
-                if self.try_value(section, "battery.charge_end_threshold", str(value),
-                                  sysfs=f"{battery}/charge_control_end_threshold"):
-                    start = self.read(f"{battery}/charge_control_start_threshold")
-                    if start is not None:
-                        self.record(section, self.t(f"start threshold follows at {value - 10}",
-                                                    f"start threshold ikut jadi {value - 10}"),
-                                    PASS if start == str(value - 10) else FAIL, f"{start}")
-            self.put_back()
+        self.charge_limit_checks(section, after=self.msi_start_follows)
         if driver == "mainline":
             self.record(section, self.t("msi-ec of the official kernel: charge limit only",
                                         "msi-ec bawaan kernel: hanya batas pengisian"), INFO,

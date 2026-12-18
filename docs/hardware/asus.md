@@ -39,4 +39,4 @@ The app also ran on Hyprland; the only earlier report, from the IdeaPad Gaming 3
 - Whether asusd runs (Laptux then goes through it), the kernel version, and `laptux doctor`.
 - `laptux report --capture` for a real fixture under `tests/fixtures/sysfs/asus/`.
 
-The test kit, `python3 tools/hardware_test.py --lang id`, covers most of this on any brand: power modes and keyboard backlight from the command line, then the questions in the app, reboot and resume. Its command-line check of the charge limit exists only for MSI so far, so on this laptop the app question covers the charge limit. Without the kit, follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–3 and 6.
+The test kit, `python3 tools/hardware_test.py --lang id`, covers most of this on any brand: the charge limit (60, 80 and 100), power modes and keyboard backlight from the command line, then the questions in the app, reboot and resume. Without the kit, follow [docs/testing/manual-checklist.md](../testing/manual-checklist.md), sections 1–3 and 6.

@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- **The hardware test kit tries the charge limit on every brand** that has one, not only on MSI: 60, 80 and 100, read back through Laptux and sysfs. Where there is also a start threshold (ThinkPad, Huawei, Framework), both move together with `laptux threshold`, 10 apart, and go back the same way, since the kernel refuses a stop at or below the start.
 - **The Arch PKGBUILD builds the release's source tarball**, so it can go to the AUR as it is: `source` and `sha256sums` point at the GitHub release, `build()` and `package()` work in the unpacked tarball, and `.SRCINFO` comes with it. `packaging/arch/build-arch.sh` still builds the checkout. The install script says which services it enabled.
 
 ## [0.2.0] - 2026-12-09
