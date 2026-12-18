@@ -6,3 +6,7 @@ dist/
 *.pkg.tar.*
 # Results of tools/hardware_test.py run from a checkout (written next to the kit)
 tools/laptux-test-*
+# makepkg run in packaging/arch: the downloaded release tarball and its work directories
+packaging/arch/*.tar.gz
+packaging/arch/src/
+packaging/arch/pkg/

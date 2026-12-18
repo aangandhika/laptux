@@ -160,7 +160,7 @@ jobs:
     needs: [test]
     steps:
       - name: Install build tools and the dependencies
-        run: pacman -Syu --noconfirm --needed base-devel git make gettext python python-gobject gtk4 libadwaita polkit
+        run: pacman -Syu --noconfirm --needed base-devel git make gettext python python-gobject gtk4 libadwaita polkit namcap
       - uses: actions/checkout@v7
       - name: Build
         run: |
@@ -168,6 +168,30 @@ jobs:
           useradd --create-home builder
           chown -R builder "$GITHUB_WORKSPACE"
           su builder -c "cd '$GITHUB_WORKSPACE' && packaging/arch/build-arch.sh"
+      - name: .SRCINFO matches PKGBUILD
+        run: |
+          su builder -c "cd '$GITHUB_WORKSPACE/packaging/arch' && makepkg --printsrcinfo" > /tmp/SRCINFO
+          diff -u packaging/arch/.SRCINFO /tmp/SRCINFO || {
+            echo "::error::packaging/arch/.SRCINFO is out of date; replace it with the output above (makepkg --printsrcinfo)"
+            exit 1
+          }
+      - name: The AUR package builds from its published release
+        run: |
+          # What an AUR user runs: download the release tarball, check sha256sums, build. Skipped while
+          # pkgver is not released yet (release preparation, and the tag's own run before publishing).
+          version=$(sed -n 's/^pkgver=//p' packaging/arch/PKGBUILD)
+          url="https://github.com/aangandhika/laptux/releases/download/v$version/laptux-$version.tar.gz"
+          status=$(curl -sIL -o /dev/null -w '%{http_code}' "$url")
+          case $status in
+            200) ;;
+            404) echo "v$version is not released yet"; exit 0 ;;
+            *) echo "::error::$url answered $status"; exit 1 ;;
+          esac
+          aur=$(mktemp -d)
+          cp packaging/arch/PKGBUILD packaging/arch/laptux.install "$aur/"
+          chown -R builder "$aur"
+          su builder -c "cd '$aur' && makepkg --clean"
+          namcap packaging/arch/PKGBUILD "$aur"/laptux-*.pkg.tar.zst
       - name: Install and smoke-test the package
         run: |
           pacman -U --noconfirm dist/laptux-*.pkg.tar.zst
