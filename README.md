@@ -375,12 +375,14 @@ The spec is [`packaging/rpm/laptux.spec`](packaging/rpm/laptux.spec). Fedora is 
 <details>
 <summary><b>Arch Linux, CachyOS, EndeavourOS, Manjaro</b></summary>
 
-Download the `.pkg.tar.zst` from the [latest release](https://github.com/aangandhika/laptux/releases/latest) and install it with `sudo pacman -U laptux-*.pkg.tar.zst`, or build and install it in one step:
+Download the `.pkg.tar.zst` from the [latest release](https://github.com/aangandhika/laptux/releases/latest) and install it with `sudo pacman -U laptux-*.pkg.tar.zst`, or let makepkg build that release from its source tarball:
 
 ```bash
 cd packaging/arch
 makepkg -si
 ```
+
+To build the checkout itself (for example `main`), run `packaging/arch/build-arch.sh`, then `sudo pacman -U dist/laptux-*.pkg.tar.zst`. If you installed with `./install.sh` before, run `./install.sh --uninstall` first: pacman refuses to overwrite files that no package owns.
 </details>
 
 <details>

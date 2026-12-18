@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **The Arch PKGBUILD builds the release's source tarball**, so it can go to the AUR as it is: `source` and `sha256sums` point at the GitHub release, `build()` and `package()` work in the unpacked tarball, and `.SRCINFO` comes with it. `packaging/arch/build-arch.sh` still builds the checkout. The install script says which services it enabled.
+
 ## [0.2.0] - 2026-12-09
 
 Hardware status: only the Lenovo IdeaPad Gaming 3 15ACH6 is verified on real hardware. Every other model, the MSI laptops included, is supported through tests on recorded or simulated sysfs trees and waits for a hardware report ([send one](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml)).

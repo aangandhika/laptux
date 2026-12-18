@@ -1,0 +1,25 @@
+pkgbase = laptux
+	pkgdesc = Laptop control center for Linux: battery charge limits, power modes and device settings
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/aangandhika/laptux
+	install = laptux.install
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = make
+	makedepends = gettext
+	depends = python>=3.11
+	depends = python-gobject
+	depends = gtk4
+	depends = libadwaita
+	depends = polkit
+	optdepends = power-profiles-daemon: power modes without root
+	optdepends = fwupd: firmware update check
+	optdepends = envycontrol: switch hybrid GPU mode
+	optdepends = noto-fonts: scripts for all 17 languages
+	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean
+	optdepends = gnome-shell-extension-appindicator: tray icon on GNOME
+	source = https://github.com/aangandhika/laptux/releases/download/v0.2.0/laptux-0.2.0.tar.gz
+	sha256sums = 8bfeee9b6c862b66093567353c9da64b2d556a603bdfec0644703ed962a3f627
+
+pkgname = laptux

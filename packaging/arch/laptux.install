@@ -2,6 +2,8 @@ post_install() {
     systemctl daemon-reload >/dev/null 2>&1 || true
     systemctl enable laptux-restore.service >/dev/null 2>&1 || true
     systemctl enable --now laptux-shutdown.service >/dev/null 2>&1 || true
+    echo "Enabled laptux-restore.service (puts your saved settings back at boot) and"
+    echo "laptux-shutdown.service (Charge to full while off). Neither keeps a process running."
     echo "Optional: allow admins to change settings without a password:"
     echo "  sudo install -Dm644 /usr/share/doc/laptux/examples/50-laptux.rules /etc/polkit-1/rules.d/"
 }

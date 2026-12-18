@@ -2,7 +2,14 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
-## 2026-12-18: first real ASUS report (Vivobook 16 V3607VU, readings only)
+## 2026-12-18: the Arch PKGBUILD is ready for the AUR
+
+Branch `packaging/aur-pkgbuild`. The ASUS user (an Arch user) suggested the AUR, and the maintainer asked to prepare the PKGBUILD ("siapin PKGBUILD buat AUR"). Publishing is not done: it needs the maintainer's AUR account (docs/RELEASING.md, "AUR").
+- **One PKGBUILD for CI and the AUR.** `source` and `sha256sums` point at the release tarball (`laptux-0.2.0.tar.gz`, sum from the release's `SHA256SUMS`). `build()` runs `make` and `package()` runs `make install`, both in the unpacked tarball. `.SRCINFO` is committed.
+- **CI still builds every change:** `build-arch.sh` packs the checkout with `git archive` under the release's file name, so makepkg uses it instead of downloading, and puts its checksum in a copy of the PKGBUILD.
+- **New CI checks in the Arch job:** `.SRCINFO` equals `makepkg --printsrcinfo`. Once `pkgver` is released, the PKGBUILD is built from the downloaded tarball, as an AUR user would, and `namcap` runs. After each release, `main` fails until `sha256sums` follows the new tarball (RELEASING.md step 7).
+- **Left as it was, on purpose:** `laptux.install` still enables `laptux-restore.service` and `laptux-shutdown.service`. Arch convention is not to enable services in packages, and AUR commenters may raise it. Without the restore unit, a charge limit that the firmware does not keep across a reboot is lost at every boot without a word. The install message now names both units.
+
 
 Branch `docs/asus-vivobook-16-report`. The maintainer passed on one screenshot of the "My device" page from a user's ASUS Vivobook 16 V3607VU on Omarchy (16 December 2026) and asked to record it. `docs/hardware/asus.md` lists what it shows: the model name, BIOS `V3607VU.303`, the 80 % charge limit held by the firmware, three power modes, the NVIDIA GPU state, keyboard backlight levels and the BIOS settings page.
 - **Still unverified** (SPEC.md §9): the screenshot shows readings only. No setting was seen being written, and reboot and resume were not checked. The README support rows, `docs/vendors/asus.md` and `docs/hardware/README.md` say so.

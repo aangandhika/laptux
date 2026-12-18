@@ -1,5 +1,9 @@
 # Maintainer: A. Andhika <44998582+aangandhika@users.noreply.github.com>
-# Build from a local checkout:  cd packaging/arch && makepkg -si
+#
+# The PKGBUILD for the AUR (package `laptux`): it builds the source tarball of the GitHub release.
+#   Build and install that release:  cd packaging/arch && makepkg -si
+#   Build the current checkout:      packaging/arch/build-arch.sh (CI does this for every change)
+# After each release, sha256sums and .SRCINFO follow the new tarball (docs/RELEASING.md).
 pkgname=laptux
 pkgver=0.2.0
 pkgrel=1
@@ -16,10 +20,16 @@ optdepends=('power-profiles-daemon: power modes without root'
             'noto-fonts-cjk: Chinese, Japanese and Korean'
             'gnome-shell-extension-appindicator: tray icon on GNOME')
 install=laptux.install
-source=()
+source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('8bfeee9b6c862b66093567353c9da64b2d556a603bdfec0644703ed962a3f627')
+
+build() {
+    cd "$pkgname-$pkgver"
+    make
+}
 
 package() {
-    cd "$startdir/../.."
+    cd "$pkgname-$pkgver"
     make DESTDIR="$pkgdir" PREFIX=/usr install
     install -Dm644 data/polkit/50-laptux.rules \
         "$pkgdir/usr/share/doc/$pkgname/examples/50-laptux.rules"
