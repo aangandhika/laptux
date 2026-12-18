@@ -2,6 +2,14 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-18: first real ASUS report (Vivobook 16 V3607VU, readings only)
+
+Branch `docs/asus-vivobook-16-report`. The maintainer passed on one screenshot of the "My device" page from a user's ASUS Vivobook 16 V3607VU on Omarchy (16 December 2026) and asked to record it. `docs/hardware/asus.md` lists what it shows: the model name, BIOS `V3607VU.303`, the 80 % charge limit held by the firmware, three power modes, the NVIDIA GPU state, keyboard backlight levels and the BIOS settings page.
+- **Still unverified** (SPEC.md §9): the screenshot shows readings only. No setting was seen being written, and reboot and resume were not checked. The README support rows, `docs/vendors/asus.md` and `docs/hardware/README.md` say so.
+- **The user's suggestion:** publish `laptux` to the AUR (the name is free): `source=()` with the release tarball and `sha256sums`, no `$startdir/../..` in `package()`, and a `.SRCINFO`. Not started; it waits for the maintainer.
+- **Kit gap:** `tools/hardware_test.py` checks the charge limit from the command line only for MSI (`msi_checks`). On ASUS and other brands with `charge_control_end_threshold` only the app question covers it. Making that check generic is proposed, not done.
+- **Next:** ask the user for a kit run (`python3 tools/hardware_test.py --lang id`) or the hardware report form, then add the real fixture and mark the model `verified` only if the checks pass.
+
 ## 2026-12-09: every brand's Windows app named, not Lenovo Vantage alone
 
 Branch `docs/name-every-vendor-app`. The maintainer found "Windows-only vendor apps such as Lenovo Vantage" one-sided and asked to name the apps of every brand. The README tagline, both "Why" sections (now with a brand → Windows app table), the AppStream description and keywords, CONTRIBUTING, the bug report form and the `install.sh` prompt name them in alphabetical order of brand. The GitHub repo description was brought up to date as well (it still said "Lenovo today").

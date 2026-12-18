@@ -7,7 +7,7 @@ The ASUS plugin lives in `laptux/vendors/asus/`. It is used when the DMI `sys_ve
 
 Everything else (keyboard lighting, panel overdrive, mini-LED, power limits, the AniMe and Slash displays) stays with asusctl.
 
-**Support status: unverified.** The `asus/rog-zephyrus-g14`, `asus/tuf-gaming-a15` and `asus/vivobook` fixtures are synthetic, and `docs/hardware/` has no report from a real ASUS laptop yet. A [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) from your model helps.
+**Support status: unverified.** The `asus/rog-zephyrus-g14`, `asus/tuf-gaming-a15` and `asus/vivobook` fixtures are synthetic. The first report from a real ASUS laptop, a Vivobook 16 V3607VU on Omarchy (16 December 2026), is one screenshot: Laptux named the laptop and read its charge limit, power mode, keyboard backlight and GPU state, but no setting was seen being changed ([docs/hardware/asus.md](../hardware/asus.md)). A [hardware report](https://github.com/aangandhika/laptux/issues/new?template=hardware_report.yml) from your model helps.
 
 **How the laptop is named.** ASUS repeats the board name in DMI `product_name` ("ROG Zephyrus G14 GA403UV_GA403UV", "Vivobook_ASUSLaptop X1502ZA_X1502ZA"). Laptux shows "ASUS ROG Zephyrus G14 GA403UV" and "ASUS Vivobook X1502ZA", with the board name (`GA403UV`) as machine type (`support.describe_device()`). ROG, TUF Gaming, Zenbook and Vivobook are product lines in `devices.toml`.
 
