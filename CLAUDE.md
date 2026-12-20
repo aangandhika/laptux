@@ -55,6 +55,7 @@ On Windows prefix each with `powershell -NoProfile -ExecutionPolicy Bypass -File
 
 ## Git
 - One branch per phase or package. Conventional Commits. Small commits, each with passing tests.
+- Every commit passes the secret scan (`lefthook.yml` runs gitleaks; CI runs it too). Never skip it with `--no-verify` or `LEFTHOOK=0` for a finding: take the secret out of the commit. A clone without the hook gets it with `lefthook install` (CONTRIBUTING.md).
 - Push and open PRs with `gh`. Once every check on the PR's head commit has passed, merge your own PR: `gh pr merge <n> --rebase --delete-branch --match-head-commit <sha>` (the maintainer's standing permission, SPEC §19). Never force-push `main`.
 - Still stop for the maintainer before starting the next v1 phase.
 - Never rename or delete a GitHub repository without the user's explicit "yes" in the current session.

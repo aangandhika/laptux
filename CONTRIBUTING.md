@@ -75,6 +75,35 @@ Demo profiles live in `laptux/demo.py`. They build a fake `/sys`, `/proc` and `/
 
 Without `--demo`, the source checkout talks to your real hardware. Privileged changes then go through `pkexec ./bin/laptux-helper`. Polkit will ask for your password every time, because the installed policy only covers the installed helper path.
 
+### 4. Secret scan before each commit (optional, recommended)
+
+CI scans every push and pull request for keys, tokens and passwords with [gitleaks](https://github.com/gitleaks/gitleaks). The same scan can run before each commit, so a secret never becomes a commit at all. [Lefthook](https://github.com/evilmartians/lefthook) runs it from `lefthook.yml`. Install both tools once, into `~/.local/bin`, with the release checksums checked:
+
+```bash
+mkdir -p ~/.local/bin && cd "$(mktemp -d)"
+# Linux x86_64. On an Apple silicon Mac: gitleaks_8.30.1_darwin_arm64.tar.gz and lefthook_2.2.4_MacOS_arm64
+gl=gitleaks_8.30.1_linux_x64.tar.gz
+lh=lefthook_2.2.4_Linux_x86_64
+gh release download v8.30.1 -R gitleaks/gitleaks -p "$gl" -p gitleaks_8.30.1_checksums.txt
+gh release download v2.2.4 -R evilmartians/lefthook -p "$lh" -p lefthook_checksums.txt
+# Must print "OK" twice. On a Mac: shasum -a 256 --check
+grep " $gl\$" gitleaks_8.30.1_checksums.txt | sha256sum --check
+grep " $lh\$" lefthook_checksums.txt | sha256sum --check
+tar -xzf "$gl" gitleaks
+install -m 0755 gitleaks ~/.local/bin/gitleaks
+install -m 0755 "$lh" ~/.local/bin/lefthook
+```
+
+On Windows: `winget install --id Gitleaks.Gitleaks --exact --version 8.30.1` and `winget install --id evilmartians.lefthook --exact --version 2.2.4`.
+
+Then, once per clone, in the repository:
+
+```bash
+lefthook install
+```
+
+A commit that holds a secret is refused, and the value is printed redacted. Take the secret out of the commit instead of skipping the hook with `--no-verify`, and revoke it if it was pushed anywhere. Without gitleaks the hook refuses every commit and says how to install it.
+
 ## Project layout
 
 ```

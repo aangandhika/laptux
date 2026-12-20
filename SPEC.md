@@ -386,6 +386,7 @@ Aturan paket vendor tanpa hardware:
 - Mengganti nama atau menghapus repo GitHub HANYA dilakukan setelah pemelihara menjawab "ya" secara eksplisit di sesi itu.
 - Git for Windows dengan `core.autocrlf=false` di repo ini. File executable baru ditandai dengan `git add --chmod=+x`.
 - Tag rilis dibuat oleh pemelihara.
+- Setiap commit lewat pemindai rahasia: hook `pre-commit` dari `lefthook.yml` menjalankan gitleaks atas perubahan yang di-stage, dan job CI "Secret scan" memindai semua commit. Temuan tidak pernah dilewati dengan `--no-verify` atau `LEFTHOOK=0`: rahasianya dikeluarkan dari commit, dan dicabut bila sempat terkirim (pemelihara, 20 Desember 2026, standar dev lintas perangkat).
 
 ## 20. Deliverable
 
