@@ -124,7 +124,7 @@ check-release: test
 
 lint:
 	$(RUFF) check .
-	shellcheck install.sh packaging/debian/build-deb.sh packaging/rpm/build-rpm.sh packaging/arch/build-arch.sh
+	shellcheck install.sh packaging/debian/build-deb.sh packaging/rpm/build-rpm.sh packaging/arch/build-arch.sh tools/scan-staged-secrets.sh
 
 typecheck:
 	$(MYPY)

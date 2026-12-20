@@ -33,12 +33,12 @@ jobs:
       - name: mypy
         run: mypy
       - name: ShellCheck
-        run: shellcheck install.sh packaging/debian/build-deb.sh
+        run: shellcheck install.sh packaging/debian/build-deb.sh tools/scan-staged-secrets.sh
       - name: LF line endings and executable bits
         run: |
           crlf=$(git ls-files --eol | awk '$1 ~ /crlf|mixed/ || $2 ~ /crlf|mixed/')
           if [ -n "$crlf" ]; then echo "Files with CRLF line endings:"; echo "$crlf"; exit 1; fi
-          modes=$(git ls-files -s bin install.sh packaging/debian/build-deb.sh | awk '$1 != "100755"')
+          modes=$(git ls-files -s bin install.sh packaging/debian/build-deb.sh tools/scan-staged-secrets.sh | awk '$1 != "100755"')
           if [ -n "$modes" ]; then echo "These files must be mode 100755 in git:"; echo "$modes"; exit 1; fi
 
   test:
@@ -113,6 +113,22 @@ jobs:
         with:
           name: laptux-deb
           path: dist/*.deb
+
+  secrets:
+    # Every commit, with gitleaks' default rules: the same scan as the optional hook before each
+    # commit (lefthook.yml), for clones without it. --redact keeps a found secret out of the log.
+    # The image is pinned by digest.
+    name: Secret scan (gitleaks v8.30.1)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Scan every commit
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro"
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git /repo --redact --no-banner
 
   rpm:
     # Build, install and remove the RPM in a Fedora container.

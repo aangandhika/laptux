@@ -1,0 +1,19 @@
+# Git hooks for contributors, run by Lefthook. Optional, and recommended: install them once per
+# clone, after gitleaks and Lefthook are on the machine (CONTRIBUTING.md, "Secret scan before each
+# commit"), from a checkout that has this file:
+#
+#   lefthook install
+#
+# The hooks live in the clone's .git/hooks, so every worktree of the clone runs them. CI scans
+# every push and pull request the same way (.github/workflows/ci.yml, "Secret scan").
+
+# The version the hooks were written and tested with.
+min_version: 2.2.4
+
+pre-commit:
+  jobs:
+    # gitleaks reads the staged changes and refuses the commit when they hold a key, a token or a
+    # password; the value is printed redacted. Never skip it for a finding (--no-verify): take the
+    # secret out of the commit, and revoke it if it reached anywhere.
+    - name: secrets
+      run: sh tools/scan-staged-secrets.sh

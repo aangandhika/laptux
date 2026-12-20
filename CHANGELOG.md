@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **A secret scan for contributors:** CI scans every push and pull request with gitleaks, and an optional hook does the same before each commit (`lefthook install`, see CONTRIBUTING.md).
+
 ### Changed
 
 - **The hardware test kit tries the charge limit on every brand** that has one, not only on MSI: 60, 80 and 100, read back through Laptux and sysfs. Where there is also a start threshold (ThinkPad, Huawei, Framework), both move together with `laptux threshold`, 10 apart, and go back the same way, since the kernel refuses a stop at or below the start.
