@@ -2,6 +2,14 @@
 
 Notes for the next agent session. Newest entry first. The order of authority is SPEC.md, then the active package file, then `docs/AUDIT.md`, then this file.
 
+## 2026-12-20: a secret scan on every push and before each commit
+
+Branch `ci/secret-scan`. The maintainer's cross-device standard (5 December 2026) has "`lefthook` + `gitleaks` in every repo", and on 20 December 2026 the maintainer asked for it here ("gas pasang di laptux sama tamu-rspon"). The same setup as rspon-chat and KantinKita.
+- **CI job "Secret scan"**: gitleaks 8.30.1, image pinned by digest, over every commit (`fetch-depth: 0`), default rules, `--redact`. The release workflow runs it too, as it calls `ci.yml`.
+- **Optional hook for contributors**: `lefthook.yml` runs `tools/scan-staged-secrets.sh` before each commit (staged changes only, under a second). It refuses a secret, printed `REDACTED`, and refuses every commit when gitleaks is missing. CONTRIBUTING.md, "Secret scan before each commit", has the install steps; CLAUDE.md and SPEC.md §19 say a finding is never skipped.
+- **Checked**: the whole history, 230 commits on all branches, had no finding before the change. On the maintainer's MSI (Windows, Git for Windows) `lefthook install` ran in this clone; a staged made-up GitHub token was refused and its value not printed. `make lint` passes with the new script in ShellCheck.
+- **Next:** `lefthook install` in the clones on the Lenovo (AnduinOS) and PC-HOME, after installing both tools there.
+
 ## 2026-12-18: AUR registration closed; Arch users install from the release
 
 The maintainer tried to register an AUR account on 18 December 2026: "New account registration is temporarily closed" (HTTP 503, a wave of automated account creation; no date given, do not script retries). The maintainer chose to wait rather than let someone with an existing account publish the package. Until the AUR reopens, the README (both languages) tells Arch users to install the release's `.pkg.tar.zst` with `sudo pacman -U`, or to run `makepkg -si` in `packaging/arch`, and that there are no automatic updates without the AUR.
